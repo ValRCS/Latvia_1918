@@ -92,8 +92,10 @@ register('election', (s, ctx) => {
   const P = ctx.c.scenario.parties;
   const base = { ...ctx.c.scenario.election.baseline };
   const strength = { lzs: 1, lsdsp: 1, dem: 1, latgale: 1, minorities: 1, others: 1 };
-  strength[s.party] = clamp(Math.pow(Math.max(s.stats.party, 1) / P[s.party].baseline, 0.95), 0.25, 2.4);
-  if (s.office === 'pm') strength[s.party] *= 1 + (s.stats.people - 50) / 220;
+  let mine = Math.pow(Math.max(s.stats.party, 1) / P[s.party].baseline, 0.95);
+  if (s.office === 'pm') mine *= 1 + (s.stats.people - 50) / 220;
+  // With 25 lists and proportional seats, nobody governs alone.
+  strength[s.party] = clamp(mine, 0.25, s.party === 'lsdsp' ? 1.35 : 2.4);
   if (s.regions.latgale.owner !== 'LV') strength.latgale = 0.15;
   const weights = {};
   for (const k of Object.keys(base)) weights[k] = base[k] * strength[k] * (1 + noise(s, 0.05));
