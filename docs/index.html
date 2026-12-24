@@ -4,24 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Latvia 1918</title>
-  <style>
-    body {
-      max-width: 42rem;
-      margin: 12vh auto;
-      padding: 0 1.5rem;
-      color: #24201d;
-      background: #f7f3eb;
-      font: 1.1rem/1.6 Georgia, serif;
-    }
-    h1 { margin-bottom: 0.25rem; color: #7b1e2b; }
-    p { margin-top: 0.5rem; }
-  </style>
+  <meta name="description" content="A turn-based political simulation of Latvia’s War of Independence, 1918–1920.">
+  <meta name="theme-color" content="#12262d">
+  <meta property="og:title" content="Latvia 1918">
+  <meta property="og:description" content="You have a flag, a borrowed theatre and a few hundred men. Last until the peace treaty.">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/league-gothic-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <main>
-    <h1>Latvia 1918</h1>
-    <p>A historical political simulation of Latvia, 1918–1940.</p>
-    <p>This project is in early development. The game is not yet available.</p>
-  </main>
+  <main id="start"><p class="loading">Loading…</p></main>
+  <div id="game" hidden>
+    <header id="header"></header>
+    <main id="board">
+      <div id="map"></div>
+      <nav id="neighbours" aria-label="Neighbouring countries"></nav>
+      <aside id="panel" aria-label="Your desk"></aside>
+    </main>
+    <footer id="footer"></footer>
+  </div>
+  <dialog id="sheet" aria-labelledby="sheet-title" tabindex="-1"></dialog>
+  <noscript><p class="loading">Latvia 1918 needs JavaScript.</p></noscript>
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>

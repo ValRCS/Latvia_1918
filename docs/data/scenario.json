@@ -1,0 +1,315 @@
+{
+  "id": "independence-1918-1920",
+  "title": "The War of Independence",
+  "start": "1918-11",
+  "end": "1920-08",
+  "stats": {
+    "men": 0.25,
+    "arms": 0.6,
+    "morale": 50,
+    "treasury": 5,
+    "food": 48,
+    "people": 52,
+    "conf": 55,
+    "party": 20,
+    "recog": 12
+  },
+  "rel": {
+    "estonia": 12,
+    "russia": -50,
+    "lithuania": 10,
+    "poland": 5,
+    "germany": 5,
+    "britain": 18,
+    "finland": 8,
+    "sweden": 5
+  },
+  "regions": {
+    "kurzeme": "GER",
+    "zemgale": "GER",
+    "riga": "LV",
+    "vidzeme": "GER",
+    "latgale": "GER"
+  },
+  "forces": {
+    "red": 10,
+    "ger": 2.5,
+    "est": 2,
+    "wra": 0
+  },
+  "seats": {
+    "riga": {
+      "name": "Rīga",
+      "dateline": "RĪGA"
+    },
+    "jelgava": {
+      "name": "Jelgava",
+      "dateline": "JELGAVA"
+    },
+    "liepaja": {
+      "name": "Liepāja",
+      "dateline": "LIEPĀJA"
+    },
+    "cesis": {
+      "name": "Cēsis",
+      "dateline": "CĒSIS"
+    },
+    "rezekne": {
+      "name": "Rēzekne",
+      "dateline": "RĒZEKNE"
+    },
+    "saratov": {
+      "name": "the steamship Saratov",
+      "dateline": "ABOARD S.S. SARATOV"
+    }
+  },
+  "sides": {
+    "LV": {
+      "name": "Republic of Latvia",
+      "short": "Latvian",
+      "plural": "the Latvian army"
+    },
+    "RED": {
+      "name": "Red Army",
+      "short": "Soviet",
+      "plural": "the Red Army"
+    },
+    "GER": {
+      "name": "German forces",
+      "short": "German",
+      "plural": "the Germans"
+    },
+    "WRA": {
+      "name": "Bermondt’s West Russian Volunteer Army",
+      "short": "Bermondt",
+      "plural": "Bermondt’s army"
+    },
+    "EST": {
+      "name": "Estonian army",
+      "short": "Estonian",
+      "plural": "the Estonians"
+    }
+  },
+  "parties": {
+    "lzs": {
+      "name": "Latvian Farmers’ Union",
+      "native": "Latviešu Zemnieku savienība",
+      "abbr": "LZS",
+      "defaultLeader": "J. Kalniņš",
+      "office": "pm",
+      "baseline": 28,
+      "difficulty": "Recommended first",
+      "blurb": "The largest farmers’ party. You begin as Minister President, with a council behind you, a rented office and almost no army.",
+      "effects": [
+        [
+          "=",
+          "party",
+          28
+        ],
+        [
+          "conf",
+          5
+        ]
+      ]
+    },
+    "dem": {
+      "name": "Democratic Centre",
+      "native": "Demokrātiskais centrs",
+      "abbr": "DC",
+      "defaultLeader": "A. Ozola",
+      "office": "pm",
+      "baseline": 16,
+      "difficulty": "Smaller party, shakier majority",
+      "blurb": "The small town-based liberal parties of 1918, combined here into one for play. London likes you. The council put up with you as a compromise, and could change its mind.",
+      "effects": [
+        [
+          "=",
+          "party",
+          16
+        ],
+        [
+          "conf",
+          -8
+        ],
+        [
+          "rel.britain",
+          12
+        ],
+        [
+          "recog",
+          5
+        ],
+        [
+          "treasury",
+          2
+        ]
+      ]
+    },
+    "lsdsp": {
+      "name": "Social Democratic Workers’ Party",
+      "native": "Latvijas Sociāldemokrātiskā strādnieku partija",
+      "abbr": "LSDSP",
+      "defaultLeader": "R. Liepiņa",
+      "office": "opposition",
+      "baseline": 34,
+      "difficulty": "You begin in opposition",
+      "blurb": "The oldest and best organised party in the country. You support independence but sit outside the cabinet. You can back it, bend it or bring it down.",
+      "effects": [
+        [
+          "=",
+          "party",
+          34
+        ],
+        [
+          "people",
+          2
+        ],
+        [
+          "rel.germany",
+          -5
+        ]
+      ]
+    }
+  },
+  "economy": {
+    "baseIncome": 1.5,
+    "baseCost": 0.6,
+    "costPerThousand": 0.46,
+    "season": [
+      0.42,
+      0.38,
+      0.35,
+      0.35,
+      0.48,
+      0.65,
+      0.85,
+      1.4,
+      1.4,
+      1.1,
+      0.72,
+      0.55
+    ],
+    "costPerRegion": 0.35
+  },
+  "election": {
+    "baseline": {
+      "lsdsp": 57,
+      "lzs": 26,
+      "latgale": 17,
+      "dem": 12,
+      "minorities": 14,
+      "others": 24
+    },
+    "real": {
+      "lsdsp": 57,
+      "lzs": 26,
+      "latgale": 17
+    },
+    "labels": {
+      "lsdsp": "Social Democrats",
+      "lzs": "Farmers’ Union",
+      "latgale": "Latgale farmers",
+      "dem": "Democratic Centre",
+      "minorities": "Minority lists",
+      "others": "Others"
+    }
+  },
+  "tables": {
+    "red": {
+      "1918-11": 10,
+      "1918-12": 15,
+      "1919-01": 19,
+      "1919-02": 20,
+      "1919-03": 18,
+      "1919-04": 16,
+      "1919-05": 14,
+      "1919-06": 15,
+      "1919-08": 18,
+      "1919-10": 19,
+      "1919-12": 29,
+      "1920-01": 33,
+      "1920-05": 28
+    },
+    "redCommit": {
+      "1918-11": 0,
+      "1918-12": 0.85,
+      "1919-01": 0.85,
+      "1919-02": 0.34,
+      "1919-03": 0.2,
+      "1919-04": 0.2,
+      "1919-05": 0.1,
+      "1919-06": 0,
+      "1919-07": 0.25,
+      "1919-08": 0.3,
+      "1919-10": 0.25,
+      "1919-12": 0.2,
+      "1920-03": 0.3
+    },
+    "redTargets": {
+      "1918-11": 0,
+      "1918-12": 2,
+      "1919-01": 2,
+      "1919-02": 1
+    },
+    "redPriority": [
+      "latgale",
+      "vidzeme",
+      "riga",
+      "zemgale",
+      "kurzeme"
+    ],
+    "ger": {
+      "1918-11": 2.5,
+      "1918-12": 2,
+      "1919-01": 3,
+      "1919-02": 8,
+      "1919-03": 13,
+      "1919-04": 15,
+      "1919-05": 17,
+      "1919-06": 16,
+      "1919-07": 13,
+      "1919-08": 14
+    },
+    "gerCommit": {
+      "1918-11": 0,
+      "1919-03": 0.7,
+      "1919-04": 0.4,
+      "1919-05": 0.85,
+      "1919-06": 0.6,
+      "1919-07": 0
+    },
+    "est": {
+      "1918-11": 2,
+      "1919-01": 5,
+      "1919-03": 7,
+      "1919-05": 9,
+      "1919-07": 8,
+      "1919-10": 6,
+      "1920-01": 5
+    },
+    "estCommit": {
+      "1918-11": 0,
+      "1919-05": 0.9,
+      "1919-07": 0.5,
+      "1919-10": 0
+    },
+    "wraCommit": {
+      "1918-11": 0,
+      "1919-10": 0.85,
+      "1919-11": 0.42,
+      "1919-12": 0.45
+    },
+    "occupierShare": {
+      "wide": 0.38,
+      "two": 0.45,
+      "one": 0.6
+    },
+    "attackShare": 0.65,
+    "redReserves": {
+      "1918-11": 1,
+      "1919-05": 1.9,
+      "1919-09": 1.8,
+      "1919-12": 1.25
+    }
+  }
+}

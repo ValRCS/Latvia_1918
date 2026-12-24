@@ -1,0 +1,170 @@
+// The map: Latvia in the middle, everyone else around it.
+import { svg } from './dom.js';
+import { offensiveOdds, holdOdds, HOSTILE } from '../engine/war.js';
+import { percent, relWord } from './format.js';
+
+const SEAT_CITY = { riga: 'Rīga', jelgava: 'Jelgava', liepaja: 'Liepāja', cesis: 'Cēsis', rezekne: 'Rēzekne' };
+const REGION_LABEL = { kurzeme: [391, 432], zemgale: [604, 530], riga: [574, 474], vidzeme: [668, 372], latgale: [806, 470] };
+// Name, text anchor, and offset from the dot. Border towns are labelled inwards.
+const CITY_DOTS = [['Liepāja', 'start', 7, 4], ['Jelgava', 'start', 7, 4], ['Cēsis', 'start', 7, 4], ['Valka', 'end', -7, 8], ['Daugavpils', 'start', 7, -9], ['Rēzekne', 'end', -7, 4], ['Ventspils', 'start', 7, 4]];
+const FOREIGN = [['Tallinn', 'start'], ['Pskov', 'start'], ['Petrograd', 'end'], ['Kaunas', 'start'], ['Vilnius', 'start'], ['Königsberg', 'start'], ['Stockholm', 'end'], ['Helsinki', 'start']];
+// Where arrows leave and arrive, and where the odds are written, chosen to keep the names readable.
+const FROM = { kurzeme: [402, 488], zemgale: [592, 548], riga: [590, 425], vidzeme: [690, 330], latgale: [762, 528] };
+const TO = { kurzeme: [424, 462], zemgale: [486, 512], riga: [548, 462], vidzeme: [735, 408], latgale: [782, 540] };
+const ODDS = { kurzeme: [391, 464], zemgale: [656, 566], riga: [500, 398], vidzeme: [700, 412], latgale: [808, 548] };
+let narrow = false;
+
+const ANCHOR = { RED: { latgale: [965, 470], vidzeme: [915, 335], default: [965, 470] }, EST: { default: [735, 222] }, WRA: { default: [480, 640] }, GER: { default: [350, 610] } };
+
+let root = null;
+let layers = {};
+
+export function mountMap(host, c, on) {
+  const M = c.map;
+  root = svg('svg', { viewBox: M.viewBox.join(' '), class: 'map', preserveAspectRatio: 'xMidYMid meet', role: 'group', 'aria-label': 'Map of Latvia and its neighbours' });
+  const defs = svg('defs', {},
+    hatch('h-RED', 'var(--red)', 'rgba(255,214,190,.24)', 45), hatch('h-GER', 'var(--grey)', 'rgba(230,240,230,.2)', 135),
+    hatch('h-WRA', 'var(--ochre)', 'rgba(20,12,0,.34)', 90), hatch('h-EST', 'var(--est)', 'rgba(255,255,255,.18)', 0),
+    ...['RED', 'WRA', 'GER', 'EST', 'LV'].map((k) => svg('marker', { id: `a-${k}`, viewBox: '0 0 10 10', refX: 6, refY: 5, markerWidth: 4.2, markerHeight: 4.2, orient: 'auto-start-reverse' }, svg('path', { d: 'M0 0L10 5L0 10L2.5 5Z', class: `arrow-head ${k}` }))));
+  const coast = svg('g', { class: 'waterlines', 'aria-hidden': 'true' });
+  for (const w of [34, 22, 11]) for (const d of [...Object.values(M.countries), M.latvia]) coast.append(svg('path', { d, 'stroke-width': w }));
+
+  const lands = svg('g', { class: 'lands' });
+  lands.append(svg('path', { d: M.countries.other, class: 'land other' }));
+  for (const [id, k] of Object.entries(c.countries)) {
+    if (!M.countries[id]) continue;
+    lands.append(hit(svg('path', { d: M.countries[id], class: `land ${id}`, 'data-country': id }), k.name, () => on.country(id)));
+  }
+  const regions = svg('g', { class: 'regions' });
+  for (const [id, r] of Object.entries(c.regions)) {
+    regions.append(hit(svg('path', { d: M.regions[id], class: 'region', 'data-region': id }), r.name, () => on.region(id)));
+  }
+  const river = svg('path', { d: M.daugava, class: 'river', 'aria-hidden': 'true' });
+  const outline = svg('path', { d: M.latvia, class: 'outline', 'aria-hidden': 'true' });
+  layers = { overlay: svg('g', { class: 'overlay' }), labels: svg('g', { class: 'labels', 'aria-hidden': 'true' }) };
+
+  for (const [name, anchor] of FOREIGN) {
+    const [x, y] = M.cities[name];
+    layers.labels.append(svg('circle', { cx: x, cy: y, r: 2.6, class: 'dot foreign' }), svg('text', { x: anchor === 'end' ? x - 6 : x + 6, y: y + 4, class: 'city foreign', 'text-anchor': anchor }, name));
+  }
+  for (const [id, k] of Object.entries(c.countries)) {
+    const g = svg('g', { class: `country-label ${id}`, transform: `translate(${k.label.join(' ')})` },
+      svg('text', { class: 'country-name' }, k.name), svg('text', { class: 'country-rel', y: 19, 'data-rel': id }, ''));
+    layers.labels.append(g);
+  }
+  // Britain has no land here: its ships are the way in.
+  const [bx, by] = c.countries.britain.label;
+  const ships = hit(svg('g', { class: 'ships', 'data-country': 'britain', transform: `translate(${bx} ${by - 48})` },
+    svg('rect', { x: -112, y: -28, width: 224, height: 104, class: 'ship-hit' }), shipShape(-42, 0, 1), shipShape(38, 9, 0.8)), 'Britain and the Allies', () => on.country('britain'));
+
+  root.append(defs, coast, lands, ships, regions, river, outline, layers.labels, layers.overlay);
+  host.replaceChildren(root);
+}
+
+function hatch(id, base, line, angle) {
+  return svg('pattern', { id, width: 7, height: 7, patternUnits: 'userSpaceOnUse', patternTransform: `rotate(${angle})` },
+    svg('rect', { width: 7, height: 7, fill: base }), svg('rect', { width: 2.4, height: 7, fill: line }));
+}
+function hit(node, name, fn) {
+  node.setAttribute('tabindex', '0');
+  node.setAttribute('role', 'button');
+  node.setAttribute('aria-label', name);
+  node.addEventListener('click', fn);
+  node.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } });
+  return node;
+}
+function shipShape(x, y, k) {
+  return svg('path', { class: 'ship', transform: `translate(${x} ${y}) scale(${k})`, d: 'M-34 6L-29 14L27 14L36 4L20 4L20 -2L11 -2L11 -9L7 -9L7 -2L1 -2L1 -13L-4 -13L-4 -2L-8 -2L-8 -9L-12 -9L-12 -2L-19 -2L-19 4L-34 4Z M-25 1h-9v2h9z M22 0h9v2h-9z' });
+}
+
+function arrow(from, to, side) {
+  const [x1, y1] = from; const [x2, y2] = to;
+  const mx = (x1 + x2) / 2 - (y2 - y1) * 0.18; const my = (y1 + y2) / 2 + (x2 - x1) * 0.18;
+  return svg('path', { d: `M${x1} ${y1}Q${mx} ${my} ${x2} ${y2}`, class: `move ${side}`, 'marker-end': `url(#a-${side})` });
+}
+
+function origin(s, c, m) {
+  const near = c.regions[m.target].adjacent.find((r) => s.regions[r].owner === m.side) ?? (m.side === 'GER' ? c.regions[m.target].adjacent.find((r) => s.regions[r].owner === 'LV') : null);
+  if (near && !(m.side === 'RED' && c.regions[m.target].bordersRussia && s.regions.latgale.owner !== 'RED')) return FROM[near];
+  return ANCHOR[m.side][m.target] ?? ANCHOR[m.side].default;
+}
+
+function badge(x, y, text, cls) {
+  const w = text.length * 7.6 + 16;
+  return svg('g', { class: `badge ${cls}`, transform: `translate(${x} ${y})${narrow ? ' scale(1.35)' : ''}` }, svg('rect', { x: -w / 2, y: -11, width: w, height: 21, rx: 3 }), svg('text', { y: 4.5 }, text));
+}
+
+export function drawMap(s, c, selected) {
+  if (!root) return;
+  const M = c.map;
+  for (const p of root.querySelectorAll('.region')) {
+    const id = p.dataset.region;
+    const o = s.regions[id].owner;
+    p.setAttribute('class', `region ${o}${selected === id ? ' selected' : ''}`);
+    p.setAttribute('aria-label', `${c.regions[id].name}, held by ${c.sides[o].name}`);
+  }
+  for (const p of root.querySelectorAll('[data-country]')) p.classList.toggle('selected', selected === p.dataset.country);
+  for (const t of root.querySelectorAll('[data-rel]')) {
+    const v = Math.round(s.rel[t.dataset.rel]);
+    t.textContent = relWord(v);
+    t.setAttribute('class', `country-rel ${v >= 10 ? 'good' : v <= -10 ? 'bad' : ''}`);
+  }
+  root.querySelector('.ships').classList.toggle('present', (s.flags.fleetUntil ?? 0) >= s.t);
+
+  const g = layers.overlay;
+  g.replaceChildren();
+  for (const [name, anchor, dx, dy] of CITY_DOTS) {
+    const [x, y] = M.cities[name];
+    const id = Object.keys(c.regions).find((r) => c.regions[r].town === name) ?? { Valka: 'vidzeme', Ventspils: 'kurzeme', 'Rēzekne': 'latgale' }[name];
+    const dark = ['LV'].includes(s.regions[id].owner);
+    g.append(svg('circle', { cx: x, cy: y, r: 3, class: `dot ${dark ? 'on-light' : ''}` }), svg('text', { x: x + dx, y: y + dy, class: `city ${dark ? 'on-light' : ''}`, 'text-anchor': anchor }, name));
+  }
+  const inPlay = s.phase === 'act';
+  if (inPlay) {
+    for (const m of s.plan) g.append(arrow(origin(s, c, m), TO[m.target], m.side));
+    if (s.orders.offensive) {
+      const near = c.regions[s.orders.offensive].adjacent.find((x) => s.regions[x].owner === 'LV') ?? c.regions[s.orders.offensive].adjacent[0];
+      // Shifted a little when an ally is striking the same place, so that both arrows can be seen.
+      const shared = s.plan.some((m) => m.target === s.orders.offensive) ? 16 : 0;
+      const beside = ([x, y]) => [x + shared, y + shared * 0.5];
+      g.append(arrow(beside(FROM[near]), beside(TO[s.orders.offensive]), 'LV'));
+    }
+  }
+  for (const [id, r] of Object.entries(c.regions)) {
+    const [x, y] = REGION_LABEL[id];
+    const light = s.regions[id].owner === 'LV';
+    g.append(svg('text', { x, y: y - 6, class: `region-name ${light ? 'on-light' : ''}` }, r.name));
+    const fort = s.regions[id].fort;
+    if (fort > 0) for (let i = 0; i < fort; i++) g.append(svg('path', { class: 'fort', d: 'M-6 5L-6 -1L-3 -1L-3 -4L3 -4L3 -1L6 -1L6 5Z', transform: `translate(${x - (fort - 1) * 7 + i * 14} ${y + 6})` }));
+    if (s.focus === id) g.append(badge(ODDS[id][0], ODDS[id][1] + (id === 'riga' ? -25 : 25), 'Main front', 'focus'));
+  }
+  if (inPlay) {
+    const shown = new Set();
+    for (const m of s.plan) {
+      if (HOSTILE.includes(m.side) && s.regions[m.target].owner === 'LV' && !shown.has(m.target)) {
+        shown.add(m.target);
+        const p = holdOdds(s, c, m.target);
+        g.append(badge(...ODDS[m.target], `Hold ${percent(p)}`, p >= 0.65 ? 'ok' : p >= 0.4 ? 'warn' : 'bad'));
+      }
+    }
+    if (s.orders.offensive) {
+      const r = s.orders.offensive;
+      g.append(badge(...ODDS[r], `Attack ${percent(offensiveOdds(s, c, r))}`, 'attack'));
+    }
+  }
+  const [sx, sy] = s.seat === 'saratov' ? [286, 520] : M.cities[SEAT_CITY[s.seat]];
+  const seat = svg('g', { class: 'seat', transform: `translate(${sx} ${sy})` });
+  if (s.seat === 'saratov') seat.append(shipShape(-10, 0, 0.8), svg('g', { transform: 'translate(-14 -10)' }, flag()), svg('text', { x: -14, y: 32, class: 'seat-text' }, 'Saratov'));
+  else seat.append(flag());
+  if (s.seat === 'riga') g.append(svg('circle', { cx: sx, cy: sy, r: 3.5, class: 'dot on-light' }));
+  g.append(seat);
+}
+function flag() {
+  return svg('g', { class: 'flag' }, svg('line', { x1: 0, y1: 0, x2: 0, y2: -30, class: 'pole' }),
+    svg('rect', { x: 0.8, y: -30, width: 24, height: 5.4, fill: 'var(--carmine)' }), svg('rect', { x: 0.8, y: -24.6, width: 24, height: 2.8, fill: '#fff' }), svg('rect', { x: 0.8, y: -21.8, width: 24, height: 5.4, fill: 'var(--carmine)' }));
+}
+
+export function cropMap(small) {
+  narrow = small;
+  root?.setAttribute('viewBox', small ? '128 130 780 626' : '0 0 1200 880');
+}

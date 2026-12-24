@@ -1,0 +1,6162 @@
+[
+{
+ "id": "proclamation",
+ "window": [
+  "1918-11",
+  "1918-11"
+ ],
+ "priority": 100,
+ "personal": true,
+ "title": "What do you tell the hall?",
+ "place": "City Theatre, Rīga",
+ "date": "18 November 1918",
+ "text": [
+  "The People’s Council has just declared Latvia independent. The hall has sung the anthem three times. Outside, German soldiers still patrol the streets, because Latvia is now a republic occupied by a country that lost the war a week ago.",
+  "You have a council, a borrowed theatre and a few hundred men. It is your turn to speak."
+ ],
+ "voices": [
+  [
+   "Your secretary",
+   "Keep it short. The heating is off."
+  ],
+  [
+   "A colleague",
+   "Say something they can put on a wall in a hundred years."
+  ]
+ ],
+ "archive": "The People’s Council, formed the day before, proclaimed the Republic of Latvia on 18 November 1918 in Rīga’s Second City Theatre, today the National Theatre. Its programme promised a democratic state. Kārlis Ulmanis was named to lead the provisional government and Jānis Čakste to chair the council.",
+ "options": [
+  {
+   "id": "democracy",
+   "historical": true,
+   "label": "Promise a democratic republic for everyone who lives here",
+   "hint": "Goodwill at home and abroad.",
+   "effects": [
+    [
+     "people",
+     4
+    ],
+    [
+     "recog",
+     5
+    ],
+    [
+     "rel.britain",
+     3
+    ]
+   ],
+   "result": "The applause is long. A British newspaper prints two sentences about it, both accurate.",
+   "headline": "REPUBLIC OF LATVIA PROCLAIMED",
+   "body": "Before a full house at the City Theatre the People’s Council has declared an independent, democratic state.",
+   "weight": 95
+  },
+  {
+   "id": "army",
+   "label": "Ask every man who can hold a rifle to stay behind afterwards",
+   "hint": "Soldiers now, speeches later.",
+   "effects": [
+    [
+     "men",
+     0.45
+    ],
+    [
+     "arms",
+     0.2
+    ],
+    [
+     "morale",
+     5
+    ],
+    [
+     "people",
+     -1
+    ]
+   ],
+   "result": "The queue at the stage door is longer than the queue for coats.",
+   "headline": "REPUBLIC PROCLAIMED; VOLUNTEERS WANTED",
+   "body": "Independence was declared to applause, and a recruiting table was opened in the foyer.",
+   "weight": 95
+  },
+  {
+   "id": "land",
+   "label": "Talk about land and work",
+   "hint": "Popular in the gallery, less so in the manor houses.",
+   "effects": [
+    [
+     "people",
+     6
+    ],
+    [
+     "party",
+     4
+    ],
+    [
+     "conf",
+     -3
+    ],
+    [
+     "rel.germany",
+     -5
+    ]
+   ],
+   "result": "The gallery roars. Several gentlemen in the front row leave to make telephone calls.",
+   "headline": "REPUBLIC PROCLAIMED WITH PROMISE OF LAND",
+   "body": "The new state was declared at the City Theatre. The loudest applause came from the cheapest seats.",
+   "weight": 95
+  }
+ ]
+},
+{
+ "id": "landeswehr",
+ "window": [
+  "1918-12",
+  "1918-12"
+ ],
+ "priority": 90,
+ "title": "An offer of soldiers",
+ "place": "Rīga",
+ "date": "7 December 1918",
+ "text": [
+  "The Red Army has crossed the border and the German garrison is going home, selling its field kitchens on the way. August Winnig, Berlin’s envoy, offers a joint defence force: German, Latvian and Russian companies under one command, armed from German stores.",
+  "It is the only army on offer. Most of its officers would be Baltic Germans, whose families have owned the country for seven centuries."
+ ],
+ "voices": [
+  [
+   "Defence Minister",
+   "Without them we have enthusiasm and four hundred rifles."
+  ],
+  [
+   "Interior Minister",
+   "With them we have an army. I would like to know whose."
+  ]
+ ],
+ "archive": "On 7 December 1918 the provisional government agreed with August Winnig to set up a land defence force, the Landeswehr, with national units inside it. The German units grew quickly. The Latvian ones, short of weapons, did not.",
+ "options": [
+  {
+   "id": "accept",
+   "historical": true,
+   "label": "Sign. Beggars cannot be quartermasters",
+   "hint": "Troops at once, and officers with their own loyalties.",
+   "effects": [
+    [
+     "force.ger",
+     2.5
+    ],
+    [
+     "men",
+     0.5
+    ],
+    [
+     "arms",
+     0.4
+    ],
+    [
+     "rel.germany",
+     8
+    ],
+    [
+     "flag.plot",
+     8
+    ],
+    [
+     "people",
+     -2
+    ],
+    [
+     "flag.landeswehr",
+     true
+    ]
+   ],
+   "result": "The agreement is signed in two languages. The German text is slightly longer.",
+   "headline": "JOINT DEFENCE FORCE AGREED WITH GERMANS",
+   "body": "Latvian, German and Russian companies are to defend the country together against the Red Army.",
+   "weight": 70
+  },
+  {
+   "id": "ours",
+   "label": "Latvian companies only, under Latvian officers",
+   "hint": "Clean hands, few hands.",
+   "effects": [
+    [
+     "men",
+     0.9
+    ],
+    [
+     "morale",
+     5
+    ],
+    [
+     "people",
+     4
+    ],
+    [
+     "rel.germany",
+     -8
+    ],
+    [
+     "flag.gerFactor",
+     -0.2
+    ]
+   ],
+   "result": "The companies are proud and share one machine gun.",
+   "headline": "GOVERNMENT WILL RAISE ITS OWN ARMY",
+   "body": "The German offer has been declined with thanks. Donations of boots are invited.",
+   "weight": 70
+  },
+  {
+   "id": "british",
+   "label": "Ask the British squadron to arm you instead",
+   "hint": "A long shot this early.",
+   "odds": {
+    "base": 0.25,
+    "mods": [
+     [
+      "rel.britain",
+      0.008
+     ]
+    ]
+   },
+   "win": {
+    "effects": [
+     [
+      "arms",
+      2.2
+     ],
+     [
+      "rel.britain",
+      5
+     ],
+     [
+      "men",
+      0.4
+     ]
+    ],
+    "result": "The admiral has no orders about it, which he chooses to read as permission. Crates come ashore after dark.",
+    "headline": "BRITISH RIFLES LANDED BY NIGHT",
+    "weight": 72
+   },
+   "lose": {
+    "effects": [
+     [
+      "rel.britain",
+      3
+     ],
+     [
+      "rel.germany",
+      -4
+     ],
+     [
+      "people",
+      -2
+     ]
+    ],
+    "result": "The admiral is sympathetic, and is leaving for Tallinn on the evening tide.",
+    "headline": "SQUADRON SAILS; RIFLES DO NOT LAND",
+    "weight": 60
+   }
+  }
+ ]
+},
+{
+ "id": "citizenship",
+ "window": [
+  "1918-12",
+  "1918-12"
+ ],
+ "priority": 80,
+ "title": "The price of a volunteer",
+ "place": "Rīga",
+ "date": "29 December 1918",
+ "text": [
+  "The Red Army is two days’ march from Rīga. Winnig says volunteers can be found in Germany, but not for wages alone. He suggests full Latvian citizenship for every foreign soldier who fights for at least four weeks.",
+  "The paper says citizenship. The recruiting offices in Germany will say land."
+ ],
+ "voices": [
+  [
+   "Finance Minister",
+   "It costs nothing today. That is what worries me."
+  ],
+  [
+   "Commander of Defence",
+   "I can hold the city with promises for a week. Without them, for a day."
+  ]
+ ],
+ "archive": "The agreement of 29 December 1918 offered Latvian citizenship to foreign soldiers who fought for the country’s freedom for at least four weeks. Recruiters in Germany turned it into a promise of farms, which the government had never made. The misunderstanding poisoned all of 1919.",
+ "options": [
+  {
+   "id": "promise",
+   "historical": true,
+   "label": "Promise citizenship",
+   "hint": "Brings volunteers this winter and trouble next autumn.",
+   "effects": [
+    [
+     "force.ger",
+     3
+    ],
+    [
+     "flag.gerFactor",
+     0.15
+    ],
+    [
+     "flag.plot",
+     12
+    ],
+    [
+     "people",
+     -4
+    ],
+    [
+     "rel.germany",
+     6
+    ],
+    [
+     "flag.citizenPromise",
+     true
+    ]
+   ],
+   "result": "Within a week posters in Königsberg show a farmhouse, a cow and a rifle.",
+   "headline": "CITIZENSHIP OFFERED TO FOREIGN VOLUNTEERS",
+   "body": "Four weeks at the front will earn a passport. The government stresses that it will not earn a farm.",
+   "weight": 66
+  },
+  {
+   "id": "pay",
+   "label": "Offer wages and nothing else",
+   "hint": "Fewer men, fewer claims.",
+   "effects": [
+    [
+     "treasury",
+     -3
+    ],
+    [
+     "force.ger",
+     1.4
+    ],
+    [
+     "flag.plot",
+     4
+    ]
+   ],
+   "result": "Some come for the money. They ask to be paid daily.",
+   "headline": "FOREIGN VOLUNTEERS TO BE PAID BY THE DAY",
+   "weight": 48
+  },
+  {
+   "id": "refuse",
+   "label": "Refuse. The country is not a signing bonus",
+   "hint": "Popular, and dangerous.",
+   "effects": [
+    [
+     "people",
+     4
+    ],
+    [
+     "conf",
+     2
+    ],
+    [
+     "rel.germany",
+     -6
+    ],
+    [
+     "flag.gerFactor",
+     -0.15
+    ],
+    [
+     "flag.plot",
+     -4
+    ]
+   ],
+   "result": "Winnig puts on his hat. The council applauds, then asks who will hold the eastern road.",
+   "headline": "NO PASSPORTS FOR HIRED SOLDIERS",
+   "weight": 58
+  }
+ ]
+},
+{
+ "id": "mutiny",
+ "window": [
+  "1918-12",
+  "1918-12"
+ ],
+ "priority": 70,
+ "chance": 0.75,
+ "if": [
+  "men",
+  ">=",
+  0.7
+ ],
+ "title": "Two companies will not march",
+ "place": "Rīga barracks",
+ "date": "30 December 1918",
+ "text": [
+  "Two of your new Latvian companies have barricaded themselves in their barracks. Some have been listening to the Bolsheviks, some have not been paid, and all of them have rifles. British warships are lying in the river, within range."
+ ],
+ "voices": [
+  [
+   "Commander of Defence",
+   "If two companies can refuse, the others are taking notes."
+  ],
+  [
+   "Interior Minister",
+   "They are our own boys. Remember that when you give the range."
+  ]
+ ],
+ "archive": "On 30 December 1918 two Latvian companies in Rīga mutinied. The barracks were surrounded and British warships fired on them before the men gave up. It was the first time British guns had been used for the government, and it was against its own soldiers.",
+ "options": [
+  {
+   "id": "guns",
+   "historical": true,
+   "label": "Ask the warships to fire over the barracks, then at them",
+   "hint": "Quick, and not forgotten.",
+   "effects": [
+    [
+     "men",
+     -0.2
+    ],
+    [
+     "morale",
+     -3
+    ],
+    [
+     "people",
+     -4
+    ],
+    [
+     "conf",
+     3
+    ],
+    [
+     "rel.britain",
+     3
+    ]
+   ],
+   "result": "Ten shells. The mutiny ends before the echo does.",
+   "headline": "BARRACKS MUTINY PUT DOWN BY NAVAL GUNS",
+   "weight": 68
+  },
+  {
+   "id": "talk",
+   "label": "Go in and talk to them yourself",
+   "hint": "Brave. It depends on their mood, and yours.",
+   "odds": {
+    "base": 0.45,
+    "mods": [
+     [
+      "people",
+      0.008,
+      50
+     ],
+     [
+      "morale",
+      0.004,
+      50
+     ]
+    ]
+   },
+   "win": {
+    "effects": [
+     [
+      "morale",
+      7
+     ],
+     [
+      "people",
+      4
+     ],
+     [
+      "party",
+      3
+     ],
+     [
+      "men",
+      0.2
+     ]
+    ],
+    "result": "You come out after two hours with a list of grievances and both companies.",
+    "headline": "MUTINY ENDS IN CONVERSATION",
+    "body": "The head of the delegation went in alone and came out with four hundred men.",
+    "weight": 70
+   },
+   "lose": {
+    "effects": [
+     [
+      "men",
+      -0.4
+     ],
+     [
+      "arms",
+      -0.3
+     ],
+     [
+      "conf",
+      -5
+     ]
+    ],
+    "result": "They hear you out politely. In the morning the barracks are empty and so is the armoury.",
+    "headline": "MUTINEERS VANISH WITH THEIR RIFLES",
+    "weight": 66
+   }
+  },
+  {
+   "id": "home",
+   "label": "Disarm them and send them home",
+   "hint": "You lose the men and keep the peace.",
+   "effects": [
+    [
+     "men",
+     -0.35
+    ],
+    [
+     "morale",
+     -2
+    ],
+    [
+     "people",
+     1
+    ]
+   ],
+   "result": "They hand in their rifles and most of the bolts.",
+   "headline": "TWO COMPANIES DISBANDED",
+   "weight": 50
+  }
+ ]
+},
+{
+ "id": "riga_falls",
+ "window": [
+  "1919-01",
+  "1919-02"
+ ],
+ "priority": 95,
+ "if": [
+  [
+   "region.riga",
+   "==",
+   "LV"
+  ],
+  {
+   "any": [
+    [
+     "region.vidzeme",
+     "==",
+     "RED"
+    ],
+    [
+     "region.zemgale",
+     "==",
+     "RED"
+    ]
+   ]
+  }
+ ],
+ "title": "The Red Army is at the gates",
+ "place": "Rīga",
+ "date": "2 January 1919",
+ "text": [
+  "The defenders have been pushed back past Hincenberga. The Red Army will be in the suburbs tomorrow, and thousands of workers in the city are ready to welcome it. The last trains west are being loaded with typewriters, treasury paper and ministers’ families.",
+  "Your generals agree with one another for the first time: the city cannot be held."
+ ],
+ "voices": [
+  [
+   "Commander of Defence",
+   "We can leave tonight as a government or tomorrow as prisoners."
+  ],
+  [
+   "Your secretary",
+   "The stamps are packed. Without stamps we are just some people on a train."
+  ]
+ ],
+ "archive": "The government left Rīga on 2 January 1919 and the Red Army entered the next day. Pēteris Stučka’s Soviet government moved in. The provisional government went to Jelgava and then to Liepāja, where it arrived on 6 January.",
+ "options": [
+  {
+   "id": "evacuate",
+   "historical": true,
+   "label": "Leave tonight, in good order, for Liepāja",
+   "hint": "Rīga is lost. The state survives.",
+   "effects": [
+    [
+     "fn",
+     "abandon",
+     "riga",
+     "RED"
+    ],
+    [
+     "region.kurzeme",
+     "LV"
+    ],
+    [
+     "seat",
+     "liepaja"
+    ],
+    [
+     "people",
+     -6
+    ],
+    [
+     "conf",
+     -3
+    ],
+    [
+     "morale",
+     -4
+    ]
+   ],
+   "result": "The government of Latvia travels second class. The stamps arrive safely.",
+   "headline": "GOVERNMENT LEAVES RĪGA",
+   "body": "Ministers have gone west to continue the work of the state. The Red Army is entering the capital.",
+   "weight": 96
+  },
+  {
+   "id": "fight",
+   "label": "Stay and fight for the city",
+   "hint": "The odds are poor. If you win, nobody will ever forget it.",
+   "effects": [
+    [
+     "flag.defBonus",
+     0.45
+    ],
+    [
+     "morale",
+     7
+    ],
+    [
+     "people",
+     3
+    ],
+    [
+     "fort.riga",
+     1
+    ]
+   ],
+   "result": "Trams are dragged across the streets. An old man brings his own chair to the barricade and sits on it.",
+   "headline": "RĪGA WILL BE DEFENDED",
+   "body": "Barricades are going up in the eastern suburbs. The government has announced that it is not packing.",
+   "weight": 78
+  },
+  {
+   "id": "strip",
+   "label": "Strip the warehouses first, then leave",
+   "hint": "You keep the supplies. The people left behind will remember.",
+   "effects": [
+    [
+     "fn",
+     "abandon",
+     "riga",
+     "RED"
+    ],
+    [
+     "region.kurzeme",
+     "LV"
+    ],
+    [
+     "seat",
+     "liepaja"
+    ],
+    [
+     "people",
+     -12
+    ],
+    [
+     "conf",
+     -3
+    ],
+    [
+     "morale",
+     -2
+    ],
+    [
+     "food",
+     9
+    ],
+    [
+     "arms",
+     0.9
+    ],
+    [
+     "treasury",
+     4
+    ]
+   ],
+   "result": "Forty wagons go west. Those left behind on the platform count every one.",
+   "headline": "CAPITAL ABANDONED, WAREHOUSES EMPTIED",
+   "body": "The government has left Rīga and taken most things that could be lifted.",
+   "weight": 96
+  }
+ ]
+},
+{
+ "id": "kalpaks",
+ "window": [
+  "1919-01",
+  "1919-01"
+ ],
+ "priority": 80,
+ "title": "One battalion",
+ "place": "Jelgava",
+ "date": "5 January 1919",
+ "text": [
+  "What is left of the Latvian companies would fit into a village hall. Colonel Oskars Kalpaks, who fought through the World War in the Russian army, has been asked to make a battalion of them. He wants to know whom he answers to."
+ ],
+ "voices": [
+  [
+   "Defence Minister",
+   "A few hundred men. But they are the only few hundred who are certainly ours."
+  ]
+ ],
+ "archive": "The Latvian Independent Battalion was formed at Jelgava on 5 January 1919 under Oskars Kalpaks. It fought beside the Landeswehr, and on 16 January won its first victory near Lielauce. The front settled on the Venta at the end of the month.",
+ "options": [
+  {
+   "id": "beside",
+   "historical": true,
+   "label": "Fight beside the Landeswehr, under his own officers",
+   "hint": "A Latvian unit inside a German front.",
+   "effects": [
+    [
+     "men",
+     0.35
+    ],
+    [
+     "morale",
+     10
+    ],
+    [
+     "flag.kalpaks",
+     true
+    ],
+    [
+     "people",
+     2
+    ]
+   ],
+   "result": "He asks for boots, cartridges and no speeches. He gets two of the three.",
+   "headline": "KALPAKS TAKES COMMAND",
+   "body": "The battalion is small. Its discipline is already being mentioned by people who meant to mock it.",
+   "weight": 60
+  },
+  {
+   "id": "apart",
+   "label": "Give him his own sector, apart from the Germans",
+   "hint": "Pride and independence, less help.",
+   "effects": [
+    [
+     "men",
+     0.25
+    ],
+    [
+     "morale",
+     13
+    ],
+    [
+     "flag.kalpaks",
+     true
+    ],
+    [
+     "rel.germany",
+     -6
+    ],
+    [
+     "flag.gerFactor",
+     -0.08
+    ],
+    [
+     "people",
+     4
+    ],
+    [
+     "flag.plot",
+     3
+    ]
+   ],
+   "result": "It is the worst sector on the river. The men are delighted with it.",
+   "headline": "LATVIAN SECTOR ON THE VENTA",
+   "weight": 60
+  },
+  {
+   "id": "merge",
+   "label": "Fold the companies into the German regiments",
+   "hint": "Better armed, and barely yours.",
+   "effects": [
+    [
+     "arms",
+     1.4
+    ],
+    [
+     "force.ger",
+     1.5
+    ],
+    [
+     "morale",
+     -9
+    ],
+    [
+     "people",
+     -6
+    ],
+    [
+     "flag.plot",
+     9
+    ],
+    [
+     "rel.germany",
+     8
+    ]
+   ],
+   "result": "The rifles are excellent. The orders are in German.",
+   "headline": "LATVIAN COMPANIES JOIN GERMAN REGIMENTS",
+   "weight": 58
+  }
+ ]
+},
+{
+ "id": "goltz",
+ "window": [
+  "1919-02",
+  "1919-02"
+ ],
+ "priority": 90,
+ "title": "The General arrives",
+ "place": "Liepāja",
+ "date": "February 1919",
+ "text": [
+  "General Rüdiger von der Goltz has come ashore to take charge of the front. He helped the Finnish government win a civil war last spring, and he has brought fresh regiments. In his own mind he is here to recover for Germany in the east some of what it lost in the west.",
+  "The Allies want Germans to hold the line against the Red Army. They have not said what the Germans may do in their spare time."
+ ],
+ "voices": [
+  [
+   "Defence Minister",
+   "He is the best general in the country. I wish he were in some other country."
+  ],
+  [
+   "Foreign Minister",
+   "The British will tolerate him until they have something better. They have nothing better."
+  ]
+ ],
+ "archive": "Rüdiger von der Goltz took command in Liepāja at the beginning of February 1919. He led the Iron Division, the Landeswehr and regular German units. Later he wrote openly that his aims went well beyond defending Latvia.",
+ "options": [
+  {
+   "id": "welcome",
+   "historical": true,
+   "label": "Give him the front",
+   "hint": "The strongest shield, and the longest shadow.",
+   "effects": [
+    [
+     "=",
+     "stance",
+     "ally"
+    ],
+    [
+     "fn",
+     "claimCoast"
+    ],
+    [
+     "flag.goltzHere",
+     true
+    ],
+    [
+     "flag.gerFactor",
+     0.1
+    ],
+    [
+     "flag.plot",
+     9
+    ],
+    [
+     "rel.germany",
+     8
+    ]
+   ],
+   "result": "He inspects your guard of honour, all nineteen of them, and salutes as if there were a thousand.",
+   "headline": "GENERAL VON DER GOLTZ TAKES COMMAND",
+   "weight": 62
+  },
+  {
+   "id": "limit",
+   "label": "Give him the front, and keep the port, the stores and the telephones",
+   "hint": "He will be annoyed. That is information too.",
+   "effects": [
+    [
+     "=",
+     "stance",
+     "ally"
+    ],
+    [
+     "fn",
+     "claimCoast"
+    ],
+    [
+     "flag.goltzHere",
+     true
+    ],
+    [
+     "flag.gerFactor",
+     -0.05
+    ],
+    [
+     "flag.plot",
+     -5
+    ],
+    [
+     "conf",
+     3
+    ],
+    [
+     "rel.germany",
+     -5
+    ]
+   ],
+   "result": "The general accepts the arrangement so quickly that you read it again.",
+   "headline": "GERMANS TO HOLD FRONT, LATVIANS THE PORT",
+   "weight": 62
+  },
+  {
+   "id": "protest",
+   "label": "Ask the Allies to send somebody else",
+   "hint": "Depends on how much London cares.",
+   "effects": [
+    [
+     "=",
+     "stance",
+     "ally"
+    ],
+    [
+     "fn",
+     "claimCoast"
+    ],
+    [
+     "flag.goltzHere",
+     true
+    ]
+   ],
+   "odds": {
+    "base": 0.3,
+    "mods": [
+     [
+      "rel.britain",
+      0.008
+     ]
+    ]
+   },
+   "win": {
+    "effects": [
+     [
+      "rel.britain",
+      8
+     ],
+     [
+      "flag.plot",
+      -14
+     ],
+     [
+      "flag.gerFactor",
+      -0.18
+     ],
+     [
+      "recog",
+      4
+     ]
+    ],
+    "result": "London sends a military mission and a stern colonel. The general stays, but he is watched.",
+    "headline": "ALLIED MISSION TO SUPERVISE GERMANS",
+    "weight": 64
+   },
+   "lose": {
+    "effects": [
+     [
+      "rel.germany",
+      -10
+     ],
+     [
+      "flag.plot",
+      12
+     ]
+    ],
+    "result": "London thanks you for your views and forwards them, by mistake or not, to the general.",
+    "headline": "ALLIES SATISFIED WITH GERMAN COMMAND",
+    "weight": 58
+   }
+  }
+ ]
+},
+{
+ "id": "convention",
+ "window": [
+  "1919-02",
+  "1919-02"
+ ],
+ "priority": 80,
+ "title": "The army in someone else’s country",
+ "place": "Tallinn",
+ "date": "18 February 1919",
+ "text": [
+  "Thousands of Latvian refugees and soldiers are in southern Estonia, which has just driven the Red Army out. The Estonians offer to arm them as Latvian regiments, under Estonian command, for the road south.",
+  "In return they want help in the field now, and a friendly discussion of the border later."
+ ],
+ "voices": [
+  [
+   "Foreign Minister",
+   "It is an army we do not have to feed. I should sign before they notice."
+  ],
+  [
+   "Interior Minister",
+   "“Later” is a long word when it is about Valka."
+  ]
+ ],
+ "archive": "The Latvian–Estonian agreement of 18 February 1919 allowed Latvian units to be raised on Estonian soil. Under Jorģis Zemitāns they became the North Latvian Brigade, which fought for the Ulmanis government in northern Latvia and at Cēsis.",
+ "options": [
+  {
+   "id": "sign",
+   "historical": true,
+   "label": "Sign at once",
+   "hint": "A second Latvian army, in the north.",
+   "effects": [
+    [
+     "flag.northBrigade",
+     true
+    ],
+    [
+     "men",
+     1.5
+    ],
+    [
+     "arms",
+     1.3
+    ],
+    [
+     "rel.estonia",
+     15
+    ],
+    [
+     "morale",
+     3
+    ]
+   ],
+   "result": "Recruits walk in from the forests, already knowing the songs.",
+   "headline": "LATVIAN REGIMENTS TO FORM IN ESTONIA",
+   "body": "By agreement with Tallinn, Latvians in the north will be armed and led home.",
+   "weight": 68
+  },
+  {
+   "id": "haggle",
+   "label": "Sign, but only if Valka is settled first",
+   "hint": "They may walk away.",
+   "odds": {
+    "base": 0.35,
+    "mods": [
+     [
+      "rel.estonia",
+      0.01
+     ]
+    ]
+   },
+   "win": {
+    "effects": [
+     [
+      "flag.northBrigade",
+      true
+     ],
+     [
+      "men",
+      1.4
+     ],
+     [
+      "arms",
+      1.2
+     ],
+     [
+      "rel.estonia",
+      4
+     ],
+     [
+      "people",
+      4
+     ],
+     [
+      "conf",
+      4
+     ]
+    ],
+    "result": "They grumble, and agree to let the British decide the border after the war.",
+    "headline": "NORTHERN AGREEMENT SIGNED ON GOOD TERMS",
+    "weight": 68
+   },
+   "lose": {
+    "effects": [
+     [
+      "rel.estonia",
+      -14
+     ],
+     [
+      "conf",
+      -3
+     ]
+    ],
+    "result": "They put the draft away. The Latvians in Estonia are put into labour companies.",
+    "headline": "TALKS WITH TALLINN BREAK DOWN",
+    "weight": 64
+   }
+  },
+  {
+   "id": "decline",
+   "label": "Decline. Latvian soldiers take Latvian orders",
+   "hint": "Dignified and lonely.",
+   "effects": [
+    [
+     "rel.estonia",
+     -10
+    ],
+    [
+     "men",
+     0.5
+    ],
+    [
+     "conf",
+     3
+    ]
+   ],
+   "result": "A few hundred make their own way to Liepāja by sea. The rest stay cold.",
+   "headline": "GOVERNMENT DECLINES ESTONIAN COMMAND",
+   "weight": 56
+  }
+ ]
+},
+{
+ "id": "beachhead",
+ "window": [
+  "1919-02",
+  "1919-12"
+ ],
+ "priority": 99,
+ "if": [
+  [
+   "seat",
+   "==",
+   "saratov"
+  ],
+  [
+   "region.kurzeme",
+   "==",
+   "RED"
+  ],
+  [
+   "stance",
+   "in",
+   [
+    "ally",
+    "withdrawing"
+   ]
+  ]
+ ],
+ "title": "A way back ashore",
+ "place": "Off Liepāja",
+ "date": "1919",
+ "text": [
+  "The Red Army has the whole country and you have a cabin. General von der Goltz, who does not like losing, is loading two regiments at Königsberg to take Liepāja back. He would find it convenient to bring a Latvian government with him.",
+  "The British captain beside you thinks it can be done without the general. He has not said how."
+ ],
+ "voices": [
+  [
+   "Foreign Minister",
+   "If he lands alone, he will not need us afterwards."
+  ],
+  [
+   "Your secretary",
+   "The stamps are getting damp."
+  ]
+ ],
+ "archive": "This did not happen. In reality the line on the Venta held at the end of January 1919, and Liepāja was never taken by the Red Army.",
+ "options": [
+  {
+   "id": "germans",
+   "lean": 5,
+   "label": "Land with the Germans",
+   "hint": "Certain to get you ashore, and deep in the general’s debt.",
+   "effects": [
+    [
+     "region.kurzeme",
+     "LV"
+    ],
+    [
+     "seat",
+     "liepaja"
+    ],
+    [
+     "=",
+     "stance",
+     "ally"
+    ],
+    [
+     "flag.goltzHere",
+     true
+    ],
+    [
+     "men",
+     0.8
+    ],
+    [
+     "arms",
+     0.8
+    ],
+    [
+     "flag.plot",
+     14
+    ],
+    [
+     "rel.germany",
+     10
+    ],
+    [
+     "conf",
+     -5
+    ],
+    [
+     "people",
+     4
+    ],
+    [
+     "recog",
+     -4
+    ]
+   ],
+   "result": "Liepāja is yours again by nightfall. The general’s flag is on the taller building.",
+   "headline": "LANDING AT LIEPĀJA",
+   "body": "German and Latvian troops have retaken the port. The government is ashore, with its luggage.",
+   "weight": 97
+  },
+  {
+   "id": "british",
+   "label": "Try it with the British, some fishermen and whoever is left",
+   "hint": "If it fails, the ship is still there. For a while.",
+   "keepOpen": true,
+   "odds": {
+    "base": 0.35,
+    "mods": [
+     [
+      "rel.britain",
+      0.007
+     ],
+     [
+      "men",
+      0.04
+     ]
+    ]
+   },
+   "win": {
+    "effects": [
+     [
+      "region.kurzeme",
+      "LV"
+     ],
+     [
+      "seat",
+      "liepaja"
+     ],
+     [
+      "=",
+      "stance",
+      "ally"
+     ],
+     [
+      "flag.goltzHere",
+      true
+     ],
+     [
+      "men",
+      0.6
+     ],
+     [
+      "people",
+      12
+     ],
+     [
+      "conf",
+      10
+     ],
+     [
+      "party",
+      5
+     ],
+     [
+      "recog",
+      10
+     ],
+     [
+      "morale",
+      12
+     ]
+    ],
+    "result": "Forty fishing boats and two destroyers. By morning the Red garrison is wondering who all these people are.",
+    "headline": "THE FISHERMEN’S LANDING",
+    "body": "Liepāja has been retaken from the sea by a force that included eleven postmen. The Germans arrived in the afternoon to help.",
+    "weight": 98
+   },
+   "lose": {
+    "effects": [
+     [
+      "men",
+      -0.3
+     ],
+     [
+      "morale",
+      -5
+     ],
+     [
+      "rel.britain",
+      -3
+     ]
+    ],
+    "result": "The boats are seen, and turn back under fire.",
+    "headline": "ATTEMPTED LANDING FAILS",
+    "weight": 84
+   }
+  }
+ ]
+},
+{
+ "id": "airites",
+ "window": [
+  "1919-03",
+  "1919-03"
+ ],
+ "priority": 90,
+ "if": [
+  "flag.kalpaks",
+  "==",
+  true
+ ],
+ "title": "A mistake near Airītes",
+ "place": "Near Skrunda",
+ "date": "6 March 1919",
+ "text": [
+  "The spring offensive has begun and the Red Army is falling back. In the confusion a German detachment opened fire on Latvian troops at Airītes farm. Colonel Kalpaks is dead.",
+  "The Germans say it was an error. The battalion is standing very quietly, waiting to be told what it was."
+ ],
+ "voices": [
+  [
+   "Commander of Defence",
+   "They will follow Balodis. But they will want to hear it from you."
+  ],
+  [
+   "Interior Minister",
+   "Accident or not, half the country has already decided."
+  ]
+ ],
+ "archive": "Oskars Kalpaks was killed near Airītes on 6 March 1919 in a clash with a German unit that had taken his men for the enemy. Jānis Balodis succeeded him. The battalion grew into a brigade on 21 March.",
+ "options": [
+  {
+   "id": "carryon",
+   "historical": true,
+   "label": "Bury him with honours, give Balodis the command, and keep going",
+   "hint": "The offensive continues. So do the whispers.",
+   "effects": [
+    [
+     "morale",
+     7
+    ],
+    [
+     "men",
+     0.9
+    ],
+    [
+     "people",
+     3
+    ],
+    [
+     "flag.plot",
+     3
+    ]
+   ],
+   "result": "Volunteers arrive all week giving his name as their reason.",
+   "headline": "COLONEL KALPAKS FALLS",
+   "body": "The commander of the first Latvian battalion has been killed near Airītes. Colonel Balodis takes his place. The advance goes on.",
+   "weight": 92
+  },
+  {
+   "id": "inquiry",
+   "label": "Demand a public inquiry",
+   "hint": "The country is with you. The general is not.",
+   "effects": [
+    [
+     "people",
+     8
+    ],
+    [
+     "morale",
+     8
+    ],
+    [
+     "men",
+     0.7
+    ],
+    [
+     "rel.germany",
+     -10
+    ],
+    [
+     "flag.plot",
+     10
+    ],
+    [
+     "flag.gerFactor",
+     -0.08
+    ]
+   ],
+   "result": "The German report runs to three pages and finds that it was foggy.",
+   "headline": "KALPAKS KILLED; GOVERNMENT DEMANDS ANSWERS",
+   "weight": 92
+  },
+  {
+   "id": "halt",
+   "label": "Stop until the two armies have separate roads",
+   "hint": "Safer, and slower.",
+   "effects": [
+    [
+     "morale",
+     3
+    ],
+    [
+     "flag.plot",
+     -8
+    ],
+    [
+     "flag.gerFactor",
+     -0.15
+    ],
+    [
+     "rel.germany",
+     -4
+    ],
+    [
+     "fort.kurzeme",
+     1
+    ]
+   ],
+   "result": "Staff officers divide the map with a ruler. A week of good weather is lost.",
+   "headline": "ADVANCE PAUSED AFTER DEATH OF KALPAKS",
+   "weight": 90
+  }
+ ]
+},
+{
+ "id": "flour",
+ "window": [
+  "1919-04",
+  "1919-04"
+ ],
+ "priority": 97,
+ "if": [
+  "region.kurzeme",
+  "==",
+  "LV"
+ ],
+ "title": "Twelve hundred tons of flour",
+ "place": "Port of Liepāja",
+ "date": "9 April 1919",
+ "text": [
+  "The American steamer Lake Wimico has tied up in Liepāja with flour from the American Relief Administration. People have come down to the quay just to look at the sacks. The Americans would like to know who is in charge of handing it out."
+ ],
+ "voices": [
+  [
+   "Supply Minister",
+   "The town has banned cakes to save flour. That is how close it is."
+  ],
+  [
+   "Defence Minister",
+   "An army also eats."
+  ]
+ ],
+ "archive": "The Lake Wimico reached Liepāja on 9 April 1919 with 1,200 tons of flour, the first American relief shipment to Latvia. Two days later the town council banned the baking of cakes. The coup a week after its arrival held up distribution.",
+ "options": [
+  {
+   "id": "children",
+   "historical": true,
+   "label": "The town councils, children first",
+   "hint": "What the Americans are hoping to hear.",
+   "effects": [
+    [
+     "food",
+     16
+    ],
+    [
+     "people",
+     5
+    ],
+    [
+     "recog",
+     4
+    ],
+    [
+     "rel.britain",
+     3
+    ]
+   ],
+   "result": "The Americans take photographs. For once everyone in them is eating.",
+   "headline": "WHITE BREAD IN LIEPĀJA",
+   "body": "American flour is being shared out by the town councils, with children at the head of the queue.",
+   "weight": 58
+  },
+  {
+   "id": "army",
+   "label": "Half to the army",
+   "hint": "The front is hungry too.",
+   "effects": [
+    [
+     "food",
+     13
+    ],
+    [
+     "morale",
+     9
+    ],
+    [
+     "rel.britain",
+     -6
+    ],
+    [
+     "people",
+     -1
+    ]
+   ],
+   "result": "The army marches better. The American report on you contains the word “regrettably”.",
+   "headline": "ARMY SHARES IN AMERICAN FLOUR",
+   "weight": 50
+  },
+  {
+   "id": "sell",
+   "label": "Sell some of it to pay the ministries",
+   "hint": "The treasury needs it. So does your reputation.",
+   "effects": [
+    [
+     "food",
+     8
+    ],
+    [
+     "treasury",
+     7
+    ],
+    [
+     "people",
+     -9
+    ],
+    [
+     "recog",
+     -6
+    ],
+    [
+     "rel.britain",
+     -8
+    ]
+   ],
+   "result": "The money is useful. The headline is not.",
+   "headline": "RELIEF FLOUR FOUND ON SALE",
+   "weight": 66
+  }
+ ]
+},
+{
+ "id": "coup",
+ "window": [
+  "1919-04",
+  "1919-04"
+ ],
+ "priority": 95,
+ "if": [
+  [
+   "stance",
+   "==",
+   "ally"
+  ],
+  [
+   "region.kurzeme",
+   "==",
+   "LV"
+  ],
+  [
+   "flag.plot",
+   ">=",
+   45
+  ]
+ ],
+ "title": "Shots in Liepāja",
+ "place": "Liepāja",
+ "date": "16 April 1919",
+ "text": [
+  "Baltic German troops have surrounded army headquarters and the ministries. Two ministers are under arrest and there is artillery in the streets. General von der Goltz regrets to say that he was out for a walk on the beach and saw nothing.",
+  "The way to the harbour is still open. The steamship Saratov is lying there, and British destroyers are lying beside her."
+ ],
+ "voices": [
+  [
+   "Your secretary",
+   "There is a boat. I have the stamps."
+  ],
+  [
+   "Foreign Minister",
+   "If we reach that ship we are still a government. If we do not, we are an anecdote."
+  ]
+ ],
+ "archive": "On 16 April 1919 a Landeswehr detachment overthrew the government in Liepāja. Ulmanis took refuge with the British mission and then aboard the Saratov, where the cabinet worked under British protection until the end of June. A pro-German government under the pastor and writer Andrievs Niedra was set up in May.",
+ "options": [
+  {
+   "id": "saratov",
+   "historical": true,
+   "label": "Get to the ship",
+   "hint": "You lose the shore and keep the state.",
+   "effects": [
+    [
+     "fn",
+     "exile"
+    ],
+    [
+     "conf",
+     8
+    ],
+    [
+     "recog",
+     8
+    ],
+    [
+     "rel.britain",
+     10
+    ],
+    [
+     "people",
+     3
+    ],
+    [
+     "rel.germany",
+     -20
+    ]
+   ],
+   "result": "The Republic of Latvia is now one steamship long, and at anchor.",
+   "headline": "COUP IN LIEPĀJA; GOVERNMENT AFLOAT",
+   "body": "German troops have seized the ministries. The lawful government is safe aboard the Saratov under British guns, and is still issuing decrees.",
+   "weight": 99
+  },
+  {
+   "id": "army",
+   "label": "Slip through the lines to Colonel Balodis and call out the army",
+   "hint": "Everything on one card.",
+   "odds": {
+    "base": 0.2,
+    "mods": [
+     [
+      "men",
+      0.03
+     ],
+     [
+      "morale",
+      0.005,
+      50
+     ],
+     [
+      "people",
+      0.005,
+      50
+     ]
+    ]
+   },
+   "win": {
+    "effects": [
+     [
+      "=",
+      "stance",
+      "hostile"
+     ],
+     [
+      "region.zemgale",
+      "GER"
+     ],
+     [
+      "=",
+      "flag.plot",
+      0
+     ],
+     [
+      "people",
+      12
+     ],
+     [
+      "conf",
+      14
+     ],
+     [
+      "party",
+      8
+     ],
+     [
+      "recog",
+      8
+     ],
+     [
+      "flag.gerFactor",
+      -0.3
+     ],
+     [
+      "rel.germany",
+      -30
+     ],
+     [
+      "rel.britain",
+      6
+     ]
+    ],
+    "result": "By the second evening the plotters find that they hold a town hall and nobody outside it does. They leave by the back.",
+    "headline": "COUP COLLAPSES AS ARMY STANDS FIRM",
+    "body": "The brigade refused the plotters’ orders and marched on Liepāja. The government is back at its desks.",
+    "weight": 99
+   },
+   "lose": {
+    "effects": [
+     [
+      "fn",
+      "exile"
+     ],
+     [
+      "men",
+      -1.2
+     ],
+     [
+      "arms",
+      -0.8
+     ],
+     [
+      "morale",
+      -10
+     ],
+     [
+      "party",
+      -6
+     ],
+     [
+      "conf",
+      -6
+     ],
+     [
+      "rel.germany",
+      -25
+     ]
+    ],
+    "result": "The brigade is held at the front by German orders and German machine guns. You reach the Saratov two days late, in a fishing boat.",
+    "headline": "COUP SUCCEEDS; GOVERNMENT ESCAPES TO SEA",
+    "weight": 99
+   }
+  },
+  {
+   "id": "share",
+   "label": "Offer them half the cabinet",
+   "hint": "You stay ashore. Whether you stay in charge is another matter.",
+   "effects": [
+    [
+     "conf",
+     -16
+    ],
+    [
+     "people",
+     -13
+    ],
+    [
+     "party",
+     -7
+    ],
+    [
+     "recog",
+     -10
+    ],
+    [
+     "rel.britain",
+     -14
+    ],
+    [
+     "rel.germany",
+     12
+    ],
+    [
+     "=",
+     "flag.plot",
+     15
+    ],
+    [
+     "flag.shared",
+     true
+    ]
+   ],
+   "result": "The new ministers are courteous and lock their doors. London asks which government it should write to.",
+   "headline": "GERMANS ENTER CABINET AFTER ARMED “DISCUSSION”",
+   "weight": 97
+  }
+ ]
+},
+{
+ "id": "coup_foiled",
+ "window": [
+  "1919-04",
+  "1919-04"
+ ],
+ "priority": 95,
+ "if": [
+  [
+   "stance",
+   "==",
+   "ally"
+  ],
+  [
+   "region.kurzeme",
+   "==",
+   "LV"
+  ],
+  [
+   "flag.plot",
+   "<",
+   45
+  ]
+ ],
+ "title": "The putsch that did not happen",
+ "place": "Liepāja",
+ "date": "16 April 1919",
+ "text": [
+  "At dawn a Landeswehr detachment marched on the ministries and found sandbags, lamps lit and your own soldiers awake behind them. After an awkward pause the officer in charge asked for directions to the railway station.",
+  "Your people had the plan in full last Thursday. The names are on your desk."
+ ],
+ "voices": [
+  [
+   "Interior Minister",
+   "The piano tuner deserves a medal. We cannot give him one, of course."
+  ],
+  [
+   "Defence Minister",
+   "They still hold most of the front. Go carefully."
+  ]
+ ],
+ "archive": "This did not happen. On 16 April 1919 the coup took the government by surprise and drove it on to the steamship Saratov. You are now some way from the record.",
+ "options": [
+  {
+   "id": "ships",
+   "label": "Say nothing, and move headquarters within sight of the British ships",
+   "hint": "Quiet and safe.",
+   "effects": [
+    [
+     "=",
+     "flag.plot",
+     10
+    ],
+    [
+     "conf",
+     6
+    ],
+    [
+     "rel.britain",
+     5
+    ],
+    [
+     "people",
+     2
+    ]
+   ],
+   "result": "The general sends a basket of fruit. Your cook throws it in the harbour.",
+   "headline": "QUIET NIGHT IN LIEPĀJA",
+   "body": "Rumours of unrest are denied by everyone who would know.",
+   "weight": 70
+  },
+  {
+   "id": "arrest",
+   "label": "Arrest the ringleaders",
+   "hint": "Satisfying, if it works.",
+   "odds": {
+    "base": 0.5,
+    "mods": [
+     [
+      "men",
+      0.03
+     ]
+    ]
+   },
+   "win": {
+    "effects": [
+     [
+      "=",
+      "flag.plot",
+      0
+     ],
+     [
+      "conf",
+      13
+     ],
+     [
+      "people",
+      9
+     ],
+     [
+      "party",
+      4
+     ],
+     [
+      "rel.germany",
+      -15
+     ],
+     [
+      "flag.gerFactor",
+      -0.15
+     ]
+    ],
+    "result": "Eleven officers in one night, three of them in the same wardrobe.",
+    "headline": "PLOT AGAINST REPUBLIC SMASHED",
+    "weight": 92
+   },
+   "lose": {
+    "effects": [
+     [
+      "conf",
+      -5
+     ],
+     [
+      "rel.germany",
+      -15
+     ],
+     [
+      "flag.gerFactor",
+      -0.2
+     ],
+     [
+      "=",
+      "stance",
+      "hostile"
+     ],
+     [
+      "region.zemgale",
+      "GER"
+     ]
+    ],
+    "result": "They are gone, and by noon so is the German garrison, which now has a front of its own in Jelgava.",
+    "headline": "PLOTTERS FLEE; GERMANS BREAK WITH GOVERNMENT",
+    "weight": 90
+   }
+  },
+  {
+   "id": "file",
+   "label": "Hand the whole file to the Allied missions",
+   "hint": "Let London be shocked on your behalf.",
+   "effects": [
+    [
+     "=",
+     "flag.plot",
+     5
+    ],
+    [
+     "recog",
+     9
+    ],
+    [
+     "rel.britain",
+     9
+    ],
+    [
+     "rel.germany",
+     -14
+    ],
+    [
+     "flag.gerFactor",
+     -0.1
+    ],
+    [
+     "conf",
+     5
+    ]
+   ],
+   "result": "The British colonel reads it twice and asks if he may keep the page about himself.",
+   "headline": "ALLIES SHOWN PROOF OF GERMAN PLOT",
+   "weight": 86
+  }
+ ]
+},
+{
+ "id": "riga_may",
+ "window": [
+  "1919-05",
+  "1919-05"
+ ],
+ "priority": 85,
+ "if": [
+  [
+   "region.riga",
+   "==",
+   "RED"
+  ],
+  [
+   "region.zemgale",
+   "!=",
+   "RED"
+  ],
+  [
+   "force.ger",
+   ">",
+   5
+  ]
+ ],
+ "title": "The road to Rīga",
+ "place": "The Lielupe line",
+ "date": "May 1919",
+ "text": [
+  "Rīga has had almost five months of Soviet rule, hunger and firing squads. The Germans are ready to take it, without waiting for permission from Berlin, London or you. Colonel Balodis’s brigade is on the same line and asks whether it should go too.",
+  "If the Germans liberate the capital alone, they will also be alone in it."
+ ],
+ "voices": [
+  [
+   "Commander of Defence",
+   "Our men can see the church towers from the forward posts. I would not like to be the one to stop them."
+  ],
+  [
+   "Foreign Minister",
+   "To march beside the people who overthrew us, or stand aside while they save Rīga. I have looked for a third way and there is none in the drawer."
+  ]
+ ],
+ "archive": "On 22 May 1919 the Landeswehr and the Iron Division broke into Rīga across the Daugava bridges. Balodis’s brigade took part in the offensive and entered the city the next day. The government the Germans had overthrown was still on its ship.",
+ "options": [
+  {
+   "id": "march",
+   "historical": true,
+   "label": "March with them",
+   "hint": "Your flag will at least be in the city.",
+   "effects": [
+    [
+     "fn",
+     "order",
+     "riga"
+    ],
+    [
+     "morale",
+     5
+    ],
+    [
+     "people",
+     3
+    ]
+   ],
+   "result": "The brigade gets the road through the swamp. It does not complain until afterwards."
+  },
+  {
+   "id": "stand",
+   "label": "Stand aside",
+   "hint": "Keeps the brigade whole, at a price in spirit.",
+   "effects": [
+    [
+     "morale",
+     -6
+    ],
+    [
+     "people",
+     -5
+    ],
+    [
+     "conf",
+     2
+    ],
+    [
+     "rel.britain",
+     3
+    ]
+   ],
+   "result": "The men listen to other people’s guns all day."
+  },
+  {
+   "id": "north",
+   "label": "Leave Rīga to them and put everything into the north",
+   "hint": "Needs the brigade in Estonia. Vidzeme will matter in June.",
+   "if": [
+    "flag.northBrigade",
+    "==",
+    true
+   ],
+   "effects": [
+    [
+     "force.est",
+     3
+    ],
+    [
+     "rel.estonia",
+     6
+    ],
+    [
+     "men",
+     0.8
+    ],
+    [
+     "morale",
+     2
+    ]
+   ],
+   "result": "While the world watches Rīga, village after village in Vidzeme hangs out its flags."
+  }
+ ]
+},
+{
+ "id": "terror",
+ "window": [
+  "1919-06",
+  "1919-06"
+ ],
+ "priority": 70,
+ "if": [
+  "region.riga",
+  "==",
+  "GER"
+ ],
+ "title": "What is being done in Rīga",
+ "place": "Rīga",
+ "date": "June 1919",
+ "text": [
+  "The Red Army has gone and the prisons are full again. In the weeks since the liberation, German units have been shooting people accused of Bolshevism, often on nobody’s word but a neighbour’s. The lists that reach you are long, and they are not complete."
+ ],
+ "voices": [
+  [
+   "Interior Minister",
+   "In January we said that a state is a place where this does not happen."
+  ]
+ ],
+ "archive": "After 22 May 1919 German forces carried out mass shootings in Rīga. Estimates run from fewer than two hundred to several thousand dead. They came on top of the executions, hostage-taking and famine of the Soviet months before.",
+ "options": [
+  {
+   "id": "protest",
+   "label": "Publish the names and take them to the Allied missions",
+   "hint": "It may shame someone into stopping it.",
+   "effects": [
+    [
+     "recog",
+     6
+    ],
+    [
+     "people",
+     5
+    ],
+    [
+     "rel.britain",
+     5
+    ],
+    [
+     "rel.germany",
+     -8
+    ]
+   ],
+   "result": "The British mission demands that the courts-martial stop. In time, they do.",
+   "headline": "GOVERNMENT PUBLISHES NAMES OF RĪGA’S DEAD",
+   "weight": 80
+  },
+  {
+   "id": "rescue",
+   "label": "Send trusted officers in to get people out",
+   "hint": "Dangerous for them.",
+   "odds": {
+    "base": 0.55,
+    "mods": [
+     [
+      "morale",
+      0.004,
+      50
+     ]
+    ]
+   },
+   "win": {
+    "effects": [
+     [
+      "people",
+      9
+     ],
+     [
+      "morale",
+      4
+     ],
+     [
+      "party",
+      3
+     ]
+    ],
+    "result": "They come back with ninety people and will not talk about the rest.",
+    "headline": "NINETY BROUGHT OUT OF RĪGA",
+    "weight": 76
+   },
+   "lose": {
+    "effects": [
+     [
+      "men",
+      -0.3
+     ],
+     [
+      "people",
+      3
+     ],
+     [
+      "morale",
+      -4
+     ]
+    ],
+    "result": "Two of the five officers return.",
+    "headline": "OFFICERS LOST ON RESCUE MISSION",
+    "weight": 74
+   }
+  },
+  {
+   "id": "silent",
+   "label": "Say nothing until the front is settled",
+   "hint": "Everyone will notice.",
+   "effects": [
+    [
+     "people",
+     -10
+    ],
+    [
+     "party",
+     -4
+    ],
+    [
+     "recog",
+     -4
+    ],
+    [
+     "rel.germany",
+     4
+    ]
+   ],
+   "result": "The silence is noted, by date.",
+   "headline": "NO STATEMENT ON EVENTS IN RĪGA",
+   "weight": 60
+  }
+ ]
+},
+{
+ "id": "cesis",
+ "window": [
+  "1919-06",
+  "1919-06"
+ ],
+ "priority": 95,
+ "if": [
+  [
+   "region.riga",
+   "==",
+   "GER"
+  ],
+  [
+   "region.vidzeme",
+   "in",
+   [
+    "LV",
+    "EST"
+   ]
+  ]
+ ],
+ "title": "The battle for Cēsis",
+ "place": "Cēsis",
+ "date": "19–23 June 1919",
+ "text": [
+  "The Germans have turned north. They say they are chasing Bolsheviks, but the only troops in front of them are Estonians and the North Latvian regiments, who take their orders from Tallinn and from you.",
+  "If the Germans break through at Cēsis, there will be a German government in Rīga for as long as Germany likes."
+ ],
+ "voices": [
+  [
+   "Commander of Defence",
+   "The schoolboys of Cēsis have formed a company. I have not been able to talk them out of it."
+  ],
+  [
+   "Foreign Minister",
+   "The Allied missions are calling for a ceasefire. The Germans are calling for one more day."
+  ]
+ ],
+ "archive": "From 19 to 23 June 1919 the Estonian 3rd Division and the 2nd Cēsis Regiment of the North Latvian Brigade fought the Landeswehr and the Iron Division around Cēsis, and won. A company of Cēsis schoolboys fought in the line. Estonia still marks 23 June as Victory Day.",
+ "options": [
+  {
+   "id": "stand",
+   "historical": true,
+   "label": "Every man north. Stand with the Estonians",
+   "hint": "The battle that decides whose country this is.",
+   "odds": {
+    "base": 0.5,
+    "mods": [
+     [
+      "flag.northBrigade",
+      0.14
+     ],
+     [
+      "rel.estonia",
+      0.003
+     ],
+     [
+      "men",
+      0.012
+     ],
+     [
+      "morale",
+      0.004,
+      50
+     ]
+    ]
+   },
+   "win": {
+    "effects": [
+     [
+      "flag.cesisWon",
+      true
+     ],
+     [
+      "rel.estonia",
+      14
+     ],
+     [
+      "people",
+      10
+     ],
+     [
+      "morale",
+      12
+     ],
+     [
+      "men",
+      -0.4
+     ],
+     [
+      "force.ger",
+      -5
+     ],
+     [
+      "conf",
+      10
+     ],
+     [
+      "recog",
+      8
+     ],
+     [
+      "=",
+      "stance",
+      "hostile"
+     ]
+    ],
+    "result": "On the morning of the 23rd the Germans are going south faster than they came north.",
+    "headline": "VICTORY AT CĒSIS",
+    "body": "Estonian and Latvian regiments have broken the German advance. The enemy is in retreat towards Rīga.",
+    "weight": 98
+   },
+   "lose": {
+    "effects": [
+     [
+      "region.vidzeme",
+      "GER"
+     ],
+     [
+      "=",
+      "stance",
+      "hostile"
+     ],
+     [
+      "morale",
+      -10
+     ],
+     [
+      "men",
+      -0.8
+     ],
+     [
+      "conf",
+      -6
+     ],
+     [
+      "people",
+      -4
+     ]
+    ],
+    "result": "The line breaks on the second day. The schoolboys are the last company to leave.",
+    "headline": "CĒSIS LOST",
+    "body": "The Germans have broken through in the north.",
+    "weight": 98
+   }
+  },
+  {
+   "id": "mission",
+   "label": "Get the Allied mission to stop it",
+   "hint": "Depends on your standing in London.",
+   "odds": {
+    "base": 0.25,
+    "mods": [
+     [
+      "rel.britain",
+      0.007
+     ],
+     [
+      "recog",
+      0.004
+     ]
+    ]
+   },
+   "win": {
+    "effects": [
+     [
+      "flag.cesisWon",
+      true
+     ],
+     [
+      "recog",
+      8
+     ],
+     [
+      "rel.britain",
+      6
+     ],
+     [
+      "conf",
+      6
+     ],
+     [
+      "=",
+      "stance",
+      "hostile"
+     ]
+    ],
+    "result": "An Allied colonel drives between the lines in an open car and will not get out of it until both sides agree.",
+    "headline": "ALLIES IMPOSE CEASEFIRE AT CĒSIS",
+    "weight": 94
+   },
+   "lose": {
+    "effects": [
+     [
+      "region.vidzeme",
+      "GER"
+     ],
+     [
+      "=",
+      "stance",
+      "hostile"
+     ],
+     [
+      "conf",
+      -7
+     ],
+     [
+      "rel.estonia",
+      -10
+     ]
+    ],
+    "result": "The mission’s telegram reaches the German headquarters after the German army has left it.",
+    "headline": "APPEAL IGNORED; GERMANS TAKE CĒSIS",
+    "weight": 96
+   }
+  },
+  {
+   "id": "aside",
+   "label": "Let the Estonians handle it",
+   "hint": "They may win without you, and will remember that they did.",
+   "effects": [
+    [
+     "rel.estonia",
+     -22
+    ],
+    [
+     "people",
+     -6
+    ],
+    [
+     "=",
+     "stance",
+     "hostile"
+    ]
+   ],
+   "odds": {
+    "base": 0.55
+   },
+   "win": {
+    "effects": [
+     [
+      "flag.cesisWon",
+      true
+     ],
+     [
+      "flag.valkaCeded",
+      true
+     ]
+    ],
+    "result": "They win. Their commander sends you a short telegram and a long list of border villages.",
+    "headline": "ESTONIANS WIN AT CĒSIS",
+    "weight": 94
+   },
+   "lose": {
+    "effects": [
+     [
+      "region.vidzeme",
+      "GER"
+     ],
+     [
+      "conf",
+      -8
+     ]
+    ],
+    "result": "They fall back on Valka and do not say goodbye.",
+    "headline": "ESTONIANS DRIVEN BACK; NORTH IS LOST",
+    "weight": 96
+   }
+  }
+ ]
+},
+{
+ "id": "truce",
+ "window": [
+  "1919-07",
+  "1919-07"
+ ],
+ "priority": 95,
+ "if": [
+  [
+   "flag.cesisWon",
+   "==",
+   true
+  ],
+  [
+   "region.riga",
+   "==",
+   "GER"
+  ]
+ ],
+ "title": "The truce at Strazdumuiža",
+ "place": "Outside Rīga",
+ "date": "3 July 1919",
+ "text": [
+  "The Estonian guns can reach the capital and the Allies have had enough. Under British eyes the Germans agree to leave Rīga. Your government may come home.",
+  "One clause needs your consent. The Landeswehr would not be dissolved. It would be cleared of men from Germany, given a British commander and put into your army."
+ ],
+ "voices": [
+  [
+   "Defence Minister",
+   "Two months ago they were shelling our ministries. They are also very good at it."
+  ],
+  [
+   "Foreign Minister",
+   "The British think this is generous. For the British, it is."
+  ]
+ ],
+ "archive": "The Strazdumuiža truce was signed on 3 July 1919. The Landeswehr was placed under the British lieutenant-colonel Harold Alexander, later a field marshal, and went on to fight for Latvia in the east. The Ulmanis government returned to Rīga on 8 July to an enormous crowd.",
+ "options": [
+  {
+   "id": "sign",
+   "historical": true,
+   "label": "Sign, Landeswehr and all",
+   "hint": "Rīga, and some very experienced former enemies.",
+   "effects": [
+    [
+     "fn",
+     "return"
+    ],
+    [
+     "men",
+     1.6
+    ],
+    [
+     "arms",
+     1.6
+    ],
+    [
+     "rel.britain",
+     6
+    ],
+    [
+     "conf",
+     10
+    ],
+    [
+     "people",
+     12
+    ],
+    [
+     "recog",
+     8
+    ],
+    [
+     "party",
+     4
+    ]
+   ],
+   "result": "The Saratov comes up the river. Someone has painted the railings for the occasion.",
+   "headline": "THE GOVERNMENT COMES HOME",
+   "body": "Crowds filled the embankment as the Saratov tied up in Rīga. The republic is ashore again.",
+   "weight": 100
+  },
+  {
+   "id": "disarm",
+   "label": "Sign, then disarm every German you can reach",
+   "hint": "The crowd would love it. London would not.",
+   "effects": [
+    [
+     "fn",
+     "return"
+    ],
+    [
+     "conf",
+     8
+    ],
+    [
+     "people",
+     12
+    ],
+    [
+     "recog",
+     4
+    ]
+   ],
+   "odds": {
+    "base": 0.4,
+    "mods": [
+     [
+      "men",
+      0.015
+     ],
+     [
+      "rel.estonia",
+      0.003
+     ]
+    ]
+   },
+   "win": {
+    "effects": [
+     [
+      "region.zemgale",
+      "LV"
+     ],
+     [
+      "arms",
+      3
+     ],
+     [
+      "rel.britain",
+      -10
+     ],
+     [
+      "rel.germany",
+      -15
+     ],
+     [
+      "force.ger",
+      -5
+     ]
+    ],
+    "result": "They are packed on to trains before London finishes objecting. Jelgava hangs out flags.",
+    "headline": "GOVERNMENT RETURNS; GERMANS DISARMED",
+    "weight": 100
+   },
+   "lose": {
+    "effects": [
+     [
+      "men",
+      -1
+     ],
+     [
+      "rel.britain",
+      -12
+     ],
+     [
+      "rel.germany",
+      -15
+     ],
+     [
+      "morale",
+      -4
+     ]
+    ],
+    "result": "They withdraw to Jelgava and dig in, with a new grievance and the same guns.",
+    "headline": "GOVERNMENT RETURNS; CLASH ON JELGAVA ROAD",
+    "weight": 100
+   }
+  },
+  {
+   "id": "estonians",
+   "label": "Ask the Estonians to hold the city until things are calm",
+   "hint": "Order and bread now, embarrassment later.",
+   "effects": [
+    [
+     "fn",
+     "return"
+    ],
+    [
+     "rel.estonia",
+     12
+    ],
+    [
+     "food",
+     10
+    ],
+    [
+     "people",
+     2
+    ],
+    [
+     "conf",
+     -4
+    ],
+    [
+     "recog",
+     2
+    ]
+   ],
+   "result": "The Estonians are correct, efficient and photographed everywhere.",
+   "headline": "GOVERNMENT RETURNS UNDER ESTONIAN GUARD",
+   "weight": 98
+  }
+ ]
+},
+{
+ "id": "ultimatum",
+ "window": [
+  "1919-07",
+  "1919-12"
+ ],
+ "priority": 92,
+ "if": [
+  [
+   "flag.cesisWon",
+   "==",
+   false
+  ],
+  [
+   "stance",
+   "==",
+   "hostile"
+  ],
+  {
+   "any": [
+    [
+     "region.riga",
+     "==",
+     "GER"
+    ],
+    [
+     "region.kurzeme",
+     "==",
+     "GER"
+    ],
+    [
+     "region.vidzeme",
+     "==",
+     "GER"
+    ]
+   ]
+  }
+ ],
+ "title": "London loses patience",
+ "place": "Aboard the Saratov",
+ "date": "Summer 1919",
+ "text": [
+  "Germany signed the Treaty of Versailles on 28 June and has less to bargain with than it did. An Allied general has told the German command to clear the coast and the capital, and to put the lawful government back.",
+  "The British would like you to be grateful, and to accept their terms without reading them aloud."
+ ],
+ "voices": [
+  [
+   "Foreign Minister",
+   "It is not how we meant to come home. But it is home."
+  ]
+ ],
+ "archive": "In reality the Germans were beaten at Cēsis in June 1919, and the truce at Strazdumuiža brought the government back in July. Here the Allies have had to do more of the work, and will expect more in return.",
+ "options": [
+  {
+   "id": "accept",
+   "lean": 5,
+   "label": "Accept the terms and go home",
+   "hint": "Certain, and slightly humiliating.",
+   "effects": [
+    [
+     "fn",
+     "return"
+    ],
+    [
+     "men",
+     1
+    ],
+    [
+     "rel.britain",
+     8
+    ],
+    [
+     "conf",
+     -3
+    ],
+    [
+     "people",
+     5
+    ],
+    [
+     "recog",
+     3
+    ]
+   ],
+   "result": "You land in Rīga behind a British band.",
+   "headline": "GOVERNMENT RESTORED BY ALLIED ORDER",
+   "weight": 98
+  },
+  {
+   "id": "bargain",
+   "label": "Hold out for a free hand",
+   "hint": "They may simply impose worse.",
+   "odds": {
+    "base": 0.3,
+    "mods": [
+     [
+      "rel.britain",
+      0.007
+     ],
+     [
+      "recog",
+      0.004
+     ]
+    ]
+   },
+   "win": {
+    "effects": [
+     [
+      "fn",
+      "return"
+     ],
+     [
+      "people",
+      11
+     ],
+     [
+      "conf",
+      8
+     ],
+     [
+      "recog",
+      8
+     ],
+     [
+      "men",
+      1
+     ]
+    ],
+    "result": "London finds your stubbornness trying and gives you nearly everything.",
+    "headline": "GOVERNMENT RETURNS ON ITS OWN TERMS",
+    "weight": 98
+   },
+   "lose": {
+    "effects": [
+     [
+      "fn",
+      "return"
+     ],
+     [
+      "conf",
+      -10
+     ],
+     [
+      "people",
+      2
+     ],
+     [
+      "treasury",
+      -4
+     ],
+     [
+      "rel.britain",
+      -6
+     ]
+    ],
+    "result": "You are put ashore with a list of conditions pinned to the gangway.",
+    "headline": "GOVERNMENT RETURNS, CHASTENED",
+    "weight": 96
+   }
+  }
+ ]
+},
+{
+ "id": "germans_go",
+ "window": [
+  "1919-07",
+  "1919-08"
+ ],
+ "priority": 88,
+ "if": [
+  "stance",
+  "==",
+  "ally"
+ ],
+ "title": "Guests who will not leave",
+ "place": "Rīga",
+ "date": "Summer 1919",
+ "text": [
+  "Germany has signed the peace, and the Allies no longer need German troops on the Baltic. They order the Iron Division home. The Iron Division has heard about farms, and is looking at yours.",
+  "You have worked beside these men for months. Now somebody has to show them the door."
+ ],
+ "voices": [
+  [
+   "Defence Minister",
+   "They are asking who will bring in the harvest. I think they mean to."
+  ]
+ ],
+ "archive": "After the Treaty of Versailles the Allies pressed Berlin to withdraw its forces from the Baltic. Thousands refused, and in the autumn they went over to the army of Pavel Bermondt-Avalov.",
+ "options": [
+  {
+   "id": "date",
+   "lean": 5,
+   "label": "Fix a date with the Allies and hold them to it",
+   "hint": "Correct, and slow.",
+   "effects": [
+    [
+     "=",
+     "stance",
+     "truce"
+    ],
+    [
+     "rel.britain",
+     7
+    ],
+    [
+     "rel.germany",
+     -8
+    ],
+    [
+     "recog",
+     4
+    ]
+   ],
+   "result": "The date is set. The Germans agree to it warmly, which is a bad sign.",
+   "headline": "GERMANS GIVEN DATE TO DEPART",
+   "weight": 70
+  },
+  {
+   "id": "harvest",
+   "label": "Let them stay until the harvest is in",
+   "hint": "Hands for the fields, and rifles in the barns.",
+   "effects": [
+    [
+     "=",
+     "stance",
+     "truce"
+    ],
+    [
+     "food",
+     10
+    ],
+    [
+     "rel.germany",
+     6
+    ],
+    [
+     "rel.britain",
+     -7
+    ],
+    [
+     "people",
+     -5
+    ],
+    [
+     "flag.gerFactor",
+     0.1
+    ]
+   ],
+   "result": "They work well. In the evenings they measure things.",
+   "headline": "GERMAN TROOPS TO HELP WITH HARVEST",
+   "weight": 66
+  }
+ ]
+},
+{
+ "id": "army",
+ "window": [
+  "1919-07",
+  "1919-07"
+ ],
+ "priority": 60,
+ "if": [
+  [
+   "held",
+   ">=",
+   2
+  ],
+  [
+   "seat",
+   "!=",
+   "saratov"
+  ]
+ ],
+ "title": "One army",
+ "place": "Rīga",
+ "date": "10 July 1919",
+ "text": [
+  "You have a southern brigade that fought beside the Germans and a northern brigade that fought against them. They have met in Rīga, and are being extremely polite to each other."
+ ],
+ "voices": [
+  [
+   "Defence Minister",
+   "They salute differently. I have formed a committee."
+  ]
+ ],
+ "archive": "The Latvian army dates itself from 10 July 1919, when the southern and northern brigades were united under General Dāvids Sīmansons. By early November it had more than 50,000 men.",
+ "options": [
+  {
+   "id": "merge",
+   "historical": true,
+   "label": "Merge them under one commander-in-chief",
+   "hint": "Strength in numbers.",
+   "effects": [
+    [
+     "men",
+     2.6
+    ],
+    [
+     "arms",
+     1.8
+    ],
+    [
+     "morale",
+     6
+    ],
+    [
+     "conf",
+     3
+    ]
+   ],
+   "result": "The two brigades march past together, very nearly in step.",
+   "headline": "ONE ARMY FOR ONE COUNTRY",
+   "body": "The southern and northern brigades are united from today under a single command.",
+   "weight": 76
+  },
+  {
+   "id": "separate",
+   "label": "Keep them apart for now",
+   "hint": "Fewer quarrels, weaker blow.",
+   "effects": [
+    [
+     "men",
+     1.8
+    ],
+    [
+     "rel.estonia",
+     5
+    ],
+    [
+     "conf",
+     4
+    ],
+    [
+     "morale",
+     -2
+    ]
+   ],
+   "result": "Two staffs, two canteens, two sets of maps.",
+   "headline": "BRIGADES TO KEEP SEPARATE COMMANDS",
+   "weight": 54
+  },
+  {
+   "id": "vet",
+   "label": "First remove officers who were too friendly with the Germans",
+   "hint": "Popular. You will miss some of them.",
+   "effects": [
+    [
+     "men",
+     1.7
+    ],
+    [
+     "people",
+     5
+    ],
+    [
+     "morale",
+     4
+    ],
+    [
+     "arms",
+     -0.4
+    ],
+    [
+     "rel.germany",
+     -4
+    ]
+   ],
+   "result": "Nineteen officers go. Three of them were the ones who understood artillery.",
+   "headline": "OFFICERS QUESTIONED OVER SPRING LOYALTIES",
+   "weight": 60
+  }
+ ]
+},
+{
+ "id": "coalition",
+ "window": [
+  "1919-07",
+  "1919-08"
+ ],
+ "priority": 50,
+ "if": [
+  [
+   "region.riga",
+   "==",
+   "LV"
+  ],
+  [
+   "seat",
+   "!=",
+   "saratov"
+  ]
+ ],
+ "title": "Who sits at the table",
+ "place": "Rīga Castle",
+ "date": "14 July 1919",
+ "text": [
+  "You came home as the government of a ship. Now you need to be the government of a country in which one person in four is not Latvian, the Social Democrats will not sit with the barons, and the Allies are watching to see who is let in."
+ ],
+ "voices": [
+  [
+   "Foreign Minister",
+   "London will read the list of ministers before it reads anything else."
+  ]
+ ],
+ "archive": "The cabinet formed in July 1919 brought in minority representatives, among them the Baltic German Roberts Erhards at finance and the Jewish jurist Pauls Mincs as state controller. The Social Democrats stayed outside.",
+ "options": [
+  {
+   "id": "broad",
+   "historical": true,
+   "label": "A broad cabinet, with minorities in real posts",
+   "hint": "A stronger majority and a better press in London.",
+   "effects": [
+    [
+     "conf",
+     12
+    ],
+    [
+     "recog",
+     8
+    ],
+    [
+     "rel.britain",
+     5
+    ],
+    [
+     "people",
+     -1
+    ]
+   ],
+   "result": "The first meeting takes six hours and four languages. It ends with a budget.",
+   "headline": "BROAD CABINET TAKES OFFICE",
+   "body": "Germans and Jews sit beside Latvians in the new government. Sceptics are asked to wait a week before being proved right.",
+   "weight": 66
+  },
+  {
+   "id": "left",
+   "label": "Offer places across the left–right divide",
+   "hint": "The boldest coalition, if they accept.",
+   "odds": {
+    "base": 0.4,
+    "mods": [
+     [
+      "people",
+      0.008,
+      50
+     ]
+    ]
+   },
+   "win": {
+    "effects": [
+     [
+      "conf",
+      17
+     ],
+     [
+      "people",
+      8
+     ],
+     [
+      "party",
+      -2
+     ]
+    ],
+    "result": "They accept two ministries and hang a different portrait in each.",
+    "headline": "LEFT AND RIGHT AGREE TO GOVERN TOGETHER",
+    "weight": 72
+   },
+   "lose": {
+    "effects": [
+     [
+      "conf",
+      -4
+     ],
+     [
+      "people",
+      2
+     ]
+    ],
+    "result": "They decline, at length, in a pamphlet.",
+    "headline": "PARTIES DECLINE TO SHARE POWER",
+    "weight": 50
+   }
+  },
+  {
+   "id": "own",
+   "label": "Your own people, who can be trusted",
+   "hint": "Good for the party. Only for the party.",
+   "effects": [
+    [
+     "party",
+     6
+    ],
+    [
+     "conf",
+     -13
+    ],
+    [
+     "recog",
+     -4
+    ]
+   ],
+   "result": "The meetings are short and everyone agrees. You begin to miss the arguments.",
+   "headline": "ONE-PARTY CABINET RAISES EYEBROWS",
+   "weight": 58
+  }
+ ]
+},
+{
+ "id": "citizens",
+ "window": [
+  "1919-08",
+  "1919-08"
+ ],
+ "priority": 50,
+ "if": [
+  [
+   "region.riga",
+   "==",
+   "LV"
+  ]
+ ],
+ "title": "Who is a Latvian citizen?",
+ "place": "Rīga",
+ "date": "August 1919",
+ "text": [
+  "The council is drafting a citizenship law. One draft counts everyone who lived here before the war, whatever they speak at home. Another would prefer them to speak Latvian. The German volunteers would like to be reminded of last December."
+ ],
+ "voices": [
+  [
+   "Justice Minister",
+   "The four-week clause, Minister President. They have kept the poster."
+  ]
+ ],
+ "archive": "The citizenship law of August 1919 was broad. It covered former subjects of the Russian Empire who had lived in Latvia before the war, whatever their nationality or religion. The government rejected the German volunteers’ claims under the December agreement.",
+ "options": [
+  {
+   "id": "open",
+   "historical": true,
+   "label": "Everyone with roots here before the war",
+   "hint": "Generous, and noticed abroad.",
+   "effects": [
+    [
+     "recog",
+     8
+    ],
+    [
+     "rel.britain",
+     4
+    ],
+    [
+     "people",
+     2
+    ],
+    [
+     "conf",
+     2
+    ]
+   ],
+   "result": "The law is short and clear. Lawyers are worried about their future.",
+   "headline": "CITIZENSHIP FOR ALL WHO BELONG HERE",
+   "weight": 60
+  },
+  {
+   "id": "language",
+   "label": "Latvian speakers first, others on application",
+   "hint": "Cheers in some streets, silence in others.",
+   "effects": [
+    [
+     "people",
+     2
+    ],
+    [
+     "party",
+     3
+    ],
+    [
+     "recog",
+     -8
+    ],
+    [
+     "rel.britain",
+     -4
+    ],
+    [
+     "conf",
+     -3
+    ]
+   ],
+   "result": "The queue for applications goes round the block. It contains the best doctor in Rīga.",
+   "headline": "LANGUAGE TEST IN CITIZENSHIP LAW",
+   "weight": 58
+  },
+  {
+   "id": "volunteers",
+   "label": "Honour the December promise to the volunteers",
+   "hint": "A promise is a promise, even to them.",
+   "if": [
+    "flag.citizenPromise",
+    "==",
+    true
+   ],
+   "effects": [
+    [
+     "rel.germany",
+     14
+    ],
+    [
+     "people",
+     -9
+    ],
+    [
+     "flag.gerFactor",
+     -0.15
+    ],
+    [
+     "conf",
+     -5
+    ]
+   ],
+   "result": "A few thousand take papers and settle down. The rest want the cow in the poster.",
+   "headline": "GERMAN VOLUNTEERS TO RECEIVE PAPERS",
+   "weight": 60
+  }
+ ]
+},
+{
+ "id": "soviet_offer",
+ "window": [
+  "1919-09",
+  "1919-09"
+ ],
+ "priority": 70,
+ "if": [
+  "flag.armistice",
+  "==",
+  false
+ ],
+ "title": "A letter from Moscow",
+ "place": "Rīga",
+ "date": "11 September 1919",
+ "text": [
+  "Soviet Russia proposes peace. It has a White army marching on Petrograd and would like one front fewer. Estonia has had the same letter, and so have Lithuania and Finland.",
+  "The Allies are paying for the war against the Bolsheviks. They would take a separate peace personally."
+ ],
+ "voices": [
+  [
+   "Foreign Minister",
+   "We should answer slowly, together, and in the plural."
+  ],
+  [
+   "Defence Minister",
+   "Any month without fighting in Latgale is a month I can spend on Jelgava."
+  ]
+ ],
+ "archive": "Moscow offered peace talks to Latvia, Lithuania and Finland on 11 September 1919, having already approached Estonia. The Baltic governments met in Tallinn on 14–15 September and agreed to act together. Talks came to nothing that autumn, but contact had been made.",
+ "options": [
+  {
+   "id": "joint",
+   "historical": true,
+   "label": "Answer jointly with your neighbours, without hurrying",
+   "hint": "Good manners all round.",
+   "effects": [
+    [
+     "rel.estonia",
+     7
+    ],
+    [
+     "rel.lithuania",
+     7
+    ],
+    [
+     "rel.russia",
+     6
+    ],
+    [
+     "recog",
+     3
+    ]
+   ],
+   "result": "Four governments draft one letter. It takes nine days and has eleven commas.",
+   "headline": "BALTIC STATES TO ANSWER MOSCOW TOGETHER",
+   "weight": 60
+  },
+  {
+   "id": "reject",
+   "label": "Refuse, loudly",
+   "hint": "London will cheer. Mothers will not.",
+   "effects": [
+    [
+     "rel.britain",
+     10
+    ],
+    [
+     "rel.russia",
+     -10
+    ],
+    [
+     "people",
+     -4
+    ],
+    [
+     "recog",
+     3
+    ]
+   ],
+   "result": "The Times is pleased. The Times is not in the trenches at Līvāni.",
+   "headline": "NO PEACE WITH THE BOLSHEVIKS, SAYS CABINET",
+   "weight": 60
+  },
+  {
+   "id": "private",
+   "label": "Refuse in public and talk in private",
+   "hint": "Useful later, awkward if it leaks.",
+   "effects": [
+    [
+     "flag.talks",
+     true
+    ],
+    [
+     "rel.russia",
+     16
+    ]
+   ],
+   "odds": {
+    "base": 0.6
+   },
+   "win": {
+    "effects": [],
+    "result": "The Red Cross is a wonderful organisation. It has offices everywhere and never asks who is in them.",
+    "headline": "RED CROSS DELEGATES DISCUSS PRISONERS",
+    "weight": 30
+   },
+   "lose": {
+    "effects": [
+     [
+      "rel.britain",
+      -9
+     ],
+     [
+      "rel.estonia",
+      -6
+     ]
+    ],
+    "result": "It leaks within the week, through a delegate’s landlady.",
+    "headline": "SECRET CONTACTS WITH MOSCOW REVEALED",
+    "weight": 70
+   }
+  }
+ ]
+},
+{
+ "id": "bermondt",
+ "window": [
+  "1919-09",
+  "1919-09"
+ ],
+ "priority": 95,
+ "title": "A colonel in a Circassian coat",
+ "place": "Jelgava",
+ "date": "September 1919",
+ "text": [
+  "Pavel Bermondt-Avalov calls himself a prince and commands what he calls a Russian army. Most of its soldiers speak German. They are the volunteers who were ordered home and preferred not to go. He asks politely for passage through Rīga, to fight the Bolsheviks.",
+  "His guns, your scouts report, are not pointing at the Bolsheviks."
+ ],
+ "voices": [
+  [
+   "Defence Minister",
+   "Thirty thousand men, aircraft and a personal orchestra. I am not joking about any of the three."
+  ],
+  [
+   "Foreign Minister",
+   "Berlin says he is nothing to do with them. They said it before I had asked."
+  ]
+ ],
+ "archive": "Bermondt’s West Russian Volunteer Army gathered at Jelgava in the late summer of 1919. It was Russian in name and largely German in manpower and supplies, and is usually put at 30,000 to 50,000 men. It refused to go to the front against the Bolsheviks except by way of Rīga.",
+ "options": [
+  {
+   "id": "refuse",
+   "historical": true,
+   "label": "Refuse passage and dig in along the Daugava",
+   "hint": "You will be ready when he comes.",
+   "effects": [
+    [
+     "fn",
+     "bermondt",
+     1
+    ],
+    [
+     "fort.riga",
+     1
+    ],
+    [
+     "people",
+     3
+    ],
+    [
+     "rel.germany",
+     -8
+    ]
+   ],
+   "result": "He receives your refusal with a bow and a flight of aircraft.",
+   "headline": "BERMONDT REFUSED PASSAGE",
+   "body": "The government has told the colonel that the road to the Bolshevik front does not run through Rīga.",
+   "weight": 74
+  },
+  {
+   "id": "rail",
+   "label": "Offer sealed trains round the city, straight to the front",
+   "hint": "Calls his bluff. He may call yours.",
+   "odds": {
+    "base": 0.3,
+    "mods": [
+     [
+      "men",
+      0.006
+     ]
+    ]
+   },
+   "win": {
+    "effects": [
+     [
+      "fn",
+      "bermondt",
+      0.65
+     ],
+     [
+      "force.red",
+      -1.5
+     ],
+     [
+      "recog",
+      4
+     ]
+    ],
+    "result": "Some of his Russians really do want to fight the Bolsheviks. They go, and he is left with the rest.",
+    "headline": "PART OF BERMONDT’S FORCE LEAVES FOR FRONT",
+    "weight": 74
+   },
+   "lose": {
+    "effects": [
+     [
+      "fn",
+      "bermondt",
+      1.12
+     ],
+     [
+      "people",
+      -5
+     ]
+    ],
+    "result": "He accepts the trains and points them at Rīga.",
+    "headline": "BERMONDT KEEPS TRAINS, IGNORES FRONT",
+    "weight": 74
+   }
+  },
+  {
+   "id": "allies",
+   "label": "Have the Allies cut off his money in Berlin",
+   "hint": "The better London knows you, the better it works.",
+   "odds": {
+    "base": 0.3,
+    "mods": [
+     [
+      "rel.britain",
+      0.007
+     ]
+    ]
+   },
+   "win": {
+    "effects": [
+     [
+      "fn",
+      "bermondt",
+      0.72
+     ],
+     [
+      "rel.germany",
+      -5
+     ],
+     [
+      "recog",
+      3
+     ]
+    ],
+    "result": "Berlin closes the frontier to his supplies. Leaks remain, but it is no longer a river.",
+    "headline": "BERLIN ORDERED TO CUT OFF BERMONDT",
+    "weight": 72
+   },
+   "lose": {
+    "effects": [
+     [
+      "fn",
+      "bermondt",
+      1.05
+     ],
+     [
+      "rel.britain",
+      -2
+     ]
+    ],
+    "result": "A stern note is sent. Its arrival is confirmed by a stern reply.",
+    "headline": "ALLIES PROTEST; BERMONDT PARADES",
+    "weight": 70
+   }
+  }
+ ],
+ "if": [
+  "region.riga",
+  "==",
+  "LV"
+ ]
+},
+{
+ "id": "bermondt_b",
+ "window": [
+  "1919-09",
+  "1919-09"
+ ],
+ "priority": 95,
+ "if": [
+  "region.riga",
+  "!=",
+  "LV"
+ ],
+ "title": "A colonel offers his services",
+ "place": "Jelgava",
+ "date": "September 1919",
+ "text": [
+  "Pavel Bermondt-Avalov calls himself a prince and commands what he calls a Russian army. Most of its soldiers speak German. They are the volunteers who were ordered home and preferred not to go. He offers to take Rīga for you.",
+  "He does not say whether you would get it back."
+ ],
+ "voices": [
+  [
+   "Foreign Minister",
+   "Berlin says he is nothing to do with them. They said it before I had asked."
+  ]
+ ],
+ "archive": "In reality the government had been back in Rīga since July 1919, and Bermondt asked for passage through the city to the Bolshevik front. When he was refused, he attacked it on 8 October.",
+ "options": [
+  {
+   "id": "no",
+   "lean": 5,
+   "label": "Decline, and dig in",
+   "hint": "One occupation of the capital at a time.",
+   "effects": [
+    [
+     "fn",
+     "bermondt",
+     0.9
+    ],
+    [
+     "people",
+     3
+    ],
+    [
+     "rel.germany",
+     -6
+    ],
+    [
+     "morale",
+     3
+    ]
+   ],
+   "result": "He is wounded, he says, in his honour. He keeps his army where it is.",
+   "headline": "BERMONDT’S OFFER DECLINED",
+   "weight": 74
+  },
+  {
+   "id": "use",
+   "label": "Let him weaken the Bolsheviks first",
+   "hint": "Clever, if you can live with the consequences.",
+   "effects": [
+    [
+     "fn",
+     "bermondt",
+     1
+    ],
+    [
+     "force.red",
+     -4
+    ],
+    [
+     "recog",
+     -5
+    ],
+    [
+     "people",
+     -4
+    ]
+   ],
+   "result": "He does attack the Bolsheviks, for four days. Then he remembers why he came.",
+   "headline": "BERMONDT MARCHES, BRIEFLY, EAST",
+   "weight": 74
+  }
+ ]
+},
+{
+ "id": "bridges",
+ "window": [
+  "1919-10",
+  "1919-10"
+ ],
+ "priority": 95,
+ "if": [
+  [
+   "force.wra",
+   ">",
+   1
+  ],
+  [
+   "region.riga",
+   "==",
+   "LV"
+  ],
+  [
+   "region.zemgale",
+   "==",
+   "WRA"
+  ]
+ ],
+ "title": "The Daugava bridges",
+ "place": "Rīga",
+ "date": "8 October 1919",
+ "text": [
+  "Bermondt attacked at dawn, with aircraft first. By evening he held the suburbs on the left bank, and shells were landing in the Old Town. The army is falling back across the bridges, the shop windows are broken, and there is talk of a line outside the city.",
+  "Between Bermondt and the ministries there are the bridges and a company of students."
+ ],
+ "voices": [
+  [
+   "Commander of Defence",
+   "The staff recommends withdrawal. The students have not asked the staff."
+  ],
+  [
+   "Your secretary",
+   "I have not packed the stamps. I should like that noted."
+  ]
+ ],
+ "archive": "Bermondt attacked on 8 October 1919 and took Pārdaugava, the left-bank half of Rīga. The army began to pull back to the Jugla, then returned and held the river. On 15 October, with British and French ships firing in support, Latvian troops crossed the river mouth and took Daugavgrīva and Bolderāja.",
+ "options": [
+  {
+   "id": "hold",
+   "historical": true,
+   "label": "Turn round. Hold the river, and call out the city",
+   "hint": "Rīga itself becomes your reserve.",
+   "effects": [
+    [
+     "flag.defBonus",
+     0.28
+    ],
+    [
+     "people",
+     6
+    ],
+    [
+     "morale",
+     7
+    ],
+    [
+     "men",
+     0.8
+    ]
+   ],
+   "result": "Tram drivers bring ammunition and housewives bring soup. A professor of botany brings a machine gun and will not say from where.",
+   "headline": "THEY SHALL NOT CROSS",
+   "body": "The army holds the right bank. The whole city is behind it, much of it carrying something.",
+   "weight": 90
+  },
+  {
+   "id": "jugla",
+   "label": "Pull back to the Jugla and save the army",
+   "hint": "You keep the men, and probably lose the capital.",
+   "effects": [
+    [
+     "flag.defBonus",
+     -0.2
+    ],
+    [
+     "people",
+     -9
+    ],
+    [
+     "conf",
+     -5
+    ],
+    [
+     "morale",
+     -6
+    ]
+   ],
+   "result": "The columns march east past people who do not wave.",
+   "headline": "ARMY FALLS BACK ON THE JUGLA",
+   "weight": 86
+  },
+  {
+   "id": "ships",
+   "label": "Ask the Allied ships to open fire",
+   "hint": "Their orders say to stay neutral. Their officers read quickly.",
+   "odds": {
+    "base": 0.35,
+    "mods": [
+     [
+      "rel.britain",
+      0.008
+     ]
+    ]
+   },
+   "win": {
+    "effects": [
+     [
+      "fn",
+      "fleet",
+      3
+     ],
+     [
+      "flag.defBonus",
+      0.16
+     ],
+     [
+      "morale",
+      6
+     ],
+     [
+      "people",
+      4
+     ]
+    ],
+    "result": "British and French guns speak at noon, for a long time.",
+    "headline": "ALLIED SHIPS SHELL BERMONDT",
+    "weight": 92
+   },
+   "lose": {
+    "effects": [
+     [
+      "flag.defBonus",
+      0.05
+     ],
+     [
+      "conf",
+      -3
+     ]
+    ],
+    "result": "The squadron awaits instructions. You can see it awaiting them from your window.",
+    "headline": "ALLIED SHIPS HOLD THEIR FIRE",
+    "weight": 80
+   }
+  }
+ ]
+},
+{
+ "id": "lacplesis",
+ "window": [
+  "1919-11",
+  "1919-11"
+ ],
+ "priority": 95,
+ "if": [
+  [
+   "force.wra",
+   ">",
+   1
+  ],
+  [
+   "region.riga",
+   "==",
+   "LV"
+  ],
+  [
+   "region.zemgale",
+   "==",
+   "WRA"
+  ]
+ ],
+ "title": "Across the river",
+ "place": "Pārdaugava",
+ "date": "3–11 November 1919",
+ "text": [
+  "For a month the front has been the width of the Daugava. The army has grown, the ships are still here and Bermondt’s money is running out. The commander-in-chief wants to attack before the ice does."
+ ],
+ "voices": [
+  [
+   "Commander of Defence",
+   "From the river mouth, along the bank, under the ships’ guns. It is not elegant. It is ours."
+  ]
+ ],
+ "archive": "The Latvian counter-offensive began on 3 November 1919, and by the morning of 11 November Pārdaugava was free. The day has been kept ever since as Lāčplēsis Day, in memory of those who fell for Latvia. Jelgava was liberated on 21 November.",
+ "options": [
+  {
+   "id": "mouth",
+   "historical": true,
+   "label": "Attack from the river mouth, under naval guns",
+   "hint": "The commander’s plan. The army attacks Zemgale this turn.",
+   "effects": [
+    [
+     "flag.offBonus",
+     0.4
+    ],
+    [
+     "fn",
+     "order",
+     "zemgale"
+    ],
+    [
+     "morale",
+     5
+    ]
+   ],
+   "result": "At dawn on the eleventh the church bells of Rīga start ringing, one after another, and do not stop."
+  },
+  {
+   "id": "bridges",
+   "label": "Straight across the bridges",
+   "hint": "Glorious and expensive. The army attacks Zemgale this turn.",
+   "effects": [
+    [
+     "flag.offBonus",
+     0.12
+    ],
+    [
+     "fn",
+     "order",
+     "zemgale"
+    ],
+    [
+     "morale",
+     9
+    ],
+    [
+     "men",
+     -0.7
+    ],
+    [
+     "people",
+     3
+    ]
+   ],
+   "result": "The first company across is the students’."
+  },
+  {
+   "id": "wait",
+   "label": "Wait for more guns",
+   "hint": "He is getting weaker. So is the city.",
+   "effects": [
+    [
+     "arms",
+     3.5
+    ],
+    [
+     "food",
+     -6
+    ],
+    [
+     "people",
+     -4
+    ],
+    [
+     "rel.britain",
+     -3
+    ]
+   ],
+   "result": "Another month of shells, soup and sandbags."
+  }
+ ]
+},
+{
+ "id": "liepaja",
+ "window": [
+  "1919-11",
+  "1919-11"
+ ],
+ "priority": 80,
+ "if": [
+  [
+   "force.wra",
+   ">",
+   1
+  ],
+  [
+   "region.kurzeme",
+   "==",
+   "LV"
+  ],
+  [
+   "region.zemgale",
+   "==",
+   "WRA"
+  ]
+ ],
+ "title": "The other end of the line",
+ "place": "Liepāja",
+ "date": "4 November 1919",
+ "text": [
+  "While everyone looks at Rīga, Bermondt’s men have attacked Liepāja. The garrison is small, the port is priceless and the harbour forts were built to point at the sea."
+ ],
+ "voices": [
+  [
+   "Defence Minister",
+   "If they take the port, nothing else reaches us before spring."
+  ]
+ ],
+ "archive": "Bermondt’s forces attacked Liepāja on 4 November 1919 and again on 14 November. The garrison and townspeople held them off with help from the guns of British warships.",
+ "options": [
+  {
+   "id": "ships",
+   "historical": true,
+   "label": "Ask the British ships to cover the town",
+   "hint": "Naval guns on the coast.",
+   "effects": [
+    [
+     "fn",
+     "fleet",
+     2
+    ],
+    [
+     "fort.kurzeme",
+     1
+    ],
+    [
+     "rel.britain",
+     -2
+    ]
+   ],
+   "result": "The ships fire over the rooftops. Every window in Liepāja is lost, and the town is not."
+  },
+  {
+   "id": "workers",
+   "label": "Open the armoury to the dockers",
+   "hint": "They will fight. They may also keep the rifles.",
+   "effects": [
+    [
+     "men",
+     1
+    ],
+    [
+     "arms",
+     -0.3
+    ],
+    [
+     "people",
+     5
+    ],
+    [
+     "conf",
+     -4
+    ],
+    [
+     "fort.kurzeme",
+     1
+    ]
+   ],
+   "result": "The dockers hold the eastern fort for three nights and unload a ship in between."
+  },
+  {
+   "id": "rely",
+   "label": "Send nothing. Rīga decides everything",
+   "hint": "The main army stays whole.",
+   "effects": [
+    [
+     "people",
+     -3
+    ],
+    [
+     "morale",
+     2
+    ]
+   ],
+   "result": "Liepāja replies that it had not expected anything, and would like that recorded."
+  }
+ ]
+},
+{
+ "id": "berlin",
+ "window": [
+  "1919-11",
+  "1919-12"
+ ],
+ "priority": 50,
+ "if": [
+  {
+   "any": [
+    [
+     "done.bermondt",
+     "!=",
+     0
+    ],
+    [
+     "done.bermondt_b",
+     "!=",
+     0
+    ]
+   ]
+  },
+  [
+   "rel.germany",
+   "<",
+   20
+  ]
+ ],
+ "title": "What to say to Berlin",
+ "place": "Rīga",
+ "date": "25 November 1919",
+ "text": [
+  "Berlin still says it knows nothing about an army that is paid in marks, fed from German depots and now retreating towards the German frontier. The council wants a strong answer."
+ ],
+ "voices": [
+  [
+   "Foreign Minister",
+   "We can close the door or slam it. They will hear only one of those."
+  ]
+ ],
+ "archive": "At the end of November 1919 Latvia broke off relations with Germany. Newspapers abroad reported a declaration of war, which Rīga denied. Relations were restored by an agreement signed on 15 July 1920.",
+ "options": [
+  {
+   "id": "break",
+   "historical": true,
+   "label": "Break off relations",
+   "hint": "Satisfying, and costly to repair.",
+   "effects": [
+    [
+     "rel.germany",
+     -30
+    ],
+    [
+     "people",
+     6
+    ],
+    [
+     "conf",
+     5
+    ],
+    [
+     "recog",
+     3
+    ],
+    [
+     "rel.britain",
+     3
+    ]
+   ],
+   "result": "The German representative is handed his papers. He asks for a receipt.",
+   "headline": "RELATIONS WITH GERMANY BROKEN OFF",
+   "body": "The government denies that this is a declaration of war. It does not deny much else.",
+   "weight": 72
+  },
+  {
+   "id": "bill",
+   "label": "Send a bill",
+   "hint": "Less glory, some money.",
+   "effects": [
+    [
+     "treasury",
+     5
+    ],
+    [
+     "rel.germany",
+     -8
+    ],
+    [
+     "people",
+     -2
+    ]
+   ],
+   "result": "It is itemised, down to the windows. Berlin disputes the windows.",
+   "headline": "BERLIN PRESENTED WITH ACCOUNT FOR DAMAGES",
+   "weight": 60
+  }
+ ]
+},
+{
+ "id": "winter",
+ "window": [
+  "1919-12",
+  "1919-12"
+ ],
+ "priority": 80,
+ "if": [
+  [
+   "region.latgale",
+   "==",
+   "RED"
+  ],
+  [
+   "flag.armistice",
+   "==",
+   false
+  ],
+  [
+   "region.riga",
+   "==",
+   "LV"
+  ]
+ ],
+ "title": "Operation Winter",
+ "place": "Rīga",
+ "date": "30 December 1919",
+ "text": [
+  "Only Latgale is left. The Poles hold the south bank of the Daugava opposite Daugavpils, and propose taking the city together in the first days of January. Warsaw and Kaunas are not on speaking terms, so a pact with one offends the other.",
+  "The snow is a metre deep and there is typhus in the villages."
+ ],
+ "voices": [
+  [
+   "Commander of Defence",
+   "With the Poles, a month. Without them, a spring."
+  ],
+  [
+   "Foreign Minister",
+   "Kaunas will be hurt. Kaunas has been hurt before."
+  ]
+ ],
+ "archive": "The Latvian and Polish commands signed their agreement on 30 December 1919. The attack began on 3 January 1920 and took Daugavpils the same day under the Polish general Edward Rydz-Śmigły. Rēzekne was freed on 21 January.",
+ "options": [
+  {
+   "id": "pact",
+   "historical": true,
+   "label": "Sign with the Poles",
+   "hint": "Strong help for any attack on Latgale.",
+   "effects": [
+    [
+     "flag.polishPact",
+     true
+    ],
+    [
+     "rel.poland",
+     20
+    ],
+    [
+     "rel.lithuania",
+     -15
+    ],
+    [
+     "rel.russia",
+     -8
+    ]
+   ],
+   "result": "The two staffs share one map and three bottles. The plan is ready by midnight.",
+   "headline": "POLISH OFFICERS SEEN IN RĪGA",
+   "body": "They are said to be interested in winter sports.",
+   "weight": 52
+  },
+  {
+   "id": "alone",
+   "label": "Go alone",
+   "hint": "Pride, and more casualties.",
+   "effects": [
+    [
+     "morale",
+     6
+    ],
+    [
+     "people",
+     3
+    ],
+    [
+     "rel.lithuania",
+     8
+    ],
+    [
+     "conf",
+     2
+    ]
+   ],
+   "result": "Your army is cold, proud and by itself. It is used to all three.",
+   "headline": "ARMY LOOKS EAST",
+   "weight": 48
+  },
+  {
+   "id": "talk",
+   "label": "Leave the army where it is and sound out Moscow",
+   "hint": "Fewer graves. Latgale waits.",
+   "effects": [
+    [
+     "flag.talks",
+     true
+    ],
+    [
+     "rel.russia",
+     12
+    ],
+    [
+     "people",
+     -3
+    ],
+    [
+     "morale",
+     -3
+    ]
+   ],
+   "result": "Moscow is interested. It asks which line you had in mind, and you cannot think how to say it.",
+   "headline": "QUIET ON THE LATGALE FRONT",
+   "weight": 44
+  }
+ ]
+},
+{
+ "id": "armistice",
+ "window": [
+  "1920-01",
+  "1920-08"
+ ],
+ "priority": 90,
+ "if": [
+  [
+   "region.latgale",
+   "==",
+   "LV"
+  ],
+  [
+   "region.vidzeme",
+   "==",
+   "LV"
+  ],
+  [
+   "region.riga",
+   "==",
+   "LV"
+  ],
+  [
+   "flag.armistice",
+   "==",
+   false
+  ]
+ ],
+ "title": "An envelope for your eyes only",
+ "place": "Moscow and Rīga",
+ "date": "30 January 1920",
+ "text": [
+  "The Red Army is out of Latgale. Moscow proposes a ceasefire, signed but not announced, since the Poles would be angry and the Allies would be disappointed. Your soldiers are at the edge of the country they set out to free."
+ ],
+ "voices": [
+  [
+   "Defence Minister",
+   "The men have typhus and frostbite, and they have won. I would like to stop there."
+  ],
+  [
+   "Foreign Minister",
+   "If we do it, we have not done it. If we are asked, we are considering it."
+  ]
+ ],
+ "archive": "Latvia and Soviet Russia agreed a secret armistice on 30 January 1920, in force from 1 February. Estonia signed its peace with Moscow at Tartu on 2 February.",
+ "options": [
+  {
+   "id": "secret",
+   "historical": true,
+   "label": "Sign, and tell nobody",
+   "hint": "The fighting stops.",
+   "effects": [
+    [
+     "flag.armistice",
+     true
+    ],
+    [
+     "flag.talks",
+     true
+    ],
+    [
+     "rel.russia",
+     20
+    ],
+    [
+     "people",
+     5
+    ],
+    [
+     "morale",
+     4
+    ],
+    [
+     "rel.poland",
+     -5
+    ]
+   ],
+   "result": "On the first of February the guns stop. The newspapers put it down to the weather.",
+   "headline": "GUNS FALL SILENT IN THE EAST",
+   "body": "No fighting is reported along the whole front. Officials have no comment, and are smiling.",
+   "weight": 94
+  },
+  {
+   "id": "open",
+   "label": "Sign, and announce it from the balcony",
+   "hint": "The country will love you. Your allies less.",
+   "effects": [
+    [
+     "flag.armistice",
+     true
+    ],
+    [
+     "flag.talks",
+     true
+    ],
+    [
+     "rel.russia",
+     15
+    ],
+    [
+     "people",
+     11
+    ],
+    [
+     "party",
+     4
+    ],
+    [
+     "rel.poland",
+     -15
+    ],
+    [
+     "rel.britain",
+     -9
+    ]
+   ],
+   "result": "The crowd sings until two in the morning. The Polish envoy does not.",
+   "headline": "CEASEFIRE!",
+   "body": "The war in the east is over. The announcement was made from the balcony of the Castle.",
+   "weight": 96
+  },
+  {
+   "id": "press",
+   "label": "Not yet. Push on past the border and bargain from there",
+   "hint": "A better hand, if the army holds.",
+   "keepOpen": true,
+   "odds": {
+    "base": 0.35,
+    "mods": [
+     [
+      "men",
+      0.008
+     ],
+     [
+      "morale",
+      0.005,
+      50
+     ]
+    ]
+   },
+   "win": {
+    "effects": [
+     [
+      "flag.strongHand",
+      true
+     ],
+     [
+      "men",
+      -1.5
+     ],
+     [
+      "rel.russia",
+      -10
+     ],
+     [
+      "people",
+      -3
+     ]
+    ],
+    "result": "A few more stations, a few more crosses. Moscow raises its offer and keeps the envelope open.",
+    "headline": "ADVANCE CONTINUES BEYOND LATGALE",
+    "weight": 80
+   },
+   "lose": {
+    "effects": [
+     [
+      "men",
+      -3.5
+     ],
+     [
+      "morale",
+      -14
+     ],
+     [
+      "people",
+      -8
+     ],
+     [
+      "conf",
+      -6
+     ]
+    ],
+    "result": "The army has won its own country and sees no reason to die in the next one.",
+    "headline": "OFFENSIVE STALLS IN DEEP SNOW",
+    "weight": 86
+   }
+  }
+ ]
+},
+{
+ "id": "ceasefire_lines",
+ "window": [
+  "1920-03",
+  "1920-08"
+ ],
+ "priority": 85,
+ "if": [
+  {
+   "any": [
+    [
+     "region.latgale",
+     "!=",
+     "LV"
+    ],
+    [
+     "region.vidzeme",
+     "!=",
+     "LV"
+    ],
+    [
+     "region.riga",
+     "!=",
+     "LV"
+    ]
+   ]
+  },
+  [
+   "flag.armistice",
+   "==",
+   false
+  ]
+ ],
+ "title": "Peace on the present lines",
+ "place": "Rīga",
+ "date": "Spring 1920",
+ "text": [
+  "Moscow offers a ceasefire on the ground each army now holds. You do not hold everything you set out to free. The other countries of the region are making their own arrangements, and nobody will wait for you."
+ ],
+ "voices": [
+  [
+   "Foreign Minister",
+   "It is a peace with a piece missing."
+  ]
+ ],
+ "archive": "In reality the whole country was free by the end of January 1920, before the armistice. Here the front has settled differently, and so may the border.",
+ "options": [
+  {
+   "id": "stop",
+   "lean": 5,
+   "label": "Stop here",
+   "hint": "The war ends, and part of the country stays outside.",
+   "effects": [
+    [
+     "flag.armistice",
+     true
+    ],
+    [
+     "flag.talks",
+     true
+    ],
+    [
+     "rel.russia",
+     20
+    ],
+    [
+     "people",
+     -8
+    ],
+    [
+     "conf",
+     -6
+    ],
+    [
+     "recog",
+     -4
+    ]
+   ],
+   "result": "The guns stop. On the far bank people stand looking across.",
+   "headline": "CEASEFIRE LEAVES PART OF LATVIA BEHIND",
+   "weight": 95
+  },
+  {
+   "id": "fight",
+   "label": "Fight on",
+   "hint": "The offer stands, for now.",
+   "keepOpen": true,
+   "effects": [
+    [
+     "morale",
+     3
+    ],
+    [
+     "people",
+     -2
+    ],
+    [
+     "conf",
+     2
+    ]
+   ],
+   "result": "The council votes to continue. It is a quiet vote.",
+   "headline": "COUNCIL VOTES TO FIGHT ON",
+   "weight": 60
+  }
+ ]
+},
+{
+ "id": "rouble",
+ "window": [
+  "1920-03",
+  "1920-03"
+ ],
+ "priority": 55,
+ "if": [
+  [
+   "region.riga",
+   "==",
+   "LV"
+  ]
+ ],
+ "title": "Five kinds of money",
+ "place": "Rīga",
+ "date": "18 March 1920",
+ "text": [
+  "In one Rīga shop you can pay in Latvian roubles, tsarist roubles, German marks, ostroubles and town tokens, at rates the shopkeeper works out by looking at you. The Finance Ministry proposes that from now on there should be one."
+ ],
+ "voices": [
+  [
+   "Finance Minister",
+   "If we do it, it will hurt once. If we do not, it will hurt daily."
+  ]
+ ],
+ "archive": "On 18 March 1920 the People’s Council made the Latvian rouble the only legal tender. It kept losing value until 1921. The lat replaced it in 1922.",
+ "options": [
+  {
+   "id": "one",
+   "historical": true,
+   "label": "One country, one currency",
+   "hint": "Sharp pain, then order.",
+   "effects": [
+    [
+     "treasury",
+     6
+    ],
+    [
+     "people",
+     -3
+    ],
+    [
+     "recog",
+     3
+    ],
+    [
+     "flag.inflation",
+     -8
+    ]
+   ],
+   "result": "Mattresses all over the country are opened, inspected and sworn at.",
+   "headline": "LATVIAN ROUBLE NOW SOLE LEGAL TENDER",
+   "weight": 60
+  },
+  {
+   "id": "all",
+   "label": "Let people use what they have",
+   "hint": "Popular for now.",
+   "effects": [
+    [
+     "people",
+     3
+    ],
+    [
+     "treasury",
+     -3
+    ],
+    [
+     "flag.inflation",
+     5
+    ]
+   ],
+   "result": "The shopkeepers go on looking at people.",
+   "headline": "OLD MONEY TO STAY A WHILE",
+   "weight": 42
+  }
+ ]
+},
+{
+ "id": "election",
+ "then": "formation",
+ "window": [
+  "1920-04",
+  "1920-08"
+ ],
+ "priority": 80,
+ "personal": true,
+ "if": [
+  [
+   "region.riga",
+   "==",
+   "LV"
+  ],
+  {
+   "any": [
+    [
+     "flag.armistice",
+     "==",
+     true
+    ],
+    [
+     "region.latgale",
+     "==",
+     "LV"
+    ]
+   ]
+  },
+  [
+   "flag.elected",
+   "==",
+   false
+  ]
+ ],
+ "title": "The Constitutional Assembly",
+ "place": "Across Latvia",
+ "date": "17–18 April 1920",
+ "text": [
+  "For the first time, every man and woman in Latvia may choose who governs them. There are 150 seats, dozens of lists and more posters than wall. The assembly will write the constitution.",
+  "Whatever you say in the next two weeks, you will hear quoted back to you for years."
+ ],
+ "voices": [
+  [
+   "Your campaign manager",
+   "Say one thing. Say it in every barn. Do not explain it."
+  ]
+ ],
+ "archive": "On 17 and 18 April 1920 almost 85 per cent of voters took part. The Social Democrats won 57 of 150 seats, the Farmers’ Union 26 and the Latgale Peasants’ Party 17. The assembly met on 1 May. Women voted and were elected on equal terms.",
+ "options": [
+  {
+   "id": "record",
+   "label": "“We kept the country alive”",
+   "hint": "Works if the country is in a grateful mood.",
+   "odds": {
+    "base": 0.5,
+    "mods": [
+     [
+      "people",
+      0.012,
+      50
+     ],
+     [
+      "conf",
+      0.005,
+      50
+     ]
+    ]
+   },
+   "win": {
+    "effects": [
+     [
+      "party",
+      9
+     ],
+     [
+      "fn",
+      "election"
+     ]
+    ],
+    "result": "They remember the winter, and who was there.",
+    "headline": "NATION VOTES",
+    "body": "Queues at every polling station. The count shows your party rewarded for its record.",
+    "weight": 97
+   },
+   "lose": {
+    "effects": [
+     [
+      "party",
+      -3
+     ],
+     [
+      "fn",
+      "election"
+     ]
+    ],
+    "result": "They remember the winter, and the price of bread in it.",
+    "headline": "NATION VOTES",
+    "body": "Queues at every polling station. Voters proved less sentimental than speakers.",
+    "weight": 97
+   }
+  },
+  {
+   "id": "land",
+   "label": "“The land to those who work it”",
+   "hint": "Strong in the countryside, stronger if you have said it before.",
+   "effects": [
+    [
+     "party",
+     4
+    ],
+    [
+     "people",
+     3
+    ],
+    [
+     "rel.germany",
+     -4
+    ]
+   ],
+   "odds": {
+    "base": 0.45,
+    "mods": [
+     [
+      "flag.landPromise",
+      0.35
+     ]
+    ]
+   },
+   "win": {
+    "effects": [
+     [
+      "party",
+      4
+     ],
+     [
+      "fn",
+      "election"
+     ]
+    ],
+    "result": "You are asked only one question, in every village: when?",
+    "headline": "NATION VOTES",
+    "body": "The land question filled the halls and the ballot boxes.",
+    "weight": 97
+   },
+   "lose": {
+    "effects": [
+     [
+      "party",
+      -2
+     ],
+     [
+      "fn",
+      "election"
+     ]
+    ],
+    "result": "Everyone is promising land this month. There is not that much land.",
+    "headline": "NATION VOTES",
+    "body": "With every party promising land, voters had to choose by other means.",
+    "weight": 97
+   }
+  },
+  {
+   "id": "constitution",
+   "label": "“First a constitution, then everything else”",
+   "hint": "Not exciting. Respected.",
+   "effects": [
+    [
+     "party",
+     2
+    ],
+    [
+     "conf",
+     6
+    ],
+    [
+     "recog",
+     5
+    ],
+    [
+     "people",
+     2
+    ],
+    [
+     "fn",
+     "election"
+    ]
+   ],
+   "result": "The applause is thoughtful.",
+   "headline": "NATION VOTES",
+   "body": "Queues at every polling station, and hardly a broken window.",
+   "weight": 97
+  }
+ ]
+},
+{
+ "id": "formation",
+ "window": [
+  "1920-04",
+  "1920-09"
+ ],
+ "priority": 40,
+ "personal": true,
+ "if": [
+  [
+   "flag.elected",
+   "==",
+   true
+  ]
+ ],
+ "title": "The arithmetic of 150",
+ "place": "Rīga",
+ "date": "May–June 1920",
+ "text": [
+  "The assembly has met. Nobody has a majority, and everybody has conditions. The corridors are full of people counting on their fingers.",
+  "Your party holds {mySeats} seats. It takes 76 to govern."
+ ],
+ "voices": [
+  [
+   "Your party whip",
+   "The largest party does not always get the chair. The one with the fewest enemies does."
+  ]
+ ],
+ "archive": "The Social Democrats were the largest party but would not lead a coalition with the bourgeois parties. Kārlis Ulmanis formed the next cabinet on 12 June 1920, though the Farmers’ Union had only 26 seats.",
+ "options": [
+  {
+   "id": "claim",
+   "label": "Claim the premiership",
+   "hint": "The more seats and confidence you have, the better.",
+   "odds": {
+    "base": 0.18,
+    "mods": [
+     [
+      "flag.mySeats",
+      0.009
+     ],
+     [
+      "conf",
+      0.006,
+      50
+     ],
+     [
+      "recog",
+      0.002
+     ]
+    ]
+   },
+   "win": {
+    "effects": [
+     [
+      "fn",
+      "takeOffice"
+     ],
+     [
+      "conf",
+      10
+     ],
+     [
+      "party",
+      3
+     ]
+    ],
+    "result": "Four parties, eleven conditions and one signature. You have a government.",
+    "headline": "NEW CABINET SWORN IN",
+    "body": "After weeks of bargaining the leader of the party has formed a government.",
+    "weight": 88
+   },
+   "lose": {
+    "effects": [
+     [
+      "fn",
+      "leaveOffice"
+     ],
+     [
+      "party",
+      -2
+     ]
+    ],
+    "result": "At the last meeting two of your partners turn out to be partners of somebody else.",
+    "headline": "RIVALS FORM CABINET",
+    "body": "The premiership has gone to the other side of the chamber.",
+    "weight": 86
+   }
+  },
+  {
+   "id": "programme",
+   "label": "Support another cabinet in return for your programme",
+   "hint": "Out of office, but not out of it.",
+   "effects": [
+    [
+     "fn",
+     "leaveOffice"
+    ],
+    [
+     "people",
+     6
+    ],
+    [
+     "party",
+     4
+    ],
+    [
+     "conf",
+     10
+    ]
+   ],
+   "result": "Someone else gets the car. You get the land law.",
+   "headline": "PARTY TRADES OFFICE FOR PROGRAMME",
+   "weight": 78
+  },
+  {
+   "id": "oppose",
+   "label": "Go into opposition",
+   "hint": "Good for the party, and for sleep.",
+   "effects": [
+    [
+     "fn",
+     "leaveOffice"
+    ],
+    [
+     "party",
+     7
+    ]
+   ],
+   "result": "You take the seat by the window and sharpen a pencil.",
+   "headline": "PARTY CHOOSES OPPOSITION",
+   "weight": 74
+  }
+ ]
+},
+{
+ "id": "moscow",
+ "window": [
+  "1920-04",
+  "1920-08"
+ ],
+ "priority": 60,
+ "if": [
+  [
+   "flag.armistice",
+   "==",
+   true
+  ],
+  [
+   "flag.treaty",
+   "!=",
+   true
+  ]
+ ],
+ "title": "The long table in Moscow",
+ "place": "Moscow",
+ "date": "From 16 April 1920",
+ "text": [
+  "Your delegation is in Moscow, at a very long table. The other side wants peace, trade and a window to the west. Your people can press hard on one point and must be reasonable on the rest."
+ ],
+ "voices": [
+  [
+   "Head of delegation",
+   "They give way on Thursdays. I do not know why. Please choose something for Thursday."
+  ]
+ ],
+ "archive": "Peace talks opened in Moscow on 16 April 1920 and moved to Rīga in July. The two sides argued over the border, the return of refugees and property evacuated in the World War, and money.",
+ "options": [
+  {
+   "id": "border",
+   "label": "The border",
+   "hint": "Security, and something to show the assembly.",
+   "effects": [
+    [
+     "flag.termBorder",
+     true
+    ],
+    [
+     "conf",
+     6
+    ],
+    [
+     "recog",
+     4
+    ],
+    [
+     "people",
+     2
+    ]
+   ],
+   "result": "The line moves eight kilometres east, by way of a dinner.",
+   "headline": "BORDER QUESTION FIRST ON MOSCOW AGENDA",
+   "weight": 52
+  },
+  {
+   "id": "refugees",
+   "label": "The refugees",
+   "hint": "Hundreds of thousands were swept into Russia in 1915. They want to come home.",
+   "effects": [
+    [
+     "flag.termPeople",
+     true
+    ],
+    [
+     "people",
+     9
+    ],
+    [
+     "men",
+     0.5
+    ],
+    [
+     "food",
+     -4
+    ]
+   ],
+   "result": "The first trains are already on the list, with the names spelt three ways.",
+   "headline": "REFUGEES TO COME HOME FROM RUSSIA",
+   "weight": 60
+  },
+  {
+   "id": "gold",
+   "label": "Factories, bells and gold",
+   "hint": "In 1915 half of industrial Rīga left by train.",
+   "effects": [
+    [
+     "flag.termGold",
+     true
+    ],
+    [
+     "treasury",
+     7
+    ],
+    [
+     "rel.russia",
+     -3
+    ]
+   ],
+   "result": "They agree to return the church bells and to look for the machinery.",
+   "headline": "DELEGATION DEMANDS RETURN OF MACHINERY",
+   "weight": 52
+  }
+ ]
+},
+{
+ "id": "tallents",
+ "window": [
+  "1920-07",
+  "1920-07"
+ ],
+ "priority": 55,
+ "if": [
+  [
+   "flag.valkaCeded",
+   "!=",
+   true
+  ],
+  [
+   "region.vidzeme",
+   "==",
+   "LV"
+  ]
+ ],
+ "title": "Colonel Tallents draws a line",
+ "place": "Valka",
+ "date": "1 July 1920",
+ "text": [
+  "You and the Estonians agreed to let a British colonel settle the border. He has listened to both sides for months and satisfied neither. Now he has drawn it himself. The line goes through the middle of Valka. Estonia gets most of the town, and Ainaži goes to you."
+ ],
+ "voices": [
+  [
+   "Foreign Minister",
+   "Both sides are furious. I believe that is what fairness looks like."
+  ]
+ ],
+ "archive": "Stephen Tallents announced his decision on 1 July 1920. Most of Valka went to Estonia and Ainaži to Latvia. Both governments accepted it. The town is still divided, as Valga and Valka, although today you can walk across without noticing.",
+ "options": [
+  {
+   "id": "accept",
+   "historical": true,
+   "label": "Accept it",
+   "hint": "A friend in the north, and a grumble at home.",
+   "effects": [
+    [
+     "rel.estonia",
+     16
+    ],
+    [
+     "rel.britain",
+     8
+    ],
+    [
+     "recog",
+     6
+    ],
+    [
+     "people",
+     -3
+    ],
+    [
+     "conf",
+     -2
+    ]
+   ],
+   "result": "A stream becomes a frontier. By evening somebody has put a plank across it.",
+   "headline": "BORDER WITH ESTONIA SETTLED",
+   "body": "Colonel Tallents has divided Valka between the two countries and left on the night train.",
+   "weight": 62
+  },
+  {
+   "id": "reject",
+   "label": "Reject it",
+   "hint": "Cheers in Valka, frowns everywhere else.",
+   "effects": [
+    [
+     "people",
+     4
+    ],
+    [
+     "party",
+     2
+    ],
+    [
+     "rel.estonia",
+     -22
+    ],
+    [
+     "rel.britain",
+     -12
+    ],
+    [
+     "recog",
+     -7
+    ]
+   ],
+   "result": "Tallinn closes the railway station. The station is in its half.",
+   "headline": "GOVERNMENT REJECTS VALKA AWARD",
+   "weight": 66
+  }
+ ]
+},
+{
+ "id": "germany_peace",
+ "window": [
+  "1920-07",
+  "1920-07"
+ ],
+ "priority": 45,
+ "if": [
+  [
+   "rel.germany",
+   "<",
+   20
+  ]
+ ],
+ "title": "Making up with Germany",
+ "place": "Berlin",
+ "date": "15 July 1920",
+ "text": [
+  "Germany offers to restore relations, and to discuss the damage done by troops it still says were not its own. It is also your best customer for flax, and the only one that sends engineers."
+ ],
+ "voices": [
+  [
+   "Finance Minister",
+   "I can forgive a good deal at a favourable rate of exchange."
+  ]
+ ],
+ "archive": "Latvia and Germany signed an agreement restoring relations on 15 July 1920, after almost eight months without them.",
+ "options": [
+  {
+   "id": "sign",
+   "historical": true,
+   "label": "Sign",
+   "hint": "Trade, some money and a shut mouth.",
+   "effects": [
+    [
+     "rel.germany",
+     25
+    ],
+    [
+     "treasury",
+     6
+    ],
+    [
+     "people",
+     -1
+    ],
+    [
+     "recog",
+     4
+    ]
+   ],
+   "result": "The two delegations agree to regret everything in general and nothing in particular.",
+   "headline": "RELATIONS WITH GERMANY RESTORED",
+   "weight": 58
+  },
+  {
+   "id": "hold",
+   "label": "Hold out for an apology",
+   "hint": "It will be a long wait.",
+   "effects": [
+    [
+     "people",
+     3
+    ],
+    [
+     "treasury",
+     -1
+    ],
+    [
+     "rel.germany",
+     -4
+    ]
+   ],
+   "result": "Berlin is prepared to pay almost anything not to write that sentence.",
+   "headline": "NO APOLOGY, NO TREATY, SAYS RĪGA",
+   "weight": 50
+  }
+ ]
+},
+{
+ "id": "treaty",
+ "window": [
+  "1920-07",
+  "1920-08"
+ ],
+ "priority": 20,
+ "if": [
+  [
+   "flag.armistice",
+   "==",
+   true
+  ],
+  [
+   "flag.treaty",
+   "!=",
+   true
+  ]
+ ],
+ "title": "“For all future time”",
+ "place": "Rīga",
+ "date": "11 August 1920",
+ "text": [
+  "The treaty is ready, all twenty-three articles. Soviet Russia recognises Latvia’s independence without reservation and gives up its claims for all future time. The border follows the ground your army holds. There are four million gold roubles in article fifteen.",
+  "The Red Army is at the gates of Warsaw this week. Some of your colleagues say sign before it wins. Others say wait until it loses."
+ ],
+ "voices": [
+  [
+   "Foreign Minister",
+   "All future time. I asked if they had a shorter period in mind. They did not laugh."
+  ],
+  [
+   "Your secretary",
+   "The stamps are ready."
+  ]
+ ],
+ "archive": "The Latvian–Soviet peace treaty was signed in Rīga on 11 August 1920. In article II Russia renounced its rights over Latvia for all future time. Latvia received four million gold roubles, and refugees began to return. The promise lasted twenty years.",
+ "options": [
+  {
+   "id": "sign",
+   "historical": true,
+   "label": "Sign",
+   "hint": "Peace.",
+   "effects": [
+    [
+     "flag.treaty",
+     true
+    ],
+    [
+     "rel.russia",
+     25
+    ],
+    [
+     "recog",
+     12
+    ],
+    [
+     "people",
+     11
+    ],
+    [
+     "treasury",
+     4
+    ],
+    [
+     "conf",
+     8
+    ]
+   ],
+   "result": "The pen is passed round for luck. Somebody keeps it.",
+   "headline": "PEACE!",
+   "body": "Soviet Russia has recognised the independence of Latvia for all future time. The War of Independence is over.",
+   "weight": 100
+  },
+  {
+   "id": "wait",
+   "label": "Wait for Warsaw",
+   "hint": "Better terms if the Poles win. If they lose, there may be no treaty at all.",
+   "odds": {
+    "base": 0.4,
+    "mods": [
+     [
+      "flag.strongHand",
+      0.15
+     ],
+     [
+      "rel.poland",
+      0.003
+     ]
+    ]
+   },
+   "win": {
+    "effects": [
+     [
+      "flag.treaty",
+      true
+     ],
+     [
+      "rel.russia",
+      12
+     ],
+     [
+      "recog",
+      13
+     ],
+     [
+      "people",
+      13
+     ],
+     [
+      "treasury",
+      12
+     ],
+     [
+      "party",
+      5
+     ],
+     [
+      "conf",
+      10
+     ]
+    ],
+    "result": "The Poles win on the Vistula. The Soviet delegation comes back quieter, with a larger number in article fifteen.",
+    "headline": "PEACE, ON BETTER TERMS",
+    "body": "Patience has been rewarded. Moscow has signed, and has paid for the delay.",
+    "weight": 100
+   },
+   "lose": {
+    "effects": [
+     [
+      "rel.russia",
+      -20
+     ],
+     [
+      "people",
+      -10
+     ],
+     [
+      "conf",
+      -14
+     ],
+     [
+      "recog",
+      -4
+     ]
+    ],
+    "result": "The delegation is called back to Moscow for consultations. The long table is empty.",
+    "headline": "SOVIET DELEGATION LEAVES RĪGA",
+    "body": "The treaty is unsigned. Nobody will say when talks will resume.",
+    "weight": 98
+   }
+  }
+ ]
+},
+{
+ "id": "f_typhus",
+ "filler": true,
+ "window": [
+  "1919-01",
+  "1920-03"
+ ],
+ "if": [
+  [
+   "held",
+   ">=",
+   1
+  ],
+  [
+   "food",
+   "<",
+   45
+  ]
+ ],
+ "title": "Typhus",
+ "place": "The hospitals",
+ "date": "",
+ "text": [
+  "The fever travels with refugees, prisoners and soldiers’ coats. Doctors ask for soap, sheets and the power to close railway stations."
+ ],
+ "archive": null,
+ "options": [
+  {
+   "id": "soap",
+   "label": "Give the doctors what they ask for",
+   "hint": "Costs money, saves people.",
+   "effects": [
+    [
+     "treasury",
+     -3
+    ],
+    [
+     "people",
+     4
+    ],
+    [
+     "morale",
+     2
+    ]
+   ],
+   "result": "Steam baths are set up in goods wagons. The lice lose the first round."
+  },
+  {
+   "id": "stations",
+   "label": "Close the stations",
+   "hint": "Cheap, and hard on trade.",
+   "effects": [
+    [
+     "food",
+     -4
+    ],
+    [
+     "people",
+     -2
+    ],
+    [
+     "men",
+     0.1
+    ]
+   ],
+   "result": "The fever slows down. So does everything else."
+  }
+ ]
+},
+{
+ "id": "f_strike",
+ "filler": true,
+ "window": [
+  "1919-07",
+  "1920-08"
+ ],
+ "if": [
+  [
+   "region.riga",
+   "==",
+   "LV"
+  ]
+ ],
+ "title": "The printers walk out",
+ "place": "Rīga",
+ "date": "",
+ "text": [
+  "The state printing works is on strike. No banknotes, no decrees and no newspapers. Two of the three will be missed."
+ ],
+ "archive": null,
+ "options": [
+  {
+   "id": "pay",
+   "label": "Pay them",
+   "hint": "They print the money. They know what it is worth.",
+   "effects": [
+    [
+     "treasury",
+     -3
+    ],
+    [
+     "people",
+     3
+    ],
+    [
+     "conf",
+     1
+    ]
+   ],
+   "result": "They ask to be paid in someone else’s banknotes."
+  },
+  {
+   "id": "army",
+   "label": "Put soldiers on the presses",
+   "hint": "Firm. Misspelt.",
+   "effects": [
+    [
+     "conf",
+     3
+    ],
+    [
+     "people",
+     -5
+    ],
+    [
+     "party",
+     -1
+    ]
+   ],
+   "result": "The new decree on discipline appears upside down."
+  }
+ ]
+},
+{
+ "id": "f_censor",
+ "filler": true,
+ "window": [
+  "1918-12",
+  "1920-06"
+ ],
+ "title": "An unhelpful newspaper",
+ "place": "The press office",
+ "date": "",
+ "text": [
+  "A newspaper has printed the position of a regiment, the price of butter and a cartoon of the cabinet as geese. The military censor objects to the regiment. The cabinet objects to the geese."
+ ],
+ "archive": null,
+ "options": [
+  {
+   "id": "free",
+   "label": "Cut the regiment, print the geese",
+   "hint": "A thick skin is cheap.",
+   "effects": [
+    [
+     "people",
+     3
+    ],
+    [
+     "recog",
+     2
+    ],
+    [
+     "conf",
+     -2
+    ]
+   ],
+   "result": "The original drawing is offered to you at a fair price."
+  },
+  {
+   "id": "ban",
+   "label": "Ban the issue",
+   "hint": "Quiet, for a week.",
+   "effects": [
+    [
+     "conf",
+     3
+    ],
+    [
+     "people",
+     -4
+    ],
+    [
+     "recog",
+     -2
+    ]
+   ],
+   "result": "Copies change hands at ten times the price. The geese are now famous."
+  }
+ ]
+},
+{
+ "id": "f_deserters",
+ "filler": true,
+ "window": [
+  "1919-02",
+  "1920-02"
+ ],
+ "if": [
+  [
+   "men",
+   ">=",
+   1.5
+  ],
+  [
+   "morale",
+   "<",
+   55
+  ]
+ ],
+ "title": "Men in the woods",
+ "place": "The rear",
+ "date": "",
+ "text": [
+  "Some hundreds of soldiers have gone home to plant, reap or sleep, depending on the season. They still have their rifles, and their mothers are feeding them."
+ ],
+ "archive": null,
+ "options": [
+  {
+   "id": "amnesty",
+   "label": "Amnesty if they are back by Sunday",
+   "hint": "Most will come. The rest will draw conclusions.",
+   "effects": [
+    [
+     "men",
+     0.5
+    ],
+    [
+     "morale",
+     -2
+    ],
+    [
+     "people",
+     3
+    ]
+   ],
+   "result": "They return by Sunday, with sausages."
+  },
+  {
+   "id": "court",
+   "label": "Courts-martial",
+   "hint": "Discipline, and bad blood.",
+   "effects": [
+    [
+     "morale",
+     5
+    ],
+    [
+     "people",
+     -6
+    ],
+    [
+     "men",
+     0.1
+    ]
+   ],
+   "result": "Four sentences are carried out. The woods go quiet."
+  }
+ ]
+},
+{
+ "id": "f_market",
+ "filler": true,
+ "window": [
+  "1919-02",
+  "1920-08"
+ ],
+ "if": [
+  [
+   "held",
+   ">=",
+   1
+  ]
+ ],
+ "title": "The price of sugar",
+ "place": "The market hall",
+ "date": "",
+ "text": [
+  "Officially there is no sugar. Unofficially it is behind the third stall on the left. The man who sells it knows every customs officer by first name."
+ ],
+ "archive": null,
+ "options": [
+  {
+   "id": "raid",
+   "label": "Raid the third stall",
+   "hint": "Good theatre.",
+   "effects": [
+    [
+     "food",
+     4
+    ],
+    [
+     "people",
+     2
+    ],
+    [
+     "treasury",
+     1
+    ]
+   ],
+   "result": "Two tons of sugar and a very complete address book. You decide not to read the address book."
+  },
+  {
+   "id": "tax",
+   "label": "License him and tax him",
+   "hint": "Unprincipled. Profitable.",
+   "effects": [
+    [
+     "treasury",
+     4
+    ],
+    [
+     "people",
+     -2
+    ]
+   ],
+   "result": "He is your most punctual taxpayer."
+  }
+ ]
+},
+{
+ "id": "f_journalist",
+ "filler": true,
+ "window": [
+  "1919-02",
+  "1920-08"
+ ],
+ "title": "The man from the Chicago paper",
+ "place": "The government’s waiting room",
+ "date": "",
+ "text": [
+  "An American correspondent wants an interview. He has an hour, a flask and a firm belief that he is in Lithuania."
+ ],
+ "archive": null,
+ "options": [
+  {
+   "id": "charm",
+   "label": "Give him the hour, and a map",
+   "hint": "He might even use the map.",
+   "odds": {
+    "base": 0.65
+   },
+   "win": {
+    "effects": [
+     [
+      "recog",
+      6
+     ],
+     [
+      "people",
+      1
+     ]
+    ],
+    "result": "The article is long, warm and names the right country in the second paragraph.",
+    "headline": "AMERICA READS ABOUT US",
+    "weight": 34
+   },
+   "lose": {
+    "effects": [
+     [
+      "recog",
+      2
+     ],
+     [
+      "rel.lithuania",
+      4
+     ]
+    ],
+    "result": "Lithuania receives excellent coverage. Kaunas writes to thank you."
+   }
+  },
+  {
+   "id": "front",
+   "label": "Send him to the front",
+   "hint": "Danger makes good copy.",
+   "effects": [
+    [
+     "recog",
+     4
+    ],
+    [
+     "morale",
+     2
+    ]
+   ],
+   "result": "He comes back with a bullet hole in his hat. He had put the hat on a stick."
+  }
+ ]
+},
+{
+ "id": "f_choir",
+ "filler": true,
+ "window": [
+  "1919-07",
+  "1920-08"
+ ],
+ "if": [
+  [
+   "region.riga",
+   "==",
+   "LV"
+  ]
+ ],
+ "title": "The choirs would like a word",
+ "place": "Rīga",
+ "date": "",
+ "text": [
+  "The singing societies want to hold a concert for the wounded. They want a hall, coal for the stove, and ministers in the front row for four hours."
+ ],
+ "archive": null,
+ "options": [
+  {
+   "id": "yes",
+   "label": "Give them the hall, and sit through it",
+   "hint": "It is that sort of country.",
+   "effects": [
+    [
+     "people",
+     6
+    ],
+    [
+     "morale",
+     3
+    ],
+    [
+     "treasury",
+     -1
+    ]
+   ],
+   "result": "By the last song nobody in the front row can see the conductor clearly."
+  },
+  {
+   "id": "no",
+   "label": "Coal is for hospitals",
+   "hint": "Sensible.",
+   "effects": [
+    [
+     "people",
+     -2
+    ],
+    [
+     "food",
+     1
+    ]
+   ],
+   "result": "They sing outside in the snow, under your window, for four hours."
+  }
+ ]
+},
+{
+ "id": "f_generals",
+ "filler": true,
+ "window": [
+  "1919-08",
+  "1920-03"
+ ],
+ "if": [
+  [
+   "men",
+   ">=",
+   3
+  ]
+ ],
+ "title": "Two colonels, one map",
+ "place": "General staff",
+ "date": "",
+ "text": [
+  "Two of your best colonels are no longer speaking. One learned war in the Russian staff academy, the other learned it in a trench. Each has asked you to choose."
+ ],
+ "archive": null,
+ "options": [
+  {
+   "id": "academy",
+   "label": "Back the staff officer",
+   "hint": "Better plans.",
+   "effects": [
+    [
+     "morale",
+     -3
+    ],
+    [
+     "arms",
+     1.5
+    ],
+    [
+     "conf",
+     2
+    ]
+   ],
+   "result": "The next plan has appendices. The guns arrive where they are needed."
+  },
+  {
+   "id": "trench",
+   "label": "Back the front-line officer",
+   "hint": "Better spirits.",
+   "effects": [
+    [
+     "morale",
+     7
+    ],
+    [
+     "conf",
+     -2
+    ]
+   ],
+   "result": "The next plan fits on a cigarette packet. The men like it."
+  }
+ ]
+},
+{
+ "id": "f_harvest",
+ "filler": true,
+ "window": [
+  "1919-08",
+  "1919-09"
+ ],
+ "if": [
+  [
+   "held",
+   ">=",
+   2
+  ]
+ ],
+ "title": "Harvest or war",
+ "place": "The countryside",
+ "date": "",
+ "text": [
+  "The rye is ready and half the men who would cut it are in uniform. The farmers ask for two weeks. The general staff asks if they are serious."
+ ],
+ "archive": null,
+ "options": [
+  {
+   "id": "leave",
+   "label": "Give the soldiers two weeks’ leave",
+   "hint": "Bread for the winter, thin lines now.",
+   "effects": [
+    [
+     "food",
+     16
+    ],
+    [
+     "people",
+     5
+    ],
+    [
+     "morale",
+     3
+    ],
+    [
+     "arms",
+     -0.5
+    ]
+   ],
+   "result": "They come back sunburnt, and most of them come back."
+  },
+  {
+   "id": "prisoners",
+   "label": "Use prisoners of war",
+   "hint": "Less grain, no gaps in the line.",
+   "effects": [
+    [
+     "food",
+     8
+    ],
+    [
+     "people",
+     1
+    ]
+   ],
+   "result": "Several ask to stay. One has already proposed to the farmer’s daughter."
+  }
+ ]
+},
+{
+ "id": "f_refugees",
+ "filler": true,
+ "window": [
+  "1919-07",
+  "1920-08"
+ ],
+ "if": [
+  [
+   "held",
+   ">=",
+   3
+  ]
+ ],
+ "title": "Coming home",
+ "place": "The eastern stations",
+ "date": "",
+ "text": [
+  "People driven out in 1915 are walking home from Russia. Many find other people in their houses, or no houses. They are hungry, and every one of them is a voter, a worker or a soldier."
+ ],
+ "archive": null,
+ "options": [
+  {
+   "id": "shelter",
+   "label": "Open schools and barracks to them",
+   "hint": "Costly, and right.",
+   "effects": [
+    [
+     "treasury",
+     -3
+    ],
+    [
+     "food",
+     -5
+    ],
+    [
+     "people",
+     8
+    ],
+    [
+     "men",
+     0.6
+    ]
+   ],
+   "result": "The schools smell of cabbage and wet wool. Lessons are held in the corridor."
+  },
+  {
+   "id": "register",
+   "label": "Register them, and send them to the farms",
+   "hint": "Orderly. Cold.",
+   "effects": [
+    [
+     "food",
+     3
+    ],
+    [
+     "people",
+     -3
+    ],
+    [
+     "men",
+     0.4
+    ]
+   ],
+   "result": "The forms are excellent. There is a box for everything except what happened."
+  }
+ ]
+},
+{
+ "id": "f_sailors",
+ "filler": true,
+ "window": [
+  "1919-01",
+  "1919-06"
+ ],
+ "if": [
+  [
+   "seat",
+   "in",
+   [
+    "liepaja",
+    "saratov"
+   ]
+  ]
+ ],
+ "title": "A football match",
+ "place": "Liepāja",
+ "date": "",
+ "text": [
+  "The crews of the British ships have challenged the town to football. The town has eleven men, nine boots and a referee who served under the Tsar."
+ ],
+ "archive": null,
+ "options": [
+  {
+   "id": "play",
+   "label": "Play",
+   "hint": "Honour is at stake.",
+   "odds": {
+    "base": 0.3
+   },
+   "win": {
+    "effects": [
+     [
+      "people",
+      5
+     ],
+     [
+      "morale",
+      5
+     ],
+     [
+      "rel.britain",
+      3
+     ]
+    ],
+    "result": "Two–one. The British say it was the pitch. It was also their pitch.",
+    "headline": "LIEPĀJA 2, ROYAL NAVY 1",
+    "weight": 40
+   },
+   "lose": {
+    "effects": [
+     [
+      "people",
+      2
+     ],
+     [
+      "rel.britain",
+      6
+     ]
+    ],
+    "result": "Seven–nil. The Navy is charmed, and leaves the boots behind.",
+    "headline": "ROYAL NAVY 7, LIEPĀJA 0",
+    "weight": 30
+   }
+  },
+  {
+   "id": "dinner",
+   "label": "Suggest dinner instead",
+   "hint": "Safer for the ankles.",
+   "effects": [
+    [
+     "food",
+     -2
+    ],
+    [
+     "rel.britain",
+     5
+    ]
+   ],
+   "result": "The herring is a success. The home-made vodka is an incident."
+  }
+ ]
+}
+]

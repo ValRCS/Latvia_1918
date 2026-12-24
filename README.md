@@ -1,45 +1,47 @@
 # Latvia 1918
 
-A proposed turn-based historical political simulation set in Latvia from independence in 1918 to 1940. The working game title is *Republic: Latvia 1918–1940*.
+A turn-based political simulation of Latvia between 1918 and 1940, played in the browser.
 
-## The idea
+**Play the pilot: https://valrcs.github.io/Latvia_1918/**
 
-Guide the young republic through domestic politics, economic pressures and a changing international environment. The player might begin as an adviser or aspiring politician and gain influence over time; the exact role remains open. Parliamentary democracy, the 1934 authoritarian turn and the crisis of 1939–1940 provide important historical contexts, not a predetermined script.
+The pilot covers the War of Independence, from the proclamation of the republic in November 1918 to the peace treaty with Soviet Russia in August 1920. A campaign is about 18 turns.
 
-The design draws inspiration from *Conflict* (1990), especially its political interface and newspaper reports, and from *The Oregon Trail* for difficult choices and unpredictable events. The goal is an original game with its own interface, writing and assets.
+You lead a political party. You may be head of government or in opposition, and you will probably be both. Latvia sits in the middle of the map with Estonia, Soviet Russia, Poland, Lithuania, Germany, Sweden and Finland around it and British ships offshore. The interface owes a great deal to *Conflict: Middle East Political Simulator* (1990). The writing, art and code are original.
 
-## Proposed gameplay
+## Run it locally
 
-- Make political, economic, diplomatic and defense decisions each turn.
-- Respond to historical developments, conditional events and chance.
-- Read newspaper-style reports that reflect decisions and their consequences, potentially from different political perspectives.
-- Balance sovereignty, public support, economic conditions and democratic institutions, among other possible measures.
+There is no build step and there are no dependencies. You need Node 20 or later for the local server and the tests.
 
-Historical research should inform starting conditions, choices and constraints. Alternative outcomes are possible but should be plausible and clearly distinguished from documented events. Fictional headlines and simulated events should be identified as such.
+```sh
+npm start        # serves docs/ at http://localhost:8080/Latvia_1918/
+npm test         # data checks, rules, and about 1,000 automatic campaigns
+npm run balance  # plays 2,700 campaigns and prints how they end
+```
 
-## Direction
+Opening `docs/index.html` directly from disk does not work, because browsers do not load JSON over `file://`.
 
-A browser-based JavaScript game is the initial direction, with structured data such as JSON and a possible desktop edition later. The framework, turn length, player role, victory conditions and simulation mechanics are undecided. This repository contains planning scaffolding; there is no playable game yet.
+## Where things are
 
-## Repository guide
+| Path | Contents |
+| --- | --- |
+| `docs/` | The game. GitHub Pages serves this folder as it is, so anything here is public. |
+| `docs/data/` | Events, actions, countries, regions, news and history notes, as JSON. Most changes to the game happen here. |
+| `docs/js/engine/` | The rules. No browser code, so it also runs in Node. |
+| `docs/js/ui/` | The map, panels and sheets. |
+| `design/` | Notes on the game, the simulation model, the architecture and the history. |
+| `tests/`, `tools/` | Tests, the balance simulator, the local server and the map generator. |
 
-- [Game design](docs/game-design/) — mechanics, player roles and scenarios.
-- [Historical research](docs/historical-research/) — chronology, sources and interpretations.
-- [Simulation model](docs/simulation-model/) — events, state and rules.
-- [Architecture](docs/architecture/) — technical decisions.
-- [Data](data/) — future structured historical and game data.
-- [Assets](assets/) — future visual and other media.
-- [Source code](src/) and [tests](tests/) — implementation and verification.
+## Design notes
 
-## Research and assets
+- [Game design](design/game-design.md): what the player does, and why
+- [Simulation model](design/simulation-model.md): numbers, war, politics, and how to write an event
+- [Architecture](design/architecture.md): files, saves and publishing
+- [History](design/history.md): sources, and where the game departs from the record
 
-Potential starting points include [Periodika.lv](https://periodika.lv/) for contemporary newspapers and the [Latvian National Encyclopedia](https://enciklopedija.lv/) for historical context. *Jaunākās Ziņas* is an inspiration for the newspaper presentation. Record source details and distinguish evidence from interpretation and fictional game material. Check rights, attribution and reuse conditions for each text, image, map or other asset before including it.
+## Next
 
-## Initial milestones
+The pilot is one scenario. The engine is meant to carry the rest: the parliamentary years, the coup of 1934, and 1939–1940.
 
-1. Define the player role and a small playable scenario.
-2. Research a short historical period and document sources.
-3. Prototype a turn, a decision, its consequences and a newspaper report.
-4. Iterate on historical plausibility, usability and game balance.
+## Credits
 
-License and publication plans are undecided.
+Map data: Natural Earth (public domain). Fonts: League Gothic, Old Standard and Libre Franklin (SIL Open Font License; licence texts in `docs/assets/fonts/`). A licence for the game itself has not been chosen yet.
