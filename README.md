@@ -14,7 +14,7 @@ There is no build step and there are no dependencies. You need Node 20 or later 
 
 ```sh
 npm start        # serves docs/ at http://localhost:8080/Latvia_1918/
-npm test         # data checks, rules, and about 1,000 automatic campaigns
+npm test         # data checks, rules, and about 2,000 automatic campaigns
 npm run balance  # plays 2,700 campaigns and prints how they end
 ```
 

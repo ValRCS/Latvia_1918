@@ -104,6 +104,12 @@ register('election', (s, ctx) => {
   const seats = Object.fromEntries(exact.map(([k, x]) => [k, Math.floor(x)]));
   let left = 150 - Object.values(seats).reduce((a, b) => a + b, 0);
   for (const [k] of exact.sort((a, b) => (b[1] % 1) - (a[1] % 1))) { if (left <= 0) break; seats[k] += 1; left -= 1; }
+  // Without Latgale's voters the rest weigh more; still keep the largest party short of 76.
+  while (seats[s.party] > 72) {
+    const to = Object.keys(seats).filter((k) => k !== s.party).sort((x, y) => seats[x] / base[x] - seats[y] / base[y])[0];
+    seats[s.party] -= 1;
+    seats[to] += 1;
+  }
   s.election = { seats, t: s.t, turnout: Math.round(between(s, 81, 88)) };
   s.flags.elected = true;
   s.flags.mySeats = seats[s.party];

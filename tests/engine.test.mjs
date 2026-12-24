@@ -152,7 +152,7 @@ test('odds behave: more force, trenches and a main front all help', () => {
 
 test('the assembly always has 150 seats and never a one-party majority', () => {
   let seen = 0;
-  for (let seed = 1; seed <= 240; seed++) { const s = playCampaign(c, { seed, party: ['lzs', 'dem', 'lsdsp'][seed % 3], bot: seed % 2 ? 'random' : 'sensible' }); if (!s.election) continue; seen++; assert.equal(Object.values(s.election.seats).reduce((a, b) => a + b, 0), 150); assert.ok(Object.values(s.election.seats).every((n) => n >= 0 && n < 76)); }
+  for (let seed = 1; seed <= 600; seed++) { const s = playCampaign(c, { seed, party: ['lzs', 'dem', 'lsdsp'][seed % 3], bot: seed % 2 ? 'random' : 'sensible' }); if (!s.election) continue; seen++; assert.equal(Object.values(s.election.seats).reduce((a, b) => a + b, 0), 150); assert.ok(Object.values(s.election.seats).every((n) => n >= 0 && n < 76)); }
   assert.ok(seen > 10);
 });
 
