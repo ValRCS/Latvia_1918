@@ -63,8 +63,8 @@ Measured with `npm run balance` over 300 campaigns for each combination:
 
 | Automatic player | Whole country free, treaty signed |
 | --- | --- |
-| Sensible, with full view of the odds | 87–94% |
-| Follows history | 86–90% |
-| Clicks at random | 29–52% |
+| Sensible, with full view of the odds | 86–94% |
+| Follows history | 84–89% |
+| Clicks at random | 27–53% |
 
 These are bots. How hard the game is for people still has to be found out.
