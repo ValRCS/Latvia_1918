@@ -1,6 +1,23 @@
 # Saving to Google Drive
 
-Built in version 0.4.0 and switched on in version 0.4.1 with Valdis’s client ID, 25 December 2026. Section 2 says how that was done. Without a client ID the Drive buttons are hidden and the game saves to files only.
+**Status, 25 December 2026, 21:52: working.** Built in version 0.4.0, switched on in 0.4.1. Anybody with a Google account can use it.
+
+| | State |
+| --- | --- |
+| Client ID | In `docs/data/drive.json`, accepted by Google for `https://valrcs.github.io` |
+| Publishing status at Google | **In production**, user type External. No verification was needed |
+| Google Drive API | Enabled, as the first save shows |
+| Signing in and allowing access | Confirmed by Valdis in Chrome with the real Google |
+| Empty list before the first save | Confirmed |
+| Saving, and the campaign appearing in the list | Confirmed at 21:50 with a finished chapter 2 campaign |
+| Opening a campaign from Drive, on a second computer | Tested with the stand-in only |
+| Saving again after an hour | Tested with the stand-in only |
+| Renaming or moving the folder | Tested with the stand-in only |
+| Firefox, Safari, phones with a real account | Not tested |
+
+The console shows “0 users / 100 user cap”. The cap counts only sensitive and restricted permissions, and the game asks for neither. Google’s window may name the app “valrcs.github.io”, because the name is shown only after a verification of the brand, which is optional.
+
+Without a client ID the Drive buttons are hidden and the game saves to files only.
 
 ## 1. What it does
 
@@ -19,12 +36,12 @@ It does not save to Drive by itself. The browser still keeps the campaign after 
 
 ## 2. Switching it on
 
-Only the owner of the game can do this, once. It needs a Google account and no payment.
+This has been done. The steps are kept for a copy of the game, or a new project. Only the owner of the project can do them, once. They need a Google account and no payment. The account that owns the project need not be the one used for playing: Valdis keeps the project in a separate account for coding.
 
 1. Open the [Google Cloud console](https://console.cloud.google.com) and create a project, for example “Latvia game”.
 2. **APIs & Services → Library**: find **Google Drive API** and press **Enable**.
-3. **Google Auth Platform → Branding**: app name “Latvia 1918–1940” and your e-mail address. Under Audience choose **External**. If it asks for more, the home page is `https://valrcs.github.io/Latvia_1918/` and the privacy policy is `https://valrcs.github.io/Latvia_1918/privacy.html`. Leave the logo empty, because a logo starts a review.
-4. **Google Auth Platform → Audience**: press **Publish app**. In the “Testing” state only listed people can use it, and [their permission ends after seven days](https://support.google.com/cloud/answer/15549945).
+3. **Google Auth Platform → Branding**: app name “Latvia 1918–1940” and your e-mail address. Under Audience choose **External**. Google wanted the rest of this page filled in before it would publish the app: home page `https://valrcs.github.io/Latvia_1918/`, privacy policy `https://valrcs.github.io/Latvia_1918/privacy.html`, authorized domain `valrcs.github.io`, and an address for developer contact. Leave the terms of service and the logo empty. A logo requires verification.
+4. **Google Auth Platform → Audience**: press **Publish app**, and check that the status is **In production**. In the “Testing” state only listed people can use it, and [their permission ends after seven days](https://support.google.com/cloud/answer/15549945).
 5. **Google Auth Platform → Clients → Create client**: type **Web application**. Under **Authorized JavaScript origins** add exactly `https://valrcs.github.io`, with no path and no slash at the end. For work on your own computer also add `http://localhost` and `http://localhost:8080`. Redirect addresses are not needed.
 6. Copy the **client ID**, which ends in `.apps.googleusercontent.com`, into [`docs/data/drive.json`](../docs/data/drive.json) as `clientId`, and commit.
 
@@ -32,7 +49,7 @@ The client ID is public by design: every visitor’s browser has to send it to G
 
 ## 3. First check with the real Google
 
-The tests use a stand-in for Google, so do this once after step 6:
+The tests use a stand-in for Google, so do this once after step 6. For this game, steps 1 and 2 are done, except for opening the file in Drive to read it, and steps 3 to 5 remain:
 
 1. Start a campaign, press **Save → Google Drive**, choose the account and allow access. The button should say “Saved”.
 2. Look in Google Drive: folder “Latvia 1918–1940”, one file. Open it there and read it.
@@ -44,7 +61,7 @@ The tests use a stand-in for Google, so do this once after step 6:
 | --- | --- |
 | Google’s window says `origin_mismatch` | The address in step 5 is not exactly `https://valrcs.github.io`. Changes there can take some minutes to work |
 | “The game’s owner still has to switch on the Google Drive API” | Step 2 is missing, or was done a moment ago |
-| Google says the app is being tested, or access is blocked | Step 4 is missing |
+| “Access blocked … has not completed the Google verification process”, error 403 `access_denied` | The app is still in the “Testing” state: step 4 is missing. This happened here. Publishing was enough; no verification was needed |
 | “The browser blocked Google’s window” | Allow pop-ups for the page |
 | The organisation behind the account does not allow it | A work or school account whose administrator blocks other apps. Use a private account |
 
