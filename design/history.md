@@ -24,7 +24,7 @@ The game separates two kinds of text. Newspaper articles, conversations, headlin
 - The five regions are simplified. Tukums is in Zemgale, Sēlija is part of Zemgale, and Rīga is drawn larger than it was.
 - Outer borders on the map are approximate. Vilnius, Memel and the eastern borderlands were disputed throughout.
 - Army sizes are “effective strength” and lower than ration strength. The real Latvian army passed 50,000 in November 1919.
-- The Democratic Centre did not exist as one party. Its election baseline of 12 seats is invented, and so are the figures for minority and other lists.
+- The Democratic Centre did not exist as one party in these years. Its election baseline of 12 seats is invented, and so are the figures for minority and other lists. A real party of that name was formed for the election of 1922, when it won 6 seats, so from then on the name is no longer a composite.
 - London stands for all the Allies. American relief and French ships are reached through it.
 - In the game an alert government can prevent the April coup, and a lucky one can hold Rīga in January. Neither was at all likely.
 
