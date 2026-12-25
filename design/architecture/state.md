@@ -215,7 +215,8 @@ Campaigns begun before version 0.3.1 have short entries for standing actions onl
 
 - A file has 2 KB at the start and about 55 KB for a finished chapter 2.
 - Anything under `state` may be changed by hand, for example to try a situation. The game checks the shape of what it loads, not whether it is fair.
-- Loading replaces the campaign of the same chapter in that browser. The other chapter is not touched.
+- Loading replaces the campaign of the same chapter in that browser, after a question if decisions would be lost. The other chapter is not touched.
+- In [Google Drive](../google-drive.md) the same text is stored, with a few properties for the list: `campaign`, `trail`, `turn`, `over`, `who`, `when`, `years`.
 - Files written before version 0.3.1 held only the state, on one line. They still load.
 
 ## 8. Storage
@@ -226,6 +227,8 @@ Campaigns begun before version 0.3.1 have short entries for standing actions onl
 | `latvia1920.save` | The current campaign of chapter 2 |
 | `latvia1918.results` | Up to five results for the next chapter |
 | `latvia.chapter` | The chapter opened last |
+| `latvia.save` | Where the Save button saves: `drive` or `file` |
+| `latvia.drive` | The address of the Google account in use, if Drive is |
 
 - Storage belongs to one browser on one device. The campaign file is the way to move a campaign.
 - A save is written after every decision, before the screen is redrawn. The dice are part of it, so reloading does not change what will happen.

@@ -11,9 +11,9 @@ import './special.js';
 import { buildPaper } from './news.js';
 import { finalReport } from './endings.js';
 import { outcome, record } from './log.js';
+import { BUILD } from './version.js';
 
 export const SAVE_VERSION = 1;
-export const BUILD = '0.3.1';
 
 const apply = (s, c, effects) => applyEffects(s, effects, { c });
 

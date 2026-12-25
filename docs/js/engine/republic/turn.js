@@ -13,9 +13,9 @@ import './special.js';
 import { buildPaper } from './news.js';
 import { finalReport, tally } from './endings.js';
 import { outcome, record } from '../log.js';
+import { BUILD } from '../version.js';
 
 export const SAVE_VERSION = 1;
-export const BUILD = '0.3.1';
 /** How many national projects can move forward in one turn. */
 export const BILLS = 2;
 export const DEFAULT_LINES = { farms: 2, schools: 2, army: 2, towns: 2, trade: 2 };

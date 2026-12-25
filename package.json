@@ -1,6 +1,6 @@
 {
   "name": "latvia-1918",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "private": true,
   "license": "MIT",
   "type": "module",
@@ -8,6 +8,8 @@
   "scripts": {
     "start": "node tools/serve.mjs",
     "test": "node --test",
+    "stamp": "node tools/stamp.mjs",
+    "hooks": "git config core.hooksPath tools/hooks",
     "balance": "node tools/simulate.mjs",
     "balance:1920": "node tools/simulate-1920.mjs"
   },

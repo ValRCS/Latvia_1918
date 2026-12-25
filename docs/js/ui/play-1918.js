@@ -18,7 +18,7 @@ export function tokens(s, most) {
   return h('div', { class: 'tokens', role: 'img', 'aria-label': `${s.ap} decisions left`, title: 'Shared by everything you do, at home and abroad' }, Array.from({ length: Math.max(most, s.ap) }, (_, i) => h('i', { class: i < s.ap ? 'full' : '' })), h('span', {}, `${s.ap} ${s.ap === 1 ? 'decision' : 'decisions'} left`));
 }
 
-export const menuButtons = (app) => h('div', { class: 'menu-btns' }, h('button', { type: 'button', class: 'menu-btn', title: 'Write the whole campaign to a file, for another browser or computer', onclick: app.on.exportSave }, 'Save'), h('button', { type: 'button', class: 'menu-btn', onclick: () => app.on.modal('menu') }, 'Menu'));
+export const menuButtons = (app) => h('div', { class: 'menu-btns' }, app.saving.main({ class: 'menu-btn' }), h('button', { type: 'button', class: 'menu-btn', onclick: () => app.on.modal('menu') }, 'Menu'));
 
 /** app: { s, c, view, commit(), render() }, shared with the shell in main.js. */
 export function play(app) {

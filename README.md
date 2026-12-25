@@ -14,7 +14,7 @@ In **1918–1920** you keep the country alive, from the proclamation of the repu
 
 In **1920–1934** you try to govern it. No party ever has a majority, every partner has a price, and there is one budget a year to pay them from. A campaign is 31 turns, mostly half-years, and ends on the night of 15 May 1934. You can begin here from history without playing the first chapter.
 
-The browser keeps your campaign after every decision. **Save** writes all of it to a readable file, which can be loaded on any other computer.
+The browser keeps your campaign after every decision. **Save** writes all of it to a readable file, which can be loaded on any other computer. It can also save to your Google Drive, once the owner of the game has [switched that on](design/google-drive.md).
 
 You lead a political party. You may be head of government or in opposition, and you will probably be both. Latvia sits in the middle of the map with Estonia, Soviet Russia, Poland, Lithuania, Germany, Sweden and Finland around it and British ships offshore. The interface owes a great deal to *Conflict: Middle East Political Simulator* (1990). The writing, art and code are original.
 
@@ -27,6 +27,7 @@ npm start                # serves docs/ at http://localhost:8080/Latvia_1918/
 npm test                 # data checks, rules, and several thousand automatic campaigns
 npm run balance          # chapter 1: plays 2,700 campaigns and prints how they end
 npm run balance:1920     # chapter 2: the same with 2,200
+npm run hooks            # once per clone: commits then stamp the version and time shown on the first screen
 ```
 
 Opening `docs/index.html` directly from disk does not work, because browsers do not load JSON over `file://`.
@@ -51,6 +52,7 @@ Opening `docs/index.html` directly from disk does not work, because browsers do 
 - [History](design/history.md): sources, and where the game departs from the record
 - [Strategy](design/strategy.md): what has been decided, and what has not
 - [Chapter 2, 1920–1934](design/chapter-2-1920-1934.md): how it works, and what it is based on
+- [Google Drive](design/google-drive.md): how saving there works, and how to switch it on
 - [Playtests](design/playtests/): feedback from people, and [how to run a test](design/playtests/how-to-test.md)
 
 ## Licence and credits

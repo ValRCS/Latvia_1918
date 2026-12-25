@@ -1,5 +1,7 @@
 // Local saves. One autosave slot for each chapter in this browser, plus export and import as a file.
-import { BUILD, SAVE_VERSION } from '../engine/turn.js';
+import { SAVE_VERSION } from '../engine/turn.js';
+import { BUILD } from '../engine/version.js';
+import { hashSeed } from '../engine/rng.js';
 import { label, monthKey } from '../engine/calendar.js';
 import { validResult } from '../engine/chapters.js';
 import { validate as validate1920 } from '../engine/republic/validate.js';
@@ -77,6 +79,33 @@ export function fileText(s, c, now = new Date()) {
   })}\n`;
 }
 export const fileName = (s) => `latvia-chapter-${Object.keys(KEYS).indexOf(chapterOf(s)) + 1}-${s.over ? `finished-${s.over.score}-points` : `${monthKey(s.t)}-turn-${s.turn}`}.json`;
+
+// ------------------------------------------------------------ which campaign, and how far
+
+const print = (x) => hashSeed(JSON.stringify(x)).toString(36);
+/** Which campaign this is, the same on every computer. */
+export const campaignId = (s) => `${chapterOf(s)}-${print(s.seed)}`;
+/** How far it has got: the number of decisions, and a fingerprint of them. */
+export const trail = (s, n = s.log?.length ?? 0) => `${n}-${print((s.log ?? []).slice(0, n))}`;
+/** Does this campaign go on from the one with that id and trail? Then nothing in that one would be lost with it. */
+export function goesOnFrom(s, id, mark) {
+  const n = Number.parseInt(mark, 10);
+  return campaignId(s) === id && n <= (s.log?.length ?? 0) && trail(s, n) === mark;
+}
+
+export const reached = (s) => (s.over ? `Finished with ${s.over.score} points` : label(s.t, s.span));
+
+/** What Google Drive is told about a campaign, so that a list can be shown without opening the files. */
+export function card(s, c) {
+  const who = `${s.leader}, ${c.scenario.parties[s.party].abbr}`;
+  const when = reached(s);
+  const plain = s.leader.replace(/[\\/:*?"<>|]/g, ' ').trim();
+  return {
+    name: `Latvia ${c.chapter.years}, ${plain}, ${s.over ? 'finished' : `${monthKey(s.t)}, turn ${s.turn}`}.json`,
+    description: `${who}. ${when}${s.over ? '' : `, turn ${s.turn}. ${officeName(s, c)}`}. A saved campaign of the game Latvia 1918–1940.`,
+    about: { campaign: campaignId(s), trail: trail(s), turn: s.turn, over: s.over ? 1 : 0, who, when, years: c.chapter.years },
+  };
+}
 
 /** Reads a campaign from a file, in the present form or as versions before 0.3.1 wrote it. */
 export function readText(text) {

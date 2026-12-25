@@ -57,3 +57,5 @@ export function describeDeltas(deltas, c) {
   }
   return out;
 }
+/** A moment on the player's own clock: 25 December 2026 at 20:34. */
+export const moment = (iso) => new Date(iso).toLocaleString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });

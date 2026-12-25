@@ -1,0 +1,6 @@
+#!/bin/sh
+# Stamps the version and time into the game whenever a commit changes something in docs/.
+# Switch it on once in each clone: npm run hooks
+if git diff --cached --name-only | grep -q '^docs/'; then
+  node tools/stamp.mjs && git add docs/js/engine/version.js
+fi
