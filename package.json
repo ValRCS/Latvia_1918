@@ -2,6 +2,7 @@
   "name": "latvia-1918",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "A turn-based historical political simulation of Latvia, 1918–1940. Pilot: the War of Independence.",
   "scripts": {

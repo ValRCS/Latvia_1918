@@ -67,4 +67,4 @@ Measured with `npm run balance` over 300 campaigns for each combination:
 | Follows history | 84–89% |
 | Clicks at random | 27–53% |
 
-These are bots. How hard the game is for people still has to be found out.
+These are bots. The target for people is that sensible play keeps the whole country 80–90% of the time. The [first playtest](playtests/2026-12-25-valdis.md) fell short of that, mainly because the country actions were hard to find.

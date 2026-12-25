@@ -37,11 +37,15 @@ Opening `docs/index.html` directly from disk does not work, because browsers do 
 - [Simulation model](design/simulation-model.md): numbers, war, politics, and how to write an event
 - [Architecture](design/architecture.md): files, saves and publishing
 - [History](design/history.md): sources, and where the game departs from the record
+- [Strategy](design/strategy.md): open decisions about what comes next
+- [Playtests](design/playtests/): feedback from people, by date
 
 ## Next
 
 The pilot is one scenario. The engine is meant to carry the rest: the parliamentary years, the coup of 1934, and 1939–1940.
 
-## Credits
+## Licence and credits
 
-Map data: Natural Earth (public domain). Fonts: League Gothic, Old Standard and Libre Franklin (SIL Open Font License; licence texts in `docs/assets/fonts/`). A licence for the game itself has not been chosen yet.
+MIT, see [LICENSE](LICENSE).
+
+Two things in the repository are not covered by it. The map data comes from Natural Earth and is in the public domain. The fonts League Gothic, Old Standard and Libre Franklin are under the SIL Open Font License; the licence texts are in `docs/assets/fonts/`.

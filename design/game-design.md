@@ -37,6 +37,4 @@ There is no single victory. The ending depends on territory, the treaty, the ele
 
 ## Open questions
 
-- Can a campaign continue from one scenario into the next?
-- A Latvian translation. All text is in `docs/data/` or in `docs/js/ui/`.
-- Sound.
+See [strategy.md](strategy.md). Feedback from players is in [playtests/](playtests/).
