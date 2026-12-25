@@ -45,7 +45,7 @@ Opening `docs/index.html` directly from disk does not work, because browsers do 
 
 - [Game design](design/game-design.md): what the player does, and why
 - [Simulation model](design/simulation-model.md): numbers, war, politics, and how to write an event
-- [Architecture](design/architecture.md): files, saves and publishing
+- [Architecture](design/architecture/README.md): how the parts fit together, with diagrams. Also [the saved state](design/architecture/state.md), [where the weights are and how to tune them](design/architecture/tuning.md), and [what the plans for the game still need](design/architecture/evolution.md)
 - [History](design/history.md): sources, and where the game departs from the record
 - [Strategy](design/strategy.md): what has been decided, and what has not
 - [Chapter 2, 1920–1934](design/chapter-2-1920-1934.md): how it works, and what it is based on

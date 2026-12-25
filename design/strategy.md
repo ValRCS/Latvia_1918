@@ -97,6 +97,8 @@ Recommended: draft by Claude, final wording by a native writer. The jokes will n
 
 ### Architecture and process
 
+The [architecture](architecture/README.md) was analysed on 25 December 2026. What it still needs for Latvian, tuning by hand, chapter 3 and a desktop version, in which order, and four questions for Valdis, are in [evolution.md](architecture/evolution.md).
+
 **G1. Look and feel.** Colours and type are variables in one stylesheet. Question for Valdis: what would you like to change?
 
 **G2. Chapters in the engine.** Content is divided by chapter. Chapter 2 has its own rules in `engine/republic/` and its own screens in `ui/republic/`. The two share the calendar, the random numbers, the condition language, the map, the dispatches and the newspaper.

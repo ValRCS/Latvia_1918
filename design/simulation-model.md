@@ -1,5 +1,7 @@
 # Simulation model
 
+How the numbers work, and how to write an event. Where each weight is found, and what happens when it is changed, is in [tuning.md](architecture/tuning.md).
+
 ## State
 
 One plain JSON object (see `newGame` in `docs/js/engine/turn.js`). It includes the random generator’s state, so a saved game continues exactly as it would have.

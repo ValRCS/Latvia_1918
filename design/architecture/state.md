@@ -1,0 +1,193 @@
+# State
+
+What a campaign consists of, field by field. Back to the [overview](README.md).
+
+The whole campaign is one plain JavaScript object, `s`. It holds only text, numbers, lists and objects, so `JSON.stringify(s)` **is** the save file. To look inside a running campaign, choose **Menu → Download this campaign as a file** and open it in any editor.
+
+A save grows from about 3 KB to about 17 KB. Nearly half of a finished one is `history`.
+
+## 1. Kinds of state
+
+| Kind | Where | Lives for | Saved |
+| --- | --- | --- | --- |
+| The campaign | `s` | the campaign | after every decision |
+| The game itself: events, weights, texts | `c` | the visit | no, read from `docs/data` each time |
+| What is on the screen: tab, open sheet, partners being considered, coins laid out | `view` in `main.js` | until the next sheet or chapter | no |
+| Finished campaigns that may go on | `latvia1918.results` | the latest five | yes |
+
+Reloading the page in the middle of cabinet talks therefore brings the talks back, but not the partners you had marked.
+
+## 2. Fields shared by both chapters
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `v` | number | Shape of the save (`SAVE_VERSION`). Another number is refused |
+| `build` | text | Release that started the campaign, such as `0.3.0`. For information only |
+| `chapter` | text | `"1920"`. Missing in chapter 1, whose saves are older than the idea of chapters |
+| `seed`, `rng` | text, number | Where the dice started, and where they are now |
+| `t` | number | First month of the turn: `year × 12 + month − 1`. 23034 is July 1919 |
+| `span` | number | Months in this turn: 1 to 6 |
+| `turn` | number | Counts from 1 |
+| `phase` | text | `event`, `act`, `paper`, `over`; in chapter 2 also `talks`, `budget`. See [the turn](README.md#5-the-turn) |
+| `party`, `leader` | text | `lzs`, `dem` or `lsdsp`; the player’s name |
+| `office` | text | `pm`, `opposition`; in chapter 2 also `minister` |
+| `ap` | number | Decisions left |
+| `stats` | figures | See below. Not rounded; the screens round |
+| `rel` | figures | Relations with eight countries, −100 to 100 |
+| `regions` | objects | One for each of the five regions |
+| `flags` | mixed | See [the flags](#5-the-flags) |
+| `done` | id → id | Which option was taken in each event. Prevents repetition, and lets later events ask |
+| `cool` | id → month | When an action may be used again |
+| `queue` | ids | Dispatches still to come this turn |
+| `leanings` | id → id | What a rival cabinet wants to do about them |
+| `notes` | list | What happened this turn, with weights. Becomes the newspaper |
+| `paper` | object | The newspaper now on the table, as finished text |
+| `history` | list | One entry a turn: figures, office, headline, woven sign. Feeds the belt and the last page |
+| `log` | list | Standing actions used, with dates. For playtests |
+| `opening` | figures | Values at the start of the turn, for “before and now” |
+| `over` | object | Ending, score and its parts. `null` until then |
+
+## 3. Fields of one chapter
+
+**Chapter 1**
+
+| Field | Meaning |
+| --- | --- |
+| `stats` | `men`, `arms` (thousands), `treasury` (million roubles), `food`, `morale`, `people`, `conf`, `party`, `recog` (0–100) |
+| `regions.<id>` | `owner` (`LV` `RED` `GER` `WRA` `EST`), `fort` (0–3) |
+| `forces` | Strength of the outside armies: `red`, `ger`, `est`, `wra` |
+| `stance` | The Germans in Latvia: `withdrawing`, `ally`, `hostile`, `truce`, `gone` |
+| `seat` | Where the government sits, or `saratov` |
+| `plan` | Attacks expected this turn. The arrows on the map |
+| `orders`, `focus` | The player’s offensive, and the main front |
+| `election`, `cabinetName` | Seats won in 1920; the rival cabinet’s name |
+
+**Chapter 2**
+
+```mermaid
+classDiagram
+  class State {
+    t, span, turn, phase
+    office: pm, minister, opposition
+    ap, rng
+  }
+  class Stats {
+    money: coins in the reserve
+    farms, schools, army, towns, trade
+    people, trust, recog, fair
+    party: seats in a hundred
+  }
+  class Bloc {
+    seats
+    mood 0 to 100
+  }
+  class Chamber {
+    no: 0 is the Constitutional Assembly
+    size: 150 or 100
+    turnout, before
+  }
+  class Cabinet {
+    head: bloc
+    in: blocs
+    you: head, minister or nobody
+    ministry
+    since: month
+    strength: rivals only
+  }
+  class Promise {
+    type: line, project, ministry
+    since
+    kept: yes, no, not yet judged
+  }
+  class Talks {
+    kind: lead or join
+    why
+    posts on offer
+  }
+  class Budget {
+    year
+    lines: coins on five lines
+    income, left
+  }
+  class Region {
+    owner: LV or RED
+    works 0 to 3
+  }
+  State "1" --> "1" Stats
+  State "1" --> "8" Bloc
+  State "1" --> "1" Chamber
+  State "1" --> "0..1" Cabinet
+  State "1" --> "0..1" Talks
+  State "1" --> "1" Budget
+  State "1" --> "5" Region
+  Cabinet "1" --> "*" Promise
+```
+
+| Field | Meaning |
+| --- | --- |
+| `bloc` | The player’s own bloc, such as `farmers` |
+| `projects` | Steps finished, by project |
+| `lost` | A region held by Soviet Russia, or `null` |
+| `fell` | Why a new cabinet must be found at the start of the next turn |
+| `budgetDue`, `apTurn` | Whether January’s budget is still to be made; the turn for which decisions were counted out |
+| `extra` | The partner and the pretext behind this turn’s ultimatum |
+| `marks` | What will be woven into the belt |
+| `out` | Half-years spent out of office. The longer, the likelier the President is to ask |
+| `score` | Counted when May 1934 begins, before the last choice |
+| `from` | Where the campaign came from: history, or which chapter 1 campaign |
+
+Every phase has a promise about `cabinet` and `talks`: in `talks` there is a `talks` object, in `event`, `act` and `budget` there is a cabinet, and `budget` only comes to a head of government. Tests check this at every step of some 400 campaigns.
+
+## 4. What one chapter hands to the next
+
+`resultOf(s, c)` in `chapters.js` turns a finished chapter 1 into this:
+
+| Field | Content |
+| --- | --- |
+| `kind`, `v`, `chapter`, `source`, `campaign` | What it is, its version, and which campaign it came from (`played` or `history`) |
+| `date`, `party`, `leader`, `office` | When it ended and who the player was |
+| `regions` | Who held each region |
+| `stats`, `rel`, `seats` | Figures, relations, the assembly of 1920 |
+| `treaty`, `ceasefire`, `promises`, `inflation` | What binds the next government |
+| `choices` | Every option taken |
+| `score`, `timesOut` | For the first screen |
+
+[`docs/data/1920/start.json`](../../docs/data/1920/start.json) is history written in the same shape. `start.js` turns either into the opening of chapter 2.
+
+`resultOf1920(s)` in `republic/endings.js` does the same for chapter 3. Nothing reads it yet. Two things to know when something does:
+
+- Use `place` and `regime`, not `office`. `office` still says who governed on 14 May; `place` says where the player stood on the 16th.
+- `regions` has another shape there: owner and buildings, not only the owner.
+
+## 5. The flags
+
+`flags` is the drawer for everything without a field of its own. Four kinds of things share it:
+
+| Kind | Examples |
+| --- | --- |
+| Story, set and read by the data files | `treaty`, `landPromise`, `sovietTrade`, `warned`, `plan` |
+| Hidden figures used by the rules | `plot`, `loyal`, `thunder`, `inflation`, `debt` |
+| Bookkeeping by the engine | `did_<action>`, `usedNews`, `used`, `movedAt`, `workedThisTurn` |
+| One note made by the interface | `metAbroad`: the hint on the map has done its work |
+
+The first two kinds belong together. The other two would be better elsewhere.
+
+## 6. Storage
+
+| Key in the browser | Content |
+| --- | --- |
+| `latvia1918.save` | The current campaign of chapter 1 |
+| `latvia1920.save` | The current campaign of chapter 2 |
+| `latvia1918.results` | Up to five results for the next chapter |
+| `latvia.chapter` | The chapter opened last |
+
+- Storage belongs to one browser on one device. The downloaded file is the only way to move a campaign.
+- A save is written after every decision, before the screen is redrawn. The dice are part of it, so reloading does not change what will happen.
+- On loading, `validate()` checks the version, the phase, that every figure is a number, and that parties, regions and blocs are known. It does **not** check that a waiting event still exists ([a weakness](evolution.md#7-weaknesses-found)).
+- **A new figure in `STATS` makes older saves of chapter 2 invalid**, because every figure must be present. Raise `SAVE_VERSION`, or fill in the missing one while loading.
+
+## 7. Finished text inside the state
+
+Most of the state is language-free: ids and numbers. These fields hold finished English sentences, which matters for [a second language](evolution.md#3-latvian-and-english):
+
+`paper` · `notes` · `history[].head` · `over` (title, text, rank, names of the parts) · `score.rows` · `cabinetName` (chapter 1) · `cabinet.promises[].label` (chapter 2)
