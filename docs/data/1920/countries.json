@@ -1,0 +1,93 @@
+{
+  "britain": {
+    "code": "gb",
+    "name": "Britain",
+    "capital": "London",
+    "label": [212, 486],
+    "offers": "Loans, and the best market for butter and bacon",
+    "about": "Your best customer. London buys flax, butter and timber, and expects a certain tone. The two ships are now on courtesy visits.",
+    "envoyLabel": "Visit London and Geneva",
+    "envoy": "Loans, markets and a seat at the right end of the table at the League of Nations.",
+    "envoyBonus": [["recog", 3]],
+    "envoyWin": "The Foreign Office remembers which of the three you are, and sends a card at Christmas.",
+    "envoyLose": "You are received by a man who believes that Rīga is in Finland, and is too polite to be corrected."
+  },
+  "estonia": {
+    "code": "ee",
+    "name": "Estonia",
+    "capital": "Tallinn",
+    "label": [690, 170],
+    "offers": "An alliance, signed slowly",
+    "about": "Your closest friend and near mirror image. Agrees to everything in principle and discusses Valka in practice.",
+    "envoy": "Talk about the alliance, the customs union and, if there is time, the weather in Valka.",
+    "envoyWin": "Tallinn agrees with every word. It will be in touch about the commas.",
+    "envoyLose": "Three hours on whose cow crossed whose border in Valka. The cow is not available for comment."
+  },
+  "germany": {
+    "code": "de",
+    "name": "Germany",
+    "capital": "Berlin",
+    "label": [190, 800],
+    "offers": "Machines, a trade treaty, and opinions about the estates",
+    "about": "Beaten, busy and indispensable. Two fifths of what you import comes from here. The Baltic barons have friends in its ministries.",
+    "envoy": "Machines, credit, and the matter of the estates that used to belong to people with “von” in their names.",
+    "envoyWin": "Berlin prefers customers to grievances, this year.",
+    "envoyLose": "The official has a cousin whose manor is now eleven farms. The meeting is short."
+  },
+  "lithuania": {
+    "code": "lt",
+    "name": "Lithuania",
+    "capital": "Kaunas",
+    "label": [560, 690],
+    "offers": "A third signature, when Vilnius permits",
+    "about": "Cousins by language, at odds with Poland over Vilnius. Every conversation arrives there in the end.",
+    "envoy": "Bring Lithuania closer to a common Baltic policy.",
+    "envoyWin": "Kaunas is warm, generous and only mentions Vilnius nine times.",
+    "envoyLose": "The banquet is excellent. The map on the wall has Vilnius on it, and so does the pudding."
+  },
+  "poland": {
+    "code": "pl",
+    "name": "Poland",
+    "capital": "Warsaw",
+    "label": [800, 745],
+    "offers": "A large friend, at a price in Kaunas",
+    "about": "It helped free Latgale and has not forgotten. Large, quick to take offence, and next to everybody.",
+    "envoy": "Thank Warsaw again for 1920, and find out what the thanks cost this year.",
+    "envoyWin": "You are given a medal, a sabre and a lunch from which you do not entirely recover.",
+    "envoyLose": "Warsaw would like you to choose between it and Lithuania. You admire the curtains."
+  },
+  "sweden": {
+    "code": "se",
+    "name": "Sweden",
+    "capital": "Stockholm",
+    "label": [95, 235],
+    "offers": "Credit, turbines and matches",
+    "about": "Neutral, prosperous and across the water. Its businessmen arrive with a small suitcase and leave with a monopoly.",
+    "envoy": "Interest Stockholm in timber, telephones and a loan.",
+    "envoyWin": "The Swedes like the figures. They have brought their own ruler.",
+    "envoyLose": "They will think about it, at length, in silence, in a rowing boat."
+  },
+  "finland": {
+    "code": "fi",
+    "name": "Finland",
+    "capital": "Helsinki",
+    "label": [545, 22],
+    "offers": "Company, and advice about large neighbours",
+    "about": "Shares your sea and your eastern problem. Regards itself as Nordic when invited.",
+    "envoy": "Compare notes with Helsinki on how to live beside a very large neighbour.",
+    "envoyWin": "The Finns say little, and mean it. The sauna is adjourned without a vote.",
+    "envoyLose": "Helsinki feels Scandinavian this month."
+  },
+  "russia": {
+    "code": "ru",
+    "name": "Soviet Russia",
+    "capital": "Moscow",
+    "label": [1035, 420],
+    "offers": "Orders for your factories, with a hook in them",
+    "about": "It has recognised you for all time, and has a department for revising that. It still owes you the factories it evacuated in 1915.",
+    "envoyLabel": "Keep talking to Moscow",
+    "envoy": "Ask politely for the machines, archives and people that the peace treaty promised to return.",
+    "envoyWin": "Moscow returns a church bell, two archives and somebody else’s lathe.",
+    "envoyLose": "The commissar explains that the machines are being looked for. He has been explaining this for some time."
+  }
+}

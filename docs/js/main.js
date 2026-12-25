@@ -1,203 +1,229 @@
-// Entry point: loads the content, keeps the current campaign, and redraws the screen.
+// Entry point: the first screen, the menu, and whichever chapter is being played.
+// Each chapter brings its own rules, header, desk and sheets (ui/play-1918.js, ui/republic/play.js).
 import { loadContent } from './engine/content.js';
-import * as G from './engine/turn.js';
-import { label, parseMonth } from './engine/calendar.js';
-import { monthlyBalance } from './engine/economy.js';
+import { label } from './engine/calendar.js';
+import { openingFrom, resultOf } from './engine/chapters.js';
 import { h, $ } from './ui/dom.js';
-import { mountMap, drawMap, cropMap } from './ui/map.js';
-import { renderPanel } from './ui/panels.js';
-import { belt } from './ui/belt.js';
-import { continuation, resultOf } from './engine/chapters.js';
-import { eventSheet, outcomeSheet, paperSheet, endingSheet, helpSheet, sourcesSheet, menuSheet, restartSheet } from './ui/sheets.js';
-import { men, signed } from './ui/format.js';
+import { mountMap, cropMap } from './ui/map.js';
+import { menuSheet, restartSheet } from './ui/sheets.js';
+import { play as play1918 } from './ui/play-1918.js';
+import { play as play1920 } from './ui/republic/play.js';
 import * as Save from './ui/save.js';
 
-let c = null;
-let s = null;
-const view = { panel: { type: 'tab', id: 'situation' }, note: null, outcome: null, modal: null, confirmEnd: false, party: 'lzs', leader: '' };
+const BOOKS = { 1918: play1918, 1920: play1920 };
+const loaded = {};
+const fresh = () => ({ panel: { type: 'tab', id: 'situation' }, note: null, outcome: null, modal: null, confirmEnd: false });
+const view = { ...fresh(), party: 'lzs', from: 'history' };
+const app = { s: null, c: null, view, on: {}, commit, render };
+let book = null;
 const dialog = () => $('#sheet');
-
+const small = matchMedia('(max-width: 900px)');
 const selected = () => (view.panel.type === 'tab' ? null : view.panel.id);
-function openPlace(type, id) {
-  if (!s) return;
-  view.panel = { type, id };
-  view.note = null;
-  if (type === 'country' && !s.flags.metAbroad) { s.flags.metAbroad = true; Save.store(s); } // the hint on the map has done its work
-  render();
-  if (matchMedia('(max-width: 900px)').matches) $('#panel').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+const reset = () => Object.assign(view, fresh(), { picks: null, lines: null });
+
+/** Loads a chapter and puts its map, rules and screens in place. */
+async function open(id) {
+  if (app.c?.chapter.id === id) return;
+  const c = loaded[id] ??= await loadContent(id);
+  app.c = c;
+  reset();
+  book = BOOKS[id](app);
+  app.on = { ...common, ...book.on };
+  mountMap($('#map'), c, app.on);
+  cropMap(small.matches);
+  document.title = book.title;
+  Save.lastChapter(id);
 }
 
-const on = {
+function openPlace(type, id) {
+  if (!app.s) return;
+  view.panel = { type, id };
+  view.note = null;
+  if (type === 'country' && !app.s.flags.metAbroad) { app.s.flags.metAbroad = true; Save.store(app.s); } // the hint on the map has done its work
+  render();
+  if (small.matches) $('#panel').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+}
+
+const common = {
   tab: (id) => { view.panel = { type: 'tab', id }; view.note = null; render(); },
   region: (id) => openPlace('region', id),
   country: (id) => openPlace('country', id),
-  act(id, region) {
-    const out = G.act(s, c, id, region);
-    view.note = { title: out.action.label, text: out.text, deltas: out.deltas, won: out.won };
-    view.confirmEnd = false;
-    commit();
-    $('#panel .panel-body')?.scrollTo({ top: 0 });
-  },
-  focus: (id) => { G.setFocus(s, id); commit(); },
-  cancelOffensive: () => { G.cancelOffensive(s, c); view.note = null; commit(); },
-  decide(id) { view.outcome = G.decide(s, c, id); commit(); },
-  respond(stance, id) { view.outcome = G.respond(s, c, stance, id); commit(); },
-  closeOutcome() { view.outcome = null; view.note = null; if (s.phase === 'act') view.panel = { type: 'tab', id: 'situation' }; render(); },
-  endTurn() {
-    if (s.phase !== 'act') return;
-    if (s.ap > 0 && !view.confirmEnd) { view.confirmEnd = true; render(); $('#end-turn').focus(); return; }
-    view.confirmEnd = false;
-    view.note = null;
-    G.endTurn(s, c);
-    commit();
-  },
-  closePaper() { G.closePaper(s, c); view.panel = { type: 'tab', id: 'situation' }; commit(); },
   modal: (id) => { view.modal = id; render(); },
   closeModal: () => { view.modal = null; render(); },
-  newGame() { Save.clear(); s = null; Object.assign(view, { modal: null, outcome: null, note: null, confirmEnd: false, panel: { type: 'tab', id: 'situation' } }); render(); },
-  exportSave: () => Save.exportFile(s),
+  leave: () => { app.s = null; reset(); render(); scrollTo(0, 0); },
+  newGame() { Save.clear(app.c.chapter.id); common.leave(); },
+  exportSave: () => Save.exportFile(app.s),
   async importSave(ev) {
     const file = ev.target.files?.[0];
     if (!file) return;
-    const loaded = await Save.importFile(file);
-    if (!loaded) { ev.target.value = ''; alert('That file is not a campaign this version can open.'); return; }
-    s = loaded; Object.assign(view, { modal: null, outcome: null, note: null }); commit();
+    const s = await Save.importFile(file);
+    if (!s) { ev.target.value = ''; alert('That file is not a campaign this version can open.'); return; }
+    if (!await chapter(Save.chapterOf(s))) return;
+    reset();
+    app.s = s;
+    commit();
   },
   begin(ev) {
     ev.preventDefault();
     const data = new FormData(ev.target);
-    s = G.newGame(c, { party: data.get('party'), leader: String(data.get('leader') ?? '').slice(0, 40), seed: `${Date.now()}-${Math.random()}` });
-    Object.assign(view, { panel: { type: 'tab', id: 'situation' }, note: null, outcome: null, modal: null });
+    const seed = `${Date.now()}-${Math.random()}`;
+    const party = data.get('party');
+    const leader = String(data.get('leader') ?? '').trim().slice(0, 40);
+    if (app.c.start) {
+      const P = app.c.scenario.parties[party];
+      const own = data.get('from') && data.get('from') !== 'history' ? Save.results().find((r) => r.campaign === data.get('from')) : null;
+      app.s = book.begin({ seed, from: own ?? openingFrom(app.c.start, { party, leader: leader || P.defaultLeader, office: P.office }) });
+    } else app.s = book.begin({ seed, party, leader });
+    reset();
     commit();
+  },
+  /** From the end of one chapter to the first screen of the next, with this campaign chosen. */
+  async goOn(s) {
+    const r = resultOf(s, app.c);
+    Save.keepResult(r);
+    const next = app.c.chapter.next;
+    app.s = null;
+    if (!await chapter(next)) return;
+    view.from = r.campaign;
+    render();
+    scrollTo(0, 0);
   },
 };
 
+/** Opens a chapter, or explains why it cannot. */
+async function chapter(id) {
+  try { await open(id); return true; } catch (err) { failed(err); return false; }
+}
+
 function commit() {
-  Save.store(s);
-  if (s.over && continuation(s, c).ok) Save.keepResult(resultOf(s, c));
+  Save.store(app.s);
+  book.keep();
   render();
 }
 
-// ------------------------------------------------------------ frame
-
-function gauge(name, value, fraction, title, tone, trend) {
-  return h('div', { class: `gauge ${tone ?? ''}`, title }, h('span', { class: 'g-name' }, name), h('span', { class: 'g-value' }, value, trend && h('small', { class: trend.startsWith('−') ? 'down' : 'up' }, trend)), h('span', { class: 'g-bar' }, h('i', { style: { width: `${Math.max(2, Math.min(100, fraction * 100))}%` } })));
-}
-
-function header() {
-  const st = s.stats; const b = monthlyBalance(s, c);
-  const low = (x, bad = 25) => (x < bad ? 'low' : '');
-  const pm = s.office === 'pm';
-  return [
-    h('div', { class: 'top' },
-      h('div', { class: 'date' }, h('strong', {}, label(s.t, s.span)), h('span', { class: G.inCrisis(s) ? 'crisis' : 'calm' }, G.inCrisis(s) ? 'Crisis: monthly turns' : 'Calm: quarterly turns')),
-      h('div', { class: 'office' }, h('strong', {}, `${s.leader}, ${c.scenario.parties[s.party].abbr}`), h('span', {}, pm ? `Minister President, ${s.seat === 'saratov' ? 'aboard the Saratov' : `in ${c.seats[s.seat].name}`}` : 'Leader of the opposition')),
-      h('div', { class: 'tokens', role: 'img', 'aria-label': `${s.ap} decisions left`, title: 'Shared by everything you do: the army, other countries, home affairs and politics' }, Array.from({ length: Math.max(G.maxActions(s), s.ap) }, (_, i) => h('i', { class: i < s.ap ? 'full' : '' })), h('span', {}, `${s.ap} ${s.ap === 1 ? 'decision' : 'decisions'} left`)),
-      h('button', { type: 'button', class: 'menu-btn', onclick: () => on.modal('menu') }, 'Menu')),
-    h('div', { class: 'gauges' },
-      gauge('Army', men(st.men), st.men / 40, 'Men under arms'),
-      gauge('Rifles', men(st.arms), st.arms / Math.max(st.men, 1), 'Men who can be armed', st.arms < st.men * 0.75 ? 'low' : ''),
-      gauge('Morale', Math.round(st.morale), st.morale / 100, 'Fighting spirit', low(st.morale, 30)),
-      gauge('Treasury', `${st.treasury.toFixed(0)} m`, st.treasury / 50, 'Million roubles', st.treasury + b.net < 0 ? 'low' : '', signed(b.net, 1)),
-      gauge('Food', Math.round(st.food), st.food / 100, 'Stores of grain and flour', low(st.food, 22), signed(b.food, 1)),
-      gauge('Public mood', Math.round(st.people), st.people / 100, 'How the country feels about its government', low(st.people, 28)),
-      gauge(pm ? 'Council' : 'Cabinet’s majority', Math.round(st.conf), st.conf / 100, pm ? 'The People’s Council’s confidence in you' : 'The People’s Council’s confidence in the cabinet', pm ? low(st.conf, 32) : ''),
-      gauge('Your party', Math.round(st.party), st.party / 60, 'Support for your party', low(st.party, 10)),
-      gauge('Standing', Math.round(st.recog), st.recog / 100, 'How seriously other countries take Latvia')),
-  ];
-}
-
-function footer() {
-  const total = parseMonth('1920-03') - parseMonth(c.scenario.start) + 2;
-  const ready = s.phase === 'act';
-  return [belt(s, c, total), h('button', { type: 'button', id: 'end-turn', class: `primary end ${view.confirmEnd ? 'confirm' : ''}`, disabled: !ready, onclick: on.endTurn },
-    view.confirmEnd ? `End with ${s.ap} unused?` : s.span > 1 ? 'End quarter' : 'End month')];
-}
-
 function neighbours() {
-  return Object.entries(c.countries).map(([id, k]) => h('button', { type: 'button', 'aria-pressed': String(selected() === id), onclick: () => on.country(id) }, k.name));
+  return Object.entries(app.c.countries).map(([id, k]) => h('button', { type: 'button', 'aria-pressed': String(selected() === id), onclick: () => app.on.country(id) }, k.name));
 }
 
-// ------------------------------------------------------------ start screen
+// ------------------------------------------------------------ first screen
+
+const STATUS = { playable: 'Playable now', building: 'In preparation', planned: 'Planned' };
+function chapterStrip() {
+  const now = app.c.chapter.id;
+  return h('ol', { class: 'chapters', 'aria-label': 'Chapters' }, app.c.chapters.map((x) => {
+    const body = [h('span', { class: 'years' }, x.years), h('strong', {}, x.title), h('span', {}, x.blurb), h('span', { class: 'status' }, x.id === now ? 'Selected' : STATUS[x.status])];
+    return h('li', { class: x.id === now ? 'now' : '' }, x.status === 'playable'
+      ? h('button', { type: 'button', 'data-chapter': x.id, 'aria-pressed': String(x.id === now), onclick: async () => { if (await chapter(x.id)) { render(); $(`[data-chapter="${x.id}"]`).focus({ preventScroll: true }); } } }, body)
+      : h('div', {}, body));
+  }));
+}
+
+const card = (name, value, checked, onchange, ...body) => h('label', { class: 'party' }, h('input', { type: 'radio', name, value, checked, onchange }), h('span', { class: 'party-card' }, body));
+
+/** Chapter 2 and later: begin from history, or from a campaign of your own. */
+function beginFrom(results) {
+  if (!results.some((r) => r.campaign === view.from)) view.from = 'history';
+  if (!results.length) return h('p', { class: 'start-hint' }, 'You begin from the real position of September 1920. If you finish 1918–1920 with a ceasefire, Rīga and two more regions, you can bring that Latvia here instead.');
+  const pickFrom = (id) => () => { view.from = id; $('#own-party').hidden = id !== 'history'; $('#leader-field').hidden = id !== 'history'; };
+  const name = (id) => app.c.regions[id].name;
+  return h('fieldset', { class: 'from' }, h('legend', {}, 'Which Latvia?'),
+    card('from', 'history', view.from === 'history', pickFrom('history'), h('strong', {}, 'The real one'), h('span', {}, 'The position of September 1920, with the whole country and a peace treaty. Choose your party below.')),
+    results.slice(0, 5).map((r) => {
+      const gone = Object.entries(r.regions).filter(([, o]) => o === 'RED').map(([k]) => name(k));
+      return card('from', r.campaign, view.from === r.campaign, pickFrom(r.campaign), h('strong', {}, `${r.leader}’s`),
+        h('span', {}, `${app.c.scenario.parties[r.party].name}, ${r.office === 'pm' ? 'in office' : 'in opposition'}. ${gone.length ? `${gone.join(' and ')} lost to Soviet Russia.` : 'The whole country.'} ${r.treaty ? '' : 'No peace treaty yet.'}`),
+        r.score !== null && h('b', {}, `Finished 1918–1920 with ${r.score} points`));
+    }));
+}
 
 function startScreen() {
+  const { c } = app;
   const P = c.scenario.parties;
-  const saved = Save.load();
-  const kept = Save.results().length;
+  const saved = Save.load(c.chapter.id);
+  const results = c.start ? Save.results() : [];
+  const from = c.start && beginFrom(results);
+  const own = c.start && view.from !== 'history';
   return h('div', { class: 'start' },
-    h('div', { class: 'start-title' }, h('h1', {}, 'Latvia 1918'), h('p', {}, 'You have a flag, a borrowed theatre and a few hundred men. Every army in the region is passing through. Last until the peace treaty.')),
-    h('ol', { class: 'chapters', 'aria-label': 'Chapters' }, c.chapters.map((x) => h('li', { class: x.id === c.chapter.id ? 'now' : '' }, h('span', { class: 'years' }, x.years), h('strong', {}, x.title), h('span', {}, x.status === 'playable' ? 'Playable now' : x.status === 'building' ? 'In preparation' : 'Planned')))),
-    saved && h('button', { type: 'button', class: 'primary continue', onclick: () => { s = saved; commit(); } }, saved.over ? 'See your last campaign' : `Continue: ${saved.leader}, ${label(saved.t, saved.span)}`),
-    h('form', { onsubmit: on.begin },
-      h('fieldset', {}, h('legend', {}, 'Choose your party'),
-        Object.entries(P).map(([id, p]) => h('label', { class: 'party' }, h('input', { type: 'radio', name: 'party', value: id, checked: id === view.party, onchange: () => { view.party = id; $('#leader').placeholder = p.defaultLeader; } }),
-          h('span', { class: 'party-card' }, h('strong', {}, p.name), h('em', { lang: 'lv' }, p.native), h('span', {}, p.blurb), h('b', {}, p.difficulty))))),
-      h('div', { class: 'start-row' }, h('label', { class: 'leader' }, 'Your name in politics', h('input', { id: 'leader', name: 'leader', maxlength: 40, placeholder: P[view.party].defaultLeader, autocomplete: 'off' })),
+    h('div', { class: 'start-title' }, h('h1', {}, book.title), h('p', {}, book.blurb)),
+    chapterStrip(),
+    saved && h('button', { type: 'button', class: 'primary continue', onclick: () => { reset(); app.s = saved; commit(); } }, saved.over ? 'See your last campaign' : `Continue: ${saved.leader}, ${label(saved.t, saved.span)}`),
+    h('form', { onsubmit: common.begin }, from,
+      h('fieldset', { id: 'own-party', hidden: own }, h('legend', {}, 'Choose your party'),
+        Object.entries(P).map(([id, p]) => card('party', id, id === view.party, () => { view.party = id; $('#leader').placeholder = p.defaultLeader; }, h('strong', {}, p.name), h('em', { lang: 'lv' }, p.native), h('span', {}, p.blurb), h('b', {}, p.difficulty)))),
+      h('div', { class: 'start-row' }, h('label', { class: 'leader', id: 'leader-field', hidden: own }, 'Your name in politics', h('input', { id: 'leader', name: 'leader', maxlength: 40, placeholder: P[view.party].defaultLeader, autocomplete: 'off' })),
         h('button', { type: 'submit', class: 'primary' }, saved ? 'Start a new campaign' : 'Begin'),
-        h('button', { type: 'button', onclick: () => on.modal('help') }, 'How to play'), h('button', { type: 'button', onclick: () => on.modal('sources') }, 'Sources'))),
-    h('p', { class: 'start-foot' }, 'November 1918 to August 1920, about 18 turns, 30 to 45 minutes. Starting a new campaign replaces the one in progress.',
-      kept > 0 && ` ${kept === 1 ? 'One finished campaign is' : `${kept} finished campaigns are`} kept in this browser for the next chapter.`));
+        h('button', { type: 'button', onclick: () => common.modal('help') }, 'How to play'), h('button', { type: 'button', onclick: () => common.modal('sources') }, 'Sources'), h('button', { type: 'button', onclick: () => common.modal('menu') }, 'Load a file'))),
+    h('p', { class: 'start-foot' }, book.foot));
 }
 
 // ------------------------------------------------------------ render
 
 function sheet() {
-  if (view.modal === 'menu') return ['menu', menuSheet(s, on)];
-  if (view.modal === 'help') return ['help', helpSheet(c, on)];
-  if (view.modal === 'sources') return ['sources', sourcesSheet(c, on)];
-  if (view.modal === 'restart') return ['restart', restartSheet(on)];
-  if (!s) return null;
-  if (view.outcome) return [`outcome-${view.outcome.event.id}-${s.turn}`, outcomeSheet(s, c, view.outcome, on)];
-  if (s.phase === 'event' && s.queue.length) return [`event-${s.queue[0]}-${s.turn}`, eventSheet(s, c, on)];
-  if (s.phase === 'paper') return [`paper-${s.turn}`, paperSheet(s, c, on)];
-  if (s.phase === 'over') return ['ending', endingSheet(s, c, on)];
-  return null;
+  if (view.modal === 'menu') return ['menu', menuSheet(app.s, app.on)];
+  if (view.modal === 'help') return ['help', book.help()];
+  if (view.modal === 'sources') return ['sources', book.sources()];
+  if (view.modal === 'restart') return ['restart', restartSheet(app.on)];
+  return app.s ? book.sheet() : null;
+}
+
+/** What to look for after a redraw, so that keyboard and screen-reader users keep their place. */
+const MARKS = ['data-offer', 'data-action', 'data-open', 'data-go', 'aria-label'];
+function place(root) {
+  const el = document.activeElement;
+  if (!root.contains(el)) return () => {};
+  const m = MARKS.find((k) => el.hasAttribute(k));
+  const sel = m && `${el.localName}[${m}="${CSS.escape(el.getAttribute(m))}"]`;
+  return () => { const to = sel && root.querySelector(sel); if (to && !to.disabled) to.focus({ preventScroll: true }); else if (root.id === 'sheet') root.focus({ preventScroll: true }); };
 }
 
 let shown = null;
 function render() {
+  const { s, c } = app;
   document.body.classList.toggle('playing', !!s);
   $('#start').hidden = !!s;
   $('#game').hidden = !s;
   $('#start').replaceChildren(...(s ? [] : [startScreen()]));
   if (s) {
-    $('#header').replaceChildren(...header());
+    $('#header').replaceChildren(...book.header());
     $('#neighbours').replaceChildren(...neighbours());
+    const back = place($('#panel'));
     const body = $('#panel .panel-body');
     const keep = body && view.panel.id === $('#panel').dataset.id ? body.scrollTop : 0;
-    $('#panel').replaceChildren(renderPanel(s, c, view, on));
+    $('#panel').replaceChildren(book.panel());
     $('#panel').dataset.id = view.panel.id;
     $('#panel .panel-body').scrollTop = keep;
-    $('#footer').replaceChildren(...footer());
+    $('#footer').replaceChildren(...book.footer());
     const wrap = $('.belt-wrap');
     if (wrap) wrap.scrollLeft = Math.max(0, s.history.length * 39 - wrap.clientWidth / 2);
-    drawMap(s, c, selected());
+    book.draw(selected());
     $('#cue').hidden = !!s.flags.metAbroad || s.flags.lastAbroad !== undefined || s.phase !== 'act';
+    back();
   }
   const d = dialog();
   const next = sheet();
   if (!next) { if (d.open) d.close(); d.replaceChildren(); shown = null; return; }
   const [key, node] = next;
-  d.className = node.classList[0];
+  const back = place(d);
+  const top = d.scrollTop;
+  d.className = node.classList[0] + (node.classList.contains('talks') ? ' wide' : '');
   d.replaceChildren(node);
   if (!d.open) d.showModal();
-  if (shown !== key) { d.scrollTop = 0; shown = key; d.focus(); }
+  if (shown !== key) { d.scrollTop = 0; shown = key; d.focus(); } else { d.scrollTop = top; back(); }
+}
+
+function failed(err) {
+  document.body.classList.remove('playing');
+  $('#game').hidden = true;
+  $('#start').hidden = false;
+  $('#start').replaceChildren(h('div', { class: 'start' }, h('h1', {}, 'The game could not load'), h('p', {}, location.protocol === 'file:' ? 'Open it through a web server, not directly from disk. In the project folder run “npm start”.' : 'Check your connection and reload the page. Your campaign is still saved in this browser.'), h('p', { class: 'small' }, String(err.message ?? err))));
 }
 
 async function start() {
-  try {
-    c = await loadContent();
-  } catch (err) {
-    $('#start').replaceChildren(h('div', { class: 'start' }, h('h1', {}, 'The game could not load'), h('p', {}, location.protocol === 'file:' ? 'Open it through a web server, not directly from disk. In the project folder run “npm start”.' : 'Check your connection and reload the page.'), h('p', { class: 'small' }, String(err.message ?? err))));
-    return;
-  }
-  mountMap($('#map'), c, on);
-  const mq = matchMedia('(max-width: 900px)');
-  const crop = () => { cropMap(mq.matches); if (s) drawMap(s, c, selected()); };
-  mq.addEventListener('change', crop);
-  crop();
+  const wanted = new URLSearchParams(location.search).get('chapter') ?? Save.lastChapter();
+  if (!await chapter(wanted in BOOKS ? wanted : '1918')) return;
+  small.addEventListener('change', () => { cropMap(small.matches); if (app.s) book.draw(selected()); });
   // Dispatches and the newspaper must be dealt with; only optional sheets close on Escape.
-  dialog().addEventListener('cancel', (e) => { e.preventDefault(); if (view.modal) on.closeModal(); else if (view.outcome) on.closeOutcome(); });
+  dialog().addEventListener('cancel', (e) => { e.preventDefault(); if (view.modal) app.on.closeModal(); else if (view.outcome) app.on.closeOutcome(); });
   render();
 }
 start();

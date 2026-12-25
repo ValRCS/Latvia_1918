@@ -1,20 +1,27 @@
-// Local saves. One autosave slot in this browser, plus export and import as a file.
+// Local saves. One autosave slot for each chapter in this browser, plus export and import as a file.
 import { SAVE_VERSION } from '../engine/turn.js';
 import { validResult } from '../engine/chapters.js';
+import { validate as validate1920 } from '../engine/republic/validate.js';
 
-const KEY = 'latvia1918.save';
+const KEYS = { 1918: 'latvia1918.save', 1920: 'latvia1920.save' };
+export const chapterOf = (s) => (s?.chapter === '1920' ? '1920' : '1918');
 const RESULTS = 'latvia1918.results';
 const KEEP = 5;
 export let storageWorks = true;
 
 export function store(s) {
-  try { localStorage.setItem(KEY, JSON.stringify(s)); storageWorks = true; } catch { storageWorks = false; }
+  try { localStorage.setItem(KEYS[chapterOf(s)], JSON.stringify(s)); storageWorks = true; } catch { storageWorks = false; }
   return storageWorks;
 }
-export function load() {
-  try { return validate(JSON.parse(localStorage.getItem(KEY))); } catch { return null; }
+export function load(chapter = '1918') {
+  try { const s = validate(JSON.parse(localStorage.getItem(KEYS[chapter]))); return s && chapterOf(s) === chapter ? s : null; } catch { return null; }
 }
-export function clear() { try { localStorage.removeItem(KEY); } catch { /* nothing to clear */ } }
+export function clear(chapter) { try { localStorage.removeItem(KEYS[chapter]); } catch { /* nothing to clear */ } }
+
+/** Which chapter was open last. */
+export function lastChapter(id) {
+  try { if (id) localStorage.setItem('latvia.chapter', id); return localStorage.getItem('latvia.chapter'); } catch { return null; }
+}
 
 /** Finished campaigns that may go on to the next chapter, newest first. */
 export function results() {
@@ -27,6 +34,7 @@ export function keepResult(r) {
 
 /** Accept only a save that this version can continue. */
 export function validate(s) {
+  if (chapterOf(s) === '1920') return validate1920(s);
   if (!s || typeof s !== 'object' || s.v !== SAVE_VERSION) return null;
   const nums = ['t', 'span', 'turn', 'ap', 'rng'];
   if (!nums.every((k) => Number.isFinite(s[k]))) return null;
@@ -44,7 +52,7 @@ export function exportFile(s) {
   const blob = new Blob([JSON.stringify(s)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = s.over ? `latvia-1918-finished-${s.over.score}-points.json` : `latvia-1918-turn-${s.turn}.json`;
+  a.download = s.over ? `latvia-${chapterOf(s)}-finished-${s.over.score}-points.json` : `latvia-${chapterOf(s)}-turn-${s.turn}.json`;
   document.body.append(a);
   a.click();
   a.remove();

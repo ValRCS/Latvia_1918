@@ -58,6 +58,7 @@ export function mountMap(host, c, on) {
     svg('rect', { x: -112, y: -28, width: 224, height: 104, class: 'ship-hit' }), shipShape(-42, 0, 1), shipShape(38, 9, 0.8)), 'Britain and the Allies', () => on.country('britain'));
 
   root.append(defs, coast, lands, ships, regions, river, outline, layers.labels, layers.overlay);
+  host.querySelector('svg.map')?.remove();
   host.prepend(root);
 }
 
@@ -95,9 +96,8 @@ function badge(x, y, text, cls) {
   return svg('g', { class: `badge ${cls}`, transform: `translate(${x} ${y})${narrow ? ' scale(1.35)' : ''}` }, svg('rect', { x: -w / 2, y: -11, width: w, height: 21, rx: 3 }), svg('text', { y: 4.5 }, text));
 }
 
-export function drawMap(s, c, selected) {
-  if (!root) return;
-  const M = c.map;
+/** Land, borders and relations: the same in war and peace. */
+function drawLand(s, c, selected) {
   for (const p of root.querySelectorAll('.region')) {
     const id = p.dataset.region;
     const o = s.regions[id].owner;
@@ -111,16 +111,25 @@ export function drawMap(s, c, selected) {
     t.textContent = relWord(v);
     t.setAttribute('class', `country-rel ${v >= 10 ? 'good' : v <= -10 ? 'bad' : ''}`);
   }
+}
+function drawTowns(g, s, c) {
+  for (const [name, anchor, dx, dy] of CITY_DOTS) {
+    const [x, y] = c.map.cities[name];
+    const id = Object.keys(c.regions).find((r) => c.regions[r].town === name) ?? { Valka: 'vidzeme', Ventspils: 'kurzeme', 'Rēzekne': 'latgale' }[name];
+    const light = s.regions[id].owner === 'LV';
+    g.append(svg('circle', { cx: x, cy: y, r: 3, class: `dot ${light ? 'on-light' : ''}` }), svg('text', { x: x + dx, y: y + dy, class: `city ${light ? 'on-light' : ''}`, 'text-anchor': anchor }, name));
+  }
+}
+
+export function drawMap(s, c, selected) {
+  if (!root) return;
+  const M = c.map;
+  drawLand(s, c, selected);
   root.querySelector('.ships').classList.toggle('present', (s.flags.fleetUntil ?? 0) >= s.t);
 
   const g = layers.overlay;
   g.replaceChildren();
-  for (const [name, anchor, dx, dy] of CITY_DOTS) {
-    const [x, y] = M.cities[name];
-    const id = Object.keys(c.regions).find((r) => c.regions[r].town === name) ?? { Valka: 'vidzeme', Ventspils: 'kurzeme', 'Rēzekne': 'latgale' }[name];
-    const dark = ['LV'].includes(s.regions[id].owner);
-    g.append(svg('circle', { cx: x, cy: y, r: 3, class: `dot ${dark ? 'on-light' : ''}` }), svg('text', { x: x + dx, y: y + dy, class: `city ${dark ? 'on-light' : ''}`, 'text-anchor': anchor }, name));
-  }
+  drawTowns(g, s, c);
   const inPlay = s.phase === 'act';
   if (inPlay) {
     for (const m of s.plan) g.append(arrow(origin(s, c, m), TO[m.target], m.side));
@@ -164,6 +173,37 @@ export function drawMap(s, c, selected) {
 function flag() {
   return svg('g', { class: 'flag' }, svg('line', { x1: 0, y1: 0, x2: 0, y2: -30, class: 'pole' }),
     svg('rect', { x: 0.8, y: -30, width: 24, height: 5.4, fill: 'var(--carmine)' }), svg('rect', { x: 0.8, y: -24.6, width: 24, height: 2.8, fill: '#fff' }), svg('rect', { x: 0.8, y: -21.8, width: 24, height: 5.4, fill: 'var(--carmine)' }));
+}
+
+// Small drawings of what has been built, one for each region, beside its name.
+const BUILT = {
+  riga: 'M-13 7V0Q-13 -9 -4 -9Q5 -9 5 0V7ZM5 7V1Q5 -6 11 -6Q17 -6 17 1V7Z',
+  kurzeme: 'M-18 -3H18M-18 4H18M-14 -7V8M-7 -7V8M0 -7V8M7 -7V8M14 -7V8',
+  zemgale: 'M-14 8V-2L-7 -6V-2L0 -6V8ZM4 8V-14H9V8Z',
+  vidzeme: 'M-3 8V3Q-9 -1 -9 -6Q-9 -14 0 -14Q9 -14 9 -6Q9 -1 3 3V8Z',
+  latgale: 'M-12 8V-2L0 -11L12 -2V8ZM-3 8V1H3V8Z',
+};
+const BUILT_AT = { riga: [516, 452], kurzeme: [391, 459], zemgale: [681, 541], vidzeme: [748, 396], latgale: [853, 516] };
+
+/** Chapter 2: no fronts, no arrows. What there is to see is what has been built. */
+export function drawPeace(s, c, selected) {
+  if (!root) return;
+  drawLand(s, c, selected);
+  root.querySelector('.ships').classList.toggle('present', false);
+  const g = layers.overlay;
+  g.replaceChildren();
+  drawTowns(g, s, c);
+  for (const [id, r] of Object.entries(c.regions)) {
+    const [x, y] = REGION_LABEL[id];
+    const x0 = s.regions[id];
+    g.append(svg('text', { x, y: y - 6, class: `region-name ${x0.owner === 'LV' ? 'on-light' : ''}` }, r.name));
+    if (x0.owner !== 'LV' || !x0.works) continue;
+    const [bx, by] = BUILT_AT[id];
+    g.append(svg('g', { class: `built ${x0.works >= 3 ? 'done' : ''}`, transform: `translate(${bx} ${by}) scale(1.6)` }, svg('title', {}, r.work.name), svg('path', { d: BUILT[id], class: id === 'kurzeme' ? 'track' : '' }),
+      x0.works < 3 && [0, 1, 2].map((i) => svg('rect', { x: -13 + i * 9, y: 12, width: 7, height: 4, class: i < x0.works ? 'on' : 'off' }))));
+  }
+  const [sx, sy] = c.map.cities['Rīga'];
+  g.append(svg('circle', { cx: sx, cy: sy, r: 3.5, class: 'dot on-light' }), svg('g', { class: 'seat', transform: `translate(${sx} ${sy})` }, flag()));
 }
 
 export function cropMap(small) {

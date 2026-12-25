@@ -1,6 +1,6 @@
 # Architecture
 
-Status: implemented in version 0.2, December 2026.
+Status: implemented in version 0.3, December 2026.
 
 ## Decisions
 
@@ -14,17 +14,27 @@ Status: implemented in version 0.2, December 2026.
 
 `docs/data/chapters.json` lists the chapters, their order and status, and the rule for going on (`continueIf`). `loadContent(id)` reads `docs/data/<id>/` plus the map and the list.
 
-A finished campaign is turned into a **result** by `docs/js/engine/chapters.js`: party, leader, office, who holds each region, main figures, relations, seats, treaty and ceasefire, and which option was taken in each event. It holds facts, not rules, and has its own version number (`RESULT_VERSION`). The historical opening of a chapter is to be written in the same shape, so that a chapter begins the same way from either.
+A finished campaign is turned into a **result** by `docs/js/engine/chapters.js`: party, leader, office, who holds each region, main figures, relations, seats, treaty and ceasefire, and which option was taken in each event. It holds facts, not rules, and has its own version number (`RESULT_VERSION`). The historical opening of a chapter (`start.json`) is written in the same shape, so that a chapter begins the same way from either.
 
 - `continuation(s, c)` says whether a campaign may go on, and if not, what is missing, in words for the player.
 - Qualifying results are kept in `localStorage` under `latvia1918.results`, the latest five, separately from the campaign in progress. A downloaded campaign file contains the same information.
 - Campaigns finished in version 0.1 qualify too.
 
-Still written into the rules of chapter 1 (`war.js`, `special.js`, `endings.js`): some region names, armies and dates. Chapter 2 needs different rules, not a generalised war.
+Each chapter has its own rules and its own screens:
+
+| | Chapter 1 | Chapter 2 | Shared |
+| --- | --- | --- | --- |
+| Rules | `engine/turn.js`, `war.js`, `economy.js`, `ai.js`, `special.js`, `news.js`, `endings.js` | `engine/republic/` | `calendar.js`, `rng.js`, `dsl.js` (`makeLanguage`), `content.js`, `chapters.js` |
+| Screens | `ui/play-1918.js`, `panels.js` | `ui/republic/` | `main.js`, `map.js`, `sheets.js`, `belt.js`, `save.js` |
+
+`main.js` is the shell: the first screen, the menu, files, and drawing. A chapter gives it an object with `header`, `footer`, `panel`, `sheet`, `draw`, `on` and `begin`. To add chapter 3, write its data folder, its rules and such an object, and list it in `BOOKS`.
+
+`makeLanguage` builds the condition and effect language for a chapter from its own figures. The syntax is the same in both.
 
 ## Saves
 
-- One autosave in `localStorage`, under `latvia1918.save`, written after every decision.
+- One autosave for each chapter in `localStorage`, under `latvia1918.save` and `latvia1920.save`, written after every decision. Starting chapter 2 does not touch chapter 1’s campaign.
+- `?chapter=1920` in the address opens a chapter directly. Otherwise the last one opened comes back.
 - Saves carry a version (`SAVE_VERSION`). A save from another version, or a damaged one, is refused and the player starts afresh. There is no migration yet: raise the version whenever the state changes shape.
 - If the browser blocks storage the game still runs, and the menu says that nothing is being saved.
 - The menu and the last screen can download a campaign as a file, and the menu can load it again. The file includes a list of the standing decisions taken (`log`), which is useful after a playtest.

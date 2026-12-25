@@ -12,7 +12,7 @@ import { buildPaper } from './news.js';
 import { finalReport } from './endings.js';
 
 export const SAVE_VERSION = 1;
-export const BUILD = '0.2.0';
+export const BUILD = '0.3.0';
 
 const apply = (s, c, effects) => applyEffects(s, effects, { c });
 

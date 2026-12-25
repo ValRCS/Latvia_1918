@@ -1,6 +1,6 @@
 # Game design
 
-Status: describes the pilot, December 2026.
+Status: describes chapter 1, and the principles of both chapters. December 2026. Chapter 2 has [its own page](chapter-2-1920-1934.md).
 
 ## The player
 

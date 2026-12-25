@@ -17,6 +17,14 @@ export const MEANING = {
   jumis: 'Jumis, the double ear: a quiet turn',
 };
 
+export const MEANING_1920 = {
+  star: 'Auseklis, the morning star: something finished',
+  chevron: 'Chevron: a change of cabinet',
+  zigzag: 'Zigzag: a partner walked out',
+  jumis: 'Jumis, the double ear: a quiet half-year',
+  cross: 'Crossed threads: ground lost',
+};
+
 function sign(kind, px) {
   const g = svg('g', { fill: 'var(--carmine)' });
   PATTERNS[kind].forEach((row, y) => {
@@ -33,11 +41,11 @@ function sign(kind, px) {
 }
 
 /** total: how many turns to leave room for, or 0 for a finished belt. */
-export function belt(s, c, total) {
+export function belt(s, total, meaning = MEANING) {
   const px = 3; const cell = 9 * px + 12; const H = 9 * px + 16;
   const n = total ? Math.max(total, s.history.length + 1) : s.history.length;
   const W = n * cell + (total ? 12 : 6);
-  const root = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'belt', width: W, height: H, role: 'img', 'aria-label': `Campaign so far: ${s.history.length} turns. ${s.history.map((x) => `${label(x.t, x.span)}: ${MEANING[x.motif].split(':')[1].trim()}`).join('; ')}` });
+  const root = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'belt', width: W, height: H, role: 'img', 'aria-label': `Campaign so far: ${s.history.length} turns. ${s.history.map((x) => `${label(x.t, x.span)}: ${meaning[x.motif].split(':')[1].trim()}`).join('; ')}` });
   const done = s.history.length;
   const woven = done * cell + 6;
   root.append(svg('rect', { x: 0, y: 0, width: W, height: H, class: 'belt-warp' }));

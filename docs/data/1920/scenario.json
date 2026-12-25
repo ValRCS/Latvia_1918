@@ -1,0 +1,385 @@
+{
+  "id": "parliamentary-republic",
+  "title": "Latvia 1920",
+  "start": "1920-09",
+  "end": "1934-05",
+  "blurb": "You have won a country. Now a hundred deputies, two dozen parties and one budget would like a word. Govern until May 1934, if they let you.",
+  "parties": {
+    "lzs": {
+      "name": "Latvian Farmers’ Union",
+      "native": "Latviešu Zemnieku savienība",
+      "abbr": "LZS",
+      "bloc": "farmers",
+      "defaultLeader": "J. Kalniņš",
+      "office": "pm",
+      "difficulty": "Recommended first",
+      "blurb": "You begin as head of government, and one deputy in six is yours. Everything you do needs friends, and friends have prices."
+    },
+    "dem": {
+      "name": "Democratic Centre",
+      "native": "Demokrātiskais centrs",
+      "abbr": "DC",
+      "bloc": "centre",
+      "defaultLeader": "A. Ozola",
+      "office": "opposition",
+      "difficulty": "Small, and welcome everywhere",
+      "blurb": "A dozen seats and no enemies. Almost anyone will sit with you, and nobody will sit under you for long. Expect to live by your wits."
+    },
+    "lsdsp": {
+      "name": "Social Democratic Workers’ Party",
+      "native": "Latvijas Sociāldemokrātiskā strādnieku partija",
+      "abbr": "LSDSP",
+      "bloc": "left",
+      "defaultLeader": "R. Liepiņa",
+      "office": "opposition",
+      "difficulty": "Largest party, fewest friends",
+      "blurb": "More seats than anyone else, and half the chamber determined that you will never use them. You begin in opposition."
+    }
+  },
+  "sides": { "LV": { "name": "the Republic of Latvia" }, "RED": { "name": "Soviet Russia" } },
+  "order": ["red", "left", "latgale", "minor", "centre", "small", "farmers", "right"],
+  "envoyRest": 12,
+  "envoyBase": 0.5,
+  "leadWeight": { "farmers": 1.7, "centre": 2.6, "small": 1.1, "right": 0.9, "left": 0.35 },
+  "blocs": {
+    "red": {
+      "name": "the Communist-led lists",
+      "short": "Communist-led",
+      "about": "They do not sit in cabinets. They sit in the chamber, and occasionally in prison.",
+      "never": ["*"],
+      "prices": []
+    },
+    "left": {
+      "name": "the Social Democrats",
+      "short": "Social Democrats",
+      "leads": true,
+      "about": "The town workers’ party, disciplined and suspicious. Will not sit with the National right.",
+      "never": ["right", "red"],
+      "wary": ["farmers"],
+      "prices": [
+        { "type": "line", "line": "towns", "min": 3, "label": "At least 3 coins a year for the towns" },
+        { "type": "project", "project": "insurance", "label": "Progress every year on sickness insurance" }
+      ],
+      "alt": { "type": "ministry", "label": "The Ministry of Welfare" }
+    },
+    "latgale": {
+      "name": "the Latgale lists",
+      "short": "Latgale lists",
+      "about": "Catholic farmers and their priests, tired of being the last to get a road.",
+      "never": ["red"],
+      "prices": [
+        { "type": "line", "line": "schools", "min": 3, "label": "At least 3 coins a year for schools" },
+        { "type": "ministry", "label": "A deputy minister and a railway timetable" }
+      ]
+    },
+    "minor": {
+      "name": "the minority parties",
+      "short": "Minorities",
+      "about": "Germans, Jews, Russians and Poles, in several lists. They agree about schools and very little else. Will not sit with the National right.",
+      "never": ["right", "red"],
+      "prices": [
+        { "type": "project", "project": "minority", "label": "Progress every year on minority schools" },
+        { "type": "line", "line": "trade", "min": 3, "label": "At least 3 coins a year for trade" }
+      ],
+      "alt": { "type": "ministry", "label": "The State Controller’s office" }
+    },
+    "centre": {
+      "name": "the Democratic Centre",
+      "short": "Democratic Centre",
+      "leads": true,
+      "about": "Lawyers, teachers and editors. Few in number and never short of a compromise.",
+      "never": ["red"],
+      "prices": [
+        { "type": "line", "line": "trade", "min": 3, "label": "At least 3 coins a year for trade" },
+        { "type": "ministry", "label": "The Ministry of Finance" }
+      ]
+    },
+    "small": {
+      "name": "the New Farmers",
+      "short": "New Farmers",
+      "leads": true,
+      "about": "People who received land last year and would like a cow this year. Small lists travel with them.",
+      "never": ["red"],
+      "prices": [
+        { "type": "project", "project": "land", "label": "Progress every year on land reform" },
+        { "type": "line", "line": "farms", "min": 3, "label": "At least 3 coins a year for the farms" }
+      ],
+      "alt": { "type": "ministry", "label": "The Land Bank" }
+    },
+    "farmers": {
+      "name": "the Farmers’ Union",
+      "short": "Farmers’ Union",
+      "leads": true,
+      "about": "The party of established farms and of most cabinets. Regards government as a kind of livestock.",
+      "never": ["red"],
+      "wary": ["left"],
+      "prices": [
+        { "type": "line", "line": "farms", "min": 3, "label": "At least 3 coins a year for the farms" },
+        { "type": "ministry", "label": "The Ministry of Agriculture" }
+      ]
+    },
+    "right": {
+      "name": "the National right",
+      "short": "National right",
+      "leads": true,
+      "about": "Officers, clergymen and house-owners who feel that the country has already been too polite. Will not sit with the Social Democrats or the minorities.",
+      "never": ["left", "minor", "red"],
+      "prices": [
+        { "type": "line", "line": "army", "min": 3, "label": "At least 3 coins a year for the army" },
+        { "type": "project", "project": "language", "label": "Progress every year on Latvian in public offices" }
+      ],
+      "alt": { "type": "ministry", "label": "The Ministry of the Interior" }
+    }
+  },
+  "ministries": {
+    "agriculture": { "title": "Minister of Agriculture", "name": "Agriculture", "line": "farms" },
+    "education": { "title": "Minister of Education", "name": "Education", "line": "schools" },
+    "war": { "title": "Minister of War", "name": "War", "line": "army" },
+    "welfare": { "title": "Minister of Welfare", "name": "Welfare", "line": "towns" },
+    "finance": { "title": "Minister of Finance", "name": "Finance", "line": "trade" },
+    "foreign": { "title": "Minister of Foreign Affairs", "name": "Foreign Affairs", "line": "trade" }
+  },
+  "assembly": { "size": 150, "split": { "small": 0.55, "right": 0.45 } },
+  "elections": [
+    {
+      "t": "1922-10",
+      "turnout": 83,
+      "base": { "red": 0, "left": 37, "latgale": 11, "minor": 17, "centre": 6, "small": 4, "farmers": 17, "right": 8 }
+    },
+    {
+      "t": "1925-10",
+      "turnout": 75,
+      "base": { "red": 0, "left": 36, "latgale": 12, "minor": 16, "centre": 5, "small": 8, "farmers": 16, "right": 7 }
+    },
+    {
+      "t": "1928-10",
+      "turnout": 79,
+      "base": { "red": 5, "left": 30, "latgale": 10, "minor": 19, "centre": 6, "small": 6, "farmers": 16, "right": 8 }
+    },
+    {
+      "t": "1931-10",
+      "turnout": 80,
+      "base": { "red": 6, "left": 22, "latgale": 14, "minor": 17, "centre": 9, "small": 10, "farmers": 14, "right": 8 }
+    }
+  ],
+  "economy": {
+    "base": 4,
+    "perTrade": 0.07,
+    "perFarms": 0.045,
+    "inflationFrom": "1921-01",
+    "inflationHurts": "1922-07",
+    "slumpFrom": "1930-07",
+    "slumpTo": "1933-07",
+    "trend": {
+      "default": { "trade": 0.9, "farms": 0.4, "towns": 0.3 },
+      "1930-07": { "trade": -9, "farms": -5, "towns": -5 },
+      "1931-01": { "trade": -10, "farms": -6, "towns": -8 },
+      "1931-07": { "trade": -10, "farms": -6, "towns": -10 },
+      "1932-01": { "trade": -8, "farms": -4, "towns": -9 },
+      "1932-07": { "trade": -3, "farms": -3, "towns": -3 },
+      "1933-01": { "trade": 1.5, "farms": -1.5, "towns": 1 },
+      "1933-07": { "trade": 4, "farms": 0.5, "towns": 3 }
+    }
+  },
+  "lines": {
+    "farms": { "name": "Land and farms", "gauge": "Farms", "hint": "Cows, credit, drainage, butter" },
+    "schools": { "name": "Schools", "gauge": "Schools", "hint": "Teachers, a university, somewhere to put the books" },
+    "army": { "name": "Army and border", "gauge": "Army", "hint": "Soldiers, the Home Guard, boots for both" },
+    "towns": { "name": "Towns and work", "gauge": "Towns", "hint": "Housing, hospitals, sickness funds, public works" },
+    "trade": { "name": "Railways and industry", "gauge": "Trade", "hint": "Harbours, track, export credit" }
+  },
+  "projects": {
+    "land": {
+      "name": "Land reform",
+      "steps": 5,
+      "ministry": "agriculture",
+      "likes": ["small", "left"],
+      "dislikes": ["minor"],
+      "desc": "Break up the great estates and settle people on them. The law is passed. The surveyors have one tape measure.",
+      "each": [["farms", 2.5], ["people", 1.5]],
+      "finish": [["farms", 7], ["people", 6], ["trust", 4], ["party", 1]],
+      "texts": [
+        "The first estates are measured. In several places the manor turns out to be larger than the map.",
+        "Lots are drawn in a barn. A man who drew a swamp is congratulated on his frontage.",
+        "New farms go up along straight new roads, each with a well, a mortgage and a view of the next.",
+        "The Land Bank lends money for cows. The cows are better security than most borrowers.",
+        "The last large estate is entered in the books as forty small ones."
+      ],
+      "headline": "LAND REFORM COMPLETE",
+      "body": "Tens of thousands of families are farming ground that belonged to a few hundred. The surveyors have asked for a second tape measure, as a souvenir.",
+      "record": "The law of 16 September 1920 put the estates into a State Land Fund. The reform created 54,243 new farms, with an average of 17.1 hectares, and was formally closed in 1937."
+    },
+    "lats": {
+      "name": "A currency worth having",
+      "steps": 3,
+      "cost": 1,
+      "ministry": "finance",
+      "likes": ["centre", "minor"],
+      "from": "1921-01",
+      "desc": "Retire the war’s paper roubles and replace them with money backed by gold. It takes discipline, so begin early.",
+      "each": [["trust", 1.5], ["recog", 2]],
+      "finish": [["trade", 7], ["people", 7], ["recog", 7], ["trust", 4], ["flag.lats", true]],
+      "texts": [
+        "The printing presses are switched off. Several people had to be shown where the switch was.",
+        "Gold is counted twice, by people who do not like each other.",
+        "The first lats go into circulation at fifty roubles each. Shopkeepers hold them to the light, and then to their ear."
+      ],
+      "headline": "FIFTY ROUBLES MAKE ONE LATS",
+      "body": "The Bank of Latvia is open and prices have stopped moving. Older customers are finding the quiet unsettling.",
+      "record": "Regulations of 3 August 1922 set one lats at 50 roubles and at gold parity. The Bank of Latvia began work on 1 November 1922."
+    },
+    "insurance": {
+      "name": "Sickness insurance",
+      "steps": 4,
+      "ministry": "welfare",
+      "likes": ["left"],
+      "dislikes": ["farmers", "right"],
+      "desc": "Doctors and sick pay for working people, paid for by everybody and blamed on you.",
+      "each": [["towns", 3.5]],
+      "finish": [["towns", 7], ["people", 4], ["trust", 2]],
+      "texts": [
+        "A commission is appointed to define “ill”.",
+        "The sickness funds open. The queue on the first morning suggests a previously unsuspected epidemic.",
+        "Accident insurance is added, after an accident.",
+        "Farmhands are covered too. Farmers report that they were never ill before."
+      ],
+      "headline": "SICK PAY FOR EVERY WORKER",
+      "body": "Employers predict ruin. Doctors predict work. Both have asked for an extension.",
+      "record": "Sickness funds covered the towns first. A law on medical help for country people was promulgated on 5 June 1928."
+    },
+    "minority": {
+      "name": "Schools for the minorities",
+      "steps": 3,
+      "ministry": "education",
+      "likes": ["minor", "left"],
+      "dislikes": ["right"],
+      "desc": "German, Jewish, Russian, Polish and Belarusian schools, run by their own boards and paid for by the state.",
+      "each": [["fair", 7], ["schools", 1.5]],
+      "finish": [["fair", 9], ["recog", 5], ["schools", 2]],
+      "texts": [
+        "Each minority receives its own school board. The meetings are conducted in five languages and lost in four.",
+        "The first state-paid Yiddish gymnasium orders the same uncomfortable benches as everyone else.",
+        "Foreign delegations come to see how it is done. They are shown the good school."
+      ],
+      "headline": "FIVE SCHOOL SYSTEMS, ONE BUDGET",
+      "body": "Geneva calls the arrangement exemplary. The Ministry of Education calls it Thursday.",
+      "record": "A law of December 1919 gave the minorities the right to schools in their own languages, administered by their own boards within the Ministry of Education."
+    },
+    "language": {
+      "name": "Latvian in public offices",
+      "steps": 3,
+      "ministry": "education",
+      "likes": ["right", "small"],
+      "dislikes": ["minor", "latgale"],
+      "desc": "One language at every counter, from the railway to the land registry. Popular with those who speak it.",
+      "each": [["people", 1.5], ["fair", -6]],
+      "finish": [["people", 4], ["schools", 3], ["fair", -4], ["recog", -2]],
+      "texts": [
+        "Every post office receives a dictionary. The clerk in Daugavpils returns his, corrected.",
+        "Shop signs are measured. The Latvian must be larger, by a margin that takes a committee.",
+        "The last German form is withdrawn from the land registry, still unanswered."
+      ],
+      "headline": "ONE LANGUAGE AT EVERY COUNTER",
+      "body": "The clerks are proud of it. Some of the customers have learned to point.",
+      "record": "Governments moved step by step towards Latvian as the language of all public business. How far, and how fast, was argued about for the whole period."
+    },
+    "university": {
+      "name": "A school within walking distance",
+      "steps": 4,
+      "cost": 1,
+      "ministry": "education",
+      "likes": ["centre", "latgale", "small"],
+      "desc": "Six years of school for everybody, teachers to stand in front of it, and laboratories for the university.",
+      "each": [["schools", 4]],
+      "finish": [["schools", 7], ["recog", 4], ["people", 3]],
+      "texts": [
+        "Forty new schoolhouses are begun. Thirty-nine have a stove.",
+        "Teachers are trained by the hundred. They organise at once.",
+        "The university gets its laboratories, and Rīga gets its first interesting explosion since the war.",
+        "No child now lives more than an hour’s walk from a school. The children had not complained."
+      ],
+      "headline": "A SCHOOL FOR EVERY CHILD",
+      "body": "More books are now printed per head than almost anywhere in Europe, and a respectable number of them are read.",
+      "record": "The University of Latvia opened in 1919. Between the wars Latvia was among the leading countries of Europe for students and for books published per inhabitant."
+    },
+    "civil": {
+      "name": "An honest civil service",
+      "steps": 3,
+      "ministry": "finance",
+      "likes": ["centre", "left"],
+      "dislikes": ["farmers"],
+      "desc": "Examinations, auditors, and an end to appointing cousins. Every party is in favour of applying it to the others.",
+      "each": [["trust", 5]],
+      "finish": [["trust", 7], ["people", 3], ["trade", 2]],
+      "texts": [
+        "The State Controller asks for receipts. There is a long silence.",
+        "Posts are filled by examination. A minister’s nephew fails with distinction.",
+        "The auditors audit the auditors, and find eleven santīms."
+      ],
+      "headline": "CLERKS TO BE CHOSEN BY MERIT",
+      "body": "The announcement was made by a department in which this had caused two vacancies.",
+      "record": null
+    },
+    "baltic": {
+      "name": "The Baltic alliance",
+      "steps": 4,
+      "ministry": "foreign",
+      "likes": ["centre", "right"],
+      "from": "1921-01",
+      "desc": "Estonia, Lithuania, Latvia and, on good days, Finland and Poland. Alone they are three small countries. Together they are a dinner party.",
+      "each": [["recog", 2.5], ["rel.estonia", 7], ["rel.lithuania", 4]],
+      "finish": [["recog", 8], ["army", 5], ["rel.estonia", 10], ["rel.lithuania", 8], ["flag.alliance", true]],
+      "texts": [
+        "Experts meet in Tallinn and agree on the time of the next meeting.",
+        "A defence alliance with Estonia is signed. Both sides promise to come if called, and hope that nobody has a telephone.",
+        "Lithuania would join gladly, if it were not for Vilnius. Everything in Lithuania would happen gladly, if it were not for Vilnius.",
+        "Three foreign ministers sign one treaty with the same pen, which is then lost."
+      ],
+      "headline": "THREE BALTIC STATES SIGN",
+      "body": "They will consult one another before being surprised.",
+      "record": "Latvia and Estonia signed a defence alliance on 1 November 1923. The Baltic Entente of all three states followed on 12 September 1934."
+    },
+    "moscow": {
+      "name": "A trade treaty with Moscow",
+      "steps": 3,
+      "ministry": "foreign",
+      "likes": ["left", "centre"],
+      "dislikes": ["right"],
+      "from": "1925-07",
+      "desc": "Soviet orders for Rīga’s empty factories, in return for transit, friendliness and a certain amount of looking away.",
+      "each": [["rel.russia", 8]],
+      "finish": [["trade", 9], ["towns", 4], ["rel.russia", 10], ["flag.sovietTrade", true]],
+      "texts": [
+        "A trade delegation arrives with forty members. Six of them are interested in trade.",
+        "The list of goods is agreed. It takes longer to agree what each side will call the other.",
+        "The treaty is signed. Factories that last saw an order in 1915 light their boilers."
+      ],
+      "headline": "RĪGA WILL BUILD FOR MOSCOW",
+      "body": "Forty million lats a year are promised. The cautious have noticed the word “promised”.",
+      "record": "The treaty was signed on 2 June 1927 and ratified on 27 October. It foresaw orders of up to 40 million lats a year. In practice there were fewer."
+    },
+    "dam": {
+      "name": "A dam on the Daugava",
+      "steps": 6,
+      "cost": 1,
+      "ministry": "finance",
+      "likes": ["left", "centre"],
+      "dislikes": ["small"],
+      "from": "1922-01",
+      "desc": "Light for the whole country from its own river. Every cabinet has promised it. It takes six steps and six coins, and nobody has yet lasted that long.",
+      "each": [["towns", 1.5], ["trade", 1]],
+      "finish": [["trade", 10], ["towns", 7], ["people", 9], ["recog", 6], ["party", 2], ["flag.dam", true]],
+      "texts": [
+        "Engineers walk along the river with a flask and a theodolite.",
+        "The drawings fill a room. The room has no electricity.",
+        "A village must move. It asks, reasonably, why the river cannot.",
+        "Concrete is poured. For the first time in history the Daugava is asked to wait.",
+        "Turbines arrive by sea from Sweden, with a man to explain them.",
+        "Somebody throws a switch in front of the President. After an anxious moment, Latvia lights up."
+      ],
+      "headline": "THE DAUGAVA GIVES LIGHT",
+      "body": "It was said that no Latvian cabinet would live to finish it. Several did not.",
+      "record": "A power station near Dole was widely discussed in the early 1920s and never begun. The dam at Ķegums was built from August 1936, and opened in 1939. Finishing one before 1934 is your own history, not Latvia’s."
+    }
+  }
+}

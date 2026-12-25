@@ -68,3 +68,25 @@ Measured with `npm run balance` over 300 campaigns for each combination:
 | Clicks at random | 27–53% |
 
 These are bots. The target for people is that sensible play keeps the whole country 80–90% of the time. The [first playtest](playtests/2026-12-25-valdis.md) fell short of that, mainly because the country actions were hard to find.
+
+# Chapter 2, 1920–1934
+
+The files are in `docs/js/engine/republic/` and `docs/data/1920/`. Events are written exactly as above. The differences:
+
+| | |
+| --- | --- |
+| Figures (0–100) | `farms`, `schools`, `army`, `towns`, `trade`, `people`, `trust` (in the Saeima), `recog`, `fair` (to minorities) |
+| Others | `money` (coins in the reserve, 0–30), `party` (seats in a hundred if there were an election, 1–48) |
+| Extra paths | `mood.<bloc>`, `seats.<bloc>`, `in.<bloc>`, `project.<id>`, `works.<region>`, `strength` (a rival cabinet’s grip), `lost` |
+| Options | `cost` takes coins from the reserve. `show` hides an option. `min` and `max` bound the odds |
+| Events | `ministry` lets a minister of that field decide. `personal` always belongs to the player |
+
+**Cabinets** (`parliament.js`). A bloc with goodwill of 45 or more joins for one of its two prices, from 25 for both, below that not at all. The Farmers’ Union and the Social Democrats want ten more from each other. The President wants at least 40% of the seats behind you. The chance of losing office in half a year is the sum of the reasons listed on the Saeima tab: missing seats, number of partners, time in office, public mood, the crisis. A partner below 26 may walk out. A rival cabinet falls more easily the lower its `strength`.
+
+**Budget** (`economy.js`). A line needs `1 + figure / 50` coins a year to stand still. Income is about ten coins, moved by trade, farms, prices, loans, ministries given away and lost regions. A partner’s promise about a line is judged when the budget is passed (+11 or −17), a promise about a project once a year.
+
+**Elections.** Real results are the starting point for every bloc except the player’s, and the state of the country moves them by a few seats. The player’s bloc gets what `party` says.
+
+**The end.** `tally` runs when May 1934 begins, before the last dispatch.
+
+`npm run balance:1920` plays 200 campaigns for each kind of player and prints how they end. `node tools/simulate-1920.mjs 50 v` prints more.

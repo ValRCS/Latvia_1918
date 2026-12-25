@@ -28,7 +28,25 @@ The game separates two kinds of text. Newspaper articles, conversations, headlin
 - London stands for all the Allies. American relief and French ships are reached through it.
 - In the game an alert government can prevent the April coup, and a lucky one can hold Rīga in January. Neither was at all likely.
 
+## Chapter 2, 1920–1934
+
+Sources are listed in [chapter-2-1920-1934.md](chapter-2-1920-1934.md#sources), and in the game under “Sources”.
+
+- **Parties.** More than twenty lists sat in each Saeima. The game groups them into eight blocs and moves whole blocs in and out of cabinets. Real cabinets were made of single lists and single deputies. In 1931 about nine seats were placed by best guess.
+- **Ministries.** Six are used. Several real ones, such as Justice and the Interior, only appear as people with something to say.
+- **Coins.** One coin is about 16 million lats, a tenth of average yearly spending. The five lines do not match the headings of the real budget.
+- **Projects** are compressed. Steps stand for many laws. “An honest civil service” is invented as a programme. The dam was only talked about in these years; Ķegums was begun in 1936.
+- **The peace that Poland and Soviet Russia negotiated in Rīga,** the League, the trade treaty of 1927 and the pact of 1932 are real. That Latvia used any of them to regain a lost region is invented, since in reality none was lost.
+- **Peter the Great’s statue** surfaces earlier than it did. The dispatch says so.
+- **Presidents.** Čakste, Zemgals and Kviesis are elected on their real dates whatever the player does, though the player can make it harder.
+- **Tallinn, Kaunas, Berlin, Moscow** follow the record. Nothing the player does changes them.
+- **Spring 1934.** The visit of two officers, the typist’s carbon paper and the cloakroom attendant are invented. The coup was planned by Ulmanis himself. In the game it is offered to whoever is head of government, because the player may be in his place.
+- **Saving the parliament** is counterfactual throughout. There was no organised resistance on the night.
+
 ## Still to check with a specialist
+
+- The whole of May 1934: tone, terms and numbers.
+- The harvest of 1928, and the numbers interned in 1934.
 
 - The wording of the citizenship law of August 1919.
 - Which options in the smaller events deserve to be marked “As in history”.

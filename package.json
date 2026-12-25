@@ -1,14 +1,15 @@
 {
   "name": "latvia-1918",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "license": "MIT",
   "type": "module",
-  "description": "A turn-based historical political simulation of Latvia, 1918–1940. Pilot: the War of Independence.",
+  "description": "A turn-based historical political simulation of Latvia, 1918–1940. Playable: 1918–1920 and 1920–1934.",
   "scripts": {
     "start": "node tools/serve.mjs",
     "test": "node --test",
-    "balance": "node tools/simulate.mjs"
+    "balance": "node tools/simulate.mjs",
+    "balance:1920": "node tools/simulate-1920.mjs"
   },
   "engines": { "node": ">=20" }
 }

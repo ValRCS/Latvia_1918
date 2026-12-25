@@ -42,6 +42,14 @@ Then press **Download this campaign** on the last screen (or in the menu, if the
 
 Save the notes in this folder as `YYYY-MM-DD-name.md`, with the tester’s agreement, or use a made-up name.
 
+## Testing chapter 2
+
+The same way, with this opening:
+
+> You lead a party in Latvia in 1920. The war is over. Govern the country as well as you can until 1934.
+
+Write down the turn when each of these first happens: forms a cabinet without help; understands that promises are checked in January; opens the Saeima tab to see the risk; loses office, and what they say; keeps something in the reserve on purpose; selects a region and builds there. Ask at the end: did the talks stay interesting? Was an hour too long? What did you think of the last night, and did the game seem to be on somebody’s side?
+
 ## What would count as success
 
 - Another country involved by the second turn, without help.

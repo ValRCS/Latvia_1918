@@ -1,6 +1,6 @@
 # Strategy
 
-First drafted 2026-12-25 after the [first playtest](playtests/2026-12-25-valdis.md). Updated the same day with the decisions Valdis made at 13:43 (Rīga time). “Decided” is his. Everything under “Still open” is a question with a recommendation to argue with.
+First drafted 2026-12-25 after the [first playtest](playtests/2026-12-25-valdis.md). Updated the same day with the decisions Valdis made at 13:43 and 16:54 (Rīga time). “Decided” is his. Everything under “Still open” is a question with a recommendation to argue with.
 
 ## Decided
 
@@ -32,7 +32,15 @@ First drafted 2026-12-25 after the [first playtest](playtests/2026-12-25-valdis.
 
 - If you are in office, you can join the Ulmanis government as a minister or senior adviser, or be the leader yourself and take Ulmanis’s place.
 - Chapter 3 is about governing under that regime. Valdis would describe it as an authoritarian government without a single ruling party, and not as a dictatorship.
+- Anybody who is head of government can take Ulmanis’s place, except a Social Democrat.
+- The player may try to save the parliament. The odds are poor, and success is an ending of its own. It should be possible to continue from it, and chapter 3 would then be completely alternative history.
 - A player who is out of favour after the coup has little to do, and that is not much of a game. What happens then is left for later.
+
+**Chapter 2** (built in version 0.3, see [chapter-2-1920-1934.md](chapter-2-1920-1934.md))
+
+- Coalitions and one yearly budget are the core.
+- A turn is half a year.
+- A lost Latgale comes back in about 3% of ordinary campaigns and about 10% of those devoted to it.
 
 **Newspapers**
 
@@ -51,12 +59,16 @@ Recommended: fewer standing buttons and more matters that arise, such as a strik
 
 ### Chapter 2
 
-The proposal is in [chapter-2-1920-1934.md](chapter-2-1920-1934.md), with its own short list of questions.
+**C1. What should change after the first people have played it?**
+The chapter has only been played by programs and by the author’s own tests. What to watch for is [at the end of its page](chapter-2-1920-1934.md#what-to-look-at-next).
 
 ### Chapter 3
 
+**D1. One chapter 3, or two?**
+Chapter 2 can end with the Saeima dismissed or with the Saeima saved. The first leads to the regime of 1934–1940. The second has no record to follow. Recommended: build the historical one first, and give a saved parliament a shorter chapter with chapter 2’s rules (coalitions, budget) and chapter 3’s neighbours.
+
 **D2. What does a player outside the regime do?**
-Postponed. It does not block chapter 2, provided that chapter ends on the choice of May 1934 and records it.
+Postponed. Chapter 2 ends on the choice of May 1934 and records where the player stands: leader, minister, adviser, outside, interned, abroad or arrested.
 
 **D3. How is it told?**
 The coup is still argued about in Latvia, and so are the words for it. Recommended: say what it did (parliament dismissed, all parties closed, opponents interned) and what its defenders and critics said, let the label be argued by characters, and have a historian read the chapter first.
@@ -78,7 +90,7 @@ Digitised does not mean free to reuse. Text, photographs and scans need checking
 ### Languages
 
 **F1. When?**
-Recommended: move all wording into language files before the text of chapter 2 is written, because each chapter multiplies the work.
+Not done before chapter 2, which was asked for first. Its text is already in JSON, apart from the advisers and the labels on the screen. Recommended: move the rest into language files before chapter 3.
 
 **F2. Who writes the Latvian?**
 Recommended: draft by Claude, final wording by a native writer. The jokes will need rewriting, not translating. Headlines assembled from parts, such as “{TOWN} is lost”, do not work in Latvian, where the name changes with its case.
@@ -87,7 +99,7 @@ Recommended: draft by Claude, final wording by a native writer. The jokes will n
 
 **G1. Look and feel.** Colours and type are variables in one stylesheet. Question for Valdis: what would you like to change?
 
-**G2. Chapters in the engine.** Content is divided by chapter. Some dates, armies and region names are still written into chapter 1’s rules (`war.js`, `special.js`). Chapter 2 has no war map, so it needs its own rules more than it needs those made general.
+**G2. Chapters in the engine.** Content is divided by chapter. Chapter 2 has its own rules in `engine/republic/` and its own screens in `ui/republic/`. The two share the calendar, the random numbers, the condition language, the map, the dispatches and the newspaper.
 
 **G3. Old saves.** A changed game refuses old saves. The result passed between chapters has its own version number, so it survives changes to either chapter’s rules.
 
@@ -95,8 +107,8 @@ Recommended: draft by Claude, final wording by a native writer. The jokes will n
 
 ## Order of work
 
-1. Release 0.2, then a test with someone new. See [how to test](playtests/how-to-test.md).
-2. Foundation for chapters: divided data, the rule for continuing, the result handed on.
-3. Agree the outline of chapter 2.
-4. Language files (F1).
-5. Build chapter 2 thinly from 1920 to 1934, play it, then fill it in.
+1. ~~Release 0.2. Foundation for chapters. Agree the outline of chapter 2. Build it.~~ Done on 25 December 2026.
+2. Play chapter 2, then test both chapters with someone new. See [how to test](playtests/how-to-test.md).
+3. Correct what they find. A historian reads May 1934.
+4. Language files (F1), then Latvian.
+5. Plan chapter 3 (D1 to D4).
