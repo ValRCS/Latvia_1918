@@ -4,6 +4,7 @@ import * as G from '../engine/turn.js';
 import { label, MONTHS } from '../engine/calendar.js';
 import { oddsWord, percent, men, STAT_NAMES } from './format.js';
 import { deltaChips, electionChart } from './panels.js';
+import { continuation } from '../engine/chapters.js';
 import { belt, MEANING } from './belt.js';
 import { storageWorks } from './save.js';
 
@@ -68,6 +69,15 @@ export function paperSheet(s, c, on) {
     h('div', { class: 'sheet-actions' }, h('button', { type: 'button', class: 'primary', onclick: on.closePaper }, s.over ? 'See how it ends' : 'Fold the paper')));
 }
 
+/** Can this Latvia go on to the next chapter? */
+function onward(s, c) {
+  const next = c.chapters.find((x) => x.id === c.chapter.next);
+  const { ok, missing } = continuation(s, c);
+  return h('section', { class: `onward ${ok ? 'ok' : ''}` }, h('h2', {}, ok ? 'This Latvia goes on' : 'This Latvia ends here'),
+    ok ? h('p', {}, `The next chapter, ${next.title}, ${next.years}, is still being written. When it is ready this Latvia can go into it, borders and grudges included. Your result is kept in this browser until then, but browsers forget, so download the campaign as well.`)
+      : h('p', {}, `To continue into ${next.years} a campaign also needs ${missing.length > 1 ? `${missing.slice(0, -1).join(', ')} and ${missing.at(-1)}` : missing[0]}. The next chapter can always be played from the historical position instead.`));
+}
+
 export function endingSheet(s, c, on) {
   const o = s.over;
   return h('article', { class: 'ending' },
@@ -79,16 +89,18 @@ export function endingSheet(s, c, on) {
       h('div', { class: 'score' }, h('strong', {}, String(o.score)), h('span', {}, 'out of 100'), h('span', {}, `History itself: about ${o.history}`)),
       h('div', {}, h('h2', {}, o.rank.title), h('p', {}, o.rank.text))),
     h('table', { class: 'change' }, h('tbody', {}, o.rows.map(([n, v, m]) => h('tr', {}, h('th', { scope: 'row' }, n), h('td', {}, `${v} / ${m}`))))),
+    onward(s, c),
     s.election && electionChart(s, c),
     h('h3', {}, 'Your front pages'), h('ol', { class: 'fronts' }, s.history.map((x) => h('li', {}, h('span', {}, label(x.t, x.span)), ` ${x.head}`))),
-    h('div', { class: 'sheet-actions' }, h('button', { type: 'button', class: 'primary', onclick: on.newGame }, 'Play again')));
+    h('div', { class: 'sheet-actions' }, h('button', { type: 'button', onclick: on.exportSave }, 'Download this campaign'), h('button', { type: 'button', class: 'primary', onclick: on.newGame }, 'Play again')));
 }
 
 export function helpSheet(c, on) {
   return h('article', { class: 'doc' }, h('h1', { id: 'sheet-title' }, 'How to play'),
     h('p', {}, 'You lead a political party in Latvia from November 1918 to August 1920. Keep the country alive, and if possible keep your job. They are separate problems.'),
-    h('h2', {}, 'A turn'), h('ol', {}, h('li', {}, h('strong', {}, 'Dispatches. '), 'Something has happened. Decide.'), h('li', {}, h('strong', {}, 'Decisions. '), 'You have three a month (two in opposition or at sea). Use them on the map, by selecting a country or a region, or in the Army, Home and Politics tabs.'), h('li', {}, h('strong', {}, 'End the turn. '), 'Battles are fought, bills are paid and the newspaper tells you what happened.')),
+    h('h2', {}, 'A turn'), h('ol', {}, h('li', {}, h('strong', {}, 'Dispatches. '), 'Something has happened. Decide.'), h('li', {}, h('strong', {}, 'Decisions. '), 'You have three a month (two in opposition or at sea), and everything draws on the same three: the army, other countries, home affairs and politics. Use the tabs, or select a country or a region on the map.'), h('li', {}, h('strong', {}, 'End the turn. '), 'Battles are fought, bills are paid and the newspaper tells you what happened.')),
     h('p', {}, 'A turn lasts a month while the country is in crisis. Once the fighting stops, turns last a quarter.'),
+    h('h2', {}, 'Abroad'), h('p', {}, 'You cannot win this war alone. Britain has ships, rifles and access to American flour, Estonia has armoured trains, and Poland has an army next to Latgale. Everybody wants something. Britain is the two ships off the coast.'),
     h('h2', {}, 'The map'), h('ul', {}, h('li', {}, 'Pale land is yours. Everything else in Latvia is held by somebody: the Red Army, German troops, Bermondt’s army or the Estonians.'), h('li', {}, 'Arrows show attacks expected this turn. “Hold 62%” is your real chance of keeping that region. It changes as you dig in, recruit, or call the fleet.'), h('li', {}, 'When you are attacked in two places, make one the main front. It is free.')),
     h('h2', {}, 'In and out of office'), h('p', {}, 'If the People’s Council loses confidence in you, a rival cabinet takes over and governs by itself. You can then back it, denounce it, lobby it, or move a vote of no confidence when it is weak. Losing office is not losing the game.'),
     h('h2', {}, 'History'), h('p', {}, 'After each decision you are told what really happened. Options taken in reality are marked “As in history”, but only after you have chosen. Some minor episodes are invented, and say so.'),

@@ -7,6 +7,7 @@ import { h, $ } from './ui/dom.js';
 import { mountMap, drawMap, cropMap } from './ui/map.js';
 import { renderPanel } from './ui/panels.js';
 import { belt } from './ui/belt.js';
+import { continuation, resultOf } from './engine/chapters.js';
 import { eventSheet, outcomeSheet, paperSheet, endingSheet, helpSheet, sourcesSheet, menuSheet, restartSheet } from './ui/sheets.js';
 import { men, signed } from './ui/format.js';
 import * as Save from './ui/save.js';
@@ -21,6 +22,7 @@ function openPlace(type, id) {
   if (!s) return;
   view.panel = { type, id };
   view.note = null;
+  if (type === 'country' && !s.flags.metAbroad) { s.flags.metAbroad = true; Save.store(s); } // the hint on the map has done its work
   render();
   if (matchMedia('(max-width: 900px)').matches) $('#panel').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 }
@@ -70,7 +72,11 @@ const on = {
   },
 };
 
-function commit() { Save.store(s); render(); }
+function commit() {
+  Save.store(s);
+  if (s.over && continuation(s, c).ok) Save.keepResult(resultOf(s, c));
+  render();
+}
 
 // ------------------------------------------------------------ frame
 
@@ -86,7 +92,7 @@ function header() {
     h('div', { class: 'top' },
       h('div', { class: 'date' }, h('strong', {}, label(s.t, s.span)), h('span', { class: G.inCrisis(s) ? 'crisis' : 'calm' }, G.inCrisis(s) ? 'Crisis: monthly turns' : 'Calm: quarterly turns')),
       h('div', { class: 'office' }, h('strong', {}, `${s.leader}, ${c.scenario.parties[s.party].abbr}`), h('span', {}, pm ? `Minister President, ${s.seat === 'saratov' ? 'aboard the Saratov' : `in ${c.seats[s.seat].name}`}` : 'Leader of the opposition')),
-      h('div', { class: 'tokens', role: 'img', 'aria-label': `${s.ap} decisions left` }, Array.from({ length: Math.max(G.maxActions(s), s.ap) }, (_, i) => h('i', { class: i < s.ap ? 'full' : '' })), h('span', {}, `${s.ap} ${s.ap === 1 ? 'decision' : 'decisions'} left`)),
+      h('div', { class: 'tokens', role: 'img', 'aria-label': `${s.ap} decisions left`, title: 'Shared by everything you do: the army, other countries, home affairs and politics' }, Array.from({ length: Math.max(G.maxActions(s), s.ap) }, (_, i) => h('i', { class: i < s.ap ? 'full' : '' })), h('span', {}, `${s.ap} ${s.ap === 1 ? 'decision' : 'decisions'} left`)),
       h('button', { type: 'button', class: 'menu-btn', onclick: () => on.modal('menu') }, 'Menu')),
     h('div', { class: 'gauges' },
       gauge('Army', men(st.men), st.men / 40, 'Men under arms'),
@@ -97,7 +103,7 @@ function header() {
       gauge('Public mood', Math.round(st.people), st.people / 100, 'How the country feels about its government', low(st.people, 28)),
       gauge(pm ? 'Council' : 'Cabinet’s majority', Math.round(st.conf), st.conf / 100, pm ? 'The People’s Council’s confidence in you' : 'The People’s Council’s confidence in the cabinet', pm ? low(st.conf, 32) : ''),
       gauge('Your party', Math.round(st.party), st.party / 60, 'Support for your party', low(st.party, 10)),
-      gauge('Abroad', Math.round(st.recog), st.recog / 100, 'How seriously other countries take Latvia')),
+      gauge('Standing', Math.round(st.recog), st.recog / 100, 'How seriously other countries take Latvia')),
   ];
 }
 
@@ -117,8 +123,10 @@ function neighbours() {
 function startScreen() {
   const P = c.scenario.parties;
   const saved = Save.load();
+  const kept = Save.results().length;
   return h('div', { class: 'start' },
     h('div', { class: 'start-title' }, h('h1', {}, 'Latvia 1918'), h('p', {}, 'You have a flag, a borrowed theatre and a few hundred men. Every army in the region is passing through. Last until the peace treaty.')),
+    h('ol', { class: 'chapters', 'aria-label': 'Chapters' }, c.chapters.map((x) => h('li', { class: x.id === c.chapter.id ? 'now' : '' }, h('span', { class: 'years' }, x.years), h('strong', {}, x.title), h('span', {}, x.status === 'playable' ? 'Playable now' : x.status === 'building' ? 'In preparation' : 'Planned')))),
     saved && h('button', { type: 'button', class: 'primary continue', onclick: () => { s = saved; commit(); } }, saved.over ? 'See your last campaign' : `Continue: ${saved.leader}, ${label(saved.t, saved.span)}`),
     h('form', { onsubmit: on.begin },
       h('fieldset', {}, h('legend', {}, 'Choose your party'),
@@ -127,7 +135,8 @@ function startScreen() {
       h('div', { class: 'start-row' }, h('label', { class: 'leader' }, 'Your name in politics', h('input', { id: 'leader', name: 'leader', maxlength: 40, placeholder: P[view.party].defaultLeader, autocomplete: 'off' })),
         h('button', { type: 'submit', class: 'primary' }, saved ? 'Start a new campaign' : 'Begin'),
         h('button', { type: 'button', onclick: () => on.modal('help') }, 'How to play'), h('button', { type: 'button', onclick: () => on.modal('sources') }, 'Sources'))),
-    h('p', { class: 'start-foot' }, 'Pilot: the War of Independence, November 1918 to August 1920. About 18 turns, 30 to 45 minutes. Starting a new campaign replaces the saved one.'));
+    h('p', { class: 'start-foot' }, 'November 1918 to August 1920, about 18 turns, 30 to 45 minutes. Starting a new campaign replaces the one in progress.',
+      kept > 0 && ` ${kept === 1 ? 'One finished campaign is' : `${kept} finished campaigns are`} kept in this browser for the next chapter.`));
 }
 
 // ------------------------------------------------------------ render
@@ -163,6 +172,7 @@ function render() {
     const wrap = $('.belt-wrap');
     if (wrap) wrap.scrollLeft = Math.max(0, s.history.length * 39 - wrap.clientWidth / 2);
     drawMap(s, c, selected());
+    $('#cue').hidden = !!s.flags.metAbroad || s.flags.lastAbroad !== undefined || s.phase !== 'act';
   }
   const d = dialog();
   const next = sheet();

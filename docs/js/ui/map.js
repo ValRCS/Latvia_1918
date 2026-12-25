@@ -58,7 +58,7 @@ export function mountMap(host, c, on) {
     svg('rect', { x: -112, y: -28, width: 224, height: 104, class: 'ship-hit' }), shipShape(-42, 0, 1), shipShape(38, 9, 0.8)), 'Britain and the Allies', () => on.country('britain'));
 
   root.append(defs, coast, lands, ships, regions, river, outline, layers.labels, layers.overlay);
-  host.replaceChildren(root);
+  host.prepend(root);
 }
 
 function hatch(id, base, line, angle) {
@@ -69,6 +69,7 @@ function hit(node, name, fn) {
   node.setAttribute('tabindex', '0');
   node.setAttribute('role', 'button');
   node.setAttribute('aria-label', name);
+  node.append(svg('title', {}, name));
   node.addEventListener('click', fn);
   node.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } });
   return node;
@@ -102,6 +103,7 @@ export function drawMap(s, c, selected) {
     const o = s.regions[id].owner;
     p.setAttribute('class', `region ${o}${selected === id ? ' selected' : ''}`);
     p.setAttribute('aria-label', `${c.regions[id].name}, held by ${c.sides[o].name}`);
+    p.querySelector('title').textContent = `${c.regions[id].name}, held by ${c.sides[o].name}`;
   }
   for (const p of root.querySelectorAll('[data-country]')) p.classList.toggle('selected', selected === p.dataset.country);
   for (const t of root.querySelectorAll('[data-rel]')) {

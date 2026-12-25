@@ -1,9 +1,16 @@
 // Loads and assembles the JSON content. The same code serves the browser and the tests.
+// Each chapter has its own folder; the map and the list of chapters are shared by all of them.
 
-export const FILES = ['scenario', 'regions', 'countries', 'actions', 'events', 'news', 'archive', 'endings', 'map'];
+export const CHAPTER_FILES = ['scenario', 'regions', 'countries', 'actions', 'events', 'news', 'archive', 'endings'];
 
-export function assemble(parts) {
-  const { scenario, regions, countries, actions, events, news, archive, endings, map } = parts;
+/** Every file a chapter needs, as [name, path below data/]. */
+export const filesFor = (chapter) => [
+  ['chapters', 'chapters.json'], ['map', 'map.json'],
+  ...CHAPTER_FILES.map((f) => [f, `${chapter}/${f}.json`]),
+];
+
+export function assemble(parts, chapter) {
+  const { chapters, scenario, regions, countries, actions, events, news, archive, endings, map } = parts;
   const envoys = Object.entries(countries).map(([id, k]) => ({
     id: `${k.code}-envoy`, group: `country:${id}`, office: 'any', cool: 2,
     label: k.envoyLabel ?? `Send an envoy to ${k.capital}`,
@@ -14,6 +21,7 @@ export function assemble(parts) {
   }));
   const all = [...envoys, ...actions].map((a) => ({ office: 'pm', ap: 1, ...a }));
   return {
+    chapters, chapter: chapters.find((x) => x.id === chapter),
     scenario, regions, countries, news, archive, endings, map,
     seats: scenario.seats, sides: scenario.sides,
     actions: all, actionById: Object.fromEntries(all.map((a) => [a.id, a])),
@@ -21,12 +29,12 @@ export function assemble(parts) {
   };
 }
 
-export async function loadContent(base = './data/') {
+export async function loadContent(chapter = '1918', base = './data/') {
   const parts = {};
-  await Promise.all(FILES.map(async (f) => {
-    const r = await fetch(`${base}${f}.json`);
-    if (!r.ok) throw new Error(`Could not load ${f}.json (${r.status})`);
-    parts[f] = await r.json();
+  await Promise.all(filesFor(chapter).map(async ([name, path]) => {
+    const r = await fetch(`${base}${path}`);
+    if (!r.ok) throw new Error(`Could not load ${path} (${r.status})`);
+    parts[name] = await r.json();
   }));
-  return assemble(parts);
+  return assemble(parts, chapter);
 }

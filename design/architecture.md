@@ -1,6 +1,6 @@
 # Architecture
 
-Status: implemented for the pilot, December 2026.
+Status: implemented in version 0.2, December 2026.
 
 ## Decisions
 
@@ -8,14 +8,26 @@ Status: implemented for the pilot, December 2026.
 - **GitHub Pages serves `docs/` from `main`.** Everything the game needs is inside it. Notes, tests and tools are outside it, so they are not published as web pages. `.nojekyll` makes Pages serve the files unchanged.
 - **Relative URLs only,** because the site lives under `/Latvia_1918/`. The local server uses the same subpath, so a wrong URL fails locally first.
 - **The engine knows nothing about the browser.** `docs/js/engine/` runs in Node, which is how the tests and the balance simulator play thousands of campaigns.
-- **Content is data.** Events, actions, news and tables are JSON, with a small condition and effect language (see [simulation-model.md](simulation-model.md)).
+- **Content is data, in one folder per chapter.** Events, actions, places, news and tables are JSON, with a small condition and effect language (see [simulation-model.md](simulation-model.md)).
+
+## Chapters
+
+`docs/data/chapters.json` lists the chapters, their order and status, and the rule for going on (`continueIf`). `loadContent(id)` reads `docs/data/<id>/` plus the map and the list.
+
+A finished campaign is turned into a **result** by `docs/js/engine/chapters.js`: party, leader, office, who holds each region, main figures, relations, seats, treaty and ceasefire, and which option was taken in each event. It holds facts, not rules, and has its own version number (`RESULT_VERSION`). The historical opening of a chapter is to be written in the same shape, so that a chapter begins the same way from either.
+
+- `continuation(s, c)` says whether a campaign may go on, and if not, what is missing, in words for the player.
+- Qualifying results are kept in `localStorage` under `latvia1918.results`, the latest five, separately from the campaign in progress. A downloaded campaign file contains the same information.
+- Campaigns finished in version 0.1 qualify too.
+
+Still written into the rules of chapter 1 (`war.js`, `special.js`, `endings.js`): some region names, armies and dates. Chapter 2 needs different rules, not a generalised war.
 
 ## Saves
 
 - One autosave in `localStorage`, under `latvia1918.save`, written after every decision.
 - Saves carry a version (`SAVE_VERSION`). A save from another version, or a damaged one, is refused and the player starts afresh. There is no migration yet: raise the version whenever the state changes shape.
 - If the browser blocks storage the game still runs, and the menu says that nothing is being saved.
-- The menu can download a campaign as a file and load it again.
+- The menu and the last screen can download a campaign as a file, and the menu can load it again. The file includes a list of the standing decisions taken (`log`), which is useful after a playtest.
 
 ## Publishing
 

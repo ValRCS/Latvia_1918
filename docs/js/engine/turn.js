@@ -3,7 +3,7 @@
 
 import { apply as applyEffects, chance, get, heldBy, resolve, test, clamp } from './dsl.js';
 import { hashSeed, rand, pick } from './rng.js';
-import { label, monthsToQuarterEnd, overlaps, parseMonth } from './calendar.js';
+import { label, monthKey, monthsToQuarterEnd, overlaps, parseMonth } from './calendar.js';
 import { clampAll, monthlyBalance, runMonth } from './economy.js';
 import { driftForces, holdOdds, offensiveOdds, planMoves, reachable, resolveWar, HOSTILE } from './war.js';
 import { cabinetLeaning, chooseAction } from './ai.js';
@@ -12,6 +12,7 @@ import { buildPaper } from './news.js';
 import { finalReport } from './endings.js';
 
 export const SAVE_VERSION = 1;
+export const BUILD = '0.2.0';
 
 const apply = (s, c, effects) => applyEffects(s, effects, { c });
 
@@ -19,14 +20,14 @@ export function newGame(c, { party = 'lzs', leader = '', seed = String(Date.now(
   const S = c.scenario;
   const P = S.parties[party];
   const s = {
-    v: SAVE_VERSION, scenario: S.id, seed: String(seed), rng: hashSeed(seed),
+    v: SAVE_VERSION, build: BUILD, scenario: S.id, seed: String(seed), rng: hashSeed(seed),
     t: parseMonth(S.start), span: 1, turn: 1, phase: 'event',
     party, leader: leader.trim() || P.defaultLeader, office: P.office,
     ap: 0, stats: { ...S.stats }, rel: { ...S.rel }, forces: { ...S.forces },
     regions: Object.fromEntries(Object.keys(c.regions).map((r) => [r, { owner: S.regions[r], fort: 0 }])),
     stance: 'withdrawing', seat: 'riga', focus: null, orders: { offensive: null },
     flags: { plot: 8, gerFactor: 1 }, done: {}, cool: {}, queue: [], leanings: {}, plan: [],
-    notes: [], paper: null, history: [], election: null, cabinetName: null, over: null,
+    notes: [], paper: null, history: [], log: [], election: null, cabinetName: null, over: null,
   };
   if (P.office !== 'pm') s.cabinetName = 'the Farmers’ Union cabinet';
   apply(s, c, P.effects);
@@ -227,6 +228,8 @@ export function act(s, c, actionId, region = null) {
   const reason = s.phase === 'act' ? why(s, c, a, region) : 'Not now.';
   if (reason) throw new Error(`${actionId}: ${reason}`);
   s.ap -= a.ap ?? 1;
+  if (a.group.startsWith('country:')) s.flags.lastAbroad = s.t;
+  (s.log ??= []).push([monthKey(s.t), a.id, ...(region ? [region] : [])]); // kept in the save file, for playtests
   const out = perform(s, c, a, region);
   if (out.headline) s.notes.push({ w: out.weight ?? 35, kind: 'action', head: out.headline, body: out.body ?? out.text });
   return { ...out, action: a };

@@ -1,0 +1,57 @@
+// How one chapter hands its Latvia to the next.
+//
+// A finished campaign is boiled down to a "result": plain facts in a shape that does not depend on
+// the rules that produced them. The historical opening of each chapter is written in the same shape,
+// so a chapter can begin from either without knowing which it was given.
+
+import { heldBy } from './dsl.js';
+import { monthKey, parseMonth } from './calendar.js';
+
+export const RESULT_VERSION = 1;
+const OWNERS = ['LV', 'RED', 'GER', 'WRA', 'EST'];
+const REGIONS = ['kurzeme', 'zemgale', 'riga', 'vidzeme', 'latgale'];
+
+/** May this finished campaign go on? Returns { ok, missing: [plain-language reasons] }. */
+export function continuation(s, c) {
+  const rule = c.chapter.continueIf;
+  const missing = [];
+  if (!s.over || !rule) return { ok: false, missing: ['a finished campaign'] };
+  const held = heldBy(s, 'LV');
+  for (const r of rule.must) if (!held.includes(r)) missing.push(c.regions[r].name);
+  if (held.length < rule.regions) missing.push(`at least ${rule.regions} of the five regions (you hold ${held.length})`);
+  if (rule.ceasefire && !s.flags.armistice) missing.push('a ceasefire with Soviet Russia');
+  if (s.over.id === 'forgotten') missing.push('a party to lead');
+  else if (s.over.lost && !missing.length) missing.push('a government');
+  return { ok: missing.length === 0, missing };
+}
+
+/** The facts the next chapter needs, and nothing about how they came about. */
+export function resultOf(s, c) {
+  const last = s.history.at(-1);
+  const round = (x) => Math.round(x * 10) / 10;
+  return {
+    kind: 'latvia-result', v: RESULT_VERSION, chapter: c.chapter.id, source: 'played', campaign: s.seed,
+    date: monthKey(Math.min(last.t + last.span - 1, parseMonth(c.scenario.end))),
+    party: s.party, leader: s.leader, office: s.office,
+    regions: Object.fromEntries(REGIONS.map((r) => [r, s.regions[r].owner])),
+    stats: Object.fromEntries(Object.entries(s.stats).map(([k, v]) => [k, round(v)])),
+    rel: Object.fromEntries(Object.entries(s.rel).map(([k, v]) => [k, Math.round(v)])),
+    seats: s.election ? { ...s.election.seats } : null,
+    treaty: !!s.flags.treaty, ceasefire: !!s.flags.armistice,
+    choices: { ...s.done },
+    promises: { land: !!s.flags.landPromise, university: !!s.flags.university, valkaCeded: !!s.flags.valkaCeded },
+    inflation: round(s.flags.inflation ?? 0), timesOut: s.flags.timesOut ?? 0,
+    score: s.over?.score ?? null,
+  };
+}
+
+/** Accept only a result that a chapter can safely begin from. */
+export function validResult(r) {
+  if (!r || r.kind !== 'latvia-result' || r.v !== RESULT_VERSION) return null;
+  if (!['lzs', 'dem', 'lsdsp'].includes(r.party) || !['pm', 'opposition'].includes(r.office)) return null;
+  if (typeof r.leader !== 'string' || !/^\d{4}-\d{2}$/.test(r.date ?? '')) return null;
+  if (!r.regions || !REGIONS.every((x) => OWNERS.includes(r.regions[x]))) return null;
+  for (const k of ['stats', 'rel']) if (!r[k] || !Object.values(r[k]).length || !Object.values(r[k]).every(Number.isFinite)) return null;
+  if (r.seats && Object.values(r.seats).reduce((a, b) => a + b, 0) !== 150) return null;
+  return r;
+}

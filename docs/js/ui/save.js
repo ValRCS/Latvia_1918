@@ -1,7 +1,10 @@
 // Local saves. One autosave slot in this browser, plus export and import as a file.
 import { SAVE_VERSION } from '../engine/turn.js';
+import { validResult } from '../engine/chapters.js';
 
 const KEY = 'latvia1918.save';
+const RESULTS = 'latvia1918.results';
+const KEEP = 5;
 export let storageWorks = true;
 
 export function store(s) {
@@ -12,6 +15,15 @@ export function load() {
   try { return validate(JSON.parse(localStorage.getItem(KEY))); } catch { return null; }
 }
 export function clear() { try { localStorage.removeItem(KEY); } catch { /* nothing to clear */ } }
+
+/** Finished campaigns that may go on to the next chapter, newest first. */
+export function results() {
+  try { return (JSON.parse(localStorage.getItem(RESULTS)) ?? []).map(validResult).filter(Boolean); } catch { return []; }
+}
+export function keepResult(r) {
+  const rest = results().filter((x) => x.campaign !== r.campaign);
+  try { localStorage.setItem(RESULTS, JSON.stringify([r, ...rest].slice(0, KEEP))); return true; } catch { return false; }
+}
 
 /** Accept only a save that this version can continue. */
 export function validate(s) {
@@ -32,7 +44,7 @@ export function exportFile(s) {
   const blob = new Blob([JSON.stringify(s)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `latvia-1918-turn-${s.turn}.json`;
+  a.download = s.over ? `latvia-1918-finished-${s.over.score}-points.json` : `latvia-1918-turn-${s.turn}.json`;
   document.body.append(a);
   a.click();
   a.remove();

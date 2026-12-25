@@ -7,7 +7,25 @@ import { offensiveOdds, reachable, HOSTILE } from '../engine/war.js';
 import { label, parseMonth } from '../engine/calendar.js';
 import { describeDeltas, men, moodWord, oddsWord, percent, relWord, signed } from './format.js';
 
-export const TABS = [['situation', 'Situation'], ['army', 'Army'], ['home', 'Home'], ['council', 'Politics']];
+export const TABS = [['situation', 'Situation'], ['army', 'Army'], ['abroad', 'Abroad'], ['home', 'Home'], ['council', 'Politics']];
+const TAB_IDS = TABS.map(([id]) => id);
+
+/** Follow a pointer from one part of the desk to another: a tab, a region or a country. */
+function go(target, c, on) {
+  if (TAB_IDS.includes(target)) on.tab(target);
+  else if (c.regions[target]) on.region(target);
+  else on.country(target);
+}
+const goLink = (text, target, c, on) => h('button', { type: 'button', class: 'link', 'data-go': target, onclick: () => go(target, c, on) }, text);
+/** A link inside a sentence, kept on one line with the punctuation that follows it. */
+const inline = (text, target, after, c, on) => h('span', { class: 'keep' }, goLink(text, target, c, on), after);
+
+/** Is this standing action available right now? Advisers only point at things that can be done. */
+function canDo(s, c, id) {
+  const a = c.actionById[id];
+  return G.listActions(s, c, a.group).some((x) => x.action.id === id && x.enabled);
+}
+const inWords = (list) => (list.length < 2 ? list.join('') : `${list.slice(0, -1).join(', ')} and ${list.at(-1)}`);
 
 export function deltaChips(deltas, c) {
   const list = describeDeltas(deltas, c);
@@ -47,37 +65,67 @@ function objective(s) {
   return ['Get it in writing', 'Turn the ceasefire into a treaty that recognises Latvia.'];
 }
 
-function advice(s, c) {
+const SELLERS = [['gb-arms', 'britain', 'London'], ['se-arms', 'sweden', 'Stockholm'], ['pl-arms', 'poland', 'Warsaw'], ['de-arms', 'germany', 'the German army']];
+const LENDERS = [['gb-loan', 'britain', 'London'], ['se-loan', 'sweden', 'Stockholm'], ['fi-loan', 'finland', 'Helsinki']];
+
+/** What the advisers say, most urgent first. Links are [text, target] and lead to where it can be done. */
+export function advice(s, c) {
   const st = s.stats; const out = [];
   const b = monthlyBalance(s, c);
-  const add = (w, who, text, go) => out.push({ w, who, text, go });
+  const add = (w, who, text, ...links) => out.push({ w, who, text, links: links.filter(Boolean) });
+  const can = (id) => s.phase === 'act' && canDo(s, c, id);
+  const lenders = LENDERS.filter(([id]) => can(id));
+  const borrow = lenders.length > 1 ? ['Borrow abroad', 'abroad'] : lenders.length ? [`Borrow in ${lenders[0][2]}`, lenders[0][1]] : null;
   if (s.office === 'pm') {
-    if (st.conf < 24) add(99, 'Party whip', 'You no longer have a majority. If they vote tonight, you are out.', 'council');
-    else if (st.conf < 38) add(80, 'Party whip', 'The council is restless. I would talk to it before it talks to itself.', 'council');
-    if (st.treasury + b.net * s.span < 0) add(92, 'Finance Minister', 'We cannot pay everyone at the end of this turn. Print, borrow, or explain it to the army.', 'home');
+    if (st.conf < 24) add(99, 'Party whip', 'You no longer have a majority. If they vote tonight, you are out.', ['Go to Politics', 'council']);
+    else if (st.conf < 38) add(80, 'Party whip', 'The council is restless. I would talk to it before it talks to itself.', ['Go to Politics', 'council']);
+    if (st.treasury + b.net * s.span < 0) add(92, 'Finance Minister', `We cannot pay everyone at the end of this turn. ${borrow ? 'Print, borrow, or explain it to the army.' : 'Nobody abroad will lend just now, so we print, or explain it to the army.'}`, borrow, can('notes') && ['Print money', 'home']);
     if (s.phase === 'act') {
       const worst = G.threats(s, c).sort((x, y) => x.hold - y.hold)[0];
-      if (worst && worst.hold < 0.55) add(95, 'Commander of Defence', `As things stand we will ${worst.hold < 0.3 ? 'probably' : 'quite possibly'} lose ${c.regions[worst.region].name}. Trenches, warships, or every man we have: choose at least one.`, worst.region);
+      if (worst && worst.hold < 0.55) {
+        const r = c.regions[worst.region];
+        const ships = r.coast && can('gb-fleet');
+        add(95, 'Commander of Defence', `As things stand we will ${worst.hold < 0.3 ? 'probably' : 'quite possibly'} lose ${r.name}. ${ships ? 'Trenches, warships, or every man we have: choose at least one.' : 'Trenches, or every man we have. Preferably both.'}`,
+          [`Defend ${r.name}`, worst.region], ships && ['Ask for warships', 'britain'], ['Raise men', 'army']);
+      }
     }
-    if (st.arms < st.men * 0.8) add(75, 'Quartermaster', `We have ${men(st.men - st.arms)} men with no rifle. London, Stockholm and other people’s barns are all worth asking.`, 'army');
+    if (st.arms < st.men * 0.8 && s.phase === 'act') {
+      const sellers = SELLERS.filter(([id]) => can(id));
+      const barns = can('salvage');
+      const short = `We have ${men(st.men - st.arms)} men with no rifle.`;
+      if (sellers.length || barns) add(sellers.length ? 82 : 60, 'Quartermaster', `${short} ${sellers.length ? `${inWords(sellers.map((x) => x[2])).replace(/^t/, 'T')} may have some to spare.` : 'Nobody abroad can help this month. That leaves our own barns.'}`,
+        ...sellers.slice(0, 2).map(([, id, place]) => [id === 'germany' ? 'Buy from the Germans' : `Ask ${place}`, id]), barns && ['Search the barns', 'army']);
+      else add(40, 'Quartermaster', `${short} I have asked everyone I know. Do not call up any more until I find some.`);
+    }
     const best = Object.keys(s.regions).filter((r) => ['RED', 'WRA'].includes(s.regions[r].owner) && reachable(s, c, r)).map((r) => [r, offensiveOdds(s, c, r)]).sort((x, y) => y[1] - x[1])[0];
-    if (best && best[1] > 0.55 && !s.orders.offensive && st.men > 0.6) add(78, 'Commander of Defence', `We could take ${c.regions[best[0]].name} now. I put it at ${percent(best[1])}.`, best[0]);
+    if (best && best[1] > 0.55 && !s.orders.offensive && st.men > 0.6) add(78, 'Commander of Defence', `We could take ${c.regions[best[0]].name} now. I put it at ${percent(best[1])}.`, [`Go to ${c.regions[best[0]].name}`, best[0]]);
+    else if (best?.[0] === 'latgale' && can('pl-pact')) add(58, 'Foreign Minister', 'Latgale is too much for us alone. The Poles are standing right beside it.', ['Talk to Poland', 'poland']);
     if (['ally', 'withdrawing'].includes(s.stance) && s.t >= parseMonth('1919-02')) {
       const plot = s.flags.plot ?? 0;
-      if (plot >= 45) add(88, 'Interior Minister', 'The German officers have stopped arguing with us. I do not like it. Someone is planning something for the spring.', 'council');
-      else if (plot >= 25) add(55, 'Interior Minister', 'There is talk in the officers’ mess about a “more suitable” government. Only talk, so far.', 'council');
+      if (plot >= 45) add(88, 'Interior Minister', 'The German officers have stopped arguing with us. I do not like it. Someone is planning something for the spring.', ['Go to Politics', 'council']);
+      else if (plot >= 25) add(55, 'Interior Minister', 'There is talk in the officers’ mess about a “more suitable” government. Only talk, so far.', ['Go to Politics', 'council']);
     }
+    // Going without help from abroad is a mistake that is easy to make without noticing.
+    const never = s.flags.lastAbroad === undefined;
+    const silent = never ? s.turn > 1 : s.t - s.flags.lastAbroad > (s.span > 1 ? 6 : 3);
+    if (s.phase === 'act' && silent && openAbroad(s, c) > 1) add(never ? 83 : 50, 'Foreign Minister', never ? 'We have been a state for some time now, and have yet to ask another one for anything.' : 'We have not spoken to another government for months. They have begun to forget how to spell us.', ['See who will talk', 'abroad']);
   } else {
     const p = G.motionChance(s, c);
-    add(70, 'Party secretary', p > 0.55 ? `The cabinet is wobbling. A motion of no confidence has about a ${percent(p)} chance.` : `The cabinet would survive a vote today. Your chance is about ${percent(p)}. Build up the party, and choose your moment.`, 'council');
+    add(70, 'Party secretary', p > 0.55 ? `The cabinet is wobbling. A motion of no confidence has about a ${percent(p)} chance.` : `The cabinet would survive a vote today. Your chance is about ${percent(p)}. Build up the party, and choose your moment.`, ['Go to Politics', 'council']);
   }
-  if (st.food + b.food < 18) add(85, 'Supply Minister', 'The bread will not last. Requisition grain, or ask the Americans.', 'home');
-  if (s.t >= parseMonth('1919-03') && !s.flags.did_land && s.office === 'pm') add(30, 'Agriculture Minister', 'We still have not said a word about land. The other side says little else.', 'home');
-  if (st.morale < 32) add(60, 'Commander of Defence', 'The men are at the end of their strength. Soup would do more than speeches.', 'army');
+  if (st.food + b.food < 18 && s.phase === 'act') {
+    const flour = can('gb-relief'); const grain = can('ration');
+    add(85, 'Supply Minister', `The bread will not last. ${flour && grain ? 'Ask the Americans, or take it from the farmers.' : flour ? 'Ask the Americans.' : grain ? 'There is no ship coming, so it will have to be the farmers.' : 'I have nothing left to suggest.'}`, flour && ['Ask for American flour', 'britain'], grain && ['Requisition grain', 'home']);
+  }
+  if (s.t >= parseMonth('1919-03') && !s.flags.did_land && s.office === 'pm') add(30, 'Agriculture Minister', 'We still have not said a word about land. The other side says little else.', ['Promise land', 'home']);
+  if (st.morale < 32 && s.office === 'pm') add(60, 'Commander of Defence', 'The men are at the end of their strength. Soup would do more than speeches.', ['Go to the army', 'army']);
   const calm = ['Nothing is on fire. I have checked twice.', 'A quiet morning. I have cancelled nothing, in case it was a trap.', 'Three petitions, two threats and a goose. The goose is for you.', 'All ministers are in the building, and two of them are speaking.', 'The telephone works. Nobody we want is on the other end of it.'];
-  if (!out.length) add(1, 'Your secretary', calm[s.turn % calm.length], null);
+  if (!out.length) add(1, 'Your secretary', calm[s.turn % calm.length]);
   return out.sort((a, b2) => b2.w - a.w).slice(0, 3);
 }
+
+/** How many countries can usefully be approached this turn. */
+const openAbroad = (s, c) => Object.keys(c.countries).filter((id) => G.listActions(s, c, `country:${id}`).some((x) => x.enabled)).length;
 
 function situation(s, c, on) {
   const [title, text] = objective(s);
@@ -85,11 +133,11 @@ function situation(s, c, on) {
   const threats = s.phase === 'act' ? G.threats(s, c) : [];
   return [
     h('section', { class: 'objective' }, h('h2', {}, title), h('p', {}, text)),
+    s.turn === 1 && s.phase === 'act' && h('section', { class: 'first' }, h('h3', {}, 'Your first month'), h('p', {}, `You have ${s.ap} ${s.ap === 1 ? 'decision' : 'decisions'}, to spend on anything: raise men under `, inline('Army', 'army', ',', c, on), ' negotiate under ', inline('Abroad', 'abroad', ',', c, on), ' govern under ', goLink('Home', 'home', c, on), ' and ', inline('Politics', 'council', ',', c, on), ' or select any region or country on the map. When you have finished, end the month.')),
     threats.length ? h('section', {}, h('h3', {}, 'Expected attacks'), h('ul', { class: 'threats' }, threats.map((x) => h('li', {},
       h('button', { type: 'button', class: 'link', onclick: () => on.region(x.region) }, `${c.sides[x.side].name} against ${c.regions[x.region].name}`),
       h('span', { class: x.hold >= 0.65 ? 'good' : x.hold >= 0.4 ? 'warn' : 'bad' }, `${percent(x.hold)} to hold`))))) : null,
-    h('section', {}, h('h3', {}, 'What your people say'), h('ul', { class: 'advice' }, advice(s, c).map((a) => h('li', {}, h('p', {}, a.text), h('span', { class: 'who' }, a.who),
-      a.go && h('button', { type: 'button', class: 'link', onclick: () => (c.regions[a.go] ? on.region(a.go) : on.tab(a.go)) }, 'Show me'))))),
+    h('section', {}, h('h3', {}, 'What your people say'), h('ul', { class: 'advice' }, advice(s, c).map((a) => h('li', {}, h('p', {}, a.text), h('span', { class: 'who' }, a.who), a.links.map(([text, target]) => goLink(text, target, c, on)))))),
     h('section', {}, h('h3', {}, s.span > 1 ? 'Each month at this rate' : 'This month’s forecast'), h('dl', { class: 'ledger' },
       h('dt', {}, 'Taxes and customs'), h('dd', {}, `${signed(b.income, 1)} m`), h('dt', {}, 'Army and offices'), h('dd', {}, `${signed(-b.upkeep, 1)} m`),
       h('dt', {}, 'Food'), h('dd', { class: b.food < 0 ? 'bad' : 'good' }, signed(b.food, 1)))),
@@ -112,9 +160,28 @@ function army(s, c, on) {
   const armed = Math.min(1, st.arms / Math.max(st.men, 0.01));
   return [
     h('section', {}, h('h2', {}, 'The army'), h('p', { class: 'lede' }, `${men(st.men)} men, ${armed >= 1 ? 'all of them armed' : `${percent(armed)} of them armed`}. Morale is ${moodWord(st.morale)}.`),
-      h('p', { class: 'small' }, 'Select a region on the map to dig in, attack, or make it the main front.')),
+      h('p', { class: 'small' }, 'Select a region on the map to dig in, attack, or make it the main front. Most rifles, and all warships, come from ', inline('abroad', 'abroad', '.', c, on))),
     s.orders.offensive && h('div', { class: 'order' }, h('span', {}, `Offensive ordered: ${c.regions[s.orders.offensive].name}, ${percent(offensiveOdds(s, c, s.orders.offensive))} chance.`), !s.flags.ordered && s.office === 'pm' && h('button', { type: 'button', class: 'link', onclick: on.cancelOffensive }, 'Call it off')),
     s.office === 'pm' ? actions(G.listActions(s, c, 'army'), on) : h('p', { class: 'small' }, 'The army answers to the cabinet, and you are not in it. From the opposition benches you can raise a volunteer company under Politics.'),
+  ];
+}
+/** One word on what a country is worth trying for now: how many of its decisions are open. */
+function openCount(s, c, id) {
+  const n = G.listActions(s, c, `country:${id}`).filter((x) => x.enabled).length;
+  return n === 0 ? 'Nothing to do now' : n === 1 ? '1 option now' : `${n} options now`;
+}
+function abroad(s, c, on) {
+  const pm = s.office === 'pm';
+  return [
+    h('section', {}, h('h2', {}, 'Abroad'),
+      h('p', { class: 'lede' }, pm ? `Eight governments, all with opinions about Latvia. Dealing with them uses the same decisions as everything else. You have ${s.ap} left.` : 'Out of office you can still travel as a private citizen and speak well of the country.'),
+      h('p', { class: 'small' }, 'You can also select a country on the map.')),
+    h('ul', { class: 'countries' }, Object.entries(c.countries).map(([id, k]) => {
+      const v = Math.round(s.rel[id]);
+      return h('li', {}, h('button', { type: 'button', 'data-open': id, onclick: () => on.country(id) },
+        h('span', { class: 'action-top' }, h('strong', {}, k.name), h('span', { class: `rel ${v >= 10 ? 'good' : v <= -10 ? 'bad' : ''}` }, `${relWord(v)}, ${signed(v)}`)),
+        h('span', { class: 'action-desc' }, k.offers), h('span', { class: 'open' }, openCount(s, c, id))));
+    })),
   ];
 }
 function home(s, c, on) {
@@ -161,7 +228,7 @@ function region(s, c, id, on) {
 function country(s, c, id, on) {
   const k = c.countries[id]; const v = Math.round(s.rel[id]);
   return [
-    h('section', {}, h('h2', {}, k.name), h('div', { class: 'relation' }, h('div', { class: 'rel-track', role: 'img', 'aria-label': `Relations ${v} on a scale from −100 to 100` }, h('i', { class: v >= 0 ? 'pos' : 'neg', style: v >= 0 ? { left: '50%', width: `${v / 2}%` } : { left: `${50 + v / 2}%`, width: `${-v / 2}%` } })), h('span', {}, `${relWord(v)}, ${signed(v)}`)),
+    h('section', {}, h('button', { type: 'button', class: 'link back', onclick: () => on.tab('abroad') }, 'All countries'), h('h2', {}, k.name), h('div', { class: 'relation' }, h('div', { class: 'rel-track', role: 'img', 'aria-label': `Relations ${v} on a scale from −100 to 100` }, h('i', { class: v >= 0 ? 'pos' : 'neg', style: v >= 0 ? { left: '50%', width: `${v / 2}%` } : { left: `${50 + v / 2}%`, width: `${-v / 2}%` } })), h('span', {}, `${relWord(v)}, ${signed(v)}`)),
       h('p', {}, k.about),
       id === 'britain' && (s.flags.fleetUntil ?? 0) >= s.t && h('p', { class: 'order' }, `The squadron is on station until the end of ${label(s.flags.fleetUntil)}.`),
       s.office !== 'pm' && h('p', { class: 'small' }, 'Out of office you can still travel as a private citizen.')),
@@ -174,10 +241,10 @@ export function renderPanel(s, c, view, on) {
   let body;
   if (p.type === 'region') body = region(s, c, p.id, on);
   else if (p.type === 'country') body = country(s, c, p.id, on);
-  else body = { situation, army, home, council }[p.id](s, c, on);
-  const inTab = p.type === 'tab';
+  else body = { situation, army, abroad, home, council }[p.id](s, c, on);
+  const tab = p.type === 'country' ? 'abroad' : p.type === 'tab' ? p.id : null;
   return h('div', { class: 'panel-inner' },
-    h('nav', { class: 'tabs', 'aria-label': 'Departments' }, TABS.map(([id, name]) => h('button', { type: 'button', 'aria-current': inTab && p.id === id ? 'page' : null, onclick: () => on.tab(id) }, name))),
+    h('nav', { class: 'tabs', 'aria-label': 'Departments' }, TABS.map(([id, name]) => h('button', { type: 'button', 'aria-current': tab === id ? 'page' : null, onclick: () => on.tab(id) }, name))),
     h('div', { class: 'panel-body', tabindex: '-1' }, note(view, c), body),
   );
 }
