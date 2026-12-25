@@ -6,11 +6,14 @@
     "date": "17 May 1934",
     "text": [
       "It is very quiet. The trams run, the shops are open, and in front of the Saeima a soldier is feeding the pigeons.",
-      "On your desk lies a list. It was four pages long on the night and is now eleven. Most of them are Social Democrats, some are Thunder Cross, and one is a dentist. They are being taken to the old naval port at Liepāja, where there is wire. Somebody has to say for how long."
+      "On your desk lies a list. It was four pages long on the night and is now eleven. Most of them are Social Democrats, some are Thunder Cross, and beside a few names nobody has written why. They are being taken to the old naval port at Liepāja, where there is wire. Somebody has to say for how long."
     ],
     "voices": [
       ["Interior Minister", "As long as you like. That is the beauty of it."],
-      ["Your secretary", "The dentist is yours. He has your left molar in a jar."]
+      [
+        "Your secretary",
+        "There are women at the gate with parcels. They ask to whom they should give them. I said that I would find out."
+      ]
     ],
     "archive": "At least 1,080 people were arrested in May and the summer of 1934, most of them Social Democrats and members of the Thunder Cross. A camp was opened at Liepāja. Most of the prisoners were released in 1935.",
     "options": [
@@ -18,7 +21,7 @@
         "id": "home",
         "label": "Send them home by midsummer",
         "hint": "They will talk. That is what they do.",
-        "result": "They come out in a line, blinking, with their suitcases. The dentist asks whether you have been using the other side.",
+        "result": "They come out in a line, blinking, with their suitcases. One of them stops, writes down the number of the lorry that brought him, and goes home.",
         "headline": "GATES OPEN AT LIEPĀJA",
         "body": "The former prisoners were given a railway ticket and advice."
       },
@@ -36,7 +39,7 @@
         "hint": "Nobody will ask you. That is new.",
         "result": "The camp gets a second row of wire and a library. In the evenings one can hear them singing from the road, in four parts.",
         "headline": "CAMP AT LIEPĀJA ENLARGED",
-        "body": "It is said to have good air."
+        "body": "This newspaper has been asked not to say more, and is not saying more."
       }
     ]
   },
