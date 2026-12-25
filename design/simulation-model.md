@@ -25,7 +25,7 @@ When several armies take a region together, the Latvian flag goes up only if the
 
 ## Writing an event
 
-Events are in `docs/data/events.json`.
+Events are in `docs/data/1918/events.json`.
 
 ```json
 {

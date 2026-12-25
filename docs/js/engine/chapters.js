@@ -45,6 +45,9 @@ export function resultOf(s, c) {
   };
 }
 
+/** The historical opening of a chapter, for a player who brings no campaign of their own. */
+export const openingFrom = (base, { party, leader, office }) => validResult({ ...base, party, leader, office });
+
 /** Accept only a result that a chapter can safely begin from. */
 export function validResult(r) {
   if (!r || r.kind !== 'latvia-result' || r.v !== RESULT_VERSION) return null;

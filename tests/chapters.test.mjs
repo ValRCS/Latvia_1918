@@ -1,10 +1,10 @@
 // The rule for going on to the next chapter, and the result that is handed over.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readContent } from '../tools/content-node.mjs';
+import { readContent, readData } from '../tools/content-node.mjs';
 import { playEvent, playActions } from '../tools/bots.mjs';
 import * as G from '../docs/js/engine/turn.js';
-import { continuation, resultOf, validResult } from '../docs/js/engine/chapters.js';
+import { continuation, openingFrom, resultOf, validResult } from '../docs/js/engine/chapters.js';
 
 const c = readContent();
 function finish(seed, style, party = 'lzs') {
@@ -55,6 +55,15 @@ test('campaigns finished in version 0.1 can still be handed on', () => {
   const old = ended([]);
   delete old.log; delete old.build;
   assert.ok(continuation(old, c).ok && validResult(resultOf(old, c)));
+});
+
+test('chapter 2 can begin from history in the same shape as from a campaign', () => {
+  const start = readData('1920/start.json');
+  const played = resultOf(base, c);
+  assert.deepEqual(Object.keys(start).sort(), Object.keys(played).sort());
+  for (const k of ['stats', 'rel', 'regions', 'seats', 'promises']) assert.deepEqual(Object.keys(start[k]).sort(), Object.keys(played[k]).sort(), k);
+  for (const [id, option] of Object.entries(start.choices)) assert.ok(c.eventById[id]?.options.find((o) => o.id === option)?.historical, `${id}: ${option}`);
+  for (const [party, office] of [['lzs', 'pm'], ['dem', 'opposition'], ['lsdsp', 'opposition']]) assert.equal(openingFrom(start, { party, office, leader: 'A' }).party, party);
 });
 
 test('damaged results are refused', () => {
