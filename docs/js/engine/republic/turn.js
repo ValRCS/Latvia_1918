@@ -4,7 +4,7 @@
 
 import { apply as applyEffects, cabinetSeats, chance, clamp, majority, resolve, test } from './lang.js';
 import { hashSeed, rand, pick } from '../rng.js';
-import { label, monthKey, monthOf, overlaps, parseMonth, yearOf } from '../calendar.js';
+import { label, monthOf, overlaps, parseMonth, yearOf } from '../calendar.js';
 import { LINES, ceiling, clampAll, defaultBudget, driftParty, income, runSeason, setBudget } from './economy.js';
 import * as P from './parliament.js';
 import { cabinetLeaning, chooseProject } from './ai.js';
@@ -12,9 +12,10 @@ import { settleOpening } from './start.js';
 import './special.js';
 import { buildPaper } from './news.js';
 import { finalReport, tally } from './endings.js';
+import { outcome, record } from '../log.js';
 
 export const SAVE_VERSION = 1;
-export const BUILD = '0.3.0';
+export const BUILD = '0.3.1';
 /** How many national projects can move forward in one turn. */
 export const BILLS = 2;
 export const DEFAULT_LINES = { farms: 2, schools: 2, army: 2, towns: 2, trade: 2 };
@@ -117,6 +118,14 @@ function settle(s, c) {
   if (s.apTurn !== s.turn) { s.ap = maxActions(s); s.apTurn = s.turn; } // counted once your position is settled
   s.phase = 'act';
 }
+/** Picks up a saved campaign. A dispatch that no longer exists in the content is passed over. */
+export function resume(s, c) {
+  if (s.phase === 'event' && !c.eventById[s.queue[0]]) settle(s, c);
+  return s;
+}
+/** What a dispatch was about, when that depends on the campaign. */
+const subject = (s, e) => (e.dynamic ? { ...s.extra[e.id] } : e.regional ? { region: s.lost } : {});
+
 function fit(lines, most) {
   const out = { ...lines };
   while (LINES.reduce((a, k) => a + out[k], 0) > most) { const k = [...LINES].sort((a, b) => out[b] - out[a])[0]; out[k] -= 1; }
@@ -174,7 +183,9 @@ export function decide(s, c, optionId) {
   const e = currentEvent(s, c);
   if (!e) throw new Error('No event to decide');
   if (!mine(s, e)) throw new Error('The cabinet decides this one');
+  const about = subject(s, e);
   const out = takeOption(s, c, e, optionId, s.office === 'pm' || e.personal ? {} : { skip: [] });
+  record(s, 'decide', { event: e.id, option: optionId, ...about, ...outcome(out) });
   next(s, c, e);
   return { ...out, event: e };
 }
@@ -188,6 +199,7 @@ export function respond(s, c, stance, optionId) {
   let choice = s.leanings[e.id];
   let swayed = null;
   if (stance === 'lobby') { swayed = rand(s) < lobbyChance(s, c); if (swayed) choice = optionId; }
+  const about = subject(s, e);
   const out = takeOption(s, c, e, choice, { skip: ['party', 'mood.'] });
   const bad = out.risky && !out.won;
   const inside = s.office === 'minister';
@@ -197,6 +209,7 @@ export function respond(s, c, stance, optionId) {
     lobby: swayed ? [['party', bad ? -1 : 1.3]] : [['party', -0.2]],
   }[stance];
   for (const d of apply(s, c, extra)) { const prev = out.deltas.find((x) => x.path === d.path); if (prev) prev.to = d.to; else out.deltas.push(d); }
+  record(s, 'respond', { event: e.id, stance, ...(stance === 'lobby' ? { wanted: optionId, swayed } : {}), option: choice, ...about, ...outcome(out) });
   next(s, c, e);
   return { ...out, event: e, stance, swayed };
 }
@@ -206,20 +219,22 @@ export function respond(s, c, stance, optionId) {
 export function form(s, c, picks) {
   const before = s.office;
   P.formCabinet(s, c, picks);
+  record(s, 'form', { picks: Object.fromEntries(Object.entries(picks).map(([id, chosen]) => [id, [...chosen]])) });
   if (before !== 'pm' && s.apTurn === s.turn) s.ap = Math.min(s.ap + 1, 3);
   if (before !== 'pm') s.notes.push({ w: 78, kind: 'politics', head: `${s.leader.toUpperCase()} FORMS A CABINET`, body: cabinetLine(s, c) });
   settle(s, c);
 }
 const cabinetLine = (s, c) => `${s.cabinet.in.length === 1 ? 'One party sits' : `${words(s.cabinet.in.length)} parties sit`} in it, with ${cabinetSeats(s)} seats of ${s.chamber.size} behind them.`;
 const words = (n) => ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight'][n] ?? n;
-export function declineLead(s, c) { P.declineLead(s, c); settle(s, c); }
-export function acceptPost(s, c, m) { P.acceptPost(s, c, m); s.notes.push({ w: 60, kind: 'politics', head: `${s.leader.toUpperCase()} JOINS THE CABINET`, body: `The new ${c.scenario.ministries[m].title} says the country comes before party. The party is told separately.` }); settle(s, c); }
-export function declinePost(s, c) { P.declinePost(s, c); settle(s, c); }
+export function declineLead(s, c) { const { why } = s.talks ?? {}; P.declineLead(s, c); record(s, 'decline', { why }); settle(s, c); }
+export function acceptPost(s, c, m) { P.acceptPost(s, c, m); record(s, 'accept', { ministry: m }); s.notes.push({ w: 60, kind: 'politics', head: `${s.leader.toUpperCase()} JOINS THE CABINET`, body: `The new ${c.scenario.ministries[m].title} says the country comes before party. The party is told separately.` }); settle(s, c); }
+export function declinePost(s, c) { P.declinePost(s, c); record(s, 'refuse'); settle(s, c); }
 
 /** The yearly settlement: coins on lines, and promises kept or broken. */
 export function budget(s, c, lines) {
   if (s.phase !== 'budget') throw new Error('Not budget time');
   setBudget(s, c, lines);
+  record(s, 'budget', { lines: { ...lines } });
   s.budgetDue = false;
   const verdicts = [];
   for (const [id, list] of Object.entries(s.cabinet.promises)) for (const p of list) {
@@ -348,7 +363,6 @@ export function act(s, c, actionId, target = null) {
   const reason = s.phase === 'act' ? why(s, c, a, target) : 'Not now.';
   if (reason) throw new Error(`${actionId}: ${reason}`);
   s.ap -= a.ap ?? 1;
-  s.log.push([monthKey(s.t), a.id, s.turn, ...(target ? [target] : [])]);
   if (a.group.startsWith('country:')) s.flags.lastAbroad = s.t;
   if (a.cost) s.stats.money -= a.cost;
   if (a.cool) s.cool[target ? `${a.id}:${target}` : a.id] = s.t + a.cool;
@@ -386,6 +400,7 @@ export function act(s, c, actionId, target = null) {
   if (a.cost && out.deltas) out.deltas.unshift({ path: 'money', from: s.stats.money + a.cost, to: s.stats.money });
   clampAll(s);
   if (out.headline) s.notes.push({ w: out.weight ?? 35, kind: 'action', head: out.headline, body: out.body ?? out.text });
+  record(s, 'act', { id: a.id, ...(target ? { target } : {}), ...outcome(out) });
   return { ...out, action: a, target };
 }
 function settleAfterFall(s, c) {

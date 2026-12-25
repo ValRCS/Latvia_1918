@@ -1,6 +1,6 @@
 # Architecture
 
-An analysis of version 0.3 (commit `4101376`), 25 December 2026. It describes the code as it is, including the parts that do not yet do what we want. Counts and percentages were measured on that version.
+An analysis of version 0.3 (commit `4101376`), 25 December 2026. It describes the code as it is, including the parts that do not yet do what we want. Counts and percentages were measured on that version. Saving to files, and the record of decisions, were extended the same evening in version 0.3.1, and are described as they are now.
 
 | Page | For |
 | --- | --- |
@@ -82,7 +82,7 @@ Almost every function takes the same two arguments:
 | Holds | This campaign: date, figures, who holds what, what was decided | This game: events, actions, places, tables, texts |
 | Comes from | `newGame()` or a save | The JSON files of the chapter |
 | Changes | With every decision | Never while the game runs |
-| Saved | Yes, 3 to 17 KB | No |
+| Saved | Yes, 3 to 26 KB | No |
 
 Because `c` is not saved, **a change to an event or a weight takes effect at once in campaigns that are already running**. That is convenient for tuning. It also means that two saves made on different days may have been played under different rules; a save records the release (`build`) but not the content.
 
@@ -213,7 +213,7 @@ sequenceDiagram
   G->>G: why(): allowed? affordable? any decisions left?
   G->>L: resolve(): draw, then apply the effects
   L-->>G: won, text, list of changes
-  G->>G: Note for the newspaper, entry in the log
+  G->>G: Note for the newspaper, entry in the record
   G-->>P: Outcome
   P->>S: store(s)
   P->>UI: Redraw everything from s
@@ -322,20 +322,22 @@ flowchart LR
 
 A finished campaign is reduced to a **result**: facts in a shape that does not depend on the rules that produced them. History itself is written in the same shape, so chapter 2 begins the same way from either. Chapter 3 is meant to join in the same manner. Details are in [state.md](state.md).
 
-- Each chapter has one automatic save in the browser, written after every decision. Any campaign can also be downloaded as a file and loaded again, on any computer.
+- Each chapter has one automatic save in the browser, written after every decision. **Save** writes the whole campaign to a [file](state.md#7-the-campaign-file), at any moment of the game, and any computer can load it.
+- A dispatch that has since been removed from the game is passed over when a campaign is picked up (`resume`).
 - A save from another version, or a damaged one, is refused, and the player starts afresh. There is no conversion of old saves yet. Raise `SAVE_VERSION` whenever the state changes shape.
 - If the browser blocks storage the game still runs, and the menu says that nothing is being saved.
 - `?chapter=1920` in the address opens a chapter directly. Otherwise the last one opened comes back.
 
 ## 11. Checks, publishing, map
 
-**Tests.** `npm test` runs 54 tests in under a minute, without a browser:
+**Tests.** `npm test` runs 62 tests in about a minute, without a browser:
 
 | File | Checks |
 | --- | --- |
 | `content.test.mjs`, part of `republic.test.mjs` | Every path, flag, function, window and headline in the data |
 | `engine.test.mjs`, `republic.test.mjs` | Campaigns of every party reach an end, limits hold at every step, saves load, balance stays in range |
 | `chapters.test.mjs` | The rule for going on, and the result |
+| `saves.test.mjs` | A file brings back the same campaign in every phase; older files load; the recorded commands, given again, play the same campaign |
 | `interface.test.mjs`, part of `republic.test.mjs` | Advisers only point at things that can be done |
 
 There is no automatic test of the screens in the repository. They were played through with a scripted browser before each release.

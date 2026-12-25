@@ -2,9 +2,9 @@
 
 What a campaign consists of, field by field. Back to the [overview](README.md).
 
-The whole campaign is one plain JavaScript object, `s`. It holds only text, numbers, lists and objects, so `JSON.stringify(s)` **is** the save file. To look inside a running campaign, choose **Menu → Download this campaign as a file** and open it in any editor.
+The whole campaign is one plain JavaScript object, `s`. It holds only text, numbers, lists and objects, so `JSON.stringify(s)` **is** the save file. To look inside a running campaign, press **Save** and open [the file](#7-the-campaign-file) in any editor.
 
-A save grows from about 3 KB to about 17 KB. Nearly half of a finished one is `history`.
+The automatic save grows from about 3 KB to about 26 KB. Most of a finished one is `history` and `log`.
 
 ## 1. Kinds of state
 
@@ -43,7 +43,7 @@ Reloading the page in the middle of cabinet talks therefore brings the talks bac
 | `notes` | list | What happened this turn, with weights. Becomes the newspaper |
 | `paper` | object | The newspaper now on the table, as finished text |
 | `history` | list | One entry a turn: figures, office, headline, woven sign. Feeds the belt and the last page |
-| `log` | list | Standing actions used, with dates. For playtests |
+| `log` | list | The record: every command the player gave, in order. See [below](#6-the-record) |
 | `opening` | figures | Values at the start of the turn, for “before and now” |
 | `over` | object | Ending, score and its parts. `null` until then |
 
@@ -172,7 +172,53 @@ Every phase has a promise about `cabinet` and `talks`: in `talks` there is a `ta
 
 The first two kinds belong together. The other two would be better elsewhere.
 
-## 6. Storage
+## 6. The record
+
+`log` holds every command in the order given, with its month and turn (`engine/log.js`):
+
+| `do` | Also holds |
+| --- | --- |
+| `decide` | `event`, `option`, and `won` if it was a gamble |
+| `respond` | `event`, `stance` (`back`, `denounce`, `lobby`), what was `wanted`, whether they were `swayed`, and the `option` the cabinet took |
+| `act` | `id`, `target`, `won` |
+| `form` `decline` `accept` `refuse` | Cabinet talks: partners and prices, or the ministry |
+| `budget` | Coins on each line |
+| `focus` `cancel` | Chapter 1: the main front, an offensive called off |
+
+```json
+{ "t": "1922-01", "turn": 4, "do": "act", "id": "project", "target": "lats" }
+```
+
+**The record is complete.** With the same opening, seed and rules, giving the recorded commands again plays the same campaign to the last digit. A test does this for 24 campaigns. Nothing in the game uses it yet, but undo, replays and comparing two versions of the rules could all be built on it.
+
+Campaigns begun before version 0.3.1 have short entries for standing actions only, `[month, id, …]`. Both forms are understood.
+
+## 7. The campaign file
+
+**Save** is beside the Menu, below every dispatch, and on the first screen. The file is JSON for people as well as for the game:
+
+| Part | Content | Read back |
+| --- | --- | --- |
+| `file`, `use` | What it is, and what to do with it | no |
+| `about` | When it was saved, version, chapter, player, date, turn, position | no |
+| `story` | Turn by turn: office, headline, and every decision in words | no |
+| `state` | The whole of `s` | **yes** |
+
+```json
+{
+  "turn": "January–June 1922",
+  "office": "Head of government",
+  "newspaper": "THE REPUBLIC HAS ITS CONSTITUTION",
+  "decisions": ["Budget: Land and farms 1, Schools 1, Army and border 1, Towns and work 3, Railways and industry 1", "Eighty-eight articles → Let the Saeima choose the President", "Project: A currency worth having"]
+}
+```
+
+- A file has 2 KB at the start and about 55 KB for a finished chapter 2.
+- Anything under `state` may be changed by hand, for example to try a situation. The game checks the shape of what it loads, not whether it is fair.
+- Loading replaces the campaign of the same chapter in that browser. The other chapter is not touched.
+- Files written before version 0.3.1 held only the state, on one line. They still load.
+
+## 8. Storage
 
 | Key in the browser | Content |
 | --- | --- |
@@ -181,12 +227,12 @@ The first two kinds belong together. The other two would be better elsewhere.
 | `latvia1918.results` | Up to five results for the next chapter |
 | `latvia.chapter` | The chapter opened last |
 
-- Storage belongs to one browser on one device. The downloaded file is the only way to move a campaign.
+- Storage belongs to one browser on one device. The campaign file is the way to move a campaign.
 - A save is written after every decision, before the screen is redrawn. The dice are part of it, so reloading does not change what will happen.
-- On loading, `validate()` checks the version, the phase, that every figure is a number, and that parties, regions and blocs are known. It does **not** check that a waiting event still exists ([a weakness](evolution.md#7-weaknesses-found)).
+- On loading, `validate()` checks the version, the phase, that every figure is a number, and that parties, regions and blocs are known. Then `resume()` passes over a waiting dispatch that no longer exists.
 - **A new figure in `STATS` makes older saves of chapter 2 invalid**, because every figure must be present. Raise `SAVE_VERSION`, or fill in the missing one while loading.
 
-## 7. Finished text inside the state
+## 9. Finished text inside the state
 
 Most of the state is language-free: ids and numbers. These fields hold finished English sentences, which matters for [a second language](evolution.md#3-latvian-and-english):
 

@@ -1,7 +1,9 @@
 // Local saves. One autosave slot for each chapter in this browser, plus export and import as a file.
-import { SAVE_VERSION } from '../engine/turn.js';
+import { BUILD, SAVE_VERSION } from '../engine/turn.js';
+import { label, monthKey } from '../engine/calendar.js';
 import { validResult } from '../engine/chapters.js';
 import { validate as validate1920 } from '../engine/republic/validate.js';
+import { officeName, story } from './story.js';
 
 const KEYS = { 1918: 'latvia1918.save', 1920: 'latvia1920.save' };
 export const chapterOf = (s) => (s?.chapter === '1920' ? '1920' : '1918');
@@ -48,17 +50,50 @@ export function validate(s) {
   return s;
 }
 
-export function exportFile(s) {
-  const blob = new Blob([JSON.stringify(s)], { type: 'application/json' });
+// ------------------------------------------------------------ files
+
+/** JSON that a person can read and edit: whatever fits on a line stays on one. */
+export function pretty(x, pad = '', lead = 0) {
+  const inline = (v) => (Array.isArray(v) ? `[${v.map(inline).join(', ')}]` : v && typeof v === 'object' ? (Object.keys(v).length ? `{ ${Object.entries(v).filter(([, y]) => y !== undefined).map(([k, y]) => `${JSON.stringify(k)}: ${inline(y)}`).join(', ')} }` : '{}') : JSON.stringify(v) ?? 'null');
+  const one = inline(x);
+  if (x === null || typeof x !== 'object' || one.length + pad.length + lead <= 130) return one;
+  const next = `${pad}  `;
+  const rows = Array.isArray(x) ? x.map((v) => next + pretty(v, next)) : Object.entries(x).filter(([, v]) => v !== undefined).map(([k, v]) => `${next}${JSON.stringify(k)}: ${pretty(v, next, k.length + 4)}`);
+  return `${Array.isArray(x) ? '[' : '{'}\n${rows.join(',\n')}\n${pad}${Array.isArray(x) ? ']' : '}'}`;
+}
+
+/** The whole campaign as text: a summary and its story for people, then the state for the game. */
+export function fileText(s, c, now = new Date()) {
+  return `${pretty({
+    file: 'Latvia 1918–1940: a saved campaign',
+    use: 'Open the game on any computer, choose “Load a file” and pick this file. The game reads back only “state”. The rest is for people.',
+    about: {
+      saved: `${now.toLocaleString('sv-SE')}, ${Intl.DateTimeFormat().resolvedOptions().timeZone}`, game: BUILD, begunIn: s.build ?? null,
+      chapter: `${c.chapter.title}, ${c.chapter.years}`, player: `${s.leader}, ${c.scenario.parties[s.party].name}`,
+      ...(s.over ? { ended: s.over.title, score: s.over.score } : { date: label(s.t, s.span), turn: s.turn, position: officeName(s, c) }),
+    },
+    story: story(s, c),
+    state: s,
+  })}\n`;
+}
+export const fileName = (s) => `latvia-chapter-${Object.keys(KEYS).indexOf(chapterOf(s)) + 1}-${s.over ? `finished-${s.over.score}-points` : `${monthKey(s.t)}-turn-${s.turn}`}.json`;
+
+/** Reads a campaign from a file, in the present form or as versions before 0.3.1 wrote it. */
+export function readText(text) {
+  try { const x = JSON.parse(text); return validate(x?.state && x.file ? x.state : x); } catch { return null; }
+}
+
+export function exportFile(s, c) {
+  const blob = new Blob([fileText(s, c)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = s.over ? `latvia-${chapterOf(s)}-finished-${s.over.score}-points.json` : `latvia-${chapterOf(s)}-turn-${s.turn}.json`;
+  a.download = fileName(s);
   document.body.append(a);
   a.click();
   a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
 }
 export async function importFile(file) {
-  if (file.size > 2_000_000) return null;
-  try { return validate(JSON.parse(await file.text())); } catch { return null; }
+  if (file.size > 5_000_000) return null;
+  return readText(await file.text());
 }

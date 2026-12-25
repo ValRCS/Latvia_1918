@@ -118,9 +118,9 @@ export function endingSheet(s, c, on) {
     h('table', { class: 'change' }, h('tbody', {}, o.rows.map(([n, v, m]) => h('tr', {}, h('th', { scope: 'row' }, n), h('td', {}, `${v} / ${m}`))))),
     h('section', {}, h('h3', {}, 'What you leave standing'), h('p', { class: 'end-text' }, `${built.length ? `${listing(built)}. ` : 'Nothing was finished, though a great deal was begun. '}You were head of government for ${Math.floor(pmTurns / 12)} years and ${pmTurns % 12} months of nearly fourteen years, and lost office ${s.flags.timesOut ?? 0} ${s.flags.timesOut === 1 ? 'time' : 'times'}.${s.flags.regained ? ` ${c.regions[s.flags.regained].name} came home, which never happened anywhere else.` : ''}`)),
     h('section', { class: `onward ${o.lost ? '' : 'ok'}` }, h('h2', {}, o.lost ? 'This Latvia ends here' : o.regime === 'parliament' ? 'Another history begins here' : 'This Latvia goes on'),
-      h('p', {}, o.lost ? 'The republic did not reach the spring of 1934. You can begin again from 1920.' : `${o.regime === 'parliament' ? 'With the Saeima still sitting, everything after this is unwritten.' : 'The next chapter runs from the coup to 1940.'} It is still being prepared. Download the campaign, so that you can take this Latvia into it.`)),
+      h('p', {}, o.lost ? 'The republic did not reach the spring of 1934. You can begin again from 1920.' : `${o.regime === 'parliament' ? 'With the Saeima still sitting, everything after this is unwritten.' : 'The next chapter runs from the coup to 1940.'} It is still being prepared. Save the campaign to a file, so that you can take this Latvia into it.`)),
     h('h3', {}, 'Your front pages'), h('ol', { class: 'fronts' }, s.history.map((x) => h('li', {}, h('span', {}, label(x.t, x.span)), ` ${x.head}`))),
-    h('div', { class: 'sheet-actions' }, h('button', { type: 'button', onclick: on.exportSave }, 'Download this campaign'), h('button', { type: 'button', class: 'primary', onclick: on.newGame }, 'Play again')));
+    h('div', { class: 'sheet-actions' }, h('button', { type: 'button', onclick: on.exportSave }, 'Save this campaign to a file'), h('button', { type: 'button', class: 'primary', onclick: on.newGame }, 'Play again')));
 }
 
 export function helpSheet(on) {
@@ -136,6 +136,7 @@ export function helpSheet(on) {
     h('h2', {}, 'Money'), h('p', {}, 'Farms, schools, towns, trade and the army each need about two coins a year to stand still, more if the figure is high and fewer if it is low. The reserve pays for projects, for building in the regions and for bad years. There will be bad years.'),
     h('h2', {}, 'If a region is missing'), h('p', {}, 'The army cannot bring it back. Four occasions will come, years apart, and each has to succeed. It costs money, trade and friends, and it very rarely works. Nothing like it happened in reality.'),
     h('h2', {}, 'The spring of 1934'), h('p', {}, 'The score is counted on 14 May 1934. What you do on the night after that decides how the story goes on, not how many points you have.'),
+    h('h2', {}, 'Saving'), h('p', {}, 'The browser keeps your campaign after every decision. “Save” writes all of it to a file, which any other browser or computer can load.'),
     h('h2', {}, 'The belt'), h('ul', {}, Object.values(MEANING_1920).slice(0, 4).map((m) => h('li', {}, m))),
     h('div', { class: 'sheet-actions' }, h('button', { type: 'button', class: 'primary', onclick: on.closeModal }, 'Back')));
 }

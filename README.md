@@ -14,6 +14,8 @@ In **1918–1920** you keep the country alive, from the proclamation of the repu
 
 In **1920–1934** you try to govern it. No party ever has a majority, every partner has a price, and there is one budget a year to pay them from. A campaign is 31 turns, mostly half-years, and ends on the night of 15 May 1934. You can begin here from history without playing the first chapter.
 
+The browser keeps your campaign after every decision. **Save** writes all of it to a readable file, which can be loaded on any other computer.
+
 You lead a political party. You may be head of government or in opposition, and you will probably be both. Latvia sits in the middle of the map with Estonia, Soviet Russia, Poland, Lithuania, Germany, Sweden and Finland around it and British ships offshore. The interface owes a great deal to *Conflict: Middle East Political Simulator* (1990). The writing, art and code are original.
 
 ## Run it locally

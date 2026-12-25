@@ -52,7 +52,7 @@ const common = {
   closeModal: () => { view.modal = null; render(); },
   leave: () => { app.s = null; reset(); render(); scrollTo(0, 0); },
   newGame() { Save.clear(app.c.chapter.id); common.leave(); },
-  exportSave: () => Save.exportFile(app.s),
+  exportSave: (ev) => saveToFile(app.s, ev?.currentTarget),
   async importSave(ev) {
     const file = ev.target.files?.[0];
     if (!file) return;
@@ -60,8 +60,9 @@ const common = {
     if (!s) { ev.target.value = ''; alert('That file is not a campaign this version can open.'); return; }
     if (!await chapter(Save.chapterOf(s))) return;
     reset();
-    app.s = s;
+    app.s = book.resume(s);
     commit();
+    scrollTo(0, 0);
   },
   begin(ev) {
     ev.preventDefault();
@@ -89,6 +90,16 @@ const common = {
     scrollTo(0, 0);
   },
 };
+
+function saveToFile(s, button) {
+  Save.exportFile(s, app.c);
+  if (!button || button.dataset.said) return;
+  const text = button.textContent;
+  button.style.minWidth = `${button.offsetWidth}px`;
+  button.dataset.said = '1';
+  button.textContent = 'Saved';
+  setTimeout(() => { button.textContent = text; delete button.dataset.said; }, 2000);
+}
 
 /** Opens a chapter, or explains why it cannot. */
 async function chapter(id) {
@@ -146,7 +157,9 @@ function startScreen() {
   return h('div', { class: 'start' },
     h('div', { class: 'start-title' }, h('h1', {}, book.title), h('p', {}, book.blurb)),
     chapterStrip(),
-    saved && h('button', { type: 'button', class: 'primary continue', onclick: () => { reset(); app.s = saved; commit(); } }, saved.over ? 'See your last campaign' : `Continue: ${saved.leader}, ${label(saved.t, saved.span)}`),
+    saved && h('div', { class: 'resume' },
+      h('button', { type: 'button', class: 'primary continue', onclick: () => { reset(); app.s = book.resume(saved); commit(); scrollTo(0, 0); } }, saved.over ? 'See your last campaign' : `Continue: ${saved.leader}, ${label(saved.t, saved.span)}`),
+      h('button', { type: 'button', class: 'quiet', onclick: (ev) => saveToFile(saved, ev.currentTarget) }, 'Save it to a file')),
     h('form', { onsubmit: common.begin }, from,
       h('fieldset', { id: 'own-party', hidden: own }, h('legend', {}, 'Choose your party'),
         Object.entries(P).map(([id, p]) => card('party', id, id === view.party, () => { view.party = id; $('#leader').placeholder = p.defaultLeader; }, h('strong', {}, p.name), h('em', { lang: 'lv' }, p.native), h('span', {}, p.blurb), h('b', {}, p.difficulty)))),
@@ -206,7 +219,9 @@ function render() {
   const back = place(d);
   const top = d.scrollTop;
   d.className = node.classList[0] + (node.classList.contains('talks') ? ' wide' : '');
-  d.replaceChildren(node);
+  // The menu cannot be reached behind a dispatch, so saving is offered below it.
+  const tools = s && !view.modal && s.phase !== 'over' && h('div', { class: 'sheet-tools' }, h('button', { type: 'button', onclick: app.on.exportSave }, 'Save to a file'), h('button', { type: 'button', onclick: () => app.on.modal('menu') }, 'Menu'));
+  d.replaceChildren(...[node, tools].filter(Boolean));
   if (!d.open) d.showModal();
   if (shown !== key) { d.scrollTop = 0; shown = key; d.focus(); } else { d.scrollTop = top; back(); }
 }

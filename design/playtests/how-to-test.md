@@ -38,7 +38,7 @@ Also note anything they misread, laugh at or skip. Help only if they are stuck f
 4. Was there anything you did not believe? Anything you want to look up?
 5. Would you play the next fourteen years with this Latvia?
 
-Then press **Download this campaign** on the last screen (or in the menu, if the campaign was not finished). The file records every decision with its date, so we can see what was used and what was not. It contains the name the tester typed for their politician and nothing else about them.
+Then press **Save this campaign to a file** on the last screen (or **Save** at the top, if the campaign was not finished). The file tells the campaign turn by turn, with every decision, and can be opened in any text editor. It contains the name the tester typed for their politician and nothing else about them.
 
 Save the notes in this folder as `YYYY-MM-DD-name.md`, with the tester’s agreement, or use a made-up name.
 

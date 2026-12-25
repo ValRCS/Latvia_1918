@@ -18,6 +18,8 @@ export function tokens(s, most) {
   return h('div', { class: 'tokens', role: 'img', 'aria-label': `${s.ap} decisions left`, title: 'Shared by everything you do, at home and abroad' }, Array.from({ length: Math.max(most, s.ap) }, (_, i) => h('i', { class: i < s.ap ? 'full' : '' })), h('span', {}, `${s.ap} ${s.ap === 1 ? 'decision' : 'decisions'} left`));
 }
 
+export const menuButtons = (app) => h('div', { class: 'menu-btns' }, h('button', { type: 'button', class: 'menu-btn', title: 'Write the whole campaign to a file, for another browser or computer', onclick: app.on.exportSave }, 'Save'), h('button', { type: 'button', class: 'menu-btn', onclick: () => app.on.modal('menu') }, 'Menu'));
+
 /** app: { s, c, view, commit(), render() }, shared with the shell in main.js. */
 export function play(app) {
   const { view } = app;
@@ -56,7 +58,7 @@ export function play(app) {
         h('div', { class: 'date' }, h('strong', {}, label(s.t, s.span)), h('span', { class: G.inCrisis(s) ? 'crisis' : 'calm' }, G.inCrisis(s) ? 'Crisis: monthly turns' : 'Calm: quarterly turns')),
         h('div', { class: 'office' }, h('strong', {}, `${s.leader}, ${c.scenario.parties[s.party].abbr}`), h('span', {}, pm ? `Minister President, ${s.seat === 'saratov' ? 'aboard the Saratov' : `in ${c.seats[s.seat].name}`}` : 'Leader of the opposition')),
         tokens(s, G.maxActions(s)),
-        h('button', { type: 'button', class: 'menu-btn', onclick: () => app.on.modal('menu') }, 'Menu')),
+        menuButtons(app)),
       h('div', { class: 'gauges' },
         gauge('Army', men(st.men), st.men / 40, 'Men under arms'),
         gauge('Rifles', men(st.arms), st.arms / Math.max(st.men, 1), 'Men who can be armed', st.arms < st.men * 0.75 ? 'low' : ''),
@@ -92,6 +94,7 @@ export function play(app) {
     draw: (selected) => drawMap(app.s, app.c, selected),
     help: () => helpSheet(app.on), sources: () => sourcesSheet(app.on),
     begin: (data) => G.newGame(app.c, data),
+    resume: (s) => G.resume(s, app.c),
     keep() { if (app.s.over && continuation(app.s, app.c).ok) Save.keepResult(resultOf(app.s, app.c)); },
     title: 'Latvia 1918',
     blurb: 'You have a flag, a borrowed theatre and a few hundred men. Every army in the region is passing through. Last until the peace treaty.',

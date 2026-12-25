@@ -3,16 +3,17 @@
 
 import { apply as applyEffects, chance, get, heldBy, resolve, test, clamp } from './dsl.js';
 import { hashSeed, rand, pick } from './rng.js';
-import { label, monthKey, monthsToQuarterEnd, overlaps, parseMonth } from './calendar.js';
+import { label, monthsToQuarterEnd, overlaps, parseMonth } from './calendar.js';
 import { clampAll, monthlyBalance, runMonth } from './economy.js';
 import { driftForces, holdOdds, offensiveOdds, planMoves, reachable, resolveWar, HOSTILE } from './war.js';
 import { cabinetLeaning, chooseAction } from './ai.js';
 import './special.js';
 import { buildPaper } from './news.js';
 import { finalReport } from './endings.js';
+import { outcome, record } from './log.js';
 
 export const SAVE_VERSION = 1;
-export const BUILD = '0.3.0';
+export const BUILD = '0.3.1';
 
 const apply = (s, c, effects) => applyEffects(s, effects, { c });
 
@@ -87,6 +88,12 @@ function settle(s, c) {
   s.phase = 'act';
 }
 
+/** Picks up a saved campaign. A dispatch that no longer exists in the content is passed over. */
+export function resume(s, c) {
+  if (s.phase === 'event' && !c.eventById[s.queue[0]]) settle(s, c);
+  return s;
+}
+
 function advanceQueue(s, e) {
   s.queue.shift();
   if (e.then && !s.done[e.then] && !s.queue.includes(e.then)) s.queue.unshift(e.then);
@@ -114,6 +121,7 @@ export function decide(s, c, optionId) {
   if (!e) throw new Error('No event to decide');
   if (s.office !== 'pm' && !e.personal) throw new Error('The cabinet decides this one');
   const out = takeOption(s, c, e, optionId, {});
+  record(s, 'decide', { event: e.id, option: optionId, ...outcome(out) });
   advanceQueue(s, e);
   settle(s, c);
   return { ...out, event: e };
@@ -143,6 +151,7 @@ export function respond(s, c, stance, optionId) {
     const prev = out.deltas.find((x) => x.path === d.path);
     if (prev) prev.to = d.to; else out.deltas.push(d);
   }
+  record(s, 'respond', { event: e.id, stance, ...(stance === 'lobby' ? { wanted: optionId, swayed } : {}), option: choice, ...outcome(out) });
   advanceQueue(s, e);
   settle(s, c);
   return { ...out, event: e, stance, swayed };
@@ -229,8 +238,8 @@ export function act(s, c, actionId, region = null) {
   if (reason) throw new Error(`${actionId}: ${reason}`);
   s.ap -= a.ap ?? 1;
   if (a.group.startsWith('country:')) s.flags.lastAbroad = s.t;
-  (s.log ??= []).push([monthKey(s.t), a.id, ...(region ? [region] : [])]); // kept in the save file, for playtests
   const out = perform(s, c, a, region);
+  record(s, 'act', { id: a.id, ...(region ? { target: region } : {}), ...outcome(out) });
   if (out.headline) s.notes.push({ w: out.weight ?? 35, kind: 'action', head: out.headline, body: out.body ?? out.text });
   return { ...out, action: a };
 }
@@ -241,9 +250,10 @@ export function cancelOffensive(s, c) {
   s.orders.offensive = null;
   s.ap += 1;
   s.stats.treasury += c.actionById.offensive.cost;
+  record(s, 'cancel');
   return true;
 }
-export function setFocus(s, region) { s.focus = s.focus === region ? null : region; }
+export function setFocus(s, region) { s.focus = s.focus === region ? null : region; record(s, 'focus', { target: region, on: s.focus !== null }); }
 
 /** A rival cabinet takes its own decisions while the player is out of office. */
 function cabinetActs(s, c) {

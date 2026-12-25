@@ -75,7 +75,7 @@ function onward(s, c, on) {
   const next = c.chapters.find((x) => x.id === c.chapter.next);
   const { ok, missing } = continuation(s, c);
   return h('section', { class: `onward ${ok ? 'ok' : ''}` }, h('h2', {}, ok ? 'This Latvia goes on' : 'This Latvia ends here'),
-    ok ? [h('p', {}, `The next chapter is ${next.title}, ${next.years}. This Latvia can go into it, borders, promises and grudges included. Your result is kept in this browser, but browsers forget, so download the campaign as well.`), h('button', { type: 'button', class: 'primary', onclick: () => on.goOn(s) }, `Go on to ${next.years}`)]
+    ok ? [h('p', {}, `The next chapter is ${next.title}, ${next.years}. This Latvia can go into it, borders, promises and grudges included. Your result is kept in this browser, but browsers forget, so save the campaign to a file as well.`), h('button', { type: 'button', class: 'primary', onclick: () => on.goOn(s) }, `Go on to ${next.years}`)]
       : h('p', {}, `To continue into ${next.years} a campaign also needs ${missing.length > 1 ? `${missing.slice(0, -1).join(', ')} and ${missing.at(-1)}` : missing[0]}. The next chapter can always be played from the historical position instead.`));
 }
 
@@ -93,7 +93,7 @@ export function endingSheet(s, c, on) {
     onward(s, c, on),
     s.election && electionChart(s, c),
     h('h3', {}, 'Your front pages'), h('ol', { class: 'fronts' }, s.history.map((x) => h('li', {}, h('span', {}, label(x.t, x.span)), ` ${x.head}`))),
-    h('div', { class: 'sheet-actions' }, h('button', { type: 'button', onclick: on.exportSave }, 'Download this campaign'), h('button', { type: 'button', class: 'primary', onclick: on.newGame }, 'Play again')));
+    h('div', { class: 'sheet-actions' }, h('button', { type: 'button', onclick: on.exportSave }, 'Save this campaign to a file'), h('button', { type: 'button', class: 'primary', onclick: on.newGame }, 'Play again')));
 }
 
 export function helpSheet(on) {
@@ -105,6 +105,7 @@ export function helpSheet(on) {
     h('h2', {}, 'The map'), h('ul', {}, h('li', {}, 'Pale land is yours. Everything else in Latvia is held by somebody: the Red Army, German troops, Bermondt’s army or the Estonians.'), h('li', {}, 'Arrows show attacks expected this turn. “Hold 62%” is your real chance of keeping that region. It changes as you dig in, recruit, or call the fleet.'), h('li', {}, 'When you are attacked in two places, make one the main front. It is free.')),
     h('h2', {}, 'In and out of office'), h('p', {}, 'If the People’s Council loses confidence in you, a rival cabinet takes over and governs by itself. You can then back it, denounce it, lobby it, or move a vote of no confidence when it is weak. Losing office is not losing the game.'),
     h('h2', {}, 'History'), h('p', {}, 'After each decision you are told what really happened. Options taken in reality are marked “As in history”, but only after you have chosen. Some minor episodes are invented, and say so.'),
+    h('h2', {}, 'Saving'), h('p', {}, 'The browser keeps your campaign after every decision. “Save” writes all of it to a file, which any other browser or computer can load.'),
     h('h2', {}, 'The belt'), h('p', {}, 'Each turn weaves one sign into the belt at the bottom of the screen.'), h('ul', {}, Object.values(MEANING).map((m) => h('li', {}, m))),
     h('div', { class: 'sheet-actions' }, h('button', { type: 'button', class: 'primary', onclick: on.closeModal }, 'Back')));
 }
@@ -131,12 +132,12 @@ export function sourcesSheet(on) {
 
 export function menuSheet(s, on) {
   return h('article', { class: 'doc menu' }, h('h1', { id: 'sheet-title' }, 'Menu'),
-    h('p', {}, !storageWorks ? 'This browser is not allowing saves. Download your campaign before you leave.' : s ? 'Your campaign is saved in this browser after every decision.' : 'A campaign file can be opened on any computer. A finished 1918–1920 campaign can go on to 1920–1934 from its last page.'),
+    h('p', {}, !storageWorks ? 'This browser is not keeping campaigns. Save yours to a file before you leave.' : s ? 'Your campaign is kept in this browser after every decision. To play on with another browser or computer, save it to a file and load it there.' : 'A campaign file can be opened on any computer. A finished 1918–1920 campaign can go on to 1920–1934 from its last page.'),
     h('div', { class: 'menu-list' },
       h('button', { type: 'button', onclick: on.closeModal }, s ? 'Continue' : 'Back'), h('button', { type: 'button', onclick: () => on.modal('help') }, 'How to play'), h('button', { type: 'button', onclick: () => on.modal('sources') }, 'History and sources'),
-      s && h('button', { type: 'button', onclick: on.exportSave }, 'Download this campaign as a file'),
+      s && h('button', { type: 'button', onclick: on.exportSave }, 'Save this campaign to a file'),
       s && h('button', { type: 'button', onclick: on.leave }, 'Back to the first screen (your campaign is kept)'),
-      h('label', { class: 'file' }, 'Load a campaign file', h('input', { type: 'file', accept: 'application/json,.json', onchange: on.importSave })),
+      h('label', { class: 'file' }, 'Load a campaign from a file', h('small', {}, 'It takes the place of the campaign of the same chapter in this browser.'), h('input', { type: 'file', accept: 'application/json,.json', onchange: on.importSave })),
       s && h('button', { type: 'button', class: 'danger', onclick: () => on.modal('restart') }, 'Start a new campaign')));
 }
 export function restartSheet(on) {

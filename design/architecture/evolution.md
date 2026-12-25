@@ -67,7 +67,7 @@ What the plans for the game ask of the architecture: how far it is ready, what i
 
    `assemble()` merges it into `c`. The rules never notice. Whatever is not yet translated appears in English, so the work can be published in pieces, and a tool can list what is missing.
 2. **Give the words in the code ids as well.** The rules should answer `{ reason: "needsReserve", n: 2 }`, and the screens should say it.
-3. **Keep finished sentences out of saves** ([the list](state.md#7-finished-text-inside-the-state)). Store the id and the numbers. Otherwise a campaign shows English headlines after a switch.
+3. **Keep finished sentences out of saves** ([the list](state.md#9-finished-text-inside-the-state)). Store the id and the numbers. Otherwise a campaign shows English headlines after a switch.
 4. **Remember the choice of language** beside the last chapter, and offer it on the first screen and in the menu.
 
 This is best done **before** chapter 3 is written. Each chapter adds 15,000 to 23,000 words.
@@ -148,15 +148,15 @@ game.view();   // everything a screen needs: figures, options with odds, reasons
 game.save();   // text
 ```
 
-A list of commands would then be a complete record of a campaign, which could be replayed, sent to us, or undone. Today’s `log` holds the standing actions only.
+The list of commands is already kept: since version 0.3.1 [the record](state.md#6-the-record) is complete and can be replayed.
 
 ## 7. Weaknesses found
 
-Found while writing this analysis, most important first. Only number 6 touches normal play of the published version, and only slightly. Nothing was changed in the game while writing this, so that the version now being played is the one that was tested.
+Found while writing this analysis, most important first. Only number 6 touches normal play, and only slightly. Number 1 was corrected the same evening, in version 0.3.1.
 
 | | Weakness | Consequence | Remedy |
 | --- | --- | --- | --- |
-| 1 | **A save that is waiting on an event which has since been renamed or removed cannot continue.** Tried: the page shows the map and nothing can be pressed | Affects people who play while we edit events | On loading, drop unknown events from the queue and settle again |
+| 1 | ~~A save that is waiting on an event which has since been renamed or removed cannot continue~~ | Affected people who play while we edit events | **Done** in 0.3.1: `resume()` |
 | 2 | About 650 weights in the code | Section 2 | `rules.json` |
 | 3 | Wording mixed with rules, in code and in saves | Section 3 | Language files |
 | 4 | The turn cycle exists twice | Section 4 | Kernel |
@@ -175,7 +175,7 @@ Found while writing this analysis, most important first. Only number 6 touches n
 ## 8. Recommended order
 
 1. **Play first.** Several people should play chapter 2 before anything is rebuilt. Their findings decide which weights matter.
-2. **Settings file** (section 2), with weaknesses 1, 6 and 8. This is the foundation for tuning, and it is safest while campaigns can be compared exactly.
+2. **Settings file** (section 2), with weaknesses 6 and 8. This is the foundation for tuning, and it is safest while campaigns can be compared exactly.
 3. **Language layer** (section 3), then the Latvian text in portions, chapter 1 first.
 4. **Kernel** (section 4), with weaknesses 4, 5, 7 and 9.
 5. **Chapter 3** on top of it.

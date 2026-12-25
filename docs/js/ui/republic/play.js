@@ -8,7 +8,7 @@ import { h, $ } from '../dom.js';
 import { drawPeace } from '../map.js';
 import { belt, MEANING_1920 } from '../belt.js';
 import { eventSheet, outcomeSheet, paperSheet } from '../sheets.js';
-import { gauge, tokens } from '../play-1918.js';
+import { gauge, menuButtons, tokens } from '../play-1918.js';
 import { percent, signed } from '../format.js';
 import { renderPanel, chips } from './panels.js';
 import { results } from './chamber.js';
@@ -73,7 +73,7 @@ export function play(app) {
         h('div', { class: 'date' }, h('strong', {}, label(end.t, end.span)), h('span', { class: s.t >= 1930 * 12 + 6 && s.t < 1933 * 12 + 6 ? 'crisis' : 'calm' }, s.t >= 1934 * 12 + 2 ? 'The last spring: monthly turns' : s.t >= 1930 * 12 + 6 && s.t < 1933 * 12 + 6 ? 'World crisis' : s.chamber.no ? `${['First', 'Second', 'Third', 'Fourth'][s.chamber.no - 1]} Saeima` : 'Constitutional Assembly')),
         h('div', { class: 'office' }, h('strong', {}, `${s.leader}, ${S.parties[s.party].abbr}`), h('span', {}, role)),
         tokens({ ap: s.apTurn === s.turn || s.over ? s.ap : G.maxActions(s) }, G.maxActions(s)), // counted out once your position is settled
-        h('button', { type: 'button', class: 'menu-btn', onclick: () => app.on.modal('menu') }, 'Menu')),
+        menuButtons(app)),
       h('div', { class: 'gauges' },
         gauge(s.office === 'pm' ? 'Your majority' : 'Cabinet seats', s.cabinet ? `${seat}/${s.chamber.size}` : '–', s.cabinet ? seat / s.chamber.size : 0, !p ? 'Seats behind the cabinet' : `Seats behind you. Chance of losing office this turn: ${percent(p)}`, s.cabinet && seat < majority(s) ? 'low' : p > 0.3 ? 'low' : '', !p ? null : `${percent(p)} risk`),
         gauge('Reserve', Math.floor(st.money), st.money / 10, 'Coins put aside. They pay for projects, building and bad years.', st.money < 1 ? 'low' : ''),
@@ -108,6 +108,7 @@ export function play(app) {
     draw: (selected) => drawPeace(app.s, app.c, selected),
     help: () => helpSheet(app.on), sources: () => sourcesSheet(app.on),
     begin: (data) => G.newGame(app.c, data),
+    resume: (s) => G.resume(s, app.c),
     keep() { /* chapter 3 does not exist yet; the downloaded file holds everything it will need */ },
     title: 'Latvia 1920',
     blurb: 'You have won a country. Now a hundred deputies, two dozen parties and one budget would like a word. Govern until May 1934, if they let you.',
