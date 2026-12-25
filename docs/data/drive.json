@@ -1,5 +1,5 @@
 {
   "about": "Saving to Google Drive. Paste the client ID of a “Web application” between the quotation marks and the Drive buttons appear. It is meant to be public. Never put a client secret here. How to make one: design/google-drive.md",
-  "clientId": "",
+  "clientId": "786230536634-7ldkh2jbic1beknu8vsiovv499jkjlka.apps.googleusercontent.com",
   "folder": "Latvia 1918–1940"
 }

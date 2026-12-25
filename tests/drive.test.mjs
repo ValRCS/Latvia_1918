@@ -66,6 +66,16 @@ test('one folder is made, and everything goes into it', async () => {
   assert.equal((await a.drive.list()).files.length, 1, 'a deleted folder is made again');
 });
 
+test('the player may rename the folder and move it into another one', async () => {
+  const world = new FakeGoogle(); const a = browser(world); await a.drive.signIn(); await put(a, atTurn(1), c2);
+  const folder = world.files.find((f) => f.mimeType.endsWith('folder'));
+  folder.name = 'Spēles'; folder.parents = ['a folder the game cannot see'];
+  const b = browser(world); await b.drive.signIn(); await put(b, atTurn(2), c2);
+  assert.equal(world.files.filter((f) => f.mimeType.endsWith('folder')).length, 1);
+  assert.equal(world.files.at(-1).parents[0], folder.id);
+  assert.equal((await b.drive.list()).files.length, 2);
+});
+
 test('the same turn is written over, but never another line of play', async () => {
   const world = new FakeGoogle(); const a = browser(world); await a.drive.signIn();
   const s = atTurn(4); const fork = copy(s);

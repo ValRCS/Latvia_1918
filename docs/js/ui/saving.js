@@ -162,7 +162,7 @@ export function makeSaving(app, put) {
     return paper('Open from Google Drive',
       files.length ? h('ul', { class: 'campaigns' }, files.slice(0, SHOWN).map(entry)) : h('p', {}, 'There are no campaigns here yet. Save one to Google Drive, and it will be here on every computer where you sign in to the same account.'),
       files.length > SHOWN && h('p', {}, `These are the newest ${SHOWN} of ${files.length}. The rest are in the folder.`),
-      h('p', { class: 'small-print' }, account ? `The Google Drive of ${account}. ` : '', folder && h('a', { href: folder, target: '_blank', rel: 'noopener' }, 'Open the folder'), folder && '. ', 'The game sees only the files it made itself. ', h('a', { href: 'privacy.html', target: '_blank', rel: 'noopener' }, 'What the game keeps, and where'), '.'),
+      h('p', { class: 'small-print' }, account ? `The Google Drive of ${account}. ` : '', folder && h('a', { href: folder, target: '_blank', rel: 'noopener' }, 'Open the folder'), folder && '. You may rename it or move it inside your other folders, and the game will still find it. ', 'The game sees only the files it made itself. ', h('a', { href: 'privacy.html', target: '_blank', rel: 'noopener' }, 'What the game keeps, and where'), '.'),
       h('div', { class: 'sheet-actions' }, h('button', { type: 'button', onclick: () => open({ choose: true }) }, 'Another account'), h('button', { type: 'button', onclick: stop }, 'Stop using Drive here'), back()));
   }
   function stop() { drive.forget(); target('file'); view.modal = 'menu'; app.render(); }

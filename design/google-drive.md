@@ -1,6 +1,6 @@
 # Saving to Google Drive
 
-Built in version 0.4.0, 25 December 2026. **It stays hidden until a client ID is entered** (section 2). Until then the game saves to files only.
+Built in version 0.4.0 and switched on in version 0.4.1 with Valdis’s client ID, 25 December 2026. Section 2 says how that was done. Without a client ID the Drive buttons are hidden and the game saves to files only.
 
 ## 1. What it does
 
@@ -9,6 +9,7 @@ Built in version 0.4.0, 25 December 2026. **It stays hidden until a client ID is
 | What does the player do? | Presses **Save** and chooses Google Drive once. From then on the button says **Save to Drive** and saves with one click. **Open from Google Drive** is on the first screen and in the menu | The aim is to change computers without carrying a file |
 | What may the game see? | Only files it made itself (permission `drive.file`) | It is all the game needs. [Google classes it as non-sensitive](https://developers.google.com/workspace/drive/api/guides/api-specific-auth), so no security review is required |
 | Where are the files? | In a visible folder, “Latvia 1918–1940”, in the same readable form as downloaded files | They can be read, shared, copied and deleted like any other file. A hidden app folder would prevent that |
+| Can the player choose the folder? | Not inside the game. The folder is made in “My Drive” and may then be renamed or moved anywhere in Drive; the game finds it by a hidden mark | A chooser needs the [Google Picker](https://developers.google.com/workspace/drive/picker/guides/web-picker): a second Google service to enable and an API key |
 | How many files? | One for each turn that is saved. Saving again in the same turn replaces that file | Earlier turns can be opened again |
 | Can a save destroy another? | No. A file is replaced only if the present campaign goes on from exactly the decisions in it. A different decision in the same turn gets a file of its own | Testers go back and try something else |
 | Can opening destroy the campaign in the browser? | Not without a question. The game asks if the campaign in the browser has decisions that are neither in the one being opened nor in Drive. This now applies to files as well | It is easy to forget which computer is ahead |

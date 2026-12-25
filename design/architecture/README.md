@@ -322,7 +322,7 @@ flowchart LR
 
 A finished campaign is reduced to a **result**: facts in a shape that does not depend on the rules that produced them. History itself is written in the same shape, so chapter 2 begins the same way from either. Chapter 3 is meant to join in the same manner. Details are in [state.md](state.md).
 
-- Each chapter has one automatic save in the browser, written after every decision. **Save** writes the whole campaign to a [file](state.md#7-the-campaign-file), at any moment of the game, and any computer can load it. Once it is set up, the same file can go to [Google Drive](../google-drive.md).
+- Each chapter has one automatic save in the browser, written after every decision. **Save** writes the whole campaign to a [file](state.md#7-the-campaign-file), at any moment of the game, and any computer can load it. The same file can go to [Google Drive](../google-drive.md).
 - Opening a campaign asks first if the one in the browser has decisions that would be lost (`take` in `saving.js`).
 - A dispatch that has since been removed from the game is passed over when a campaign is picked up (`resume`).
 - A save from another version, or a damaged one, is refused, and the player starts afresh. There is no conversion of old saves yet. Raise `SAVE_VERSION` whenever the state changes shape.
@@ -331,7 +331,7 @@ A finished campaign is reduced to a **result**: facts in a shape that does not d
 
 ## 11. Checks, publishing, map
 
-**Tests.** `npm test` runs 73 tests in about a minute, without a browser:
+**Tests.** `npm test` runs 74 tests in about a minute, without a browser:
 
 | File | Checks |
 | --- | --- |
