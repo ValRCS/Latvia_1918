@@ -44,7 +44,7 @@ export function talksSheet(s, c, view, on) {
     h('div', { class: 'talks-top' }, hemicycle(c, seats, { inside: [s.bloc, ...ids], centre: String(total), under: total >= need ? `${total - need + 1} more than half` : `${need - total} short of ${need}`, own: s.bloc }),
       h('div', { class: 'talks-sum' }, h('p', {}, h('strong', {}, `You bring ${s.blocs[s.bloc].seats} seats.`)),
         !ids.length && h('p', {}, s.talks.why === 'reshuffle' ? 'Everybody is at the door. Choose who may come back in.' : 'Choose what you are willing to promise. A promise about money is checked every January, a promise about a law every year, and a ministry costs a coin a year for as long as they hold it.'),
-        lines.length > 0 && h('p', {}, `Promised every January: 3 coins each for ${listing(lines.map((k) => S.lines[k].name.toLowerCase()))}. You will have about ${income({ ...s, office: 'opposition', cabinet: null }, c).total} to share out.`),
+        lines.length > 0 && h('p', {}, `Promised every January: 3 coins ${lines.length > 1 ? 'each ' : ''}for ${listing(lines.map((k) => `“${S.lines[k].name}”`))}. You will have about ${income({ ...s, office: 'opposition', cabinet: null }, c).total} to share out.`),
         jobs > 0 && h('p', {}, `Ministries given away: ${jobs}. Each costs a coin a year.`),
         total < need && ids.length > 0 && h('p', { class: 'lost' }, `Without a majority you would be in danger from the first day.`))),
     h('ul', { class: 'offers' }, list.map((o) => {

@@ -72,7 +72,7 @@ export function play(app) {
       h('div', { class: 'top' },
         h('div', { class: 'date' }, h('strong', {}, label(end.t, end.span)), h('span', { class: s.t >= 1930 * 12 + 6 && s.t < 1933 * 12 + 6 ? 'crisis' : 'calm' }, s.t >= 1934 * 12 + 2 ? 'The last spring: monthly turns' : s.t >= 1930 * 12 + 6 && s.t < 1933 * 12 + 6 ? 'World crisis' : s.chamber.no ? `${['First', 'Second', 'Third', 'Fourth'][s.chamber.no - 1]} Saeima` : 'Constitutional Assembly')),
         h('div', { class: 'office' }, h('strong', {}, `${s.leader}, ${S.parties[s.party].abbr}`), h('span', {}, role)),
-        tokens(s, G.maxActions(s)),
+        tokens({ ap: s.apTurn === s.turn || s.over ? s.ap : G.maxActions(s) }, G.maxActions(s)), // counted out once your position is settled
         h('button', { type: 'button', class: 'menu-btn', onclick: () => app.on.modal('menu') }, 'Menu')),
       h('div', { class: 'gauges' },
         gauge(s.office === 'pm' ? 'Your majority' : 'Cabinet seats', s.cabinet ? `${seat}/${s.chamber.size}` : '–', s.cabinet ? seat / s.chamber.size : 0, !p ? 'Seats behind the cabinet' : `Seats behind you. Chance of losing office this turn: ${percent(p)}`, s.cabinet && seat < majority(s) ? 'low' : p > 0.3 ? 'low' : '', !p ? null : `${percent(p)} risk`),
