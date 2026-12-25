@@ -1,0 +1,111 @@
+{
+  "about": "Every weight of chapter 3 that is not in a dispatch. sum.coast and sum.army decide nearly everything: change them first, and by little. See design/chapter-3-1934-1940.md.",
+  "sum": {
+    "coast": 35,
+    "moment": { "october": 50, "june": 44, "november": 15 },
+    "guests": { "june": [4, 10], "november": [3, 6] },
+    "perDisunity": 0.3,
+    "perPretext": 1.5,
+    "sulk": { "below": 44, "each": 0.15 },
+    "army": 0.6,
+    "estonia": { "october": 18, "june": 10, "november": 6 },
+    "fought": { "june": 20, "november": 6 },
+    "north": { "october": 0.09, "june": 0.05, "november": 0.05 },
+    "lithuania": 0.04,
+    "stake": { "june": 0.03, "november": 0.13 },
+    "law": { "june": 0.14, "november": 0.06 },
+    "perUnity": 0.1,
+    "lines": 0.1,
+    "witnesses": 0.05,
+    "powers": 1.5,
+    "steepness": 5.5,
+    "never": 0.02,
+    "always": 0.99
+  },
+  "army": {
+    "alone": -0.75,
+    "perUnity": 0.03,
+    "least": 0.3,
+    "callup": [1, 1.05, 1.12],
+    "linesFacingWest": 0.4,
+    "late": { "default": 0.35, "sweden": 0.7, "britain": 0.25 }
+  },
+  "neighbours": {
+    "staff": { "base": 12, "perStep": 17, "perFriendship": 0.3 },
+    "north": { "perStep": 14, "perFriendship": 0.6 },
+    "estonia": {
+      "perStaff": 0.55,
+      "perNorth": 0.35,
+      "perArmy": 0.35,
+      "callup": [0, 3, 8],
+      "perPledge": 6,
+      "wants": 116,
+      "steepness": 10,
+      "least": 0.01,
+      "most": 0.75
+    }
+  },
+  "leash": { "from": 45, "middle": 72, "steepness": 6, "answersFrom": 45, "answers": 0.12, "unnoticed": 0.35 },
+  "reports": { "truthLies": [0.12, 0.6], "narrowest": 3, "perMissingCandour": 0.4 },
+  "regime": {
+    "quickFrom": 3,
+    "candour": { "drift": -2.6, "argues": 1.6, "agrees": -0.8, "friend": 0, "saeima": 5 },
+    "law": { "drift": -0.8, "saeima": 1.5 },
+    "work": { "argues": 1, "agrees": 0.8, "friend": -0.6 },
+    "moodDrift": 0.12,
+    "drag": { "below": 44, "each": 0.1 }
+  },
+  "palace": {
+    "always": 0.004,
+    "army": { "below": 40, "each": 0.006 },
+    "guard": { "below": 35, "each": 0.003 },
+    "people": { "below": 35, "each": 0.005 },
+    "shame": 0.02,
+    "saeima": 0.01,
+    "saeimaMood": 0.002,
+    "friend": 0.01,
+    "friends": 0.02,
+    "whispers": { "below": 32, "from": 2, "each": 0.01 },
+    "most": 0.5
+  },
+  "season": {
+    "army": { "perCoin": 1.25, "wear": 0.085 },
+    "distance": 0.05,
+    "contentment": -5,
+    "people": 0.24,
+    "callup": [0, 1.2, 2.6],
+    "lawWithSaeima": 80
+  },
+  "opening": {
+    "men": 1.02,
+    "arms": 0.82,
+    "lines": 4,
+    "law": { "leader": 18 },
+    "candour": 46,
+    "stake": 10,
+    "friendships": 0.5,
+    "finlandLikesParliaments": 14,
+    "others": { "men": 38, "arms": 32, "law": 22, "people": 50 }
+  },
+  "war": {
+    "perArmy": 0.62,
+    "perLines": 0.16,
+    "estonia": 14,
+    "perNorth": 0.1,
+    "terrain": { "latgale": 2, "vidzeme": 0, "zemgale": -1, "riga": 6, "kurzeme": 2 },
+    "mainFront": 6,
+    "elsewhere": 2.5,
+    "attack": 82,
+    "steepness": 7,
+    "attacks": { "1939-10": 1, "1939-11": 2, "1939-12": 1, "1940-01": 2 },
+    "counter": 0.75,
+    "deadHeld": 0.9,
+    "deadLost": 1.3,
+    "menPerBattle": 1.6,
+    "armsPerBattle": 2.2,
+    "june": 100,
+    "juneWithGuests": 112
+  },
+  "conduct": { "steadfast": 8, "dignified": 3 },
+  "score": { "independence": { "whole": 30, "smaller": 24, "guests": 20, "client": 6 } }
+}

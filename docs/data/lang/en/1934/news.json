@@ -1,0 +1,438 @@
+{
+  "title": "Republikas Diena",
+  "tagline": "Formerly independent when possible. Now possible when independent",
+  "note": "Republikas Diena is an invented newspaper reporting your campaign. “From abroad” and “What the record shows” are real history.",
+  "refusals": {
+    "0": { "matter": "a triumphal arch of sugar beet", "reason": "it will rain" },
+    "1": { "matter": "putting your birthday into the school calendar", "reason": "the children already have Christmas" },
+    "2": { "matter": "a tax on empty flats", "reason": "four of them belong to colleagues at this table" },
+    "3": { "matter": "the export of ice to Norway", "reason": "he has looked at a map" },
+    "4": { "matter": "compulsory folk dancing for civil servants", "reason": "he has seen the civil servants" },
+    "5": { "matter": "a law that the harvest is to be reported in advance", "reason": "the harvest has not agreed" },
+    "6": { "matter": "renaming the months", "reason": "he has already paid for the calendar" },
+    "7": { "matter": "a second Castle, next to the first", "reason": "nobody has finished heating the first" },
+    "8": { "matter": "a state monopoly on mushrooms", "reason": "he knows his grandmother" },
+    "9": { "matter": "forbidding the word “formerly”", "reason": "the word was formerly allowed" }
+  },
+  "pretexts": {
+    "0": { "words": ["the price of paraffin", "cheaper paraffin"] },
+    "1": { "words": ["a station without a clock", "a clock"] },
+    "2": { "words": ["an agronomist who prefers goats", "another agronomist"] },
+    "3": { "words": ["the colour of the new banknote", "a greener banknote"] },
+    "4": { "words": ["a drainage ditch that runs uphill", "the ditch"] },
+    "5": { "words": ["a wireless talk about bees", "a second talk, by the bees’ own man"] },
+    "6": { "words": ["the seating at the state funeral of a bishop", "the third row"] },
+    "7": { "words": ["a school stove in Balvi", "the stove"] },
+    "8": { "words": ["who may shoot at the wolves", "a licence and a wolf"] },
+    "9": { "words": ["the letter ŗ", "the letter"] },
+    "10": { "words": ["the fourth class of the railway", "a bench"] },
+    "11": { "words": ["a remark about turnips", "an apology to the turnip growers"] }
+  },
+  "audiences": {
+    "0": {
+      "text": "{who} send four men in dark suits. They say that everything is excellent. On the way out the youngest turns round in the door and tells you about the roof."
+    },
+    "1": { "text": "{who} have brought you a loaf, a cheese and a petition. The petition is inside the cheese." },
+    "2": {
+      "text": "{who} praise you for a quarter of an hour. You ask them to stop. They praise you for that too. Then somebody coughs, and the real conversation begins."
+    },
+    "3": {
+      "text": "{who} would like to be photographed with you. While the man is changing the plate, they tell you three things, quickly."
+    },
+    "4": { "text": "You ask {who} what they would do in your place. It takes them some time to believe that it is a question." },
+    "5": {
+      "text": "{who} drink their coffee, look at the ceiling, and agree with it. On the way down the stairs your secretary hears more than you did, and tells you."
+    },
+    "6": {
+      "text": "{who} have a list. It has been typed, retyped, and made polite. You ask for the first version. After some hesitation it is taken out of a boot."
+    },
+    "7": { "text": "You take {who} for a walk in the garden, where there are no portraits. It helps." },
+    "8": {
+      "text": "{who} had expected ten minutes, and get two hours. They leave a little dazed, and one of them has forgotten his hat, and what he was angry about."
+    },
+    "9": { "text": "{who} assure you of their loyalty. You ask them what it is that they are being so loyal in spite of." }
+  },
+  "dinners": {
+    "0": { "text": "{who} accept the soup, the pike and, by the time of the pudding, the point about the shells." },
+    "1": {
+      "text": "{who} remember a dinner in 1926 at which you promised the same thing. They have kept the menu. You initialled it."
+    },
+    "2": { "text": "{who} arrive offended and leave with two jars of your mother’s cucumbers." },
+    "3": {
+      "text": "You disagree with {who} about everything until eleven, when it turns out that you both cannot stand the same bishop."
+    },
+    "4": {
+      "text": "{who} ask you straight out how bad it is. You tell them. After that the pudding is eaten very quietly, and with a certain warmth."
+    },
+    "5": { "text": "There is dancing. {who} are heavier than they look, and lead." },
+    "6": { "text": "{who} teach you a card game in which the government always loses. You ask who invented it. They did." },
+    "7": { "text": "{who} will think about it. In their language, you have learned, that is the last stage before yes." },
+    "8": { "text": "Halfway through the goose {who} propose a toast to the Saeima. You had forgotten that one could do that." },
+    "9": {
+      "text": "{who} bring a deputy who does not speak. At the end he says, “Good goose,” and it is understood that you have won him over."
+    }
+  },
+  "battles": {
+    "held": {
+      "0": {
+        "head": "{REGION} HOLDS",
+        "body": "They came three times, and went three times. There are {dead} names on the list at the parish hall in {town}. It is read out in the evenings."
+      },
+      "1": {
+        "head": "STOPPED BEFORE {TOWN}",
+        "body": "The schoolmaster has the bridge, the baker has the crossroads, and the army is where it said that it would be. We have lost {dead} people."
+      },
+      "2": {
+        "head": "THE LINE IS WHERE IT WAS",
+        "body": "It is a short sentence about a long week in {region}. It was paid for by {dead} people."
+      }
+    },
+    "lost": {
+      "0": {
+        "head": "{REGION} IS LOST",
+        "body": "The last train left {town} at four in the morning with its doors open. {dead} did not come. The clock at the station was stopped by somebody who worked there."
+      },
+      "1": {
+        "head": "{TOWN} HAS FALLEN",
+        "body": "It was held for longer than the plan allowed. {dead} are dead. The roads are full of people with cows."
+      },
+      "2": { "head": "THE ARMY LEAVES {REGION}", "body": "In good order, says the staff. {dead} have stayed there." }
+    }
+  },
+  "empty": {
+    "0": {
+      "head": "THE RESERVE IS EMPTY",
+      "body": "The Finance Minister has been photographed next to it. He is the one with the hat."
+    },
+    "1": { "head": "THE TREASURY REGRETS", "body": "It regrets in three copies. There is no money for a fourth." }
+  },
+  "guns": {
+    "came": {
+      "0": {
+        "head": "CRATES UNLOADED AT NIGHT",
+        "body": "They are labelled “Agricultural”. Six soldiers were needed to lift each of the ploughs."
+      },
+      "1": { "head": "MACHINERY ARRIVES", "body": "It has wheels, a long neck and no visible use in peace." }
+    },
+    "lost": {
+      "0": {
+        "head": "SHIP TURNS BACK",
+        "body": "It was carrying goods that had been paid for. Its captain was shown a gun of the same type, from the front."
+      },
+      "1": {
+        "head": "DELIVERY DELAYED",
+        "body": "The manufacturer writes that he is at war, and hopes that this will be understood."
+      }
+    }
+  },
+  "front": [
+    {
+      "id": "f1",
+      "head": "EVERYTHING IS IN ORDER",
+      "body": "We are asked to report this, and are glad to. There is no further information."
+    },
+    {
+      "id": "f2",
+      "head": "LEADER RECEIVES DELEGATION",
+      "body": "The delegation thanked him. It was thanked for its thanks. The meeting then ended, as there was nothing left to thank for."
+    },
+    {
+      "id": "f3",
+      "head": "A FRANK EXCHANGE AT THE CASTLE",
+      "body": "We do not know what was said. We heard it, though, from the street."
+    },
+    {
+      "id": "f4",
+      "head": "A LETTER TO THE EDITOR",
+      "body": "It is critical, and it is printed. The editor would like to point out that he is still here."
+    },
+    {
+      "id": "f5",
+      "head": "UNITY",
+      "body": "The Chamber of Agriculture, the Chamber of Crafts and the Chamber of Trade have each declared their unity with the others. A Chamber of Unity is being considered."
+    },
+    { "id": "f6", "head": "CENSOR ON HOLIDAY", "body": "This number is therefore a little lon" },
+    {
+      "id": "f7",
+      "head": "SAEIMA ADJOURNS FOR HAYMAKING",
+      "body": "The left will cut, the right will rake, and the centre will hold the horse."
+    },
+    { "id": "f8", "head": "FOUR HOURS ABOUT A COMMA", "body": "It has been moved. The coalition is holding." },
+    { "id": "f9", "head": "BUDGET COMMITTEE FINDS A LAT", "body": "It was behind the sofa. There is a debate on whose sofa." },
+    {
+      "id": "f10",
+      "head": "NOBODY HAS RESIGNED",
+      "body": "It is the third week. In the lobby people have begun to greet each other again."
+    },
+    {
+      "id": "f11",
+      "head": "A QUIET SEASON",
+      "body": "The harbour is busy, the storks have gone, and the price of butter is up by two santīmi."
+    },
+    {
+      "id": "f12",
+      "head": "THE SHOPS ARE FULL",
+      "body": "So are the trams. So, we are told, is the reserve. It has been suggested that one should write this down."
+    },
+    { "id": "f13", "head": "ANOTHER QUIET MONTH", "body": "We count them now." },
+    { "id": "f14", "head": "LIGHTS IN THE STAFF BUILDING", "body": "They burn until morning. Moths are complaining." }
+  ],
+  "local": [
+    {
+      "id": "l15",
+      "head": "LOST",
+      "body": "In the third-class waiting room, a set of teeth. In the first-class waiting room, a smile. The finder is asked to bring them together."
+    },
+    { "id": "l16", "head": "COOKING", "body": "What to do with bacon that England has sent back: eat it." },
+    { "id": "l17", "head": "TOWN CRIER OF VENTSPILS RETIRES", "body": "He says that nobody listens. He said it twice." },
+    {
+      "id": "l18",
+      "head": "A STONE WITH A FACE",
+      "body": "It was ploughed up near Sigulda. The Historical Museum says that it is a god. The farmer says that it is his uncle."
+    },
+    {
+      "id": "l19",
+      "head": "WIRELESS SETS",
+      "body": "There are now a hundred thousand in Latvia. It is difficult to find a quiet kitchen."
+    },
+    { "id": "l20", "head": "TRAFFIC", "body": "Two motor cars met in Madona. Neither had expected it." },
+    {
+      "id": "l21",
+      "head": "THE PIGEONS OF ST PETER’S",
+      "body": "They have been counted, for the census. They had themselves been counting on something else."
+    },
+    {
+      "id": "l22",
+      "head": "NEW DEPARTMENT STORE",
+      "body": "It has a moving staircase. A gentleman from Rūjiena rode on it for an afternoon, and asked where one gets off."
+    },
+    { "id": "l23", "head": "CHESS", "body": "Black resigned. White has asked for it in writing." },
+    {
+      "id": "l24",
+      "head": "MARRIED",
+      "body": "The lighthouse keeper of Kolka and the lighthouse keeper of Akmeņrags. They had been signalling for nine years."
+    },
+    {
+      "id": "l25",
+      "head": "MUSHROOMS",
+      "body": "It is a good year. The Ministry of Defence has forbidden baskets of more than eight kilograms near the border."
+    },
+    { "id": "l26", "head": "A HORSE CALLED “LATS”", "body": "It has fallen at the second fence, and is said to be recovering." },
+    {
+      "id": "l27",
+      "head": "OPERA",
+      "body": "In the third act the swan came in too early. It was applauded, and could not be persuaded to leave."
+    },
+    { "id": "l28", "head": "HEATED DEBATE AT BEEKEEPERS’ CONGRESS", "body": "Somebody had brought samples." },
+    {
+      "id": "l29",
+      "head": "PORTRAITS",
+      "body": "A shop in Rīga has sold out of the large size. The small size is to be had, for the bedroom."
+    },
+    {
+      "id": "l30",
+      "head": "HYMN COMPETITION",
+      "body": "There were four hundred entries. In three hundred and ninety of them something rhymes with wheat."
+    },
+    { "id": "l31", "head": "SPONTANEOUS JOY", "body": "It will take place on Sunday from two to four. Bring a torch." },
+    {
+      "id": "l32",
+      "head": "SILENCE",
+      "body": "A minute of it was held at the Chamber of Labour. It was so successful that it has not yet ended."
+    },
+    {
+      "id": "l33",
+      "head": "HEARD IN THE GALLERY",
+      "body": "“Which one is the government?” – “The ones who are listening.” – “I do not see anybody.”"
+    },
+    { "id": "l34", "head": "A DEPUTY PLANTS A TREE", "body": "Another has asked by what right." },
+    { "id": "l35", "head": "ALL TWENTY-FOUR PARTIES GO SKATING", "body": "The ice held. It is the only thing that has." },
+    {
+      "id": "l36",
+      "head": "TURNIPS",
+      "body": "A turnip weighing nine kilograms has been shown in Tukums. It resembles nobody in the government, says the grower, and he will not be drawn."
+    },
+    {
+      "id": "l37",
+      "head": "STORK LATE",
+      "body": "It arrived at the Ministry of Finance on the third of May. It says that it came by way of Vienna."
+    },
+    {
+      "id": "l38",
+      "head": "A HUNDRED AND SEVEN",
+      "body": "A lady in Suiti has remembered Napoleon. It has been explained to her that this was somebody else."
+    },
+    {
+      "id": "l39",
+      "head": "BLACKOUT PRACTICE",
+      "body": "It was a complete success. Two bicycles, one policeman and an engagement."
+    },
+    { "id": "l40", "head": "WANTED", "body": "Teacher of Finnish. Evenings. Quickly." },
+    { "id": "l41", "head": "COFFEE", "body": "It is now made of acorns. Pigs have been seen standing outside cafés, looking in." },
+    {
+      "id": "l42",
+      "head": "THE LAST TAXI",
+      "body": "It has been bought by a farmer, who keeps hens in it. They are taken out on Sundays."
+    },
+    { "id": "l43", "head": "CANDLES", "body": "One per household. Large families may cut theirs." },
+    {
+      "id": "l44",
+      "head": "WARM",
+      "body": "The reading room of the State Library is full from morning until night. Nobody is turning any pages."
+    },
+    {
+      "id": "l45",
+      "head": "KNITTING",
+      "body": "A factory in Rīga reports that one can knit a sock in forty minutes. It does not say for whom."
+    },
+    { "id": "l46", "head": "LILAC", "body": "It is early this year." }
+  ],
+  "voices": [
+    { "id": "v1", "from": "The government press", "text": "“The nation has only one will. It was asked, and did not object.”" },
+    {
+      "id": "v2",
+      "from": "The government press",
+      "text": "“Criticism has disappeared because there is nothing left to criticise.”"
+    },
+    {
+      "id": "v3",
+      "from": "A letter found in a tram",
+      "text": "“They ask me every week whether I am content. I have begun to wonder.”"
+    },
+    { "id": "v4", "from": "A foreign visitor’s book", "text": "“Very clean. Nobody would tell me anything. Excellent butter.”" },
+    { "id": "v5", "from": "Heard in a barber’s shop", "text": "“I have no opinion.” – “I agree.”" },
+    { "id": "v6", "from": "A chalk mark on a wall in Rīga", "text": "“When?” Underneath, in another hand: “Soon.”" },
+    {
+      "id": "v7",
+      "from": "The opposition press",
+      "text": "“The government has asked for our trust. We have asked for a receipt.”"
+    },
+    { "id": "v8", "from": "A newspaper in Kaunas", "text": "“In Rīga they still have a parliament. It can be heard from here.”" },
+    {
+      "id": "v9",
+      "from": "A newspaper in Berlin",
+      "text": "“The Latvian Saeima is a relic of the past.” So, it may be noted, is Berlin."
+    },
+    {
+      "id": "v10",
+      "from": "A Moscow newspaper",
+      "text": "“The Latvian people groan.” Our correspondent went out to listen. It was a tram."
+    },
+    {
+      "id": "v11",
+      "from": "A Moscow newspaper",
+      "text": "“Latvia is a good neighbour.” It has not said this before. People are asking each other why."
+    },
+    {
+      "id": "v12",
+      "from": "An Estonian newspaper",
+      "text": "“Our southern friends are building a road. We hope that somebody knows where to.”"
+    },
+    {
+      "id": "v13",
+      "from": "A Swedish newspaper",
+      "text": "“The Balts are said to be calm. So is the sea before it has been told.”"
+    },
+    { "id": "v14", "from": "A London newspaper", "text": "“Latvia (see under Lithuania).”" },
+    {
+      "id": "v15",
+      "from": "A German newspaper",
+      "text": "“Nobody has any designs on the small states.” It does not say who had asked."
+    },
+    {
+      "id": "v16",
+      "from": "A soldier’s letter home",
+      "text": "“We are digging. The sergeant says it is for potatoes. We have not been given any potatoes.”"
+    },
+    { "id": "v17", "from": "A shop window in Liepāja", "text": "“Watches, felt boots, nightdresses. We speak Russian.”" },
+    { "id": "v18", "from": "An American newspaper", "text": "“Where is Latvia?” There was a map. It was the right way up." },
+    { "id": "v19", "from": "Heard at a well", "text": "“How long can it go on?” – “It has gone on since nineteen eighteen.”" },
+    {
+      "id": "v20",
+      "from": "A schoolbook",
+      "text": "“Latvia is bounded in the north by Estonia, in the east by the Soviet Union, in the south by Poland and Lithuania, and in the west by the sea.” Schoolchildren are asked to correct this in pencil."
+    }
+  ],
+  "blank": { "head": "", "body": "This newspaper appears today without a leading article." },
+  "politics": {
+    "walkout": {
+      "0": {
+        "head": "{BLOC} LEAVE THE CABINET",
+        "body": "They took their hats, their files and, by mistake, the Finance Minister’s galoshes."
+      },
+      "1": {
+        "head": "A PARTNER GOES",
+        "body": "It was not about foreign policy, say {bloc}. Nothing is about foreign policy until afterwards."
+      },
+      "2": { "head": "EMPTY CHAIRS AT THE CABINET TABLE", "body": "They belonged to {bloc}. The others have moved up." }
+    },
+    "fallen": {
+      "0": {
+        "head": "THE CABINET HAS FALLEN",
+        "body": "Neighbouring countries have asked how this is done. {leader} was seen helping an usher to carry out the coats."
+      },
+      "1": {
+        "head": "{LEADER} IS OUTVOTED",
+        "body": "It took four minutes, and nobody was arrested. We mention it because it has become unusual in this part of the world."
+      },
+      "2": { "head": "FORTY-NINE ARE NOT ENOUGH", "body": "The government was counted, and then counted out." }
+    },
+    "rivalfell": {
+      "0": { "head": "CABINET FALLS OVER FODDER", "body": "It had survived two crises in Europe. It did not survive the clover." },
+      "1": { "head": "THE GOVERNMENT RESIGNS", "body": "It thanks everybody, including those who made it necessary." },
+      "2": {
+        "head": "ANOTHER CABINET GONE",
+        "body": "The President has asked for the list of people who have not been asked yet."
+      }
+    }
+  },
+  "world": {
+    "1934-05": "In Germany the government has abolished everybody else.",
+    "1934-07": "Berlin, 30 June: the Chancellor has had his own friends shot. In August he becomes head of state as well.",
+    "1934-09": "The Soviet Union has joined the League of Nations.",
+    "1934-12": "Leningrad: the party leader Kirov has been shot. Arrests have begun, and do not end.",
+    "1935-01": "The Saar has voted to join Germany.",
+    "1935-03": "Germany introduces conscription, which it had promised never to do.",
+    "1935-07": "Berlin and London have agreed how large the German navy may be. Nobody asked the Baltic.",
+    "1935-10": "Italy has invaded Abyssinia. Geneva has forbidden it, though not to sell it oil.",
+    "1936-01": "King George V has died. In February the Popular Front wins in Spain.",
+    "1936-03": "German troops have marched into the Rhineland. They had orders to turn round if anybody stopped them.",
+    "1936-07": "Civil war in Spain.",
+    "1936-08": "The Olympic Games are held in Berlin. The signs against Jews have been put away for two weeks.",
+    "1937-01": "Moscow: old Bolsheviks confess to impossible things.",
+    "1937-04": "Guernica has been destroyed from the air on a market day.",
+    "1937-06": "Moscow: Marshal Tukhachevsky and seven generals have been shot. Several of them came from the Baltic lands.",
+    "1937-07": "Japan and China are at war.",
+    "1937-12": "Italy leaves the League of Nations.",
+    "1938-01": "Estonia has a new constitution, and in February elects a parliament.",
+    "1938-03": "Germany has annexed Austria. There was to have been a vote on it the next day.",
+    "1938-05": "Czechoslovakia has called up its reservists, and for the time being nothing has happened.",
+    "1938-07": "At Évian thirty-two states have regretted that they cannot take in more Jewish refugees.",
+    "1938-09": "Mr Chamberlain has flown to Germany three times. He had hardly ever been in an aeroplane.",
+    "1938-10": "German troops have entered the Sudetenland.",
+    "1938-11": "In the night of 9 November the synagogues in Germany were set on fire.",
+    "1939-01": "Barcelona has fallen.",
+    "1939-03": "Prague, Memel, Madrid. It is all one month.",
+    "1939-04": "Britain has given Poland a guarantee. Italy has taken Albania.",
+    "1939-05": "Molotov has replaced Litvinov as Soviet foreign minister.",
+    "1939-06": "Danzig: rifles are being unloaded by gymnastics clubs.",
+    "1939-07": "British and French officers have been sent to Moscow by a slow boat.",
+    "1939-08": "Berlin and Moscow have signed a pact.",
+    "1939-09": "Warsaw surrendered on the 28th. Germany and the Soviet Union have divided Poland.",
+    "1939-10": "Vilnius has been given to Lithuania, with 20,000 Soviet soldiers. The Finns are talking in Moscow.",
+    "1939-11": "The Finns have gone home from Moscow without signing. On the 30th they were bombed.",
+    "1939-12": "At Suomussalmi a Finnish force has destroyed a Soviet division many times its size.",
+    "1940-01": "It is the coldest winter in living memory. Between Tallinn and Helsinki one can walk.",
+    "1940-02": "The Red Army has broken through on the Karelian Isthmus.",
+    "1940-03": "Peace between Finland and the Soviet Union was signed in the night of 12 March.",
+    "1940-04": "Denmark fell in a morning. Norway is fighting.",
+    "1940-05": "The Netherlands, Belgium and Luxembourg were attacked on the 10th. Mr Churchill is Prime Minister.",
+    "1940-06": "Paris fell on the 14th. France has asked for an armistice.",
+    "1940-07": "Washington, 23 July: the United States does not recognise the end of the Baltic states.",
+    "1940-08": "The Battle of Britain has begun. Leon Trotsky has been murdered in Mexico.",
+    "1940-09": "London is bombed every night.",
+    "1940-10": "Italy has attacked Greece. The Greeks have not been informed that they are losing.",
+    "1940-11": "President Roosevelt has been elected for a third time. Coventry has been burned.",
+    "1940-12": "The Italians are in retreat in Egypt and in Albania."
+  }
+}

@@ -23,12 +23,13 @@ export function soften(x, d) {
 /**
  * stats:  { name: [lowest, highest] }, kept in s.stats
  * soft:   names of the stats with diminishing returns
+ * curve:  (x, d) => how much of a change d is left when the figure stands at x
  * read:   (s, path) => value for paths only this chapter knows, or undefined
  * write:  (s, path, value) => true if it handled the path
  * shown:  (path) => true if a change is worth telling the player about
  * watch:  (s) => further paths that a registered function might change
  */
-export function makeLanguage({ stats, soft, read, write, shown = () => false, watch = () => [] }) {
+export function makeLanguage({ stats, soft, curve = soften, read, write, shown = () => false, watch = () => [] }) {
   const registry = {};
   const register = (name, fn) => { registry[name] = fn; };
   const isRegistered = (name) => name in registry;
@@ -115,7 +116,7 @@ export function makeLanguage({ stats, soft, read, write, shown = () => false, wa
       if (skipped(path)) continue;
       remember(path);
       if (absolute || typeof value !== 'number') setPath(s, path, value);
-      else if (soft.has(path)) setPath(s, path, s.stats[path] + soften(s.stats[path], value));
+      else if (soft.has(path)) setPath(s, path, s.stats[path] + curve(s.stats[path], value));
       else setPath(s, path, (Number(get(s, path)) || 0) + value);
     }
     const out = [];

@@ -1,17 +1,18 @@
 {
   "name": "latvia-1918",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "private": true,
   "license": "MIT",
   "type": "module",
-  "description": "A turn-based historical political simulation of Latvia, 1918–1940. Playable: 1918–1920 and 1920–1934.",
+  "description": "A turn-based historical political simulation of Latvia, 1918–1940. Three chapters: 1918–1920, 1920–1934 and 1934–1940.",
   "scripts": {
     "start": "node tools/serve.mjs",
     "test": "node --test",
     "stamp": "node tools/stamp.mjs",
     "hooks": "git config core.hooksPath tools/hooks",
     "balance": "node tools/simulate.mjs",
-    "balance:1920": "node tools/simulate-1920.mjs"
+    "balance:1920": "node tools/simulate-1920.mjs",
+    "balance:1934": "node tools/simulate-1934.mjs"
   },
   "engines": { "node": ">=20" }
 }

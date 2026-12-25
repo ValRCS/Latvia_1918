@@ -2,7 +2,8 @@
 // cabinet talks -> budget (January) -> dispatches -> decisions -> resolution -> newspaper -> next turn.
 // Pure game logic, like chapter 1: no DOM, no network, no clock. Everything random uses s.rng.
 
-import { apply as applyEffects, cabinetSeats, chance, clamp, majority, resolve, test } from './lang.js';
+import * as lang from './lang.js';
+import { WORDS, makeCycle, merge, pickFresh } from '../cycle.js';
 import { hashSeed, rand, pick } from '../rng.js';
 import { label, monthOf, overlaps, parseMonth, yearOf } from '../calendar.js';
 import { LINES, ceiling, clampAll, defaultBudget, driftParty, income, runSeason, setBudget } from './economy.js';
@@ -12,9 +13,11 @@ import { settleOpening } from './start.js';
 import './special.js';
 import { buildPaper } from './news.js';
 import { finalReport, tally } from './endings.js';
-import { outcome, record } from '../log.js';
+import { record } from '../log.js';
 import { BUILD } from '../version.js';
 
+const { apply: applyEffects, cabinetSeats, clamp, majority, test } = lang;
+export { pickFresh };
 export const SAVE_VERSION = 1;
 /** How many national projects can move forward in one turn. */
 export const BILLS = 2;
@@ -85,43 +88,16 @@ export function beginTurn(s, c) {
 
 const unhappyPartner = (s) => (s.office !== 'pm' || !s.cabinet ? null : s.cabinet.in.filter((id) => id !== s.bloc && s.blocs[id].mood < 40).sort((a, b) => s.blocs[a].mood - s.blocs[b].mood)[0] ?? null);
 
-/** A number below n that has not come up lately. */
-export function pickFresh(s, n, key) {
-  const used = new Set((s.flags.used ??= {})[key] ?? []);
-  let free = Array.from({ length: n }, (_, i) => i).filter((i) => !used.has(i));
-  if (!free.length) { used.clear(); free = Array.from({ length: n }, (_, i) => i); }
-  const i = pick(s, free);
-  used.add(i);
-  s.flags.used[key] = [...used];
-  return i;
-}
-
-/** What the player must deal with next. Sets s.phase. */
-function settle(s, c) {
-  if (s.talks) { s.phase = 'talks'; return; }
-  if (s.budgetDue) {
-    if (s.office === 'pm') { s.phase = 'budget'; return; }
-    s.budgetDue = false;
-    const wants = {};
-    for (const id of s.cabinet.in) for (const p of c.scenario.blocs[id].prices) if (p.type === 'line' && rand(s) < 0.75) wants[p.line] = p.min;
-    setBudget(s, c, fit(defaultBudget(s, c, wants), ceiling(s, c)));
-  }
-  while (s.queue.length) {
-    const e = eventNow(s, c, s.queue[0]);
-    if (e && test(s, e.if)) {
-      s.phase = 'event';
-      if (!mine(s, e) && !s.leanings[e.id]) s.leanings[e.id] = cabinetLeaning(s, e.options.filter((o) => open(s, o) && test(s, o.show)));
-      return;
-    }
-    s.queue.shift();
-  }
-  if (s.apTurn !== s.turn) { s.ap = maxActions(s); s.apTurn = s.turn; } // counted once your position is settled
-  s.phase = 'act';
-}
-/** Picks up a saved campaign. A dispatch that no longer exists in the content is passed over. */
-export function resume(s, c) {
-  if (s.phase === 'event' && !c.eventById[s.queue[0]]) settle(s, c);
-  return s;
+/** What comes before any dispatch: cabinet talks, then the budget. */
+function first(s, c) {
+  if (s.talks) { s.phase = 'talks'; return true; }
+  if (!s.budgetDue) return false;
+  if (s.office === 'pm') { s.phase = 'budget'; return true; }
+  s.budgetDue = false;
+  const wants = {};
+  for (const id of s.cabinet.in) for (const p of c.scenario.blocs[id].prices) if (p.type === 'line' && rand(s) < 0.75) wants[p.line] = p.min;
+  setBudget(s, c, fit(defaultBudget(s, c, wants), ceiling(s, c)));
+  return false;
 }
 /** What a dispatch was about, when that depends on the campaign. */
 const subject = (s, e) => (e.dynamic ? { ...s.extra[e.id] } : e.regional ? { region: s.lost } : {});
@@ -136,9 +112,7 @@ function fit(lines, most) {
 export const mine = (s, e) => s.office === 'pm' || !!e.personal || (s.office === 'minister' && !!e.ministry && e.ministry === s.cabinet.ministry);
 
 /** Fills the places in an event that depend on this campaign. */
-function eventNow(s, c, id) {
-  const e = c.eventById[id];
-  if (!e) return null;
+function fill(s, c, e) {
   if (!e.dynamic && !e.regional) return e;
   let text = JSON.stringify(e);
   if (e.regional) {
@@ -146,73 +120,28 @@ function eventNow(s, c, id) {
     text = text.replaceAll('{REGION}', r.toUpperCase()).replaceAll('{region}', r);
   }
   if (e.dynamic) {
-    const x = s.extra[id];
+    const x = s.extra[e.id];
     if (!x) return null;
     const p = c.news.pretexts[x.pretext];
     text = text.replaceAll('@bloc', x.bloc).replaceAll('{bloc}', c.scenario.blocs[x.bloc].name).replaceAll('{pretext}', p[0]).replaceAll('{gift}', p[1]);
   }
   return JSON.parse(text);
 }
-export const currentEvent = (s, c) => (s.phase === 'event' && s.queue.length ? eventNow(s, c, s.queue[0]) : null);
-
-const affordable = (s, o) => !(o.cost && s.stats.money < o.cost);
-const open = (s, o) => test(s, o.if) && affordable(s, o);
-export function eventOptions(s, e) {
-  return e.options.filter((o) => !o.show || test(s, o.show)).map((o) => ({ option: o, enabled: open(s, o), odds: o.odds ? chance(s, o.odds) : null, why: !affordable(s, o) ? `Needs ${o.cost} in the reserve.` : null }));
-}
-
-function takeOption(s, c, e, optionId, ctx) {
-  const o = e.options.find((x) => x.id === optionId);
-  if (!o || !open(s, o) || (o.show && !test(s, o.show))) throw new Error(`Option ${optionId} is not available for ${e.id}`);
-  if (o.cost) s.stats.money -= o.cost;
-  const out = resolve(s, o, { ...ctx, c });
-  if (o.cost) out.deltas.unshift({ path: 'money', from: s.stats.money + o.cost, to: s.stats.money });
-  if (!e.dynamic) s.done[e.id] = o.id;
-  if (out.headline) s.notes.push({ w: out.weight ?? e.weight ?? 60, kind: 'event', head: out.headline, body: out.body ?? out.text });
-  else s.notes.push({ w: e.filler ? 47 : e.dynamic ? 30 : 54, kind: 'event', head: e.title.toUpperCase(), body: out.text });
-  clampAll(s);
-  return { ...out, option: o };
-}
-function next(s, c, e) {
-  s.queue.shift();
-  if (e.then && !s.done[e.then] && !s.queue.includes(e.then)) s.queue.unshift(e.then);
-  settle(s, c);
-}
-
-export function decide(s, c, optionId) {
-  const e = currentEvent(s, c);
-  if (!e) throw new Error('No event to decide');
-  if (!mine(s, e)) throw new Error('The cabinet decides this one');
-  const about = subject(s, e);
-  const out = takeOption(s, c, e, optionId, s.office === 'pm' || e.personal ? {} : { skip: [] });
-  record(s, 'decide', { event: e.id, option: optionId, ...about, ...outcome(out) });
-  next(s, c, e);
-  return { ...out, event: e };
-}
 
 export const lobbyChance = (s, c) => clamp((s.office === 'minister' ? 0.5 : 0.25) + (s.stats.party - P.baseline(s, c)) * 0.015 + (50 - (s.cabinet?.strength ?? 50)) * 0.005, 0.1, 0.85);
-
-/** The player reacts to a decision that belongs to somebody else's cabinet. */
-export function respond(s, c, stance, optionId) {
-  const e = currentEvent(s, c);
-  if (!e) throw new Error('No event to answer');
-  let choice = s.leanings[e.id];
-  let swayed = null;
-  if (stance === 'lobby') { swayed = rand(s) < lobbyChance(s, c); if (swayed) choice = optionId; }
-  const about = subject(s, e);
-  const out = takeOption(s, c, e, choice, { skip: ['party', 'mood.'] });
-  const bad = out.risky && !out.won;
+/** What it does to the player to back, denounce or lobby a cabinet. */
+export function stance(s, { stance: way, bad, swayed }) {
   const inside = s.office === 'minister';
-  const extra = {
+  return {
     back: [['strength', 6], ['party', bad ? -1 : inside ? 0.7 : 0.4], ['trust', 0.6]],
     denounce: [['strength', inside ? -14 : -8], ['party', bad ? 2 : inside ? 0.2 : 0.6]],
     lobby: swayed ? [['party', bad ? -1 : 1.3]] : [['party', -0.2]],
-  }[stance];
-  for (const d of apply(s, c, extra)) { const prev = out.deltas.find((x) => x.path === d.path); if (prev) prev.to = d.to; else out.deltas.push(d); }
-  record(s, 'respond', { event: e.id, stance, ...(stance === 'lobby' ? { wanted: optionId, swayed } : {}), option: choice, ...about, ...outcome(out) });
-  next(s, c, e);
-  return { ...out, event: e, stance, swayed };
+  }[way];
 }
+
+const cycle = makeCycle({ lang, clampAll, maxActions, mine: (s, e) => mine(s, e), first, fill, subject, lean: cabinetLeaning, lobbyChance, stance, why: special, odds: oddsOf, cost: costOf, perform, words: WORDS });
+export const { currentEvent, eventOptions, decide, respond, listActions, act, resume } = cycle;
+const { settle } = cycle;
 
 // ---------------------------------------------------------------- talks and budget
 
@@ -266,14 +195,8 @@ function auditProjects(s, c) {
 
 const isDone = (s, c, id) => (s.projects[id] ?? 0) >= c.scenario.projects[id].steps;
 
-function why(s, c, a, target) {
-  if (a.office !== 'any' && ![a.office].flat().includes(s.office)) return 'Not from where you are sitting.';
-  if (a.from && s.t + s.span - 1 < T(a.from)) return `Not before ${label(T(a.from))}.`;
-  if (a.to && s.t > T(a.to)) return 'The moment has passed.';
-  if (a.once && s.flags[`did_${a.id}`]) return 'Already done.';
-  const key = target ? `${a.id}:${target}` : a.id;
-  if ((s.cool[key] ?? 0) > s.t) return `Again from ${label(s.cool[key])}.`;
-  if (!test(s, a.if)) return a.needs ?? 'Conditions are not right.';
+/** Reasons that only this chapter knows. */
+function special(s, c, a, target) {
   if (a.special === 'project') {
     if (isDone(s, c, target)) return 'Finished.';
     const p = c.scenario.projects[target];
@@ -291,33 +214,14 @@ function why(s, c, a, target) {
     if (s.stats.money < 1) return 'Needs 1 in the reserve.';
     if (s.t < T(c.regions[target].work.from)) return `Not before ${label(T(c.regions[target].work.from))}.`;
   }
-  if ((a.cost ?? 0) > s.stats.money) return `Needs ${a.cost} in the reserve.`;
-  if ((a.ap ?? 1) > s.ap) return s.ap === 0 ? 'No decisions left this turn.' : `Needs ${a.ap} decisions.`;
   return null;
 }
-
-const visibleNow = (s, a) => {
-  if (a.office !== 'any' && ![a.office].flat().includes(s.office)) return false;
-  if (a.to && s.t > T(a.to)) return false;
-  if (a.from && s.t + s.span - 1 < T(a.from) - 6) return false;
-  if (a.once && s.flags[`did_${a.id}`]) return false;
-  if (a.show && !test(s, a.show)) return false;
-  return true;
-};
-
 function oddsOf(s, c, a, target) {
   if (a.special === 'motion') return motionChance(s);
   if (a.special === 'project' && s.office !== 'pm') return sponsorChance(s, c, target);
-  return a.odds ? chance(s, a.odds) : null;
+  return null;
 }
-
-/** Actions for a group: 'parliament', 'project', 'region', 'country:estonia', 'bloc'. */
-export function listActions(s, c, group, target = null) {
-  return c.actions.filter((a) => a.group === group && visibleNow(s, a)).map((a) => {
-    const reason = s.phase === 'act' ? why(s, c, a, target) : 'Deal with what is on your desk first.';
-    return { action: a, target, enabled: !reason, reason, odds: oddsOf(s, c, a, target), cost: a.special === 'project' ? c.scenario.projects[target].cost ?? 0 : a.special === 'work' ? 1 : a.cost ?? 0 };
-  });
-}
+function costOf(s, c, a, target) { return a.special === 'project' ? c.scenario.projects[target].cost ?? 0 : a.special === 'work' ? 1 : null; }
 export const motionChance = (s) => clamp(P.rivalRisk({ ...s, span: 6 }) * 0.9 + 0.12 + (s.stats.party - 20) * 0.004, 0.08, 0.85);
 /** Getting a law through without being head of government. */
 export function sponsorChance(s, c, id) {
@@ -341,7 +245,7 @@ export function stepProject(s, c, id, ctx = {}) {
   const deltas = apply(s, c, effects, ctx);
   const finish = n >= p.steps;
   if (finish) {
-    for (const d of apply(s, c, p.finish, ctx)) { const prev = deltas.find((x) => x.path === d.path); if (prev) prev.to = d.to; else deltas.push(d); }
+    merge(deltas, apply(s, c, p.finish, ctx));
     s.notes.push({ w: 76, kind: 'home', head: p.headline, body: p.body });
     s.marks.push('star');
   }
@@ -358,18 +262,10 @@ function stepWork(s, c, region) {
   return { deltas, text: w.texts[r.works - 1], finish: r.works >= 3 };
 }
 
-export function act(s, c, actionId, target = null) {
-  const a = c.actionById[actionId];
-  const reason = s.phase === 'act' ? why(s, c, a, target) : 'Not now.';
-  if (reason) throw new Error(`${actionId}: ${reason}`);
-  s.ap -= a.ap ?? 1;
-  if (a.group.startsWith('country:')) s.flags.lastAbroad = s.t;
-  if (a.cost) s.stats.money -= a.cost;
-  if (a.cool) s.cool[target ? `${a.id}:${target}` : a.id] = s.t + a.cool;
-  if (a.once) s.flags[`did_${a.id}`] = true;
+function perform(s, c, a, target, chances) {
   let out;
   if (a.special === 'project') {
-    const odds = oddsOf(s, c, a, target);
+    const odds = chances();
     const won = odds === null || rand(s) < odds;
     out = won ? { won: true, risky: odds !== null, ...stepProject(s, c, target) }
       : { won: false, risky: true, deltas: apply(s, c, [['party', 0.4]]), text: 'The bill is sent to a committee. The committee is sent on holiday.' };
@@ -396,12 +292,8 @@ export function act(s, c, actionId, target = null) {
       else { s.cabinet = { ...s.cabinet, in: ids, you: null, ministry: null, strength: clamp(s.cabinet.strength - 18, 0, 100) }; s.office = 'opposition'; }
     }
     settleAfterFall(s, c);
-  } else out = resolve(s, a, { c });
-  if (a.cost && out.deltas) out.deltas.unshift({ path: 'money', from: s.stats.money + a.cost, to: s.stats.money });
-  clampAll(s);
-  if (out.headline) s.notes.push({ w: out.weight ?? 35, kind: 'action', head: out.headline, body: out.body ?? out.text });
-  record(s, 'act', { id: a.id, ...(target ? { target } : {}), ...outcome(out) });
-  return { ...out, action: a, target };
+  }
+  return out;
 }
 function settleAfterFall(s, c) {
   if (s.talks) { s.phase = 'talks'; return; }

@@ -45,7 +45,7 @@ export function mountMap(host, c, on) {
 
   for (const [name, anchor] of FOREIGN) {
     const [x, y] = M.cities[name];
-    layers.labels.append(svg('circle', { cx: x, cy: y, r: 2.6, class: 'dot foreign' }), svg('text', { x: anchor === 'end' ? x - 6 : x + 6, y: y + 4, class: 'city foreign', 'text-anchor': anchor }, name));
+    layers.labels.append(svg('circle', { cx: x, cy: y, r: 2.6, class: 'dot foreign' }), svg('text', { x: anchor === 'end' ? x - 6 : x + 6, y: y + 4, class: 'city foreign', 'text-anchor': anchor, 'data-city': name }, name));
   }
   for (const [id, k] of Object.entries(c.countries)) {
     const g = svg('g', { class: `country-label ${id}`, transform: `translate(${k.label.join(' ')})` },
@@ -91,7 +91,12 @@ function origin(s, c, m) {
   return ANCHOR[m.side][m.target] ?? ANCHOR[m.side].default;
 }
 
-function badge(x, y, text, cls) {
+/** A part of the map that is on screen, for chapters that add something of their own. */
+export const layer = (selector) => (selector === '.map' ? root : root?.querySelector(selector));
+/** An attack by the Red Army on a region, for chapter 3. */
+export const warArrow = (s, c, target) => arrow(origin(s, c, { side: 'RED', target }), TO[target], 'RED');
+
+export function badge(x, y, text, cls) {
   const w = text.length * 7.6 + 16;
   return svg('g', { class: `badge ${cls}`, transform: `translate(${x} ${y})${narrow ? ' scale(1.35)' : ''}` }, svg('rect', { x: -w / 2, y: -11, width: w, height: 21, rx: 3 }), svg('text', { y: 4.5 }, text));
 }
@@ -190,6 +195,7 @@ export function drawPeace(s, c, selected) {
   if (!root) return;
   drawLand(s, c, selected);
   root.querySelector('.ships').classList.toggle('present', false);
+  root.querySelector('[data-city="Petrograd"]').textContent = s.t >= 1924 * 12 + 1 ? 'Leningrad' : 'Petrograd';
   const g = layers.overlay;
   g.replaceChildren();
   drawTowns(g, s, c);

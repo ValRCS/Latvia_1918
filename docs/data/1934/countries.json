@@ -1,0 +1,10 @@
+{
+  "britain": { "code": "gb", "label": [212, 486], "envoyBonus": [["recog", 3]] },
+  "estonia": { "code": "ee", "until": "1940-05", "label": [690, 170] },
+  "finland": { "code": "fi", "label": [545, 22] },
+  "sweden": { "code": "se", "label": [95, 235] },
+  "lithuania": { "code": "lt", "until": "1940-05", "label": [560, 690] },
+  "poland": { "code": "pl", "until": "1939-08", "label": [800, 745] },
+  "germany": { "code": "de", "label": [190, 800], "envoyBonus": [["stake", 3], ["rel.britain", -2]] },
+  "russia": { "code": "ru", "label": [1035, 420] }
+}

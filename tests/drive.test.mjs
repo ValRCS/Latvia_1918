@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { readContent, readData } from '../tools/content-node.mjs';
 import * as War from '../tools/bots.mjs';
 import * as Peace from '../tools/bots-1920.mjs';
+import * as Last from '../tools/bots-1934.mjs';
 import { FakeGoogle } from '../tools/fake-google.mjs';
 import * as G1 from '../docs/js/engine/turn.js';
 import * as G2 from '../docs/js/engine/republic/turn.js';
@@ -145,6 +146,24 @@ test('names of any length and letters fit what Drive allows', async () => {
     assert.doesNotMatch(card(s, c2).name, /[\\/:*?"<>|]/);
     await put(a, s, c2);
     assert.deepEqual(readText(await a.drive.read((await a.drive.list()).files[0])), copy(s));
+  }
+});
+
+test('chapter 3 is saved and found like the others, unfinished and finished, both ways', async () => {
+  const c3 = readContent('1934');
+  for (const way of ['leader', 'saeima']) {
+    const world = new FakeGoogle(); const a = browser(world); await a.drive.signIn();
+    let half = null;
+    const s = Last.playCampaign(c3, { way, seed: 4, bot: 'mixed', onStep: (x) => { if (x.turn === 9 && !half) half = copy(x); } });
+    for (const x of [half, s]) {
+      const k = card(x, c3);
+      for (const text of [k.name, k.description, ...Object.values(k.about)]) assert.doesNotMatch(String(text), /undefined|null|NaN|\{\w+\}/, String(text));
+      assert.doesNotMatch(k.name, /[\\/:*?"<>|]/);
+      await put(a, x, c3);
+      const files = (await a.drive.list()).files;
+      const texts = await Promise.all(files.map((f) => a.drive.read(f)));
+      assert.ok(texts.some((text) => JSON.stringify(readText(text)) === JSON.stringify(copy(x))));
+    }
   }
 });
 

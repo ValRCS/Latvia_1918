@@ -1,0 +1,305 @@
+{
+  "title": "Latvia 1934",
+  "blurb": "Six years are left, and you do not know it. Whoever plays this game does.",
+  "parties": {
+    "lzs": {
+      "name": "Latvian Farmers’ Union",
+      "native": "Latviešu Zemnieku savienība",
+      "abbr": "LZS",
+      "defaultLeader": "J. Kalniņš",
+      "difficulty": "Recommended first",
+      "blurb": "You formed the last cabinet before the lorries came, and you still have it. One deputy in seven is yours."
+    },
+    "dem": {
+      "name": "Democratic Centre",
+      "native": "Demokrātiskais centrs",
+      "abbr": "DC",
+      "defaultLeader": "A. Ozola",
+      "difficulty": "Small, and welcome everywhere",
+      "blurb": "Lawyers and teachers who turned out, on one night in May, to have been right about everything. It has not made them popular."
+    },
+    "lsdsp": {
+      "name": "Social Democratic Workers’ Party",
+      "native": "Latvijas Sociāldemokrātiskā strādnieku partija",
+      "abbr": "LSDSP",
+      "defaultLeader": "R. Liepiņa",
+      "difficulty": "Largest party, fewest friends",
+      "blurb": "They had your address on a list. You have kept the list."
+    }
+  },
+  "sides": { "LV": { "name": "the Republic of Latvia" }, "RED": { "name": "the Soviet Union" } },
+  "blocs": {
+    "red": {
+      "name": "the Communist-led lists",
+      "short": "Communist-led",
+      "about": "They say on Thursday what Moscow said on Tuesday, and on Friday that they always had."
+    },
+    "left": {
+      "name": "the Social Democrats",
+      "short": "Social Democrats",
+      "about": "The town workers’ party. They were to be arrested first, and they have not forgotten by whom. Will not sit with the National right.",
+      "prices": { "0": { "label": "At least 3 coins a year for the towns" }, "1": { "label": "Progress every year on Ķegums" } }
+    },
+    "latgale": {
+      "name": "the Latgale lists",
+      "short": "Latgale lists",
+      "about": "Catholic farmers and their priests. They live nearest to the border and mention it least.",
+      "prices": {
+        "0": { "label": "At least 3 coins a year for schools" },
+        "1": { "label": "A deputy minister and a railway timetable" }
+      }
+    },
+    "minor": {
+      "name": "the minority parties",
+      "short": "Minorities",
+      "about": "Germans, Jews, Russians and Poles. Since 1933 some of the Germans have begun to greet each other differently, and the others have noticed. Will not sit with the National right.",
+      "prices": { "0": { "label": "At least 3 coins a year for trade" }, "1": { "label": "The State Controller’s office" } }
+    },
+    "centre": {
+      "name": "the Democratic Centre",
+      "short": "Democratic Centre",
+      "about": "Lawyers, teachers and editors. They look north for examples and find it draughty.",
+      "prices": {
+        "0": { "label": "At least 3 coins a year for trade" },
+        "1": { "label": "Progress every year on the northern door" }
+      }
+    },
+    "small": {
+      "name": "the New Farmers",
+      "short": "New Farmers",
+      "about": "People who got their land from this republic and would like to have it paid off before anything else happens.",
+      "prices": {
+        "0": { "label": "Progress every year on the farm debts" },
+        "1": { "label": "At least 3 coins a year for the farms" }
+      }
+    },
+    "farmers": {
+      "name": "the Farmers’ Union",
+      "short": "Farmers’ Union",
+      "about": "The party of established farms and of most cabinets. In May some of its elders were out until very late, and nobody has asked where.",
+      "prices": { "0": { "label": "At least 3 coins a year for the farms" }, "1": { "label": "The Ministry of Agriculture" } }
+    },
+    "right": {
+      "name": "the National right",
+      "short": "National right",
+      "about": "Officers, clergymen and house-owners. They regard May as a good idea that was badly telephoned. Will not sit with the Social Democrats or the minorities.",
+      "prices": {
+        "0": { "label": "At least 3 coins a year for the army" },
+        "1": { "label": "Progress every year on the eastern line" }
+      }
+    }
+  },
+  "ministries": {
+    "agriculture": { "title": "Minister of Agriculture", "name": "Agriculture" },
+    "education": { "title": "Minister of Education", "name": "Education" },
+    "war": { "title": "Minister of War", "name": "War" },
+    "welfare": { "title": "Minister of Welfare", "name": "Welfare" },
+    "finance": { "title": "Minister of Finance", "name": "Finance" },
+    "foreign": { "title": "Minister of Foreign Affairs", "name": "Foreign Affairs" }
+  },
+  "pillars": {
+    "army": { "name": "the officers", "short": "Officers", "about": "They put you here. They have the lorries still." },
+    "guard": {
+      "name": "the Home Guard",
+      "short": "Home Guard",
+      "about": "Farmers with rifles, in every parish, and a commander who would like to be asked more often."
+    },
+    "farmers": {
+      "name": "the farmers and their co-operatives",
+      "short": "Farmers",
+      "about": "They wanted order and a price for butter. They have the order."
+    },
+    "officials": {
+      "name": "the officials and the chambers",
+      "short": "Officials",
+      "about": "They agree with you. It is their profession."
+    },
+    "workers": {
+      "name": "the town workers",
+      "short": "Town workers",
+      "about": "Their newspaper is closed, their hall has a new sign, and their opinion is not known."
+    },
+    "minor": {
+      "name": "the minorities",
+      "short": "Minorities",
+      "about": "Germans, Jews, Russians, Poles. Each has read the new slogans, and looked for itself in them."
+    }
+  },
+  "chairs": {
+    "war": { "name": "Minister of War" },
+    "foreign": { "name": "Foreign Minister" },
+    "interior": { "name": "Interior Minister" },
+    "finance": { "name": "Finance Minister" },
+    "affairs": { "name": "Minister of Public Affairs" }
+  },
+  "names": [
+    { "id": "straume", "name": "Straume" },
+    { "id": "lapsa", "name": "Lapsa" },
+    { "id": "krastkalns", "name": "Krastkalns" },
+    { "id": "pupols", "name": "Pūpols" },
+    { "id": "ozolkaja", "name": "Ozolkāja" },
+    { "id": "zvirgzds", "name": "Zvirgzds" },
+    { "id": "bebris", "name": "Bebris" },
+    { "id": "cirulis", "name": "Cīrulis" },
+    { "id": "abele", "name": "Ābele" },
+    { "id": "dzenis", "name": "Dzenis" },
+    { "id": "sprogis", "name": "Sproģis" },
+    { "id": "vetra", "name": "Vētra" },
+    { "id": "lacis", "name": "Lāčkājis" },
+    { "id": "rudzitis", "name": "Rudzusala" },
+    { "id": "miglons", "name": "Miglons" },
+    { "id": "skudra", "name": "Skudra" }
+  ],
+  "lines": {
+    "farms": { "name": "Land and farms", "gauge": "Farms", "hint": "Butter, bacon, credit, a medal for the best cow" },
+    "schools": { "name": "Schools", "gauge": "Schools", "hint": "Teachers, students, a palace full of agronomists" },
+    "army": {
+      "name": "Army and border",
+      "gauge": "Army",
+      "hint": "Men, guns and boots. The better they are, the more they cost to keep"
+    },
+    "towns": {
+      "name": "Towns and work",
+      "gauge": "Towns",
+      "hint": "Housing, hospitals, demolitions, and what goes up afterwards"
+    },
+    "trade": {
+      "name": "Railways and industry",
+      "gauge": "Trade",
+      "hint": "Harbours, factories, wireless sets, very small cameras"
+    }
+  },
+  "projects": {
+    "dam": {
+      "name": "Light from the Daugava",
+      "desc": "A dam at Ķegums, with Swedish engineers and Latvian concrete. Six steps, six coins, and at the end of it a switch.",
+      "texts": [
+        "Swedish engineers walk along the river. They approve of it.",
+        "The contract is signed. It is in three languages, and there is a dam in each.",
+        "Notes are sold to pay for it. More people want them than there are notes.",
+        "The foundation stone is laid. The Daugava is informed.",
+        "The gates close. Above Ķegums the river stops, looks round, and begins to fill a valley.",
+        "The first turbine turns. In Rīga the lamps grow a little brighter, and nobody can prove it."
+      ],
+      "headline": "THE DAUGAVA GIVES LIGHT",
+      "body": "Every cabinet since 1922 had promised it. The river had stopped believing them.",
+      "record": "The contract for Ķegums was signed on 1 August 1936 with Swedish firms, the foundation stone was laid on 22 May 1937, and the first turbine started on 15 October 1939. It cost about 52 million lats, and the notes sold to pay for it were oversubscribed."
+    },
+    "constitution": {
+      "name": "The constitution you promised",
+      "desc": "You said on the first morning that a better constitution would follow. People were too polite to ask when. Four steps, and at the end of them somebody can vote you out.",
+      "stepNeeds": {
+        "2": "Not before the summer of 1935, and not while there are people behind the wire at Liepāja.",
+        "3": "The professors ask for time until the summer of 1936. They have begun to enjoy themselves.",
+        "4": "An election has to be prepared. Not before the summer of 1937."
+      },
+      "texts": [
+        "A commission of professors is appointed. They ask for a room, a stove and the old constitution, which they mean to read first.",
+        "Parish councils are elected again. In one parish they elect the man whom you removed. He sends his regards.",
+        "The draft goes to the people, who are asked for a yes or a no. Seventy-one per cent say yes. You had been told to expect ninety-nine.",
+        "The hall is dusted. A hundred people come in, look for their old seats, and begin to shout. You find that you had missed it, a little."
+      ],
+      "headline": "THE SAEIMA SITS AGAIN",
+      "body": "It was opened by the man who closed it. He was heard in silence, then interrupted. The second was the greater compliment.",
+      "record": "The new constitution was promised in 1934 and spoken of again in January 1938. In the spring of 1940 it was still not ready. No Saeima that was freely elected met again until 1993."
+    },
+    "reform": {
+      "name": "A president with a spine",
+      "desc": "The reform that was in committee on the night of the lorries: a president elected by the people, with power to act and none to stay.",
+      "texts": [
+        "The second reading passes. The clause about sending the Saeima home is taken out, and put away somewhere safe.",
+        "It passes. The first president to be elected by everybody receives six thousand letters in the first week, most of them about roads."
+      ],
+      "headline": "THE PEOPLE WILL ELECT THE PRESIDENT",
+      "body": "It took the Saeima fourteen years and one very bad night to agree.",
+      "record": "By May 1934 the Saeima had accepted a popularly elected president in two readings. The coup came before the third."
+    },
+    "staff": {
+      "name": "One staff for two armies",
+      "desc": "Latvia and Estonia have been allies since 1923. Nobody has yet compared the maps. If Estonia is ever asked for something it cannot refuse, this decides whether it rings you first.",
+      "stepNeeds": {
+        "3": "Tallinn is not in the mood. Relations with Estonia have to be better first (45).",
+        "4": "Not before 1937. The generals would like to get used to the third step."
+      },
+      "texts": [
+        "The maps are laid side by side. There is a gap of forty kilometres between the two armies. Each had assumed that the other was in it.",
+        "The gap is closed, on paper, by moving a lake.",
+        "A telephone is installed between the two chiefs of staff. It is tested every Friday. They talk about fishing.",
+        "There is one plan, one code and one railway timetable. The two generals still do not like each other. They have stopped needing to."
+      ],
+      "headline": "MANOEUVRES ON BOTH SIDES OF VALKA",
+      "body": "For the first time the two armies knew about each other’s in advance.",
+      "record": "The alliance of 1923 produced no common plan. The last joint staff exercise was held at Valga in December 1934, in what a study calls an atmosphere of distrust. The Estonians thought that a gap would open between the two armies."
+    },
+    "north": {
+      "name": "The northern door",
+      "desc": "Finland and Sweden regard the Baltic states as a draught. Persuade them that it is a door.",
+      "stepNeeds": { "3": "Helsinki is not ready for this. Relations with Finland have to be better first (25)." },
+      "texts": [
+        "Officers visit each other in plain clothes. Everybody at the station salutes them.",
+        "The Finns show you their forest. They have been thinking about it for some time.",
+        "Nothing is signed. It is understood. With Finns that is more."
+      ],
+      "headline": "HELSINKI IS NEARER THAN IT LOOKS",
+      "body": "Eighty kilometres of sea beyond Tallinn, somebody has begun to answer letters.",
+      "record": "Finland turned towards Scandinavia in the middle of the 1930s. Staff contacts between Finland and Estonia in 1938 led to no practical cooperation. Latvia stood further away still."
+    },
+    "east": {
+      "name": "Turn the map round",
+      "desc": "All the plans face west, towards Germany. The first step turns them. The others put something in the ground. Moscow will see it, and say so.",
+      "texts": [
+        "The staff turns its largest table through ninety degrees. Two colonels resign. A third asks why this was not done in 1920.",
+        "Concrete goes into the ground between the lakes of Latgale. The lakes were there already, and are free.",
+        "Bridges are prepared, roads are measured, and in every parish along the Aiviekste somebody knows where the key is."
+      ],
+      "headline": "SUMMER WORKS IN THE EAST",
+      "body": "The Ministry describes them as drainage. It is very deep drainage.",
+      "record": "The historian Kārlis Dambītis says that Latvia’s defence plans were drawn up against Germany, not against the Soviet Union."
+    },
+    "arsenal": {
+      "name": "Made in Rīga",
+      "desc": "A factory that makes wireless sets and very small cameras can also make fuses, field telephones and shells. Nobody can close the sea between you and it.",
+      "texts": [
+        "A department opens at the end of a corridor. The sign on the door says “Bicycles”.",
+        "The first thousand shells are tested. The second thousand are better.",
+        "Three shifts a day. The neighbours have been told that Latvia is very fond of bicycles."
+      ],
+      "headline": "ELECTRICAL FACTORY EXCEEDS ITS PLAN",
+      "body": "It is not said for what.",
+      "record": "The State Electrotechnical Factory, VEF, made radios, telephone exchanges and, from 1938, the Minox camera. It also built aircraft. The army still depended on foreign guns and shells, and in September 1939 its commanders said that there were not enough of either."
+    },
+    "debts": {
+      "name": "The farm debts",
+      "desc": "Every second farm belongs to a farmer and a bank. The bank gets up later.",
+      "texts": [
+        "Auctions are stopped. A bailiff in Zemgale is seen helping with the hay.",
+        "Interest comes down and the years are stretched. Children will inherit a farm, and a rather long letter."
+      ],
+      "headline": "NO FARM TO BE SOLD FOR DEBT",
+      "body": "The hammer of the district auctioneer has been presented to the museum.",
+      "record": "After 1934 forced auctions of farms were postponed and interest on farm debts was lowered. Farm machinery was freed from import duties."
+    },
+    "suitcase": {
+      "name": "A suitcase, in case",
+      "desc": "What a state would need if it had to live abroad for a while: ciphers, gold, ships, and somebody with the right to sign. It is not mentioned in cabinet. It is not mentioned outside it either.",
+      "texts": [
+        "Copies of the ciphers go to London and Washington in a bag marked “Song festival”.",
+        "The gold is already mostly in London. Now it is all somewhere that nobody can be told to send it back from.",
+        "Every captain has an envelope. It is to be opened if the wireless tells him to come home in a voice that he does not like."
+      ],
+      "headline": "FOREIGN MINISTRY BUYS LUGGAGE",
+      "body": "An economy, it is explained, over hiring.",
+      "record": "Early in 1939 gold worth about 68 million lats was held in London, 4 million in New York and 6 million in Paris. In 1940 London and Washington refused to hand Latvian gold to the Soviet Union, and eight Latvian freighters did not obey the order to come home. They sailed for the Allies, and six of them were sunk."
+    }
+  },
+  "risks": { "0": { "0": "Colonels with telephones" } },
+  "economy": {
+    "rows": {
+      "0": { "0": "What the twenties built" },
+      "1": { "0": "And built well" },
+      "2": { "0": "A cheaper lats, dearer butter" },
+      "3": { "0": "Ships that cannot leave the Baltic" },
+      "4": { "0": "Firms that belong to the state now" }
+    }
+  }
+}

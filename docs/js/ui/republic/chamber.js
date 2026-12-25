@@ -35,13 +35,14 @@ export const swatch = (id) => h('i', { class: `swatch b-${id}`, 'aria-hidden': '
 
 /** Results of an election beside the previous chamber and the real one. */
 export function results(s, c) {
-  const real = c.scenario.elections[s.chamber.no - 1]?.base;
+  const E = c.scenario.elections[s.chamber.no - 1];
+  const real = E.invented ? null : E.base; // an election that never took place has nothing to be compared with
   const seats = Object.fromEntries(Object.entries(s.blocs).map(([k, b]) => [k, b.seats]));
   return h('section', { class: 'results' }, hemicycle(c, seats, { centre: String(s.chamber.size), under: `turnout ${s.chamber.turnout}%`, own: s.bloc }),
-    h('table', {}, h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, ''), h('th', { scope: 'col' }, 'Seats'), h('th', { scope: 'col' }, 'Change'), h('th', { scope: 'col' }, 'In reality'))),
-      h('tbody', {}, c.scenario.order.filter((id) => seats[id] || real[id]).sort((a, b) => seats[b] - seats[a]).map((id) => {
+    h('table', {}, h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, ''), h('th', { scope: 'col' }, 'Seats'), h('th', { scope: 'col' }, 'Change'), real && h('th', { scope: 'col' }, 'In reality'))),
+      h('tbody', {}, c.scenario.order.filter((id) => seats[id] || real?.[id]).sort((a, b) => seats[b] - seats[a]).map((id) => {
         const d = seats[id] - (s.chamber.before?.[id] ?? 0);
-        return h('tr', { class: id === s.bloc ? 'mine' : '' }, h('th', { scope: 'row' }, swatch(id), c.scenario.blocs[id].short), h('td', {}, String(seats[id])), h('td', { class: d > 0 ? 'up' : d < 0 ? 'down' : '' }, d > 0 ? `+${d}` : d < 0 ? `−${-d}` : '0'), h('td', {}, String(real[id])));
+        return h('tr', { class: id === s.bloc ? 'mine' : '' }, h('th', { scope: 'row' }, swatch(id), c.scenario.blocs[id].short), h('td', {}, String(seats[id])), h('td', { class: d > 0 ? 'up' : d < 0 ? 'down' : '' }, d > 0 ? `+${d}` : d < 0 ? `−${-d}` : '0'), real && h('td', {}, String(real[id])));
       }))),
     s.chamber.no === 1 && h('p', { class: 'small-print' }, 'Change is measured against the Constitutional Assembly, in per cent of its seats.'));
 }

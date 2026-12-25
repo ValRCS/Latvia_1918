@@ -1,0 +1,739 @@
+{
+  "engine": {
+    "thereIsAWar": "There is a war on. That will have to wait.",
+    "finished": "Finished.",
+    "enoughNow": "Enough for this turn.",
+    "twoBills": "Two bills are all that this house can digest in a turn.",
+    "notYours": "It is not in Latvian hands.",
+    "alreadyYours": "It is in Latvian hands.",
+    "cannotReach": "You cannot reach it from anywhere that you still hold.",
+    "sameKind": "That is the kind of person who sits there now.",
+    "justAppointed": "Give them half a year to find the light switch.",
+    "alreadyCalled": "They are already standing there.",
+    "committee": "It has gone to a committee. The committee thanks you, and has asked for tea.",
+    "audience": "You receive {who}",
+    "dinner": "Dinner with {who}",
+    "appointed": {
+      "argues": "{old} goes, and {name} comes. On the first morning {name} disagrees with you about the weather, and turns out to have looked.",
+      "agrees": "{old} goes, and {name} comes. {name} agrees with you so quickly that you have not yet finished the sentence.",
+      "friend": "{old} goes, and {name} comes. You have known each other since school. {name} was not good at sums then either, but would have carried your bag to Siberia."
+    },
+    "appointedHead": "NEW {chair}",
+    "appointedBody": "{old} has asked to be relieved, and was surprised to read it. {name} takes over on Monday.",
+    "counterWon": "It works. By evening the flag is up again in {region}, on a broom handle, the wrong way round, and nobody minds.",
+    "counterLost": "It fails, at the second village. Those who come back do not say much. You read the list yourself.",
+    "counterWonHead": "{REGION} IS OURS AGAIN",
+    "counterLostHead": "ATTACK IN {REGION} FAILS",
+    "motionWon": "Fifty-one hands. The government packs its papers. The President has already put his spectacles on.",
+    "motionLost": "Forty-eight hands. The government is still there, and has written down whose they were.",
+    "motionWonHead": "NO CONFIDENCE",
+    "motionLostHead": "THE GOVERNMENT SURVIVES A VOTE",
+    "resign": "You resign. It is a good speech, and quite a few people have come to hear it. Then you go out by the side door, where the umbrellas are.",
+    "resignHead": "THE GOVERNMENT RESIGNS",
+    "walkHead": "A MINISTER WALKS OUT",
+    "formsHead": "{LEADER} FORMS A CABINET",
+    "formsBody": "It has {n} partners and {seats} of the {size} seats. They have been photographed, so that one can compare later.",
+    "joinsHead": "{LEADER} JOINS THE CABINET",
+    "joinsBody": "The new {post} has been shown the office, and what is wrong with the chair.",
+    "budgetSignedHead": "BUDGET SIGNED",
+    "budgetSignedBody": "It was discussed for eleven minutes. In former years it took nine weeks. It is felt that something has been saved, though not yet known what.",
+    "budgetPassedHead": "BUDGET PASSED",
+    "budgetPassedBody": "Everybody voted for the part that they liked. By chance, it was all of it.",
+    "budgetBrokenHead": "BUDGET PASSED, PROMISE NOT",
+    "budgetBrokenBody": "The chairs of {bloc} were empty during the vote. They could be heard next door.",
+    "round1": "the first hour",
+    "round2": "the second hour",
+    "round3": "towards midnight"
+  },
+  "ui": {
+    "title": "Latvia 1934",
+    "blurb": "You know how this ends. They did not. Six years are left to make a small country very hard to swallow, and there is butter to be sold in the meantime.",
+    "foot": "May 1934 to New Year’s Eve 1940 in 28 turns, about an hour. The world outside keeps its real dates. Whether Latvia survives them is not settled. Most historians doubt that it could have.",
+    "tabs": {
+      "situation": "Situation",
+      "regime": "Regime",
+      "parliament": "Saeima",
+      "projects": "Projects",
+      "abroad": "Abroad",
+      "defence": "Defence",
+      "budget": "Budget"
+    },
+    "names": {
+      "money": "Reserve",
+      "farms": "Farms",
+      "schools": "Schools",
+      "towns": "Towns",
+      "trade": "Trade",
+      "people": "Public mood",
+      "recog": "Standing abroad",
+      "fair": "Fairness to minorities",
+      "men": "Trained men",
+      "arms": "Guns and shells",
+      "lines": "Fortifications",
+      "army": "Army",
+      "law": "Law",
+      "candour": "What you are told",
+      "stake": "Berlin’s stake",
+      "trust": "Trust in the Saeima",
+      "party": "Your party",
+      "strength": "The cabinet’s grip",
+      "callup": "Called up"
+    },
+    "start": {
+      "newcomers": ["E. Dzērve", "M. Vītola"],
+      "which": "Which Latvia?",
+      "leaderTitle": "The chair",
+      "leaderText": "On the night of 15 May 1934 the Saeima was closed. You did it. Rule in the place of Kārlis Ulmanis, with nobody to contradict you, and nobody to tell you.",
+      "leaderNote": "As in history, to begin with",
+      "saeimaTitle": "The hundred",
+      "saeimaText": "On the night of 15 May 1934 a battalion did not come, and the Saeima is still sitting. Lead a party through the worst decade of the century, by majority vote.",
+      "saeimaNote": "Another history",
+      "own": "{leader}’s",
+      "ownScore": "Finished 1920–1934 with {score} points",
+      "ownLeader": "You closed the Saeima, and are in the chair.",
+      "ownSaved": "The Saeima was saved, and goes on.",
+      "ownNew": "{leader} did not get the chair. This Latvia goes on, with somebody new in it. That is you.",
+      "ownArrested": "The coup failed. {leader} is in prison, and the party needs somebody else. That is you.",
+      "lost": "{region} is still lost.",
+      "hint": "You can also finish 1920–1934 and bring your own Latvia here.",
+      "name": "Your name in politics",
+      "party": "Choose your party"
+    },
+    "role": {
+      "leader": "Head of the government, without a parliament",
+      "both": "President and head of the government",
+      "restored": "Head of state, under a constitution",
+      "war": "at war"
+    },
+    "when": {
+      "quiet": "The quiet years: half-yearly turns",
+      "map": "The map is changing: quarterly turns",
+      "demand": "Monthly turns",
+      "war": "War",
+      "after": "Still here"
+    },
+    "end": {
+      "half": "End half-year",
+      "quarter": "End quarter",
+      "month": "End month",
+      "two": "End two months",
+      "unused": "End with {n} unused?"
+    },
+    "gauges": {
+      "chair": "Your chair",
+      "chairTitle": "The chance that you are shown the door this turn. The Regime tab says why.",
+      "risk": "{p} risk",
+      "safe": "safe",
+      "range": "Nobody dares to tell you exactly. The truth is somewhere in this range.",
+      "told": "What you are told",
+      "toldTitle": "How far people dare to tell you the truth. The higher it is, the narrower the ranges in the reports.",
+      "moscow": "Moscow’s sum",
+      "moscowTitle": "What draws them, and what it would cost them. When the second figure is the larger, they probably do not come. If they decided today, they would come with a chance of {p}. The whole sum is under Defence.",
+      "majority": "Your majority",
+      "cabinet": "Cabinet seats",
+      "partyTitle": "Seats out of a hundred, if there were an election today",
+      "army": "Men multiplied by guns. One without the other does not count."
+    },
+    "shows": {
+      "october": "Moscow would come: {p}",
+      "come": "Moscow would come in June: {p}",
+      "november": "You would come through November: {p}",
+      "estonia": "Estonia would refuse the bases: {p}",
+      "june": "The army would still be there in a week: {p}",
+      "thaw": "You would hold: {p}",
+      "berlin": "Berlin would answer: {p}",
+      "house": "The house would refuse: {p}",
+      "alone": "Nobody would notice: {p}"
+    },
+    "sum": {
+      "title": "Moscow’s sum",
+      "lede": "Nobody in the Kremlin asks whether Latvia is in the right. They ask what it would bring, and what it would cost. This is their page, as far as your staff can reconstruct it.",
+      "range": "Some lines are ranges, because your staff does not dare to tell you exactly how things are.",
+      "draws": "What draws them",
+      "costs": "What it would cost them",
+      "total": "Together",
+      "october": "If they asked for bases today, and you said no, they would come with a chance of {p}.",
+      "june": "If they decided about you today, they would come with a chance of {p}.",
+      "november": "If they were given a free hand today, they would come with a chance of {p}.",
+      "test": {
+        "october": "The first test: autumn 1939",
+        "june": "The second test: summer 1940",
+        "november": "The third test: autumn 1940"
+      },
+      "coast": "They want the coast",
+      "moment_october": "The moment: Germany is busy, and has agreed",
+      "moment_june": "The moment: Paris has fallen",
+      "moment_november": "The moment: they have not finished",
+      "guests": "Twenty-five thousand of them are here already",
+      "fewGuests": "A few of them are here already, a long way off",
+      "disunity": "A country that is not of one mind",
+      "pretexts": "Things that they can quote",
+      "sulk": "People who would stay at home",
+      "army": "The army, and the country behind it",
+      "estonia": "Estonia is standing next to you",
+      "fought": "They have tried it once",
+      "north": "Finland would not like it",
+      "lithuania": "Lithuania is a friend",
+      "stake": "Berlin would miss its butter",
+      "law": "A lawful state is hard to replace politely",
+      "unity": "A country of one mind",
+      "lines": "Fortifications that face the right way",
+      "witnesses": "People abroad who would talk about it",
+      "powers": "Somebody abroad could go on saying no",
+      "tip": "Guns count for as much as the country behind them. {multiple}",
+      "half": "At present they count for less than half.",
+      "less": "At present they count for {x} of their worth.",
+      "full": "At present they count for all of it, and a little more.",
+      "west": "Your plans still face west. The fortifications hardly count until they are turned round (Projects).",
+      "early": "It is too early to ask. Nobody in Rīga is asking."
+    },
+    "palace": {
+      "title": "Chance that you are shown the door this turn: ",
+      "forever": "Nobody sits there for ever",
+      "army": "Unhappy officers",
+      "guard": "A Home Guard that feels forgotten",
+      "people": "Hungry or angry people",
+      "shame": "What you signed in Moscow",
+      "saeima": "People may vote again",
+      "friend": "A friend at the War Ministry",
+      "friends": "A cabinet full of friends",
+      "whispers": "Whispers among those who have had enough",
+      "war": "Nobody changes the coachman in the middle of a river. While there is war you are safe from your own."
+    },
+    "score": {
+      "independence": "Independence",
+      "lives": "Lives",
+      "law": "Law, and the name abroad",
+      "built": "What was built",
+      "conduct": "How you behaved",
+      "fair": "Fairness to minorities",
+      "truth": "Telling the truth, and hearing it"
+    },
+    "regime": {
+      "title": "The regime",
+      "lede": "There is no opposition, and nobody to ask. What people think of you is written down for you by people who depend on you.",
+      "restored": "The Saeima sits again. People argue with you on the front page, and you can be voted out in the autumn of 1940.",
+      "told": "What you are told",
+      "toldText": {
+        "0": "You are told that everything is excellent.",
+        "30": "You are told what you would like to hear, and now and then, by mistake, something else.",
+        "50": "People have begun to clear their throats before they speak.",
+        "70": "You are contradicted at breakfast. It is good for the figures.",
+        "85": "You are told the truth. You had forgotten how much of it there is."
+      },
+      "up": "It rises with a newspaper that may print what it likes, elected parish councils, ministers who argue, and travelling without a band. It falls by itself, and faster with portraits.",
+      "chairs": "Five chairs",
+      "chairsHint": "Whoever argues tells you the truth, and refuses you once a year. Whoever agrees is quick, and tells you nothing. With three who agree you have one more decision a turn. A friend is loyal, and not good at the work.",
+      "quick": "Three ministers agree with everything. You have one more decision a turn.",
+      "kinds": { "argues": "argues", "agrees": "agrees", "friend": "a friend" },
+      "appoint": { "argues": "Somebody who argues", "agrees": "Somebody who agrees", "friend": "A friend" },
+      "since": "since {when}",
+      "change": "Change",
+      "pillars": "Six who hold you up",
+      "pillarsHint": "They have no votes. They have rifles, butter, files and tram depots. Whoever has gone cool works slowly, and would stay at home when everybody is called.",
+      "drag": {
+        "army": "They find reasons not to exercise. There are fewer trained men every month.",
+        "guard": "They look away when it suits them. The law suffers.",
+        "farmers": "Less butter arrives than there are cows. The farms suffer.",
+        "officials": "Files take the long way round. The schools suffer.",
+        "workers": "The trams are late, and nobody knows why. The towns suffer.",
+        "minor": "Money and people are leaving quietly. Trade suffers."
+      },
+      "receive": "Receive them (1 decision)",
+      "received": "Received. {reason}",
+      "plain": "Receive them"
+    },
+    "mood": { "0": "at the door", "24": "restless", "34": "cool", "44": "polite", "56": "content", "70": "devoted" },
+    "saeima": {
+      "names": [
+        "The first Saeima",
+        "The second Saeima",
+        "The third Saeima",
+        "The fourth Saeima",
+        "The fifth Saeima",
+        "The sixth Saeima",
+        "The seventh Saeima"
+      ],
+      "short": [
+        "First Saeima",
+        "Second Saeima",
+        "Third Saeima",
+        "Fourth Saeima",
+        "Fifth Saeima",
+        "Sixth Saeima",
+        "Seventh Saeima"
+      ],
+      "truce": "A cabinet of everybody",
+      "truceText": "All parties sit in one cabinet, and nobody will bring it down until this is over. They still shout.",
+      "officers": "The officers, who tried it once"
+    },
+    "defence": {
+      "title": "Defence",
+      "readiness": "Readiness",
+      "readinessText": "Men multiplied by guns: soldiers without shells are a parade, and shells without soldiers are a warehouse. The budget decides at what level both stop melting away.",
+      "west": "The plans face west.",
+      "turned": "The plans face east.",
+      "callup": {
+        "0": "Nobody has been called up. About 25,000 are in the barracks, some of them on leave.",
+        "1": "Reservists have been called up quietly. It costs mood and harvest every month.",
+        "2": "Everybody has been called up. It costs a great deal of mood and harvest every month."
+      },
+      "orders": "On its way",
+      "order": { "abroad": "Guns ordered abroad", "britain": "British guns", "sweden": "Swedish guns" },
+      "due": "due next turn",
+      "later": "due in two turns",
+      "sea": "Since September 1939 most of what was ordered abroad does not arrive.",
+      "front": "The front",
+      "frontText": "Where will they attack this turn, and will it hold? Make one region the main front: it is free, and can be changed. You must still have Rīga in March.",
+      "hold": "Attack expected. Holds: {p}",
+      "calm": "No attack expected",
+      "lost": "Lost",
+      "main": "Main front",
+      "unmain": "No main front",
+      "make": "Make it the main front",
+      "back": "Take it back",
+      "dead": "So far {n} have been killed.",
+      "staff": "Estonia",
+      "staffText": {
+        "0": "You are allies. Neither army knows where the other would stand.",
+        "1": "The maps have been compared.",
+        "2": "The gap on the map has been closed.",
+        "3": "There is a telephone between the two staffs. If Estonia is ever asked, it will ring you first.",
+        "4": "One plan, one code, one timetable. If Estonia is ever asked, it will ring you first."
+      }
+    },
+    "abroad": {
+      "title": "Abroad",
+      "lede": "Eight governments. For the first few years none of them wakes up thinking about Latvia. Later two of them do. You have {n} decisions left.",
+      "out": "Out of office you can still travel as a private person, and be given lunch.",
+      "all": "All countries",
+      "none": "Nothing to do now",
+      "one": "1 option now",
+      "many": "{n} options now",
+      "stake": "What Germany would lose if Latvia disappeared: {x} of 100. It protects you. Above about 60 it begins to be a leash."
+    },
+    "gone": {
+      "poland": [
+        "Partitioned",
+        "Since September 1939 there has been no Poland on the map. Its government is in France, and its soldiers are in your camps, asking for newspapers."
+      ],
+      "estonia": [
+        "Occupied",
+        "Occupied in June 1940. The people whom you knew there no longer answer the telephone. Their envoy in Rīga does."
+      ],
+      "lithuania": [
+        "Occupied",
+        "Occupied in June 1940. Its president went over the German border in the evening, through a brook."
+      ]
+    },
+    "region": {
+      "lost": "Held by the Soviet Union",
+      "lostOld": "It has been on the other side since the first war. Nothing will bring it back in these years.",
+      "lostNew": "It was lost in the war.",
+      "only": "Only the head of the government can order it.",
+      "begin": "Begin building",
+      "on": "Go on building",
+      "finish": "Finish it",
+      "done": "Finished, and in use.",
+      "real": "In reality. ",
+      "invented": "This one is invented for the game."
+    },
+    "projects": {
+      "title": "Projects",
+      "lede": "Each decision moves one project one step.",
+      "ledeOut": "You are not head of government, so you can only sponsor a bill and hope.",
+      "bills": "The Saeima can digest two bills in a turn, whoever brings them.",
+      "begin": "Begin",
+      "next": "Next step",
+      "finish": "Finish it",
+      "finished": "Finished",
+      "built": "Built in the regions",
+      "promised": "Promised to a partner. ",
+      "pleases": "Pleases {who}. ",
+      "annoys": "Annoys {who}.",
+      "lost": "lost"
+    },
+    "budget": {
+      "title": "The budget",
+      "this": "This is how the money was shared out for {year}.",
+      "last": "This is how the money was shared out last time.",
+      "next": "The next budget comes in January {year}.",
+      "coin": "One coin is about 16 million lats. An average figure needs two coins a year to stand still, a high one more. Two coins hold the army where it was in 1934. Every coin more holds it higher.",
+      "today": "What would come in today",
+      "total": "Coins for the year",
+      "reserve": "Already in the reserve",
+      "sign": "Sign it",
+      "signed": "Nobody will vote on it. That saves time, and is the whole trouble.",
+      "votes": "Put it to the vote"
+    },
+    "why": {
+      "morning": [
+        "The morning after",
+        "The lorries have gone, and so has the cabinet that they came for. The President, who has slept in his chain, asks whether you can find a majority by lunch. People are unusually polite to one another."
+      ]
+    },
+    "health": {
+      "title": "The state of the state",
+      "law": "How lawful the state is, and is seen to be. Without anybody who has been elected it can only rise so far.",
+      "recog": "How seriously other countries take Latvia",
+      "fair": "How the Germans, Jews, Russians, Poles and others fare",
+      "trust": "Whether people would miss the Saeima if it were gone",
+      "unity": "Unity",
+      "unityTitle": "Mood, law and fairness together. The army counts for as much as the country behind it."
+    },
+    "objective": [
+      {
+        "to": "1934-06",
+        "leader": [
+          "The first morning",
+          "It is done, and it was easy. Now everything that happens is your fault, and nobody will tell you so. Look at what has been left on your desk."
+        ],
+        "saeima": [
+          "The first morning",
+          "They came for you in lorries and went home on foot. Now the same hundred people have to govern again, with the same quarrels, and one more memory in common."
+        ]
+      },
+      {
+        "to": "1937-12",
+        "leader": [
+          "Use the quiet years",
+          "There are not many of them. What takes years has to be begun now: a constitution, a common staff with Estonia, factories, trust. People will want butter. They are right, too."
+        ],
+        "saeima": [
+          "Use the quiet years",
+          "There are not many of them. What takes years has to be begun now: a common staff with Estonia, factories, friends in the north. Every coin for the army has to be begged from somebody who wants a school."
+        ]
+      },
+      {
+        "to": "1938-09",
+        "leader": [
+          "The map has begun to move",
+          "Austria has gone, and Czechoslovakia is next. Orders for guns take two turns to arrive. Every country in Europe is in the same queue."
+        ],
+        "saeima": [
+          "The map has begun to move",
+          "Austria has gone, and Czechoslovakia is next. Orders for guns take two turns to arrive. The Saeima has begun to read the foreign page before the sports page."
+        ]
+      },
+      {
+        "to": "1939-08",
+        "leader": [
+          "Read their page",
+          "Under Defence you will find what Moscow would add up if it ever came to that. No line on it is enough by itself. Friends, guns, law and people who still care: it is the whole column that counts."
+        ],
+        "saeima": [
+          "Read their page",
+          "Under Defence you will find what Moscow would add up if it ever came to that. No line on it is enough by itself. Friends, guns, law and people who still care: it is the whole column that counts."
+        ]
+      },
+      {
+        "to": "1939-09",
+        "leader": [
+          "It has begun",
+          "Poland is being divided. Tallinn has been asked something, and then it will be your turn. The sea is closed."
+        ],
+        "saeima": [
+          "It has begun",
+          "Poland is being divided. Tallinn has been asked something, and then it will be your turn. The sea is closed."
+        ]
+      },
+      {
+        "war": true,
+        "leader": [
+          "Hold Rīga until March",
+          "In March the snow goes, the Finns make peace, and somebody will want to talk. Choose a main front, dig, and take back what you can. Everything else can wait."
+        ],
+        "saeima": [
+          "Hold Rīga until March",
+          "In March the snow goes, the Finns make peace, and somebody will want to talk. Choose a main front, dig, and take back what you can. Everything else can wait."
+        ]
+      },
+      {
+        "to": "1940-05",
+        "leader": [
+          "Winter",
+          "Whatever was decided in October, it was not the last time. The next question will come in summer, when the days are long and nobody is looking. What you do until May can still move the sum."
+        ],
+        "saeima": [
+          "Winter",
+          "Whatever was decided in October, it was not the last time. The next question will come in summer, when the days are long and nobody is looking. What you do until May can still move the sum."
+        ]
+      },
+      {
+        "to": "1940-09",
+        "leader": [
+          "The last lighted window",
+          "The others have gone. You are still here, and everybody can see it, on both sides. In November they will talk about you in Berlin."
+        ],
+        "saeima": [
+          "The last lighted window",
+          "The others have gone. You are still here, and everybody can see it, on both sides. In November they will talk about you in Berlin."
+        ]
+      },
+      {
+        "to": "1940-12",
+        "leader": [
+          "Until New Year’s Eve",
+          "Two large neighbours are looking at each other over your head. It is not a comfortable place. It is a place, though."
+        ],
+        "saeima": [
+          "Until New Year’s Eve",
+          "Two large neighbours are looking at each other over your head. It is not a comfortable place. It is a place, though."
+        ]
+      }
+    ],
+    "first": {
+      "title": "Your first weeks",
+      "leader": [
+        "You have {n} decisions until the end of June. Spend them on ",
+        " or on the ministers and pillars of your ",
+        " or on other countries ",
+        " or select a region on the map. The army has a page of its own, ",
+        ". Money is counted in coins and shared out every January."
+      ],
+      "saeima": [
+        "You have {n} decisions until the end of June. Spend them on ",
+        " or on your partners in the ",
+        " or on other countries ",
+        " or select a region on the map. The army has a page of its own, ",
+        ". Money is counted in coins and shared out every January."
+      ]
+    },
+    "advice": {
+      "title": "What your people say",
+      "camp": [
+        "Your secretary",
+        "There are still people behind the wire at Liepāja. Their wives write every week. I put the letters in the wrong tray, in the hope that you will find them."
+      ],
+      "candour": [
+        "Your secretary",
+        "All the reports are excellent. I have asked for bad ones, and they were excellent too. Perhaps somebody ought to go and look.",
+        "Go to the Regime"
+      ],
+      "pillar": ["Interior Minister", "{who} have become very quiet. It is not the good kind.", "Receive them"],
+      "door": [
+        "Your driver",
+        "There was a general’s car in front of the Home Guard last night. And the other way round the night before. I only mention it. I put it at {p}.",
+        "See why"
+      ],
+      "constitution": [
+        "An old lawyer",
+        "You promised a constitution. I should not press you. It is only that it takes years, and that nobody can be voted into a state that has none.",
+        "Go to Projects"
+      ],
+      "staff": [
+        "Chief of staff",
+        "We have been allied with Estonia since 1923, and I could not tell you where their left wing would stand. They could not tell me either.",
+        "Go to Projects"
+      ],
+      "guns": [
+        "Commander of the army",
+        "Whatever we order today arrives in two turns. I should like to order it before everybody else does.",
+        "Go to Defence"
+      ],
+      "men": [
+        "Commander of the army",
+        "I have guns for men whom I do not have. A gun by itself is only a very expensive fence post.",
+        "Go to Defence"
+      ],
+      "arms": [
+        "Commander of the army",
+        "I have men for guns that I do not have. They have been drilling with sticks, and are getting quite good.",
+        "Go to Defence"
+      ],
+      "west": [
+        "A young captain",
+        "All our plans face west. I turned the map round by mistake. I think you should look at it.",
+        "Go to Projects"
+      ],
+      "east": ["A young captain", "There is nothing in the ground in Latgale except potatoes.", "Go to Projects"],
+      "unity": [
+        "Foreign Minister",
+        "A country in which nobody cares can be taken by telephone. I should do something for the people in it.",
+        "See Moscow’s sum"
+      ],
+      "sum": [
+        "Chief of staff",
+        "We have tried to write down what they would write down. It stands at {p}. I have not shown it to the others.",
+        "See Moscow’s sum"
+      ],
+      "suitcase": [
+        "Foreign Minister",
+        "If one morning none of us can speak, somebody abroad ought to have the right to. It takes three afternoons and a bag.",
+        "Go to Projects"
+      ],
+      "stake": [
+        "Finance Minister",
+        "Berlin is by now {x} per cent of our conversation. It protects us. So does a leash.",
+        "Go to Germany"
+      ],
+      "reserve": [
+        "Finance Minister",
+        "There are {n} coins in the reserve. In the next war they will be worth their weight in paper.",
+        "Build in {region}",
+        "Go to Defence"
+      ],
+      "empty": ["Finance Minister", "The reserve is empty. We are now governing on charm.", "See the budget"],
+      "trust": ["Speaker of the Saeima", "They laugh when I ring the bell. In May they would have cried.", "Defend it"],
+      "majority": [
+        "Party whip",
+        "We are {n} short of a majority. There are countries where that no longer matters. I should like us not to become one of them.",
+        "Go to the Saeima"
+      ],
+      "risk": ["Party whip", "I put it at {p} that we lose a vote soon. I would talk to people.", "See why"],
+      "cold": ["Party whip", "{who} no longer laugh at your jokes. They will be the next to leave.", "Invite them to dinner"],
+      "motion": [
+        "Party secretary",
+        "A vote of no confidence would carry with {p}. The President would then turn to us with {q}.",
+        "Go to the Saeima"
+      ],
+      "promised": ["Your secretary", "You promised {who} progress this year on “{project}”.", "Go to Projects"],
+      "front": [
+        "Commander of the army",
+        "They will come at {regions}. That is the chance that it holds. Tell me where to put the reserve.",
+        "Go to Defence"
+      ],
+      "fronts": [
+        "Commander of the army",
+        "They will come at {regions}. Those are the chances that we hold. I have one reserve. Tell me where to put it.",
+        "Go to Defence"
+      ],
+      "callup": [
+        "Commander of the army",
+        "Nobody has been called up. On the day itself it takes three days. They need one.",
+        "Go to Defence"
+      ],
+      "towns": [
+        "Welfare Minister",
+        "In the suburbs they burn furniture. They are not saying anything, and I do not like it.",
+        "See the budget"
+      ],
+      "farms": ["Agriculture Minister", "The farms are going under. It is a slow sort of noise.", "See the budget"],
+      "calm": [
+        "Nothing has happened. I have had it confirmed.",
+        "There is a delegation downstairs. It has brought a cheese, and does not know why.",
+        "The stork is back on the Ministry of Finance. It is looking at us in a certain way.",
+        "It is a fine morning. I have opened the window, so that somebody can come in.",
+        "Somebody has sent you a poem. It rhymes “leader” with “cedar”. I thought you should be warned.",
+        "The clock in the hall is seven minutes fast. Everybody is used to it, and history will be too."
+      ],
+      "secretary": "Your secretary"
+    },
+    "paper": { "told": "As reported to you", "army": "Army", "people": "Public mood", "caption": "The state of the state" },
+    "ending": {
+      "latvia": "Latvia",
+      "you": "You",
+      "conduct": "Your conduct",
+      "saved": "What you leave standing",
+      "built": "Nothing was finished, though a great deal was begun.",
+      "dead": "{n} people were killed in the fighting.",
+      "told": "What you were told, and how it was",
+      "toldText": "The band is the public mood as it was reported to you, turn by turn. The line is what it really was.",
+      "band": "reported",
+      "line": "true",
+      "vote": "The last vote of the Saeima, 16 June 1940",
+      "no": "No",
+      "yes": "Yes",
+      "history": "History itself: about {n}",
+      "out": "What happened after you had gone was decided by the same sums, and by others.",
+      "free": "No Latvia was left free at the end of 1940. Nearly all historians hold that it could not have been saved by anything that it did alone. The game is kinder than they are, and you should know that.",
+      "fronts": "Your front pages",
+      "again": "Play again",
+      "of": "out of 100"
+    },
+    "belt": {
+      "star": "Auseklis, the morning star: something finished",
+      "chevron": "Chevron: a change in politics",
+      "zigzag": "Zigzag: a line that held, or a partner that left",
+      "jumis": "Jumis, the double ear: a quiet turn",
+      "cross": "Crossed threads: ground lost"
+    },
+    "help": {
+      "title": "How to play",
+      "intro": "You govern Latvia, or try to, from the morning after 15 May 1934 to New Year’s Eve 1940. Everything outside happens on its real date. What it costs to take Latvia when the time comes is up to you.",
+      "parts": [
+        [
+          "Two ways",
+          [
+            "**The chair.** You rule without a parliament. Nobody votes against you. Nobody tells you anything either: the public mood, the army and the temper of those who hold you up are only reported as ranges. The truth is always inside the range, and the more freely people may speak, the narrower it gets.",
+            "**The hundred.** The Saeima was saved, and everything works as in 1920–1934: majorities, promises, dinners, elections. You know exactly how things stand. You have to persuade people of it."
+          ]
+        ],
+        [
+          "A turn",
+          [
+            "Half a year at first, then a quarter, and from the summer of 1939 a month or two.",
+            "First the budget, every January. Then dispatches. Then your decisions, two or three of them. Then the newspaper."
+          ]
+        ],
+        [
+          "Three tests",
+          [
+            "In the **autumn of 1939** Moscow asks for bases. In **June 1940** it asks for everything. In **November 1940** it asks Berlin about you. Under Defence you can read what it adds up.",
+            "No single thing is enough. Guns count for as much as the country behind them. Friends help if they have been asked in good time. A lawful state is harder to replace politely than one man."
+          ]
+        ],
+        [
+          "What takes time",
+          [
+            "Guns ordered abroad arrive two turns later, and after September 1939 mostly not at all. A common staff with Estonia takes four steps, a constitution four, plans that face east three. Begin early. It will look unreasonable."
+          ]
+        ],
+        [
+          "If it comes to war",
+          [
+            "Choose a main front, dig, take back what you can, and hold Rīga until March 1940. Then there will be a peace, and it will cost something."
+          ]
+        ],
+        [
+          "Two endings",
+          [
+            "What becomes of Latvia and what becomes of you are told separately. The state may fall and you may have done right, or the other way round. Neither is hidden in the score alone."
+          ]
+        ],
+        [
+          "History",
+          [
+            "After each decision you are told what really happened. What was done in reality is marked “As in history”, after you have chosen. From the first departure on, the rest is invented, and says so."
+          ]
+        ],
+        [
+          "Saving",
+          ["The browser keeps your campaign after every decision. “Save” writes it to a file that any other computer can load."]
+        ]
+      ],
+      "drive": " It can also save to your Google Drive.",
+      "beltTitle": "The belt",
+      "back": "Back"
+    },
+    "sources": {
+      "title": "History and sources",
+      "parts": [
+        "Dates and events in “What the record shows” were checked against the sources below, and some well-known facts are given from general knowledge. Figures, coins and odds are simplified for play. Conversations, newspaper articles, ministers and all episodes that say so are invented.",
+        "In “The chair” you stand in the place of Kārlis Ulmanis. He appears only for what he really did. His government closed the Saeima, forbade the parties, censored the press and interned its opponents. It also built schools, a dam and a prosperity that people remembered. Historians still argue about him, and the game does not settle it.",
+        "The chapter lets Latvia survive 1940. Most historians consider that impossible, or nearly so. It is a game about what preparation is worth, not an accusation against those who had to decide in a few hours without knowing what you know."
+      ],
+      "links": [
+        ["https://en.wikipedia.org/wiki/1934_Latvian_coup_d%27%C3%A9tat", "The coup of 15 May 1934"],
+        [
+          "https://bank.lv/images/stories/pielikumi/publikacijas/citaspublikacijas/Karnups_EN.pdf",
+          "Economic and Financial Developments in Latvia, 1920–1940"
+        ],
+        ["https://www.vestnesis.lv/ta/id/31932", "Latvijas Vēstnesis: the dam at Ķegums"],
+        ["https://en.wikipedia.org/wiki/Soviet%E2%80%93Latvian_Mutual_Assistance_Treaty", "The pact of 5 October 1939"],
+        [
+          "https://en.wikipedia.org/wiki/Soviet_occupation_of_the_Baltic_states_(1940)",
+          "The occupation of the Baltic states, 1940"
+        ],
+        ["https://en.wikipedia.org/wiki/Winter_War", "The Winter War"],
+        ["https://en.wikipedia.org/wiki/Welles_Declaration", "The Welles Declaration of 23 July 1940"],
+        ["https://history.state.gov/historicaldocuments/frus1940v01/ch3", "US State Department papers: the Baltic states, 1940"]
+      ],
+      "more": "The full list, with what is still uncertain, is in the project’s design notes on GitHub.",
+      "moreLink": "https://github.com/ValRCS/Latvia_1918/blob/main/design/chapter-3-1934-1940.md#sources",
+      "mapTitle": "The map",
+      "map": "Coastlines come from Natural Earth (public domain). Outer borders, and the changes of 1939 and 1940, are approximate.",
+      "back": "Back"
+    }
+  }
+}

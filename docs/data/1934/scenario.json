@@ -1,0 +1,303 @@
+{
+  "id": "thirties",
+  "start": "1934-05",
+  "end": "1940-12",
+  "order": ["red", "left", "latgale", "minor", "centre", "small", "farmers", "right"],
+  "envoyRest": 10,
+  "envoyBase": 0.5,
+  "leadWeight": { "farmers": 1.7, "centre": 2.6, "small": 1.1, "right": 0.5, "left": 0.7 },
+  "firstBudget": { "farms": 2, "schools": 2, "army": 2, "towns": 2, "trade": 2 },
+  "finishedBefore": {
+    "land": 5,
+    "lats": 3,
+    "insurance": 4,
+    "minority": 3,
+    "language": 3,
+    "university": 4,
+    "civil": 3,
+    "moscow": 3,
+    "baltic": 4
+  },
+  "parties": {
+    "lzs": { "bloc": "farmers", "office": "pm" },
+    "dem": { "bloc": "centre", "office": "opposition" },
+    "lsdsp": { "bloc": "left", "office": "opposition" }
+  },
+  "sides": { "LV": {}, "RED": {} },
+  "blocs": {
+    "red": { "never": ["*"], "prices": [] },
+    "left": {
+      "leads": true,
+      "never": ["right", "red"],
+      "wary": ["farmers"],
+      "prices": [{ "type": "line", "line": "towns", "min": 3 }, { "type": "project", "project": "dam" }]
+    },
+    "latgale": { "never": ["red"], "prices": [{ "type": "line", "line": "schools", "min": 3 }, { "type": "ministry" }] },
+    "minor": { "never": ["right", "red"], "prices": [{ "type": "line", "line": "trade", "min": 3 }, { "type": "ministry" }] },
+    "centre": {
+      "leads": true,
+      "never": ["red"],
+      "prices": [{ "type": "line", "line": "trade", "min": 3 }, { "type": "project", "project": "north" }]
+    },
+    "small": {
+      "leads": true,
+      "never": ["red"],
+      "prices": [{ "type": "project", "project": "debts" }, { "type": "line", "line": "farms", "min": 3 }]
+    },
+    "farmers": {
+      "leads": true,
+      "never": ["red"],
+      "wary": ["left"],
+      "prices": [{ "type": "line", "line": "farms", "min": 3 }, { "type": "ministry" }]
+    },
+    "right": {
+      "leads": true,
+      "never": ["left", "minor", "red"],
+      "prices": [{ "type": "line", "line": "army", "min": 3 }, { "type": "project", "project": "east" }]
+    }
+  },
+  "ministries": {
+    "agriculture": { "line": "farms" },
+    "education": { "line": "schools" },
+    "war": { "line": "army" },
+    "welfare": { "line": "towns" },
+    "finance": { "line": "trade" },
+    "foreign": { "line": "trade" }
+  },
+  "pillars": {
+    "army": { "field": "men" },
+    "guard": { "field": "law" },
+    "farmers": { "field": "farms" },
+    "officials": { "field": "schools" },
+    "workers": { "field": "towns" },
+    "minor": { "field": "trade" }
+  },
+  "chairs": {
+    "war": { "first": "argues", "field": ["men", 1.2] },
+    "foreign": { "first": "agrees", "field": ["recog", 1.2] },
+    "interior": { "first": "agrees", "field": ["law", 0.8] },
+    "finance": { "first": "friend", "field": ["trade", 1] },
+    "affairs": { "first": "agrees", "field": ["people", 1] }
+  },
+  "names": [
+    { "id": "straume" },
+    { "id": "lapsa" },
+    { "id": "krastkalns" },
+    { "id": "pupols" },
+    { "id": "ozolkaja" },
+    { "id": "zvirgzds" },
+    { "id": "bebris" },
+    { "id": "cirulis" },
+    { "id": "abele" },
+    { "id": "dzenis" },
+    { "id": "sprogis" },
+    { "id": "vetra" },
+    { "id": "lacis" },
+    { "id": "rudzitis" },
+    { "id": "miglons" },
+    { "id": "skudra" }
+  ],
+  "elections": [
+    {
+      "t": "1922-10",
+      "turnout": 83,
+      "base": { "red": 0, "left": 37, "latgale": 11, "minor": 17, "centre": 6, "small": 4, "farmers": 17, "right": 8 }
+    },
+    {
+      "t": "1925-10",
+      "turnout": 75,
+      "base": { "red": 0, "left": 36, "latgale": 12, "minor": 16, "centre": 5, "small": 8, "farmers": 16, "right": 7 }
+    },
+    {
+      "t": "1928-10",
+      "turnout": 79,
+      "base": { "red": 5, "left": 30, "latgale": 10, "minor": 19, "centre": 6, "small": 6, "farmers": 16, "right": 8 }
+    },
+    {
+      "t": "1931-10",
+      "turnout": 80,
+      "base": { "red": 6, "left": 22, "latgale": 14, "minor": 17, "centre": 9, "small": 10, "farmers": 14, "right": 8 }
+    },
+    {
+      "t": "1934-10",
+      "turnout": 84,
+      "invented": true,
+      "base": { "red": 4, "left": 24, "latgale": 13, "minor": 16, "centre": 11, "small": 10, "farmers": 14, "right": 8 }
+    },
+    {
+      "t": "1937-10",
+      "turnout": 81,
+      "invented": true,
+      "base": { "red": 4, "left": 25, "latgale": 12, "minor": 15, "centre": 12, "small": 9, "farmers": 15, "right": 8 }
+    },
+    {
+      "t": "1940-10",
+      "turnout": 89,
+      "invented": true,
+      "base": { "red": 5, "left": 24, "latgale": 12, "minor": 10, "centre": 14, "small": 9, "farmers": 17, "right": 9 }
+    }
+  ],
+  "risks": [[null, 0.045, [["date", "<", "1937-07"], ["flag.officers", "==", true]]]],
+  "economy": {
+    "base": 4,
+    "perTrade": 0.07,
+    "perFarms": 0.045,
+    "slumpFrom": "1930-07",
+    "slumpTo": "1933-07",
+    "rows": [
+      [null, 1, ["flag.built", ">=", 3]],
+      [null, 1, ["flag.built", ">=", 8]],
+      [null, 1, [["flag.devalued", "==", true], ["date", "<", "1939-09"]]],
+      [null, -2, ["date", ">=", "1939-10"]],
+      [null, 1, ["flag.statefirms", "==", true]]
+    ],
+    "trend": {
+      "1934-05": { "trade": 0.5, "towns": 0.5 },
+      "1934-07": { "trade": 1.5, "towns": 1.5 },
+      "1935-01": { "trade": 1.5, "towns": 1.5 },
+      "1935-07": { "trade": 1, "towns": 1 },
+      "1936-01": { "trade": 0.5, "towns": 0.5 },
+      "1936-07": { "trade": 1.5, "farms": 0.5, "towns": 0.5 },
+      "1937-01": { "trade": 3, "farms": 1.5, "towns": 1 },
+      "1937-07": { "trade": 2, "farms": 1, "towns": 0.5 },
+      "1938-01": { "trade": 0.5, "farms": 0.2 },
+      "1938-04": { "trade": 0.5, "farms": 0.2 },
+      "1938-07": { "trade": 0.5, "farms": 0.5 },
+      "1938-10": { "trade": 0.3 },
+      "1939-01": { "trade": 0.3 },
+      "1939-04": { "trade": 0.5, "farms": 0.3 },
+      "1939-07": { "trade": 0.3, "farms": 0.5 },
+      "1939-09": { "trade": -5, "farms": -1, "towns": -1 },
+      "1939-10": { "trade": -4, "farms": -0.5, "towns": -1 },
+      "1939-11": { "trade": -3, "towns": -1 },
+      "1939-12": { "trade": -2, "towns": -1 },
+      "1940-01": { "trade": -3, "farms": -1, "towns": -2 },
+      "1940-03": { "trade": -1.5, "towns": -1 },
+      "1940-04": { "trade": -1.5, "farms": -0.5, "towns": -0.5 },
+      "1940-05": { "trade": -1, "farms": -1 },
+      "1940-06": { "trade": -1 },
+      "1940-07": { "trade": -1 },
+      "1940-08": { "trade": -1.5, "farms": 0.5 },
+      "1940-10": { "trade": -1.5, "towns": -1 },
+      "1940-12": { "trade": -0.5 }
+    }
+  },
+  "lines": { "farms": {}, "schools": {}, "army": {}, "towns": {}, "trade": {} },
+  "projects": {
+    "dam": {
+      "steps": 6,
+      "cost": 1,
+      "ministry": "finance",
+      "likes": ["left", "centre"],
+      "from": "1935-07",
+      "each": [["towns", 1.5], ["trade", 1]],
+      "finish": [["trade", 8], ["towns", 7], ["people", 8], ["recog", 3]]
+    },
+    "constitution": {
+      "way": "leader",
+      "steps": 4,
+      "from": "1934-07",
+      "to": "1939-07",
+      "ministry": "interior",
+      "weight": 95,
+      "each": [["recog", 1.5]],
+      "step": {
+        "1": [["law", 5], ["candour", 2], ["mood.officials", -3]],
+        "2": [
+          ["flag.councils", true],
+          ["law", 11],
+          ["mood.workers", 9],
+          ["mood.minor", 4],
+          ["candour", 7],
+          ["mood.guard", -6],
+          ["mood.army", -3]
+        ],
+        "3": [["law", 9], ["people", 5], ["mood.guard", -4]],
+        "4": [
+          ["flag.saeima", true],
+          ["law", 20],
+          ["candour", 17],
+          ["people", 4],
+          ["mood.minor", 6],
+          ["mood.workers", 8],
+          ["mood.guard", -5],
+          ["mood.army", -4],
+          ["fn", "honour", 2]
+        ]
+      },
+      "stepIf": {
+        "2": [["flag.kept", "!=", true], ["date", ">=", "1935-07"]],
+        "3": ["date", ">=", "1936-07"],
+        "4": ["date", ">=", "1937-07"]
+      },
+      "finish": []
+    },
+    "reform": {
+      "way": "saeima",
+      "steps": 2,
+      "from": "1934-07",
+      "to": "1939-07",
+      "ministry": "education",
+      "likes": ["farmers", "right", "centre"],
+      "dislikes": ["left"],
+      "each": [["trust", 4], ["law", 5]],
+      "finish": [["trust", 6], ["law", 5], ["people", 4], ["strength", 6]]
+    },
+    "staff": {
+      "steps": 4,
+      "from": "1934-07",
+      "ministry": "war",
+      "likes": ["right", "centre"],
+      "each": [["rel.estonia", 6], ["mood.army", 2]],
+      "stepIf": { "3": ["rel.estonia", ">=", 45], "4": ["date", ">=", "1937-01"] },
+      "finish": [["recog", 3], ["men", 3]]
+    },
+    "north": {
+      "steps": 3,
+      "from": "1935-01",
+      "ministry": "foreign",
+      "likes": ["centre", "left"],
+      "each": [["rel.finland", 9], ["rel.sweden", 6], ["recog", 2]],
+      "stepIf": { "3": ["rel.finland", ">=", 25] },
+      "finish": [["rel.finland", 8], ["recog", 4], ["arms", 3]]
+    },
+    "east": {
+      "steps": 3,
+      "cost": 1,
+      "from": "1935-01",
+      "ministry": "war",
+      "likes": ["right"],
+      "dislikes": ["left"],
+      "each": [["lines", 12], ["rel.russia", -7], ["men", 1]],
+      "finish": [["lines", 7], ["mood.army", 4]]
+    },
+    "arsenal": {
+      "steps": 3,
+      "cost": 1,
+      "from": "1936-01",
+      "ministry": "war",
+      "likes": ["right", "left"],
+      "each": [["arms", 5], ["trade", 1.5]],
+      "finish": [["arms", 7], ["trade", 3]]
+    },
+    "debts": {
+      "steps": 2,
+      "cost": 1,
+      "from": "1934-07",
+      "ministry": "agriculture",
+      "likes": ["small", "farmers"],
+      "each": [["farms", 5], ["people", 2.5], ["mood.farmers", 6]],
+      "finish": [["farms", 3], ["people", 3], ["mood.farmers", 4]]
+    },
+    "suitcase": {
+      "steps": 3,
+      "from": "1938-07",
+      "ministry": "foreign",
+      "likes": ["centre"],
+      "counts": false,
+      "each": [["recog", 1.5], ["candour", 1]],
+      "step": { "1": [["fn", "honour", 1]], "2": [["flag.gold", "safe"]], "3": [["flag.ships", true]] },
+      "finish": [["recog", 3]]
+    }
+  }
+}

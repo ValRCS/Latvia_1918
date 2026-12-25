@@ -14,6 +14,9 @@ import { renderPanel, chips } from './panels.js';
 import { results } from './chamber.js';
 import { talksSheet, joinSheet, budgetSheet, endingSheet, helpSheet, sourcesSheet } from './sheets.js';
 import { NAMES } from './words.js';
+import { resultOf1920 } from '../../engine/republic/endings.js';
+import { wayOf } from '../../engine/thirties/start.js';
+import * as Save from '../save.js';
 
 export function play(app) {
   const { view } = app;
@@ -109,7 +112,8 @@ export function play(app) {
     help: () => helpSheet(app.on), sources: () => sourcesSheet(app.on),
     begin: (data) => G.newGame(app.c, data),
     resume: (s) => G.resume(s, app.c),
-    keep() { /* chapter 3 does not exist yet; the downloaded file holds everything it will need */ },
+    keep() { if (app.s.over && wayOf(resultOf1920(app.s))) Save.keepResult(resultOf1920(app.s)); },
+    result: (s) => resultOf1920(s),
     title: 'Latvia 1920',
     blurb: 'You have won a country. Now a hundred deputies, two dozen parties and one budget would like a word. Govern until May 1934, if they let you.',
     foot: 'September 1920 to May 1934 in 31 turns, about an hour. Your chapter 1 campaign is saved separately and is not touched.',

@@ -92,3 +92,26 @@ The files are in `docs/js/engine/republic/` and `docs/data/1920/`. Events are wr
 **The end.** `tally` runs when May 1934 begins, before the last dispatch.
 
 `npm run balance:1920` plays 200 campaigns for each kind of player and prints how they end. `node tools/simulate-1920.mjs 50 v` prints more.
+
+# Chapter 3, 1934–1940
+
+The files are in `docs/js/engine/thirties/`, `docs/data/1934/` (rules) and `docs/data/lang/en/1934/` (wording). An event has the same `id` in both `events.json` files: conditions, effects and odds in the first, title, text, voices, hints and results in the second. [Why the numbers are what they are](chapter-3-1934-1940.md#odds).
+
+| | |
+| --- | --- |
+| Figures (0–100) | `farms`, `schools`, `towns`, `trade`, `people`, `recog`, `fair` as before. New: `men`, `arms`, `lines`, `law`, `stake` (Berlin’s), `candour` (what a leader is told). `trust` and `party` only with a parliament |
+| Worked out | `army` = √(men × arms). `unity` = 0.45 × mood + 0.3 × law + 0.25 × fairness |
+| Extra paths | `way` (`leader` or `saeima`), `mood.<pillar>`, `chair.<ministry>`, `callup` (0, 1, 2), `war`, `unity`, and those of chapter 2 |
+| Options | `shows` names a chance that depends on more than the option, such as `october` or `june`. It is printed on the button, and it is the one that is rolled |
+
+**The weights** are all in [`rules.json`](../docs/data/1934/rules.json), in this order: Moscow’s sum, the army, the neighbours, the leash, reports, the regime, losing the chair, half a year, the opening, the war, conduct, score.
+
+**Gains wear off** more steeply than in chapter 2: a gain counts `((100 − x) / 70)^1.5`, so the last third of every scale is expensive.
+
+**Reports.** A leader sees mood, men, arms, the army and the pillars as ranges. The truth is always inside. Its width is 0.4 for every point of candour that is missing. A chance that depends on them is shown as a range as well.
+
+**The pillars.** Below 44 a pillar slows its own field (0.1 a point each half-year) and adds a line to Moscow’s sum (0.15 a point). Two below 32 begin to whisper, which endangers the chair.
+
+**With a parliament** the rules of chapter 2 apply as they are, including prices, promises, elections and the chance of losing office.
+
+`npm run balance:1934` plays 200 campaigns for each kind of player and both ways. `node tools/simulate-1934.mjs 100 "" mixed,nobody` plays 100 with two of them only.

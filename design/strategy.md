@@ -1,6 +1,6 @@
 # Strategy
 
-First drafted 2026-12-25 after the [first playtest](playtests/2026-12-25-valdis.md). Updated the same day with the decisions Valdis made at 13:43 and 16:54 (Rīga time). “Decided” is his. Everything under “Still open” is a question with a recommendation to argue with.
+First drafted 2026-12-25 after the [first playtest](playtests/2026-12-25-valdis.md). Updated the same day with the decisions Valdis made at 13:43 and 16:54 (Rīga time), and on 26 December for chapter 3. “Decided” is his. Everything under “Still open” is a question with a recommendation to argue with.
 
 ## Decided
 
@@ -42,6 +42,18 @@ First drafted 2026-12-25 after the [first playtest](playtests/2026-12-25-valdis.
 - A turn is half a year.
 - A lost Latgale comes back in about 3% of ordinary campaigns and about 10% of those devoted to it.
 
+**Chapter 3** (built in version 0.5, see [chapter-3-1934-1940.md](chapter-3-1934-1940.md))
+
+- Two scenarios. By default the player rules in the place of Ulmanis. If the parliament was saved, it goes on much as in chapter 2, under the external events of the 1930s.
+- Independence at the end of 1940 is possible: unlikely by drifting, realistic with a strategy. Indifferent play ends under the Soviet Union, as in history.
+- Latvia’s fate and the player’s fate are separate results.
+- “Free, with guests” (Soviet bases on the coast, but an own government) counts as independence, in its weakest form.
+- A player in the leader’s chair may give power back and reopen the Saeima.
+- A chapter 2 campaign that ended outside the chair goes on with a new person in it.
+- The saved parliament can be played from history, marked as another history.
+- Its wording is kept apart from its rules. Chapters 1 and 2 follow later.
+- A scenario as adviser to Ulmanis may follow later.
+
 **Newspapers**
 
 - Names stay invented for now. Real newspapers are used as sources for what happened, and their titles are not used in the game.
@@ -64,17 +76,14 @@ The chapter has only been played by programs and by the author’s own tests. Wh
 
 ### Chapter 3
 
-**D1. One chapter 3, or two?**
-Chapter 2 can end with the Saeima dismissed or with the Saeima saved. The first leads to the regime of 1934–1940. The second has no record to follow. Recommended: build the historical one first, and give a saved parliament a shorter chapter with chapter 2’s rules (coalitions, budget) and chapter 3’s neighbours.
+**D1. Are the odds right for people?**
+They were set with automatic players: about 10% independent by sensible play without a plan, about 40% with the best plan. Recommended: change nothing until several people have finished the chapter. What to watch for is [at the end of its page](chapter-3-1934-1940.md#what-to-look-at-next).
 
 **D2. What does a player outside the regime do?**
-Postponed. Chapter 2 ends on the choice of May 1934 and records where the player stands: leader, minister, adviser, outside, interned, abroad or arrested.
+Partly answered: a third scenario, in which the player advises Ulmanis, may come later. Until then the player’s Latvia goes on with a new person as its leader.
 
 **D3. How is it told?**
-The coup is still argued about in Latvia, and so are the words for it. Recommended: say what it did (parliament dismissed, all parties closed, opponents interned) and what its defenders and critics said, let the label be argued by characters, and have a historian read the chapter first.
-
-**D4. Can 1940 be avoided?**
-Recommended: not by winning a war. Score what was preserved, such as lives, legality and the legations abroad. A counterfactual victory would make a different game.
+The coup is still argued about in Latvia, and so are the words for it. The chapter says what was done (parliament dismissed, all parties closed, opponents interned) and leaves the label to its characters. **A historian has not read it yet, and should, June 1940 first.**
 
 ### Newspapers
 
@@ -90,18 +99,18 @@ Digitised does not mean free to reuse. Text, photographs and scans need checking
 ### Languages
 
 **F1. When?**
-Not done before chapter 2, which was asked for first. Its text is already in JSON, apart from the advisers and the labels on the screen. Recommended: move the rest into language files before chapter 3.
+Not done before chapter 2, which was asked for first. Chapter 3 keeps all its wording, labels and advice included, in `docs/data/lang/en/1934/`. A Latvian version of it is a second folder. In chapters 1 and 2 the wording still has to be separated, and the shell (first screen, menu, saving) has English in its code.
 
 **F2. Who writes the Latvian?**
 Recommended: draft by Claude, final wording by a native writer. The jokes will need rewriting, not translating. Headlines assembled from parts, such as “{TOWN} is lost”, do not work in Latvian, where the name changes with its case.
 
 ### Architecture and process
 
-The [architecture](architecture/README.md) was analysed on 25 December 2026. What it still needs for Latvian, tuning by hand, chapter 3 and a desktop version, in which order, and four questions for Valdis, are in [evolution.md](architecture/evolution.md).
+The [architecture](architecture/README.md) was analysed on 25 December 2026. What it still needs for Latvian, tuning by hand and a desktop version, in which order, and four questions for Valdis, are in [evolution.md](architecture/evolution.md).
 
 **G1. Look and feel.** Colours and type are variables in one stylesheet. Question for Valdis: what would you like to change?
 
-**G2. Chapters in the engine.** Content is divided by chapter. Chapter 2 has its own rules in `engine/republic/` and its own screens in `ui/republic/`. The two share the calendar, the random numbers, the condition language, the map, the dispatches and the newspaper.
+**G2. Chapters in the engine.** Content is divided by chapter. Chapter 2 has its own rules in `engine/republic/` and its own screens in `ui/republic/`, chapter 3 in the two folders called `thirties/`. They share the calendar, the random numbers, the condition language, the map, the dispatches and the newspaper. Chapters 2 and 3 also share the turn cycle, and with a saved parliament the rules of the Saeima.
 
 **G3. Old saves.** A changed game refuses old saves. The result passed between chapters has its own version number, so it survives changes to either chapter’s rules.
 
@@ -110,7 +119,7 @@ The [architecture](architecture/README.md) was analysed on 25 December 2026. Wha
 ## Order of work
 
 1. ~~Release 0.2. Foundation for chapters. Agree the outline of chapter 2. Build it.~~ Done on 25 December 2026.
-2. Play chapter 2, then test both chapters with someone new. See [how to test](playtests/how-to-test.md).
-3. Correct what they find. A historian reads May 1934.
+2. Play chapters 2 and 3, then test all three with someone new. See [how to test](playtests/how-to-test.md).
+3. Correct what they find. A historian reads May 1934 and June 1940.
 4. Language files (F1), then Latvian.
-5. Plan chapter 3 (D1 to D4).
+5. ~~Plan chapter 3, and build it.~~ Done on 26 December 2026.

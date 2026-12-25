@@ -1,6 +1,6 @@
 // Elections, coalitions, and how cabinets come and go.
 
-import { apply, cabinetSeats, clamp, heldBy, majority, seatsOf } from './lang.js';
+import { apply, cabinetSeats, clamp, heldBy, majority, seatsOf, test } from './lang.js';
 import { rand, noise, pick } from '../rng.js';
 import { parseMonth } from '../calendar.js';
 
@@ -122,7 +122,7 @@ export function formCabinet(s, c, picks) {
   return s.cabinet;
 }
 
-export const ministriesGiven = (s) => (s.office === 'pm' ? Object.values(s.cabinet.promises).flat().filter((p) => p.type === 'ministry').length : 0);
+export const ministriesGiven = (s) => (s.office === 'pm' && s.cabinet ? Object.values(s.cabinet.promises).flat().filter((p) => p.type === 'ministry').length : 0);
 
 /** Every workable coalition without a named head, for cabinets formed by others. */
 function coalitions(s, c, exclude) {
@@ -241,8 +241,8 @@ export function elderForms(s, c) {
 
 // ---------------------------------------------------------------- staying in office
 
-/** From March 1934 nobody troubles to bring a cabinet down any more. Those who might have are busy. */
-export const lastSpring = (s) => s.t >= parseMonth('1934-03');
+/** From March 1934 nobody troubles to bring a cabinet down any more. Those who might have are busy. In chapter 3 the parties can agree on a truce. */
+export const lastSpring = (s) => !!s.flags.truce || (s.chapter === '1920' && s.t >= parseMonth('1934-03'));
 
 /** What endangers the player's cabinet, as [reason, share], for half a year. Negative shares help. */
 export function riskParts(s, c) {
@@ -260,6 +260,7 @@ export function riskParts(s, c) {
   if (s.stats.people < 48) rows.push(['The public mood', (48 - s.stats.people) * 0.006]);
   if (s.t >= parseMonth(E.slumpFrom) && s.t < parseMonth(E.slumpTo)) rows.push(['The crisis', 0.045]);
   if (over < 0 && friends > 0) rows.push(['Friends outside the cabinet', -Math.min(friends, 20) * 0.009]);
+  for (const [text, x, cond] of c.scenario.risks ?? []) if (test(s, cond)) rows.push([text, x]);
   return rows;
 }
 /** The chance that the player's cabinet loses a vote of confidence this turn. */

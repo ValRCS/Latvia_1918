@@ -74,6 +74,6 @@ test('damaged results are refused', () => {
 
 test('the list of chapters leads from 1918 to 1940 without gaps', () => {
   for (const [i, x] of c.chapters.entries()) assert.equal(x.next, c.chapters[i + 1]?.id ?? null);
-  assert.deepEqual(c.chapters.filter((x) => x.status === 'playable').map((x) => x.id), ['1918', '1920']);
+  assert.deepEqual(c.chapters.filter((x) => x.status === 'playable').map((x) => x.id), ['1918', '1920', '1934']);
   assert.equal(c.chapter.id, '1918');
 });

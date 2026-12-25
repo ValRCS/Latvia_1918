@@ -1,0 +1,87 @@
+{
+  "kurzeme": {
+    "name": "Kurzeme",
+    "town": "Liepāja",
+    "about": "The western coast, and the only harbours that do not freeze. This has begun to interest people who do not live here.",
+    "work": {
+      "name": "Sugar for Liepāja",
+      "desc": "A third sugar factory, for beet that has to be persuaded to grow so near the sea.",
+      "texts": [
+        "A field is chosen. The beet has not been consulted.",
+        "The boilers arrive by sea and are admired by gulls.",
+        "The first sack is sent to every kindergarten in Kurzeme. There are complaints from dentists."
+      ],
+      "headline": "KURZEME MAKES SUGAR",
+      "body": "The coffee of Liepāja is reported to be satisfied.",
+      "record": "After the one at Jelgava, sugar factories were built at Krustpils and Liepāja in the 1930s."
+    }
+  },
+  "zemgale": {
+    "name": "Zemgale",
+    "town": "Jelgava",
+    "about": "The best soil in the country, a palace with three hundred rooms, and nobody left with a claim to them.",
+    "work": {
+      "name": "A palace for farmers",
+      "desc": "The dukes’ palace at Jelgava stands half empty. Fill it with agronomists.",
+      "texts": [
+        "The roof is mended. An owl is given notice.",
+        "A fourth wing closes the square that the dukes never finished.",
+        "Students of cattle-breeding walk up the ducal staircase. The dukes, underneath, turn over."
+      ],
+      "headline": "ACADEMY OPENS IN THE DUKES’ PALACE",
+      "body": "The lecture on manure was given in the throne room. The acoustics are excellent.",
+      "record": "The Academy of Agriculture opened in the restored and enlarged Jelgava Palace in 1939."
+    }
+  },
+  "riga": {
+    "name": "Rīga",
+    "town": "Rīga",
+    "about": "The capital. Half of it is being pulled down so that the other half can be seen.",
+    "work": {
+      "name": "The Palace of Justice",
+      "desc": "Seven storeys of granite for the courts. It is large enough for a great deal of justice.",
+      "texts": [
+        "Forty houses are pulled down. The tenants are told that it is for justice.",
+        "Granite comes from the fields of the whole country, one boulder at a time.",
+        "The judges move in. For a week nobody can find the way out, and three sentences are reduced."
+      ],
+      "headline": "JUSTICE HAS A NEW HOUSE",
+      "body": "It is the most solid building in Rīga. We trust that this will prove unnecessary.",
+      "record": "The Palace of Justice in Rīga was finished in 1938. The Cabinet of Ministers sits in it today."
+    }
+  },
+  "vidzeme": {
+    "name": "Vidzeme",
+    "town": "Cēsis",
+    "about": "Hills, schools and choirs. In the north-east it touches Russia, at a place where the forest does not know about it.",
+    "work": {
+      "name": "A road that stays up",
+      "desc": "The road from Rīga to the north-east disappears every April. Lay one that does not.",
+      "texts": [
+        "Surveyors find the old road in several places, some of them deep.",
+        "Unemployed men from Rīga learn to break stones. The stones had been unemployed longer.",
+        "A car drives from Rīga to the border in one day. It is met by a choir, and by the customs."
+      ],
+      "headline": "NEW ROAD REACHES THE NORTH-EAST",
+      "body": "Tanks could use it too, a colonel points out. He is asked to point it out elsewhere.",
+      "record": null
+    }
+  },
+  "latgale": {
+    "name": "Latgale",
+    "town": "Daugavpils",
+    "about": "Lakes, onion domes, four languages in one market square, and a long border with the Soviet Union that everybody has learned not to look at.",
+    "work": {
+      "name": "The Unity House",
+      "desc": "A theatre, a hotel, a swimming pool, a library and a shop under one roof in Daugavpils, for people who have been promised a railway timetable since 1920.",
+      "texts": [
+        "A whole block in the middle of Daugavpils is marked with string.",
+        "It is already the largest building in the town, and has no windows.",
+        "It opens. The theatre is full, the pool is full, and a man has been lost between them since Tuesday."
+      ],
+      "headline": "DAUGAVPILS HAS ITS UNITY HOUSE",
+      "body": "Under one roof one can now read, swim, dine and be performed at.",
+      "record": "The Unity House in Daugavpils was built in 1936 and 1937. It held a theatre, a hotel, shops, a restaurant and a swimming pool, and still stands."
+    }
+  }
+}

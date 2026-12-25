@@ -9,7 +9,7 @@ Nothing here is hidden or locked. Copy the repository, change a number, reload t
 1. Run `npm start` and open http://localhost:8080/Latvia_1918/.
 2. Change the number in `docs/data/…` or `docs/js/engine/…` and save.
 3. Reload the page. There is nothing to compile. A campaign in progress continues under the new rule at once. Starting values, of course, only affect new campaigns.
-4. Run `npm run balance` (chapter 1) or `npm run balance:1920` (chapter 2) before and after, and compare. Each plays over 2,000 campaigns.
+4. Run `npm run balance` (chapter 1), `npm run balance:1920` or `npm run balance:1934` before and after, and compare. Each plays over 2,000 campaigns.
 5. Run `npm test`. It catches misspelt names, and it fails if the balance leaves the range we agreed on. If that was the intention, change the range in the test.
 6. If the score of a campaign that follows history has moved, correct `history` in the chapter’s `endings.json`. The last page shows it to the player.
 
@@ -95,9 +95,23 @@ These need no knowledge of the code.
 | `regions.json` → `work` | Earliest date and effects of what can be built there |
 | `start.json` | The historical position of September 1920 |
 
+**Chapter 3**, `docs/data/1934/`
+
+| Where | What |
+| --- | --- |
+| `rules.json` → `sum` | What draws Moscow and what it would cost. **`coast`, `moment` and `army` decide nearly everything.** Change them by one or two points at a time |
+| → `army`, `neighbours`, `war` | What unity does to guns, when Estonia refuses, battles |
+| → `leash` | When Berlin’s friendship protects, and when it becomes a leash |
+| → `reports`, `regime`, `palace` | How wide the ranges are, what ministers and pillars do, what endangers the chair |
+| → `season`, `opening`, `conduct`, `score` | Half a year, the start, the last page |
+| `scenario.json` → `projects`, `blocs`, `elections`, `economy` | As in chapter 2 |
+| `start.json`, `start-saeima.json` | The two openings from history |
+
+Measured results are in [chapter-3-1934-1940.md](../chapter-3-1934-1940.md#odds).
+
 ## 4. Weights still in the code
 
-About 650 numbers. These are the ones most likely to be wanted. “Where” names the function to search for.
+About 650 numbers in chapters 1 and 2. These are the ones most likely to be wanted. “Where” names the function to search for.
 
 **Chapter 2**, `docs/js/engine/republic/`
 

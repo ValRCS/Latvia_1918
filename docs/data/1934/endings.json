@@ -1,0 +1,24 @@
+{
+  "history": 35,
+  "latvia": { "whole": {}, "smaller": {}, "guests": {}, "client": {}, "protest": {}, "quiet": {}, "conquered": {}, "late": {} },
+  "you": { "office": {}, "voted": {}, "door": {}, "post": {}, "powers": {}, "suitcase": {}, "army": {}, "hiding": {}, "desk": {} },
+  "pairs": {
+    "whole:voted": {},
+    "smaller:voted": {},
+    "guests:voted": {},
+    "quiet:post": {},
+    "quiet:desk": {},
+    "quiet:suitcase": {},
+    "conquered:suitcase": {},
+    "conquered:army": {},
+    "conquered:powers": {},
+    "protest:powers": {},
+    "protest:post": {},
+    "late:powers": {},
+    "client:office": {},
+    "whole:office": {},
+    "smaller:office": {}
+  },
+  "conduct": { "steadfast": {}, "dignified": {}, "silent": {}, "convenient": {}, "comfortable": {} },
+  "ranks": [{ "min": 0 }, { "min": 20 }, { "min": 34 }, { "min": 46 }, { "min": 60 }, { "min": 75 }, { "min": 88 }]
+}

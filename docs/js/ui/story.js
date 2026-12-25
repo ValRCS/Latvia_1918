@@ -3,12 +3,12 @@ import { label, parseMonth } from '../engine/calendar.js';
 
 const listing = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`);
 const OFFICE = { pm: 'Head of government', minister: 'Minister', opposition: 'In opposition' };
-export const officeName = (s, c) => (s.office === 'minister' ? c.scenario.ministries[s.cabinet?.ministry]?.title : null) ?? OFFICE[s.office];
+export const officeName = (s, c) => (s.way === 'leader' ? 'Head of the government, without a parliament' : null) ?? (s.office === 'minister' ? c.scenario.ministries[s.cabinet?.ministry]?.title : null) ?? OFFICE[s.office];
 
 /** Fills the places in a dispatch that depended on the campaign. */
 function fill(text, x, c) {
-  const [pretext, gift] = c.news.pretexts?.[x.pretext] ?? [];
-  const map = { pretext, gift, bloc: c.scenario.blocs?.[x.bloc]?.name, region: c.regions[x.region]?.name };
+  const pair = c.news.pretexts?.[x.pretext]; const [pretext, gift] = pair?.words ?? pair ?? [];
+  const map = { pretext, gift, bloc: c.scenario.blocs?.[x.bloc]?.name, region: c.regions[x.region]?.name, name: x.name && c.name?.(x.name), chair: c.scenario.chairs?.[x.chair]?.name, round: x.round && c.say?.(`engine.round${x.round}`), ...c.news.refusals?.[x.over] };
   return text.replace(/\{(\w+)\}/g, (m, k) => map[k] ?? m);
 }
 const came = (x) => (x.won === undefined ? '' : x.won ? ' (it worked)' : ' (it did not work)');
@@ -18,7 +18,9 @@ function action(id, target, c) {
   const a = c.actionById[id];
   if (id === 'project' && S.projects?.[target]) return `Project: ${S.projects[target].name}`;
   if (id === 'work' && c.regions[target]?.work) return `Built in ${c.regions[target].name}: ${c.regions[target].work.name}`;
-  if (id === 'dinner' && S.blocs?.[target]) return `Dinner with ${S.blocs[target].name}`;
+  if (id === 'dinner' && S.pillars?.[target]) return `Received ${S.pillars[target].name}`;
+  if (['dinner', 'dine'].includes(id) && S.blocs?.[target]) return `Dinner with ${S.blocs[target].name}`;
+  if (id === 'appoint') { const [chair, kind] = target.split(':'); return `New ${S.chairs[chair].name}: ${{ argues: 'somebody who argues', agrees: 'somebody who agrees', friend: 'a friend' }[kind]}`; }
   const country = a?.group.startsWith('country:') ? c.countries[a.group.slice(8)]?.name : null;
   const where = c.regions[target]?.name ?? country;
   return `${where ? `${where}: ` : ''}${a?.label ?? id}`;

@@ -48,9 +48,23 @@ export function resultOf(s, c) {
 /** The historical opening of a chapter, for a player who brings no campaign of their own. */
 export const openingFrom = (base, { party, leader, office }) => validResult({ ...base, party, leader, office });
 
+const BLOCS = ['red', 'left', 'latgale', 'minor', 'centre', 'small', 'farmers', 'right'];
+const numbers = (x, keys) => !!x && keys.every((k) => Number.isFinite(x[k]));
+/** The result of chapter 2, from which chapter 3 can go on. */
+function valid1920(r) {
+  if (!['lzs', 'dem', 'lsdsp'].includes(r.party) || !['pm', 'minister', 'opposition'].includes(r.office)) return null;
+  if (typeof r.leader !== 'string' || typeof r.campaign !== 'string' || !['mine', 'theirs', 'parliament'].includes(r.regime)) return null;
+  if (!r.regions || !REGIONS.every((x) => ['LV', 'RED'].includes(r.regions[x]?.owner) && Number.isFinite(r.regions[x].works))) return null;
+  if (!numbers(r.stats, ['money', 'farms', 'schools', 'army', 'towns', 'trade', 'people', 'trust', 'recog', 'fair', 'party'])) return null;
+  if (!numbers(r.rel, ['estonia', 'russia', 'lithuania', 'poland', 'germany', 'britain', 'finland', 'sweden'])) return null;
+  if (!numbers(r.seats, BLOCS) || !numbers(r.moods, BLOCS) || BLOCS.reduce((a, k) => a + r.seats[k], 0) !== 100) return null;
+  return r.projects && r.treaties ? r : null;
+}
+
 /** Accept only a result that a chapter can safely begin from. */
 export function validResult(r) {
   if (!r || r.kind !== 'latvia-result' || r.v !== RESULT_VERSION) return null;
+  if (r.chapter === '1920') return valid1920(r);
   if (!['lzs', 'dem', 'lsdsp'].includes(r.party) || !['pm', 'opposition'].includes(r.office)) return null;
   if (typeof r.leader !== 'string' || !/^\d{4}-\d{2}$/.test(r.date ?? '')) return null;
   if (!r.regions || !REGIONS.every((x) => OWNERS.includes(r.regions[x]))) return null;

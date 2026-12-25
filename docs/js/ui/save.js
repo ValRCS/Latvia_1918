@@ -5,11 +5,12 @@ import { hashSeed } from '../engine/rng.js';
 import { label, monthKey } from '../engine/calendar.js';
 import { validResult } from '../engine/chapters.js';
 import { validate as validate1920 } from '../engine/republic/validate.js';
+import { validate as validate1934 } from '../engine/thirties/validate.js';
 import { officeName, story } from './story.js';
 
-const KEYS = { 1918: 'latvia1918.save', 1920: 'latvia1920.save' };
-export const chapterOf = (s) => (s?.chapter === '1920' ? '1920' : '1918');
-const RESULTS = 'latvia1918.results';
+const KEYS = { 1918: 'latvia1918.save', 1920: 'latvia1920.save', 1934: 'latvia1934.save' };
+export const chapterOf = (s) => (['1920', '1934'].includes(s?.chapter) ? s.chapter : '1918');
+const RESULTS = { 1918: 'latvia1918.results', 1920: 'latvia1920.results' };
 const KEEP = 5;
 export let storageWorks = true;
 
@@ -27,18 +28,19 @@ export function lastChapter(id) {
   try { if (id) localStorage.setItem('latvia.chapter', id); return localStorage.getItem('latvia.chapter'); } catch { return null; }
 }
 
-/** Finished campaigns that may go on to the next chapter, newest first. */
-export function results() {
-  try { return (JSON.parse(localStorage.getItem(RESULTS)) ?? []).map(validResult).filter(Boolean); } catch { return []; }
+/** Finished campaigns of a chapter that may go on to the next one, newest first. */
+export function results(chapter = '1918') {
+  try { return (JSON.parse(localStorage.getItem(RESULTS[chapter])) ?? []).map(validResult).filter((r) => r?.chapter === chapter); } catch { return []; }
 }
 export function keepResult(r) {
-  const rest = results().filter((x) => x.campaign !== r.campaign);
-  try { localStorage.setItem(RESULTS, JSON.stringify([r, ...rest].slice(0, KEEP))); return true; } catch { return false; }
+  const rest = results(r.chapter).filter((x) => x.campaign !== r.campaign);
+  try { localStorage.setItem(RESULTS[r.chapter], JSON.stringify([r, ...rest].slice(0, KEEP))); return true; } catch { return false; }
 }
 
 /** Accept only a save that this version can continue. */
 export function validate(s) {
   if (chapterOf(s) === '1920') return validate1920(s);
+  if (chapterOf(s) === '1934') return validate1934(s);
   if (!s || typeof s !== 'object' || s.v !== SAVE_VERSION) return null;
   const nums = ['t', 'span', 'turn', 'ap', 'rng'];
   if (!nums.every((k) => Number.isFinite(s[k]))) return null;
@@ -71,7 +73,7 @@ export function fileText(s, c, now = new Date()) {
     use: 'Open the game on any computer, choose “Load a file” and pick this file. The game reads back only “state”. The rest is for people.',
     about: {
       saved: `${now.toLocaleString('sv-SE')}, ${Intl.DateTimeFormat().resolvedOptions().timeZone}`, game: BUILD, begunIn: s.build ?? null,
-      chapter: `${c.chapter.title}, ${c.chapter.years}`, player: `${s.leader}, ${c.scenario.parties[s.party].name}`,
+      chapter: `${c.chapter.title}, ${c.chapter.years}`, player: s.way === 'leader' ? s.leader : `${s.leader}, ${c.scenario.parties[s.party].name}`,
       ...(s.over ? { ended: s.over.title, score: s.over.score } : { date: label(s.t, s.span), turn: s.turn, position: officeName(s, c) }),
     },
     story: story(s, c),
@@ -97,7 +99,7 @@ export const reached = (s) => (s.over ? `Finished with ${s.over.score} points` :
 
 /** What Google Drive is told about a campaign, so that a list can be shown without opening the files. */
 export function card(s, c) {
-  const who = `${s.leader}, ${c.scenario.parties[s.party].abbr}`;
+  const who = s.way === 'leader' ? s.leader : `${s.leader}, ${c.scenario.parties[s.party].abbr}`; // in the chair there are no parties
   const when = reached(s);
   const plain = s.leader.replace(/[\\/:*?"<>|]/g, ' ').trim();
   return {

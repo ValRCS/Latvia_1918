@@ -1,5 +1,5 @@
 // Entry point: the first screen, the menu, and whichever chapter is being played.
-// Each chapter brings its own rules, header, desk and sheets (ui/play-1918.js, ui/republic/play.js).
+// Each chapter brings its own rules, header, desk and sheets (ui/play-1918.js, ui/republic/play.js, ui/thirties/play.js).
 import { loadContent } from './engine/content.js';
 import { label } from './engine/calendar.js';
 import { openingFrom, resultOf } from './engine/chapters.js';
@@ -11,9 +11,10 @@ import { makeSaving } from './ui/saving.js';
 import { BUILD, COMMITTED } from './engine/version.js';
 import { play as play1918 } from './ui/play-1918.js';
 import { play as play1920 } from './ui/republic/play.js';
+import { play as play1934 } from './ui/thirties/play.js';
 import * as Save from './ui/save.js';
 
-const BOOKS = { 1918: play1918, 1920: play1920 };
+const BOOKS = { 1918: play1918, 1920: play1920, 1934: play1934 };
 const loaded = {};
 const fresh = () => ({ panel: { type: 'tab', id: 'situation' }, note: null, outcome: null, modal: null, confirmEnd: false });
 const view = { ...fresh(), party: 'lzs', from: 'history' };
@@ -35,6 +36,7 @@ async function open(id) {
   book = BOOKS[id](app);
   app.on = { ...common, ...book.on };
   mountMap($('#map'), c, app.on);
+  book.mounted?.();
   cropMap(small.matches);
   document.title = book.title;
   Save.lastChapter(id);
@@ -73,7 +75,8 @@ const common = {
     const seed = `${Date.now()}-${Math.random()}`;
     const party = data.get('party');
     const leader = String(data.get('leader') ?? '').trim().slice(0, 40);
-    if (app.c.start) {
+    if (book.choices) app.s = book.begin({ seed, choice: { from: data.get('from'), party: party ?? 'lzs', leader } });
+    else if (app.c.start) {
       const P = app.c.scenario.parties[party];
       const own = data.get('from') && data.get('from') !== 'history' ? Save.results().find((r) => r.campaign === data.get('from')) : null;
       app.s = book.begin({ seed, from: own ?? openingFrom(app.c.start, { party, leader: leader || P.defaultLeader, office: P.office }) });
@@ -83,7 +86,7 @@ const common = {
   },
   /** From the end of one chapter to the first screen of the next, with this campaign chosen. */
   async goOn(s) {
-    const r = resultOf(s, app.c);
+    const r = book.result?.(s) ?? resultOf(s, app.c);
     Save.keepResult(r);
     const next = app.c.chapter.next;
     app.s = null;
@@ -149,13 +152,22 @@ function beginFrom(results) {
     }));
 }
 
+/** Chapter 3: the chapter says what there is to choose from, and what else has to be asked. */
+function beginWith({ legend, hint, cards }) {
+  if (!cards.some((x) => x.id === view.from)) view.from = 'history';
+  const ask = (x) => { $('#own-party').hidden = !x.asksParty; $('#leader-field').hidden = !x.asksName; $('#leader').placeholder = x.name ?? app.c.scenario.parties[view.party].defaultLeader; };
+  return { asks: cards.find((x) => x.id === view.from), node: h('fieldset', { class: 'from' }, h('legend', {}, legend),
+    cards.map((x) => card('from', x.id, view.from === x.id, () => { view.from = x.id; ask(x); }, h('strong', {}, x.title), h('span', {}, x.text), h('b', {}, x.note))), hint && h('p', { class: 'start-hint' }, hint)) };
+}
+
 function startScreen() {
   const { c } = app;
   const P = c.scenario.parties;
   const saved = Save.load(c.chapter.id);
-  const results = c.start ? Save.results() : [];
-  const from = c.start && beginFrom(results);
-  const own = c.start && view.from !== 'history';
+  const choose = book.choices && beginWith(book.choices());
+  const from = choose ? choose.node : c.start && beginFrom(Save.results());
+  const noParty = choose ? !choose.asks.asksParty : c.start && view.from !== 'history';
+  const noName = choose ? !choose.asks.asksName : noParty;
   return h('div', { class: 'start' },
     h('div', { class: 'start-title' }, h('h1', {}, book.title), h('p', {}, book.blurb)),
     chapterStrip(),
@@ -163,9 +175,9 @@ function startScreen() {
       h('button', { type: 'button', class: 'primary continue', onclick: () => resume(saved) }, saved.over ? 'See your last campaign' : `Continue: ${saved.leader}, ${label(saved.t, saved.span)}`),
       saving.both('Save it', { class: 'quiet' })),
     h('form', { onsubmit: common.begin }, from,
-      h('fieldset', { id: 'own-party', hidden: own }, h('legend', {}, 'Choose your party'),
+      h('fieldset', { id: 'own-party', hidden: noParty }, h('legend', {}, 'Choose your party'),
         Object.entries(P).map(([id, p]) => card('party', id, id === view.party, () => { view.party = id; $('#leader').placeholder = p.defaultLeader; }, h('strong', {}, p.name), h('em', { lang: 'lv' }, p.native), h('span', {}, p.blurb), h('b', {}, p.difficulty)))),
-      h('div', { class: 'start-row' }, h('label', { class: 'leader', id: 'leader-field', hidden: own }, 'Your name in politics', h('input', { id: 'leader', name: 'leader', maxlength: 40, placeholder: P[view.party].defaultLeader, autocomplete: 'off' })),
+      h('div', { class: 'start-row' }, h('label', { class: 'leader', id: 'leader-field', hidden: noName }, 'Your name in politics', h('input', { id: 'leader', name: 'leader', maxlength: 40, placeholder: choose?.asks.name ?? P[view.party].defaultLeader, autocomplete: 'off' })),
         h('button', { type: 'submit', class: 'primary' }, saved ? 'Start a new campaign' : 'Begin'),
         h('button', { type: 'button', onclick: () => common.modal('help') }, 'How to play'), h('button', { type: 'button', onclick: () => common.modal('sources') }, 'Sources'), h('button', { type: 'button', onclick: () => common.modal('menu') }, 'Load a file'),
         saving.open() && h('button', { type: 'button', onclick: saving.open() }, 'Open from Google Drive'))),

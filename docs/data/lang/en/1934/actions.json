@@ -1,0 +1,257 @@
+[
+  { "id": "project", "label": "Take the next step", "desc": "" },
+  { "id": "work", "label": "Build", "desc": "" },
+  {
+    "id": "visit",
+    "label": "Go there without telling anybody",
+    "desc": "One car, no band, and somebody’s kitchen.",
+    "result": "An old woman tells you what a sack of flour costs, what her son thinks of you, and where your driver has parked. All three are useful."
+  },
+  { "id": "dinner", "label": "Receive them", "desc": "An hour, a photograph, and a chance for them to say something." },
+  { "id": "appoint", "label": "Appoint", "desc": "" },
+  {
+    "id": "plain",
+    "label": "Travel without the brass band",
+    "desc": "A week of third-class carriages and an ordinary hat. You will be told things.",
+    "result": "In the train to Madona a man explains to you at length what is wrong with the government. He is right in four places out of six.",
+    "headline": "LEADER’S WHEREABOUTS NOT KNOWN",
+    "body": "The Ministry of Public Affairs is confident that he is somewhere."
+  },
+  {
+    "id": "parade",
+    "label": "Hold a festival",
+    "desc": "Torches, wheat, choirs, you. It works every time. That is what is wrong with it.",
+    "result": "Sixty thousand people cheer. Afterwards you ask an official whether they meant it. He says, “All of them,” before you have finished.",
+    "headline": "UNFORGETTABLE HARVEST FESTIVAL",
+    "body": "It was more unforgettable than last year’s, and will be surpassed by the next."
+  },
+  {
+    "id": "portrait",
+    "label": "Allow your portrait in every classroom",
+    "desc": "They have asked so nicely.",
+    "result": "Within a month you are looking down on every child in Latvia. You have never been able to see less of them.",
+    "headline": "PORTRAIT IN EVERY SCHOOLROOM",
+    "body": "It is the good one, with the wheat."
+  },
+  {
+    "id": "freepaper",
+    "label": "Let one newspaper print what it likes",
+    "desc": "One. As an experiment. You will hate it.",
+    "result": "The first number says that the festival was too long, that butter is too dear, and that you have put on weight. You check. It is well informed.",
+    "headline": "SOMETHING HAS BEEN PRINTED",
+    "body": "Readers queued for it round the block. Several wanted to know whether it was allowed."
+  },
+  {
+    "id": "wireless",
+    "label": "Speak on the wireless",
+    "desc": "Twenty minutes. Nobody can interrupt, which is the trouble with it.",
+    "result": "You speak well. You always do. In a flat in Rīga somebody turns you off, and you will never know."
+  },
+  {
+    "id": "guardmoney",
+    "label": "Give the Home Guard new rifles",
+    "desc": "They would like to be as important as the army. The army would not like that.",
+    "result": "All over the country farmers clean new rifles on the kitchen table. The officers’ club discusses whether it has been insulted, and finds that it has."
+  },
+  {
+    "id": "reshuffle",
+    "label": "Rebuild the coalition",
+    "desc": "Bring somebody in, let somebody go, or both. Those you drop will remember."
+  },
+  { "id": "dine", "label": "Invite them to dinner", "desc": "The republic is still governed between the soup and the coffee." },
+  {
+    "id": "speech",
+    "label": "Tell the country how things are",
+    "desc": "In a parliament one can say it, because somebody would anyway.",
+    "result": "You say what is known, what is not, and what it will cost. The opposition calls it alarming, and votes for it."
+  },
+  {
+    "id": "members",
+    "label": "Tend the party",
+    "desc": "Branches, subscriptions, a congress with a buffet.",
+    "result": "Three hundred delegates agree on the wording of a resolution. The buffet had no such difficulties."
+  },
+  {
+    "id": "defend",
+    "label": "Defend parliament in public",
+    "desc": "It is now the only one between Finland and Czechoslovakia. Some people think that this proves something.",
+    "result": "“They have one man who decides everything,” says a voice from the back. “And who tells him when he is wrong?” you ask. It is quiet for a moment."
+  },
+  {
+    "id": "officers",
+    "label": "Dine with the officers",
+    "desc": "Some of them were in the lorries. All of them know who was.",
+    "result": "There is a long silence after the soup. Then a major says that he had been told it was an exercise. It is the best conversation you have had in that building."
+  },
+  { "id": "motion", "label": "Move a vote of no confidence", "desc": "If it carries, the President will probably turn to you." },
+  {
+    "id": "tour",
+    "label": "Tour the country with a list of complaints",
+    "desc": "It is the same list as in 1928. People are glad to see it.",
+    "result": "You come home with a cold, a ham, and a seat or so more than you left with."
+  },
+  {
+    "id": "resign",
+    "label": "Resign on a point of principle",
+    "desc": "Your party will love you for it. Somebody else will have the desk by Friday."
+  },
+  {
+    "id": "train",
+    "label": "Call reservists to summer exercises",
+    "desc": "Two weeks in a field. They have forgotten where the safety catch is, and will be glad to be shown.",
+    "result": "Twelve thousand men sleep in tents, eat peas and complain. By the second Thursday they have begun to resemble an army."
+  },
+  {
+    "id": "guns",
+    "label": "Order guns abroad",
+    "desc": "They arrive in two turns. If there is a war in the world by then, most of them do not.",
+    "result": "The order is signed in four copies. The manufacturer thanks you, and puts you in a queue behind everybody else who has read a newspaper."
+  },
+  {
+    "id": "dig",
+    "label": "Dig",
+    "desc": "Trenches, bunkers, tank traps. They help most when the plans face the same way as they do.",
+    "result": "It rains. The trenches fill up. The engineers say that this is also an obstacle."
+  },
+  {
+    "id": "inspect",
+    "label": "Inspect a regiment without warning",
+    "desc": "You will see the army as it is, this turn. So will its colonel.",
+    "result": "Half of the machine-guns are on the list, and the other half are in the shed. You count them yourself. The colonel counts with you, a little behind."
+  },
+  {
+    "id": "quiet",
+    "label": "Call people up quietly",
+    "desc": "Postcards, not posters. “Exercises.” It costs mood and harvest every month, and it is seen.",
+    "result": "Thirty-six thousand postcards. The post office asks no questions. In the villages the horses are left standing in the yard."
+  },
+  {
+    "id": "loud",
+    "label": "Mobilise",
+    "desc": "Everybody. Every church bell. It cannot be mistaken for anything else, by anybody.",
+    "result": "By the third day seven divisions are standing where the timetable said that they would stand. Nobody is more surprised than the author of the timetable.",
+    "headline": "MOBILISATION",
+    "body": "Men born between 1899 and 1918 are to report with a spoon and two days’ bread."
+  },
+  {
+    "id": "standdown",
+    "label": "Send them home",
+    "desc": "There is hay to get in.",
+    "result": "They hand in the rifles and keep the spoons."
+  },
+  { "id": "counter", "label": "Take it back", "desc": "With everything that can walk. Once in a turn." },
+  {
+    "id": "geneva",
+    "label": "Appeal to Geneva",
+    "desc": "They will expel somebody. It will help with the obituaries, and a little with the ammunition.",
+    "result": "The League of Nations finds that you have been attacked. You had come to the same conclusion.",
+    "headline": "GENEVA CONDEMNS",
+    "body": "It is the strongest thing that Geneva has, and it was unanimous."
+  },
+  {
+    "id": "volunteers",
+    "label": "Open the arsenals to volunteers",
+    "desc": "Social Democrats, Boy Scouts, a choir. Give them rifles, and hope that you have been a good government.",
+    "result": "They queue round the block. At the front of the queue is a man whom you once had arrested. He asks for something with a longer range.",
+    "headline": "QUEUES AT THE ARSENALS",
+    "body": "The youngest was fifteen and was sent home. He has come back twice."
+  },
+  {
+    "id": "gb-guns",
+    "label": "Buy British, on credit",
+    "desc": "Field guns and Vickers machine-guns, if the British army can spare them. It is beginning to want them itself.",
+    "win": {
+      "result": "You get two batteries, a hundred machine-guns and a bill of remarkable politeness.",
+      "headline": "GUNS FROM BRITAIN"
+    },
+    "lose": { "result": "His Majesty’s Government regrets. There is a list, and Egypt is on it before you." }
+  },
+  {
+    "id": "gb-bacon",
+    "label": "Stay on the English breakfast table",
+    "desc": "They will take all your bacon, if you will take their coal.",
+    "result": "The bacon goes one way and the coal the other. Halfway across the North Sea the ships salute.",
+    "headline": "ENGLAND WILL HAVE OUR BACON"
+  },
+  {
+    "id": "ee-secrets",
+    "label": "Exchange what the listeners hear",
+    "desc": "Both of you read other people’s wireless messages. You have never compared them.",
+    "result": "It turns out that you have been reading the same Soviet telegrams, and guessing the same words wrong."
+  },
+  {
+    "id": "ee-week",
+    "label": "Hold a week of friendship",
+    "desc": "Choirs, football, a joint exhibition of cheese.",
+    "result": "You lose the football and win the cheese. Both sides think that they have been generous."
+  },
+  {
+    "id": "fi-officers",
+    "label": "Send ten captains to learn to ski",
+    "desc": "And whatever else the Finns do in a forest.",
+    "result": "They come home thinner, quieter, and difficult to find in a wood."
+  },
+  {
+    "id": "fi-winter",
+    "label": "Help the Finns, and say nothing",
+    "desc": "Medicine, blankets, and what your listeners hear from Soviet bases that happen to be in your own country.",
+    "needs": "You have a war of your own.",
+    "result": "A message goes north every evening at nine: how many bombers took off, and when. In Helsinki the sirens begin a little earlier."
+  },
+  {
+    "id": "se-guns",
+    "label": "Buy Swedish guns",
+    "desc": "Dear, good, and from the near side of the sea. Even in a war some of them would come.",
+    "result": "The gun is demonstrated on a target drawn by an aeroplane. There is then no target, and a discussion about the string.",
+    "headline": "SWEDISH MACHINERY FOR LATVIA",
+    "body": "It is agricultural, in the sense that it will stand in a field."
+  },
+  {
+    "id": "se-loan",
+    "label": "Borrow eleven million crowns",
+    "desc": "For the dam, says the paper. Three coins now, one a year for as long as there are years.",
+    "result": "They lend it. A Swede comes every spring to look at the river, and the river behaves."
+  },
+  {
+    "id": "lt-smile",
+    "label": "Take their side about something",
+    "desc": "It need not be Vilnius. It would be better if it were Vilnius.",
+    "result": "You say in public that some borders are more recent than others. In Kaunas a street is named after you, provisionally."
+  },
+  {
+    "id": "pl-hands",
+    "label": "Let in the harvest workers",
+    "desc": "Tens of thousands of Polish hands, for farms whose own sons have gone to Rīga to be clerks.",
+    "result": "They come in June with bundles and go home in October with bicycles. Several do not go home, and there are weddings."
+  },
+  {
+    "id": "pl-staff",
+    "label": "Talk to the Polish staff",
+    "desc": "About what each would do on the first day. It upsets Kaunas, Berlin and Moscow, in that order.",
+    "result": "They have a plan for a war with Russia and a plan for a war with Germany. You ask about both at once. Somebody opens a window."
+  },
+  {
+    "id": "de-trade",
+    "label": "Sell Berlin more of everything",
+    "desc": "Butter, flax, plywood, and the habit of needing them. What Berlin needs it does not like to see taken by others.",
+    "result": "It is all paid for in blocked marks, which can be spent on German machines, German aspirin and German advice."
+  },
+  {
+    "id": "de-cool",
+    "label": "Need Berlin a little less",
+    "desc": "Sell the butter elsewhere, and find a different aspirin.",
+    "result": "Berlin asks whether something is the matter. You say that nothing could be further from it, and look for something further."
+  },
+  {
+    "id": "ru-trade",
+    "label": "Fulfil an order from Moscow",
+    "desc": "Railway wagons, pigs and telephone exchanges. They pay on the day.",
+    "result": "The wagons are inspected by a man who measures the gauge twice, and writes it down in a different notebook."
+  },
+  {
+    "id": "ru-border",
+    "label": "Propose a commission for border incidents",
+    "desc": "So that when there is one, there is also a form for it.",
+    "result": "Moscow agrees. The commission meets at a table that stands half in each country. The chairs are a problem."
+  }
+]

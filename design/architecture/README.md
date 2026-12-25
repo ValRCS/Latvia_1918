@@ -1,6 +1,6 @@
 # Architecture
 
-An analysis of version 0.3 (commit `4101376`), 25 December 2026. It describes the code as it is, including the parts that do not yet do what we want. Counts and percentages were measured on that version. Saving to files, and the record of decisions, were extended the same evening in version 0.3.1, and [saving to Google Drive](../google-drive.md) was added in version 0.4.0. Both are described as they are now.
+An analysis of version 0.3 (commit `4101376`), 25 December 2026. It describes the code as it is, including the parts that do not yet do what we want. Counts and percentages were measured on that version. Saving to files, and the record of decisions, were extended the same evening in version 0.3.1, and [saving to Google Drive](../google-drive.md) was added in version 0.4.0. Both are described as they are now. **Chapter 3 came in version 0.5.0.** Section 13 says what it added and changed; counts in the other sections are still those of version 0.3.
 
 | Page | For |
 | --- | --- |
@@ -20,8 +20,8 @@ An analysis of version 0.3 (commit `4101376`), 25 December 2026. It describes th
 | Loading of content is separate | One function fetches the files, another assembles them. The tests use the second without the first | **Yes** |
 | State is explicit and preserved | One plain object holds the whole campaign, including the random generator. It is saved after every decision | **Yes** |
 | Anybody can look inside and change it | Nothing is compiled or hidden. The published files are the source files | **Yes** |
-| Ready for a Latvian and English switch | The fonts have the letters. The wording is not separated: 87% of it shares its files with the rules it belongs to, and 13% is in code | **Not yet** |
-| Ready for chapter 3 | Each chapter has its own rules, data and screens behind one shell. The turn cycle, however, was copied from chapter 1 to chapter 2 and adapted, not shared | **Mostly** |
+| Ready for a Latvian and English switch | The fonts have the letters. Chapter 3 keeps its wording apart. In chapters 1 and 2, 87% of it shares its files with the rules it belongs to, and 13% is in code | **One chapter of three** |
+| Chapters are independent | Each has its own rules, data and screens behind one shell. Chapters 2 and 3 share one turn cycle, chapter 1 still has its own | **Mostly** |
 | Could move to another front end | The rules and data, yes. The advisers’ judgement and all goals shown to the player live in the interface and would be left behind | **Mostly** |
 
 The two largest gaps between the plan and the code are the weights and the languages. Both are described, with a way to close them, in [evolution.md](evolution.md).
@@ -33,34 +33,44 @@ flowchart TB
   subgraph DATA["docs/data · JSON: what the game says, and most of its numbers"]
     D1["1918/ · 8 files"]
     D2["1920/ · 9 files"]
+    D3["1934/ · 10 files<br/>lang/en/1934/ · 9 files"]
     DS["chapters.json · map.json"]
   end
-  subgraph ENGINE["docs/js/engine · the rules, no browser code (2,585 lines)"]
+  subgraph ENGINE["docs/js/engine · the rules, no browser code (4,100 lines)"]
     LOAD["content.js<br/>load and assemble"]
     SH["Shared<br/>dsl · rng · calendar · chapters"]
     R1["Chapter 1<br/>turn · war · economy · ai<br/>special · news · endings"]
+    CY["cycle.js<br/>turn cycle of chapters 2 and 3"]
     R2["Chapter 2 · republic/<br/>turn · parliament · economy · ai<br/>special · start · news · endings"]
+    R3["Chapter 3 · thirties/<br/>turn · regime · reports · sum · front<br/>economy · special · start · news · endings"]
   end
-  subgraph UI["docs/js/ui · the screens (1,518 lines)"]
+  subgraph UI["docs/js/ui · the screens (2,800 lines)"]
     U0["Shared<br/>map · sheets · belt · dom · format<br/>saving · save · story · drive"]
     U1["Chapter 1<br/>play-1918 · panels"]
     U2["Chapter 2 · republic/<br/>play · panels · sheets · chamber · words"]
+    U3["Chapter 3 · thirties/<br/>play · panels · sheets · sum · advice · borders · words"]
   end
-  MAIN["main.js · the shell (229 lines)<br/>first screen, menu, files, redraw"]
-  CSS["docs/css<br/>style.css · republic.css"]
+  MAIN["main.js · the shell (263 lines)<br/>first screen, menu, files, redraw"]
+  CSS["docs/css<br/>style.css · republic.css · thirties.css"]
   STORE[("Browser storage,<br/>campaign files,<br/>Google Drive")]
   TOOLS["tools/ and tests/<br/>automatic players, balance, checks"]
 
-  D1 & D2 & DS --> LOAD
+  D1 & D2 & D3 & DS --> LOAD
   R1 --> SH
-  R2 --> SH
+  CY --> SH
+  R2 --> CY
+  R3 --> CY
+  R3 --> R2
   U1 --> R1
   U2 --> R2
+  U3 --> R3
+  U3 --> U2
   U1 --> U0
   U2 --> U0
   MAIN --> LOAD
   MAIN --> U1
   MAIN --> U2
+  MAIN --> U3
   U0 --> STORE
   CSS -.-> UI
   TOOLS --> ENGINE
@@ -69,7 +79,7 @@ flowchart TB
 An arrow means “uses”. Two things follow from their direction:
 
 - **Nothing points from the rules to the screens.** The tests and the balance simulator are a second user of the rules, with no screen at all. A new front end would be a third.
-- **The rules of the two chapters do not know each other.** What passes between them is a small, versioned [result](state.md#4-what-one-chapter-hands-to-the-next). Their screens are less strict: chapter 2 borrows two helpers from chapter 1, and one shared file does too.
+- **The rules of chapters 1 and 2 do not know each other.** What passes between them is a small, versioned [result](state.md#4-what-one-chapter-hands-to-the-next). Chapter 3 uses chapter 2’s rules for cabinets, budgets and elections, because a saved parliament goes on under them. The screens are less strict: chapter 2 borrows two helpers from chapter 1, and one shared file does too.
 
 There are no libraries and there is no build step. The `.js` files that GitHub Pages serves are the ones we edit.
 
@@ -96,7 +106,7 @@ Because `c` is not saved, **a change to an event or a weight takes effect at onc
 | **One plain state object, changed in place** | Simple to save, inspect and compare | There is no undo and no list of past states. A screen could change the state by accident, and in one place it does ([evolution.md](evolution.md#7-weaknesses-found)) |
 | **Random numbers from a seed kept in the state** | Reloading does not re-roll the dice. The same campaign can be replayed exactly in a test | Adding one draw changes everything that follows, so saves cannot be compared across versions |
 | **Time as a count of months** | Turns of one, two, three, four or six months use the same arithmetic | Day dates are only text |
-| **Separate rules for each chapter** | A war and a parliament have little in common. A general engine would have fitted neither | The turn cycle exists twice. Fourteen functions have the same name in both |
+| **Separate rules for each chapter** | A war and a parliament have little in common. A general engine would have fitted neither | The turn cycle exists twice: once for chapter 1, once for chapters 2 and 3 |
 | **Screens drawn by hand, without a framework** | Small, and no build. The whole visible page is redrawn after each action, so it cannot disagree with the state | Focus and scroll position must be restored by hand. Large lists would become slow |
 | **The map is SVG** | Sharp at any size, every region can be selected, reached by keyboard and styled | Label positions are set by hand for each region, in code |
 | **Text beside the rules in the same JSON** | Fastest way to write and read an event | A second language has to be laid over it |
@@ -317,10 +327,14 @@ flowchart LR
   RES --> ST["settleOpening()"]
   HIST["start.json<br/>history itself"] --> ST
   ST --> P2["Chapter 2<br/>campaign"]
-  P2 -. "resultOf1920()<br/>not read yet" .-> P3["Chapter 3"]
+  P2 -- "resultOf1920()" --> OK2{"Does a state<br/>go on?"}
+  OK2 -- "coup, by whomever" --> P3A["Chapter 3<br/>the chair"]
+  OK2 -- "Saeima saved" --> P3B["Chapter 3<br/>the hundred"]
+  OK2 -- no --> STOP
+  HIST2["1934/start.json<br/>start-saeima.json"] --> P3A & P3B
 ```
 
-A finished campaign is reduced to a **result**: facts in a shape that does not depend on the rules that produced them. History itself is written in the same shape, so chapter 2 begins the same way from either. Chapter 3 is meant to join in the same manner. Details are in [state.md](state.md).
+A finished campaign is reduced to a **result**: facts in a shape that does not depend on the rules that produced them. History itself is written in the same shape, so chapter 2 begins the same way from either. Chapter 3 joins in the same manner, with one file of history for each of its two ways. Details are in [state.md](state.md).
 
 - Each chapter has one automatic save in the browser, written after every decision. **Save** writes the whole campaign to a [file](state.md#7-the-campaign-file), at any moment of the game, and any computer can load it. The same file can go to [Google Drive](../google-drive.md).
 - Opening a campaign asks first if the one in the browser has decisions that would be lost (`take` in `saving.js`).
@@ -331,7 +345,7 @@ A finished campaign is reduced to a **result**: facts in a shape that does not d
 
 ## 11. Checks, publishing, map
 
-**Tests.** `npm test` runs 74 tests in about a minute, without a browser:
+**Tests.** `npm test` runs 98 tests in about a minute and a half, without a browser:
 
 | File | Checks |
 | --- | --- |
@@ -341,6 +355,7 @@ A finished campaign is reduced to a **result**: facts in a shape that does not d
 | `saves.test.mjs` | A file brings back the same campaign in every phase; older files load; the recorded commands, given again, play the same campaign |
 | `drive.test.mjs` | Saving to and opening from Google Drive, with a stand-in for Google; the settings; the version shown is the version of the project |
 | `interface.test.mjs`, part of `republic.test.mjs` | Advisers only point at things that can be done |
+| `thirties.test.mjs`, `thirties-interface.test.mjs` | Chapter 3: data and wording fit together, every ending can be reached, the chances shown are the chances rolled, the truth is always inside the range, balance, advice |
 
 There is no automatic test of the screens in the repository. They were played through with a scripted browser before each release.
 
@@ -366,3 +381,19 @@ There is no automatic test of the screens in the repository. They were played th
 | Add a chapter | See [evolution.md](evolution.md#4-chapter-3) | Yes |
 
 After any of these: reload the page, then run `npm test`.
+
+## 13. What chapter 3 added
+
+| New | Where | Why |
+| --- | --- | --- |
+| **One turn cycle for two chapters** | `engine/cycle.js` | Dispatches, answers, standing decisions and the record. A chapter hands over what is its own (extra reasons why something cannot be done, what follows an answer). Chapter 2 was moved onto it without changing a single result |
+| **Wording apart from rules** | `engine/wording.js`, `data/lang/en/1934/` | `overlay()` lays the words over the rules by `id`, or by position in a list. `c.say('ui.sum.title')` gives a sentence. The rules never contain one |
+| **Weights in a settings file** | `data/1934/rules.json`, read as `c.rules` | Everything that is not in a dispatch |
+| **Two ways through one chapter** | `s.way` | The same calendar, neighbours and tests. The leader’s way has pillars and chairs, the other the Saeima of chapter 2 |
+| **Ranges instead of figures** | `engine/thirties/reports.js` | `report()` gives the lowest and highest value a leader is told. `spread()` calculates any chance at both ends, so what depends on a hidden figure is shown as a range too |
+| **Chances that belong to no single option** | `GAUGES` in `engine/thirties/turn.js` | An option says `"shows": "june"`, and the button prints the chance that will be rolled |
+| **Borders that change** | `ui/thirties/borders.js` | Memel, Poland and Vilnius are pieces of the old outlines, seen through rough windows. The map file stayed as it is |
+
+- In `data/` the split is strict: a test joins the files and fails if a rule has no words, or if words belong to no rule.
+- Adding a dispatch to chapter 3 means one entry in each of the two `events.json` files, with the same `id`.
+- `tools/bots-1934.mjs` holds the automatic players. Each has a plan, from “guns only” to “two buyers”.

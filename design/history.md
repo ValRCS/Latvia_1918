@@ -43,10 +43,25 @@ Sources are listed in [chapter-2-1920-1934.md](chapter-2-1920-1934.md#sources), 
 - **Spring 1934.** The visit of two officers, the typist’s carbon paper and the cloakroom attendant are invented. The coup was planned by Ulmanis himself. In the game it is offered to whoever is head of government, because the player may be in his place.
 - **Saving the parliament** is counterfactual throughout. There was no organised resistance on the night.
 
+## Chapter 3, 1934–1940
+
+Sources, and where they disagree, are in [chapter-3-1934-1940.md](chapter-3-1934-1940.md#sources), and in the game under “Sources”.
+
+- **That Latvia survives 1940** is counterfactual. Nearly all historians consider it impossible, or nearly so. The game says this on its first page and on every last page where it happens.
+- **The outside world** keeps its real dates. Estonia’s refusal in September 1939, a war in the winter, a smaller note in June and everything after it are invented, and marked as such.
+- **Kārlis Ulmanis** appears only in “What the record shows”. In “The chair” the player has his place. In “The hundred” the coup of 15 May failed, which it did not.
+- **Ministers, envoys and officers with something to say** are invented, and so are their names. Real people are named only for what they did.
+- **Parties in 1934–1940** did not exist, because they were forbidden. The elections of 1934, 1937 and 1940 are invented, on the pattern of the four real ones.
+- **Moscow’s sum** is a rule of the game. No such page is known.
+- **Ķegums** begins as a project before 1936 if the player wants it to. In reality the contract was signed in August 1936, and the first turbine ran on 15 October 1939.
+- **Borders** of 1939 on the map (Memel, Poland, Vilnius) are drawn roughly.
+- **From general knowledge, not checked against a source this month:** the month of the education law of 1934, the first two chambers in 1935, the refugees of 1938, and most of the short lines “From abroad”.
+
 ## Still to check with a specialist
+
+- June 1940: tone, terms and numbers.
 
 - The whole of May 1934: tone, terms and numbers.
 - The harvest of 1928, and the numbers interned in 1934.
-
 - The wording of the citizenship law of August 1919.
 - Which options in the smaller events deserve to be marked “As in history”.

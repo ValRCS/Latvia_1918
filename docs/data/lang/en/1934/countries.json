@@ -1,0 +1,76 @@
+{
+  "britain": {
+    "name": "Britain",
+    "capital": "London",
+    "offers": "Guns with a waiting list, and somewhere to keep the gold",
+    "about": "It buys nearly all your bacon and has a great deal on its mind. The ships off the coast are now a memory, and a photograph in the Foreign Office corridor.",
+    "envoyLabel": "Visit London and Geneva",
+    "envoy": "Remind London that you exist, and Geneva that it does.",
+    "envoyWin": "You are given tea, sympathy and a copy of a speech about small nations.",
+    "envoyLose": "The Foreign Secretary is at Munich, or at lunch."
+  },
+  "estonia": {
+    "name": "Estonia",
+    "capital": "Tallinn",
+    "offers": "The only army that might ring you first",
+    "about": "It has a leader of its own now, and a general who thinks that your left flank is made of cardboard. He is not entirely wrong.",
+    "envoy": "Spend three days with the leader, the general and a sauna.",
+    "envoyWin": "The sauna is very hot. By midnight the word “alliance” has been used without irony.",
+    "envoyLose": "The general is unable to receive you. He is on manoeuvres, against a map of Latvia."
+  },
+  "finland": {
+    "name": "Finland",
+    "capital": "Helsinki",
+    "offers": "An example, and a forest",
+    "about": "Decided some years ago that it is Scandinavian. It looks at its long eastern border in the evenings, and sharpens something.",
+    "envoy": "Go and listen to how quiet it is.",
+    "envoyWin": "Nobody says anything until the coffee. Then the marshal says one sentence, and you write it down.",
+    "envoyLose": "They receive you kindly and seat you next to Denmark."
+  },
+  "sweden": {
+    "name": "Sweden",
+    "capital": "Stockholm",
+    "offers": "Turbines, good guns, and a place to go to",
+    "about": "Neutral since 1814 and very good at it. It makes the best anti-aircraft gun in the world and is sorry that it has to.",
+    "envoy": "Talk about turbines, timber and, as you are leaving, guns.",
+    "envoyWin": "The Swedes agree about the turbines at once, and about the guns in a lowered voice.",
+    "envoyLose": "Stockholm explains neutrality to you for two hours. You had come about herring."
+  },
+  "lithuania": {
+    "name": "Lithuania",
+    "capital": "Kaunas",
+    "offers": "A third signature, and Vilnius",
+    "about": "Partner in the Baltic Entente since 1934. The treaty has a paragraph that says it does not apply to the only thing Lithuania cares about.",
+    "envoy": "Bring Kaunas closer to a common policy. Bring your own map.",
+    "envoyWin": "You are told that you are brothers. You are told it four times, and by the fourth you believe it.",
+    "envoyLose": "You are asked to say “Vilnius” in public. You say “lunch”."
+  },
+  "poland": {
+    "name": "Poland",
+    "capital": "Warsaw",
+    "offers": "Harvest workers, and a large army for the time being",
+    "about": "Large, proud, and sitting between two neighbours who have begun to write to each other.",
+    "envoy": "Admire the cavalry.",
+    "envoyWin": "The cavalry is magnificent. You say so. You do not say anything else.",
+    "envoyLose": "Warsaw wants to know whose side you are on. You had been hoping to ask it that."
+  },
+  "germany": {
+    "name": "Germany",
+    "capital": "Berlin",
+    "offers": "It buys everything. That is the difficulty",
+    "about": "It takes your butter, sells you your machines, and has opinions about sixty thousand of your citizens. It is learning to have opinions about everything.",
+    "envoy": "Go to Berlin, be correct, count the flags.",
+    "envoyWin": "You are shown a very long street. At the end of it is another customer.",
+    "envoyLose": "You are kept waiting in a very large room. It has been built for that."
+  },
+  "russia": {
+    "name": "Soviet Union",
+    "capital": "Moscow",
+    "offers": "Correct relations, on correct paper",
+    "about": "It promised in 1920 to want nothing of yours for ever, and in 1932 not to take it. In 1934 it extended the second promise to 1945. It likes promising.",
+    "envoyLabel": "Be correct with Moscow",
+    "envoy": "Dine at the embassy, praise the ballet, sign the visitors’ book in a clear hand.",
+    "envoyWin": "The ambassador says that no two countries have fewer differences. He says it looking at the map.",
+    "envoyLose": "The ambassador asks why your new road goes towards his country. You say that it also goes away from it."
+  }
+}

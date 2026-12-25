@@ -1,15 +1,15 @@
 # Evolution
 
-What the plans for the game ask of the architecture: how far it is ready, what is weak, and what to do first. Back to the [overview](README.md). Everything under “Recommended” is a proposal; nothing here has been built.
+What the plans for the game ask of the architecture: how far it is ready, what is weak, and what to do first. Back to the [overview](README.md). Everything under “Recommended” is a proposal. **Chapter 3 was built in version 0.5.0**, and with it a settings file, separate wording and a shared turn cycle, for that chapter. What remains is to bring chapters 1 and 2 to the same state.
 
 ## 1. How far each plan is prepared
 
 | Plan | Ready today | Missing | Size |
 | --- | --- | --- | --- |
-| Tune weights by hand | Everything in `docs/data` | About 650 numbers are in code | Medium |
+| Tune weights by hand | Everything in `docs/data`. Chapter 3 completely | About 650 numbers of chapters 1 and 2 are in code | Medium |
 | New look | Styles are separate from logic | 134 fixed colours; screen structure is in JavaScript | Small for a theme, large for a new layout |
-| Latvian and English | Fonts, ids for everything, browser support for Latvian numbers and plurals | Separation of wording, grammatical forms of names, language-free saves | **Large**, mostly writing: about 44,000 words |
-| Chapter 3 | Place for data, rules and screens; the result of chapter 2 | A shared turn cycle; the rules themselves | Large |
+| Latvian and English | Fonts, ids for everything, browser support for Latvian numbers and plurals | Separation of wording in chapters 1 and 2, grammatical forms of names, language-free saves | **Large**, mostly writing: about 87,000 words |
+| Chapter 3 | Built | A third scenario, as adviser to Ulmanis | Medium |
 | Desktop application | The site needs no server logic, so it can be put into a wrapper unchanged | Trying it out; saving to a real file | Small |
 | Another engine, such as Godot or Unity | Rules and data run outside a browser | A written interface to the rules; advice and goals moved out of the screens | Medium to large |
 
@@ -70,9 +70,11 @@ What the plans for the game ask of the architecture: how far it is ready, what i
 3. **Keep finished sentences out of saves** ([the list](state.md#9-finished-text-inside-the-state)). Store the id and the numbers. Otherwise a campaign shows English headlines after a switch.
 4. **Remember the choice of language** beside the last chapter, and offer it on the first screen and in the menu.
 
-This is best done **before** chapter 3 is written. Each chapter adds 15,000 to 23,000 words.
+Chapter 3 was written this way (point 1 in reverse: English is a layer too, and the rules contain no words). Its 43,000 words can be translated without touching a rule.
 
 ## 4. Chapter 3
+
+*Written before the chapter was built, and kept for its reasons. Chapters 2 and 3 now share `cycle.js`; chapter 1 is still to follow.*
 
 The shell, the map, the newspaper sheet, saves and results are ready for it. A third chapter needs a data folder, a rules folder, a screen object listed in `BOOKS`, and an entry in `chapters.json`.
 
@@ -159,7 +161,7 @@ Found while writing this analysis, most important first. Only number 6 touches n
 | 1 | ~~A save that is waiting on an event which has since been renamed or removed cannot continue~~ | Affected people who play while we edit events | **Done** in 0.3.1: `resume()` |
 | 2 | About 650 weights in the code | Section 2 | `rules.json` |
 | 3 | Wording mixed with rules, in code and in saves | Section 3 | Language files |
-| 4 | The turn cycle exists twice | Section 4 | Kernel |
+| 4 | The turn cycle exists twice: in chapter 1, and in `cycle.js` for chapters 2 and 3 | Section 4 | Kernel |
 | 5 | Advice and goals are in the interface | Section 5 | Move beside the rules |
 | 6 | **An event can push a project past its steps, or complete it without its bonus.** Tried: choosing “Sign for a third of it” in 1927, after one step of the trade treaty, marks the project finished without its reward (trade, towns, and a coin a year until 1930) | A small loss for the player, with no explanation | Let `project.<id>` effects go through `stepProject` |
 | 7 | No conversion of old saves. In chapter 2 a new figure makes all older saves invalid | A campaign in progress is lost with such a release | A short function for each version |
@@ -178,7 +180,7 @@ Found while writing this analysis, most important first. Only number 6 touches n
 2. **Settings file** (section 2), with weaknesses 6 and 8. This is the foundation for tuning, and it is safest while campaigns can be compared exactly.
 3. **Language layer** (section 3), then the Latvian text in portions, chapter 1 first.
 4. **Kernel** (section 4), with weaknesses 4, 5, 7 and 9.
-5. **Chapter 3** on top of it.
+5. ~~**Chapter 3** on top of it.~~ Built first after all, in version 0.5.0, with its own settings file, wording and cycle.
 6. **Look**, whenever there is a design to follow. **Desktop**, whenever somebody asks for it.
 
 Steps 2 to 4 change no rule and no picture. Each can be proved harmless by replaying the same campaigns before and after.
@@ -187,5 +189,5 @@ Steps 2 to 4 change no rule and no picture. Each can be proved harmless by repla
 
 1. **How far should the settings file go?** Recommended: the 60 to 80 weights a designer would want for each chapter, not all 650 numbers.
 2. **What should old newspapers do after a change of language?** Recommended: appear in the new language like everything else. Leaving them in the language of printing is charming, but the last page would mix two languages.
-3. **Who writes the Latvian?** About 44,000 words with many jokes. Recommended: draft by Claude, final wording by a native writer, as already noted in [strategy.md](../strategy.md).
+3. **Who writes the Latvian?** About 87,000 words with many jokes. Recommended: draft by Claude, final wording by a native writer, as already noted in [strategy.md](../strategy.md).
 4. **Is a desktop version a wish or a plan?** Until it is a plan, recommended: keep the rules free of browser code, as now, and build nothing for it.

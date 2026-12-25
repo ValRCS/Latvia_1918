@@ -4,7 +4,7 @@
 // Each of five lines feeds one figure. Two coins keep an average figure where it is; the better
 // things are, the more it takes to keep them there. What is not spent goes into the reserve.
 
-import { clamp, heldBy } from './lang.js';
+import { clamp, heldBy, test } from './lang.js';
 import { yearOf, monthKey, parseMonth } from '../calendar.js';
 import { ministriesGiven } from './parliament.js';
 
@@ -16,7 +16,7 @@ const STEP = 2.5;
 /** What a line does to its figure in half a year. */
 export const lineEffect = (x, coins) => (coins - need(x)) * STEP;
 
-const finished = (s, c, id) => (s.projects[id] ?? 0) >= c.scenario.projects[id].steps;
+const finished = (s, c, id) => id in c.scenario.projects && (s.projects[id] ?? 0) >= c.scenario.projects[id].steps;
 
 /** The coins the government can count on this year, with the reasons. */
 export function income(s, c) {
@@ -30,6 +30,7 @@ export function income(s, c) {
   if (finished(s, c, 'dam')) rows.push(['Electricity from the Daugava', 1]);
   if (s.flags.sovietTrade && s.t < parseMonth(E.slumpFrom)) rows.push(['Soviet orders', 1]);
   if (s.flags.debt) rows.push(['Interest on what you borrowed', -s.flags.debt]);
+  for (const [text, x, cond] of E.rows ?? []) if (test(s, cond)) rows.push([text, x]);
   const jobs = ministriesGiven(s);
   if (jobs) rows.push(['Ministries given to friends', -jobs]);
   return { rows, total: Math.max(3, rows.reduce((a, r) => a + r[1], 0)) };

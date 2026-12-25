@@ -1,0 +1,2114 @@
+[
+  {
+    "id": "wire",
+    "window": ["1934-05", "1934-05"],
+    "priority": 99,
+    "if": ["way", "==", "leader"],
+    "options": [
+      {
+        "id": "home",
+        "effects": [["law", 6], ["mood.workers", 9], ["candour", 5], ["mood.guard", -6], ["mood.army", -4], ["fn", "honour", 1]],
+        "weight": 88
+      },
+      {
+        "id": "sort",
+        "historical": true,
+        "effects": [["law", 1], ["mood.workers", -5], ["mood.guard", 2], ["people", 1]],
+        "weight": 88
+      },
+      {
+        "id": "keep",
+        "effects": [
+          ["flag.kept", true],
+          ["law", -5],
+          ["mood.workers", -13],
+          ["candour", -8],
+          ["recog", -5],
+          ["mood.guard", 6],
+          ["mood.army", 3],
+          ["fn", "honour", -2]
+        ],
+        "weight": 88
+      }
+    ]
+  },
+  {
+    "id": "morningafter",
+    "window": ["1934-05", "1934-05"],
+    "priority": 99,
+    "if": ["way", "==", "saeima"],
+    "personal": true,
+    "options": [
+      {
+        "id": "trial",
+        "effects": [
+          ["law", 9],
+          ["trust", 7],
+          ["mood.army", -13],
+          ["bloc.left", 11],
+          ["bloc.right", -11],
+          ["men", -2],
+          ["fn", "honour", 1]
+        ],
+        "weight": 92
+      },
+      {
+        "id": "pension",
+        "effects": [["trust", 1], ["mood.army", 5], ["bloc.left", -7], ["bloc.right", 5], ["law", -1], ["flag.officers", true]],
+        "weight": 88
+      },
+      {
+        "id": "silence",
+        "effects": [
+          ["trust", -8],
+          ["mood.army", 10],
+          ["bloc.left", -14],
+          ["law", -5],
+          ["bloc.right", 9],
+          ["flag.officers", true],
+          ["fn", "honour", -1]
+        ],
+        "weight": 88
+      }
+    ]
+  },
+  {
+    "id": "parishes",
+    "window": ["1934-07", "1934-12"],
+    "priority": 84,
+    "if": ["way", "==", "leader"],
+    "options": [
+      {
+        "id": "appoint",
+        "historical": true,
+        "effects": [["candour", -8], ["mood.officials", 9], ["mood.guard", 3], ["law", -3], ["people", -1]],
+        "weight": 62
+      },
+      { "id": "worst", "effects": [["candour", -1], ["mood.officials", -3], ["law", 2], ["mood.farmers", 4]] },
+      {
+        "id": "leave",
+        "effects": [["candour", 7], ["law", 5], ["mood.officials", -7], ["mood.guard", -4], ["mood.farmers", 6]],
+        "weight": 58
+      }
+    ]
+  },
+  {
+    "id": "mschools",
+    "window": ["1934-07", "1934-12"],
+    "priority": 80,
+    "if": ["way", "==", "leader"],
+    "options": [
+      {
+        "id": "law",
+        "historical": true,
+        "effects": [["fair", -12], ["mood.minor", -14], ["mood.officials", 5], ["people", 2], ["recog", -4]],
+        "weight": 64
+      },
+      { "id": "soft", "effects": [["fair", -2], ["mood.minor", 1], ["mood.officials", -2], ["schools", 2]] },
+      {
+        "id": "keep",
+        "effects": [["fair", 5], ["mood.minor", 9], ["recog", 4], ["mood.guard", -5], ["people", -2]],
+        "weight": 56
+      }
+    ]
+  },
+  {
+    "id": "entente",
+    "window": ["1934-07", "1934-12"],
+    "priority": 76,
+    "ministry": "foreign",
+    "options": [
+      { "id": "sign", "historical": true, "effects": [["rel.estonia", 5], ["rel.lithuania", 9], ["recog", 4]], "weight": 66 },
+      {
+        "id": "army",
+        "odds": { "base": 0.12, "mods": [["rel.estonia", 0.004, 30], ["rel.lithuania", 0.003, 15]] },
+        "win": {
+          "effects": [["rel.estonia", 7], ["rel.lithuania", 10], ["fn", "advance", "staff"], ["recog", 5], ["rel.russia", -4]],
+          "weight": 78
+        },
+        "lose": { "effects": [["rel.estonia", 2], ["rel.lithuania", 6], ["recog", 2]], "weight": 62 }
+      },
+      { "id": "vilnius", "effects": [["rel.lithuania", 15], ["rel.poland", -9], ["rel.estonia", -4], ["recog", 1]] }
+    ]
+  },
+  {
+    "id": "election5",
+    "window": ["1934-07", "1934-12"],
+    "priority": 70,
+    "if": ["way", "==", "saeima"],
+    "personal": true,
+    "election": true,
+    "options": [
+      { "id": "record", "effects": [["fn", "campaign", "record"], ["fn", "election", 4]] },
+      { "id": "clean", "effects": [["fn", "campaign", "clean"], ["trust", 4], ["fn", "election", 4]] },
+      { "id": "promise", "effects": [["fn", "campaign", "promise"], ["trust", -3], ["fn", "election", 4]] }
+    ]
+  },
+  {
+    "id": "valga",
+    "window": ["1934-07", "1934-12"],
+    "priority": 58,
+    "ministry": "war",
+    "options": [
+      { "id": "polite", "historical": true, "effects": [["rel.estonia", -3], ["mood.army", 2]] },
+      { "id": "admit", "effects": [["rel.estonia", 10], ["candour", 5], ["mood.army", -8], ["men", 2], ["lines", 2]] },
+      { "id": "again", "effects": [["rel.estonia", 5], ["men", 1], ["mood.army", -2]] }
+    ]
+  },
+  {
+    "id": "invitation",
+    "window": ["1935-01", "1935-06"],
+    "priority": 56,
+    "options": [
+      { "id": "say", "historical": true, "effects": [["schools", 6], ["people", 4]], "weight": 60 },
+      { "id": "list", "effects": [["schools", 8], ["people", -1], ["candour", -3], ["mood.officials", 3]] }
+    ]
+  },
+  {
+    "id": "creditbank",
+    "window": ["1935-01", "1935-06"],
+    "priority": 74,
+    "if": ["way", "==", "leader"],
+    "options": [
+      {
+        "id": "all",
+        "historical": true,
+        "effects": [
+          ["flag.statefirms", true],
+          ["trade", 3],
+          ["fair", -8],
+          ["mood.minor", -9],
+          ["mood.officials", 7],
+          ["stake", -3]
+        ],
+        "weight": 66
+      },
+      { "id": "banks", "effects": [["trade", 4], ["mood.officials", -2], ["towns", 1]] },
+      { "id": "none", "effects": [["trade", -3], ["recog", 2], ["mood.minor", 3], ["money", 1]] }
+    ]
+  },
+  {
+    "id": "easternpact",
+    "window": ["1935-01", "1935-12"],
+    "priority": 60,
+    "ministry": "foreign",
+    "options": [
+      { "id": "wait", "historical": true, "effects": [["recog", 1], ["rel.russia", 1], ["rel.germany", 1]] },
+      {
+        "id": "yes",
+        "effects": [
+          ["rel.russia", 10],
+          ["rel.finland", -7],
+          ["rel.germany", -7],
+          ["stake", -4],
+          ["rel.estonia", -4],
+          ["recog", 2]
+        ]
+      },
+      { "id": "no", "effects": [["rel.russia", -6], ["rel.estonia", 5], ["rel.finland", 5], ["recog", -1]] }
+    ]
+  },
+  {
+    "id": "monument",
+    "window": ["1935-07", "1935-12"],
+    "priority": 82,
+    "personal": true,
+    "options": [
+      { "id": "you", "effects": [["people", 6], ["candour", -2], ["mood.guard", 3], ["party", 1]], "weight": 84 },
+      { "id": "president", "historical": true, "effects": [["people", 6], ["law", 3], ["recog", 2]], "weight": 84 },
+      {
+        "id": "goose",
+        "effects": [["people", 9], ["candour", 4], ["law", 3], ["mood.officials", -4], ["fn", "honour", 1]],
+        "weight": 86
+      }
+    ]
+  },
+  {
+    "id": "guilds",
+    "window": ["1935-07", "1936-06"],
+    "priority": 54,
+    "if": ["way", "==", "leader"],
+    "options": [
+      {
+        "id": "close",
+        "historical": true,
+        "effects": [["people", 3], ["fair", -7], ["mood.minor", -8], ["rel.germany", -10], ["stake", -3], ["mood.officials", 4]],
+        "weight": 58
+      },
+      { "id": "share", "effects": [["fair", 4], ["mood.minor", 6], ["rel.germany", 2], ["mood.guard", -3]] }
+    ]
+  },
+  {
+    "id": "castle",
+    "window": ["1936-01", "1936-06"],
+    "priority": 86,
+    "if": ["way", "==", "leader"],
+    "options": [
+      {
+        "id": "both",
+        "historical": true,
+        "effects": [["law", -9], ["candour", -6], ["mood.officials", 6], ["mood.guard", 3], ["recog", -5]],
+        "weight": 88
+      },
+      { "id": "other", "effects": [["law", 5], ["recog", 3], ["mood.officials", -3]] },
+      {
+        "id": "vote",
+        "if": ["flag.kept", "!=", true],
+        "effects": [
+          ["law", 14],
+          ["candour", 7],
+          ["people", 4],
+          ["mood.guard", -9],
+          ["mood.army", -6],
+          ["mood.officials", -6],
+          ["fn", "honour", 2]
+        ],
+        "weight": 92
+      }
+    ]
+  },
+  {
+    "id": "castle_s",
+    "window": ["1936-01", "1936-06"],
+    "priority": 86,
+    "if": ["way", "==", "saeima"],
+    "personal": true,
+    "options": [
+      { "id": "professor", "effects": [["trust", 6], ["law", 4], ["recog", 3], ["bloc.centre", 6]], "weight": 78 },
+      {
+        "id": "general",
+        "effects": [["mood.army", 13], ["men", 2], ["bloc.right", 8], ["bloc.left", -11], ["trust", -4]],
+        "weight": 78
+      },
+      {
+        "id": "you",
+        "odds": { "base": 0.1, "mods": [["party", 0.008, 12], ["trust", 0.003, 50]] },
+        "win": { "effects": [["party", 3], ["recog", 5], ["people", 3], ["trust", -1]], "weight": 84 },
+        "lose": { "effects": [["party", -1], ["trust", -1], ["bloc.centre", -4]] }
+      }
+    ]
+  },
+  {
+    "id": "oldtown",
+    "window": ["1936-01", "1937-06"],
+    "priority": 48,
+    "options": [
+      {
+        "id": "square",
+        "historical": true,
+        "effects": [["towns", 5], ["people", 1], ["fair", -4], ["recog", -1], ["mood.workers", 3]],
+        "weight": 46
+      },
+      { "id": "mend", "effects": [["towns", 3], ["fair", 3], ["recog", 2]] }
+    ]
+  },
+  {
+    "id": "lats36",
+    "window": ["1936-07", "1936-12"],
+    "priority": 88,
+    "ministry": "finance",
+    "options": [
+      {
+        "id": "monday",
+        "historical": true,
+        "effects": [["flag.devalued", true], ["trade", 9], ["farms", 6], ["people", -3], ["rel.britain", 4]],
+        "weight": 82
+      },
+      {
+        "id": "tell",
+        "effects": [
+          ["flag.devalued", true],
+          ["trade", 6],
+          ["farms", 5],
+          ["money", -1],
+          ["people", 2],
+          ["law", 3],
+          ["fn", "honour", 1]
+        ],
+        "weight": 80
+      },
+      { "id": "proud", "effects": [["trade", -6], ["farms", -5], ["people", 2], ["mood.farmers", -7]] }
+    ]
+  },
+  {
+    "id": "council36",
+    "window": ["1936-07", "1936-12"],
+    "priority": 62,
+    "ministry": "foreign",
+    "options": [
+      { "id": "enjoy", "historical": true, "effects": [["recog", 9], ["people", 2]], "weight": 64 },
+      {
+        "id": "small",
+        "effects": [["recog", 7], ["rel.finland", 6], ["rel.sweden", 5], ["rel.germany", -6], ["rel.russia", -4], ["law", 1]],
+        "weight": 66
+      },
+      { "id": "deals", "effects": [["recog", 4], ["trade", 5], ["money", 1]] }
+    ]
+  },
+  {
+    "id": "boom37",
+    "window": ["1937-01", "1937-06"],
+    "priority": 72,
+    "personal": true,
+    "options": [
+      { "id": "guns", "effects": [["fn", "order", 14, "abroad"], ["men", 4], ["people", -4], ["mood.army", 8]], "weight": 62 },
+      { "id": "butter", "effects": [["towns", 5], ["schools", 5], ["people", 6], ["mood.workers", 5]], "weight": 62 },
+      { "id": "save", "historical": true, "effects": [["money", 3], ["people", -1]], "weight": 56 }
+    ]
+  },
+  {
+    "id": "election6",
+    "window": ["1937-07", "1937-12"],
+    "priority": 70,
+    "if": ["way", "==", "saeima"],
+    "personal": true,
+    "election": true,
+    "options": [
+      { "id": "record", "effects": [["fn", "campaign", "record"], ["fn", "election", 5]] },
+      {
+        "id": "alarm",
+        "effects": [["fn", "campaign", "alarm"], ["people", -2], ["law", 1], ["fn", "honour", 1], ["fn", "election", 5]]
+      },
+      { "id": "promise", "effects": [["fn", "campaign", "promise"], ["trust", -3], ["fn", "election", 5]] }
+    ]
+  },
+  {
+    "id": "letters",
+    "window": ["1937-07", "1938-03"],
+    "priority": 78,
+    "personal": true,
+    "options": [
+      { "id": "quiet", "historical": true, "effects": [["rel.russia", 1], ["candour", -3], ["fn", "honour", -2]] },
+      {
+        "id": "print",
+        "effects": [
+          ["rel.russia", -15],
+          ["recog", 5],
+          ["people", 2],
+          ["law", 3],
+          ["men", 2],
+          ["fn", "honour", 2],
+          ["flag.pretexts", 1]
+        ],
+        "weight": 88
+      },
+      { "id": "out", "cost": 1, "effects": [["rel.russia", -4], ["mood.workers", 4], ["fn", "honour", 2], ["candour", 3]] }
+    ]
+  },
+  {
+    "id": "soon",
+    "window": ["1938-01", "1938-03"],
+    "priority": 84,
+    "if": [["way", "==", "leader"], ["project.constitution", "<", 4]],
+    "options": [
+      { "id": "soon", "historical": true, "effects": [["law", -3], ["mood.officials", 3], ["candour", -2]] },
+      {
+        "id": "date",
+        "effects": [["law", 5], ["candour", 4], ["fn", "honour", 1], ["fn", "advance", "constitution"], ["mood.officials", -4]],
+        "if": ["project.constitution", "<", 1],
+        "weight": 84
+      },
+      { "id": "never", "effects": [["law", -8], ["mood.workers", -5], ["mood.minor", -4], ["mood.guard", 5], ["candour", 1]] }
+    ]
+  },
+  {
+    "id": "austria",
+    "window": ["1938-01", "1938-03"],
+    "priority": 80,
+    "ministry": "foreign",
+    "options": [
+      { "id": "transit", "historical": true, "effects": [["recog", 1], ["fair", 1]] },
+      {
+        "id": "open",
+        "effects": [
+          ["fair", 9],
+          ["mood.minor", 10],
+          ["recog", 5],
+          ["people", -2],
+          ["rel.germany", -6],
+          ["mood.guard", -4],
+          ["fn", "honour", 3],
+          ["flag.refugees", true]
+        ],
+        "weight": 72
+      },
+      { "id": "closed", "effects": [["fair", -7], ["mood.minor", -9], ["rel.germany", 3], ["stake", 2], ["fn", "honour", -3]] }
+    ]
+  },
+  {
+    "id": "plult",
+    "window": ["1938-01", "1938-03"],
+    "priority": 74,
+    "ministry": "foreign",
+    "options": [
+      { "id": "accept", "historical": true, "effects": [["rel.lithuania", -4], ["rel.poland", 4], ["recog", 1]] },
+      {
+        "id": "stand",
+        "effects": [["rel.lithuania", 16], ["rel.poland", -11], ["recog", 3], ["rel.finland", 3], ["fn", "honour", 1]],
+        "weight": 68
+      },
+      { "id": "think", "effects": [["men", 4], ["candour", 5], ["lines", 2], ["mood.army", 3], ["rel.lithuania", -5]] }
+    ]
+  },
+  {
+    "id": "songs38",
+    "window": ["1938-04", "1938-06"],
+    "priority": 60,
+    "options": [
+      { "id": "speak", "effects": [["people", 5], ["candour", -3], ["party", 0.5]], "weight": 56 },
+      { "id": "sing", "effects": [["people", 8], ["candour", 2], ["law", 1]], "weight": 62 }
+    ]
+  },
+  {
+    "id": "munich",
+    "window": ["1938-07", "1938-09"],
+    "priority": 82,
+    "personal": true,
+    "options": [
+      {
+        "id": "arm",
+        "cost": 1,
+        "effects": [["fn", "order", 12, "abroad"], ["men", 6], ["mood.army", 7], ["people", -2], ["lines", 3]],
+        "weight": 78
+      },
+      { "id": "calm", "historical": true, "effects": [["people", 2], ["candour", -3], ["recog", -1], ["fn", "honour", -1]] },
+      { "id": "lesson", "effects": [["rel.estonia", 8], ["rel.finland", 7], ["rel.lithuania", 6], ["recog", 2]], "weight": 70 }
+    ]
+  },
+  {
+    "id": "article16",
+    "window": ["1938-07", "1938-12"],
+    "priority": 66,
+    "ministry": "foreign",
+    "options": [
+      {
+        "id": "declare",
+        "historical": true,
+        "effects": [["rel.germany", 4], ["rel.russia", -3], ["recog", -4], ["stake", 2], ["rel.estonia", 3]]
+      },
+      {
+        "id": "stay",
+        "effects": [["recog", 7], ["law", 3], ["rel.sweden", -2], ["rel.estonia", -3], ["rel.germany", -4]],
+        "weight": 60
+      }
+    ]
+  },
+  {
+    "id": "neutrality",
+    "window": ["1938-10", "1938-12"],
+    "priority": 76,
+    "ministry": "foreign",
+    "options": [
+      {
+        "id": "pass",
+        "historical": true,
+        "effects": [["recog", 2], ["people", 2], ["rel.estonia", 3], ["rel.lithuania", 2]],
+        "weight": 58
+      },
+      {
+        "id": "teeth",
+        "effects": [
+          ["recog", 4],
+          ["men", 3],
+          ["lines", 3],
+          ["mood.army", 5],
+          ["rel.russia", -4],
+          ["rel.germany", -3],
+          ["stake", -2]
+        ],
+        "weight": 64
+      }
+    ]
+  },
+  {
+    "id": "stateparty",
+    "window": ["1939-01", "1939-03"],
+    "priority": 66,
+    "if": [["way", "==", "leader"], ["flag.saeima", "!=", true]],
+    "options": [
+      { "id": "drop", "historical": true, "effects": [["mood.officials", -3], ["mood.guard", -3], ["candour", 1]] },
+      {
+        "id": "found",
+        "effects": [
+          ["fn", "oneVoice"],
+          ["candour", -13],
+          ["law", -8],
+          ["mood.officials", 9],
+          ["mood.guard", 8],
+          ["mood.workers", -6],
+          ["mood.minor", -6],
+          ["recog", -5],
+          ["people", 2]
+        ],
+        "weight": 80
+      }
+    ]
+  },
+  {
+    "id": "memel",
+    "window": ["1939-01", "1939-03"],
+    "priority": 82,
+    "ministry": "war",
+    "options": [
+      {
+        "id": "west",
+        "historical": true,
+        "effects": [["lines", 4], ["men", 2], ["stake", -2], ["rel.lithuania", 3], ["rel.russia", 3]]
+      },
+      { "id": "both", "effects": [["lines", 9], ["men", 3], ["candour", 3], ["mood.army", -3], ["rel.russia", -3]] },
+      {
+        "id": "kaunas",
+        "effects": [["rel.lithuania", 14], ["rel.estonia", 3], ["rel.germany", -5], ["recog", 2], ["fn", "honour", 1]],
+        "weight": 72
+      }
+    ]
+  },
+  {
+    "id": "litvinov",
+    "window": ["1939-04", "1939-06"],
+    "priority": 84,
+    "ministry": "foreign",
+    "options": [
+      { "id": "alone", "historical": true, "effects": [["recog", 4], ["rel.russia", -4], ["law", 2]] },
+      {
+        "id": "thanks",
+        "effects": [["rel.russia", 8], ["recog", -3], ["rel.estonia", -5], ["rel.finland", -4], ["flag.pretexts", 1]]
+      },
+      {
+        "id": "share",
+        "effects": [["rel.estonia", 9], ["recog", 5], ["rel.russia", -7], ["people", 2], ["candour", 3], ["fn", "honour", 1]],
+        "weight": 74
+      }
+    ]
+  },
+  {
+    "id": "guarantee",
+    "window": ["1939-04", "1939-06"],
+    "priority": 70,
+    "ministry": "foreign",
+    "options": [
+      {
+        "id": "protest",
+        "historical": true,
+        "effects": [["recog", 2], ["rel.finland", 6], ["rel.estonia", 5], ["rel.russia", -4], ["rel.britain", -1]]
+      },
+      {
+        "id": "ask",
+        "odds": { "base": 0.35, "mods": [["rel.britain", 0.005, 25], ["recog", 0.004, 45]] },
+        "win": { "effects": [["fn", "order", 14, "britain"], ["rel.britain", 5], ["recog", 3]], "weight": 62 },
+        "lose": { "effects": [["rel.britain", 2], ["recog", 1]] }
+      },
+      { "id": "quiet", "effects": [["stake", 1], ["rel.russia", 1], ["recog", -2]] }
+    ]
+  },
+  {
+    "id": "berlinpact",
+    "window": ["1939-04", "1939-06"],
+    "priority": 76,
+    "ministry": "foreign",
+    "options": [
+      {
+        "id": "sign",
+        "historical": true,
+        "effects": [["stake", 9], ["rel.germany", 7], ["rel.russia", -5], ["rel.britain", -3], ["recog", -1], ["rel.estonia", 2]],
+        "weight": 70
+      },
+      {
+        "id": "finns",
+        "effects": [["rel.finland", 9], ["rel.sweden", 7], ["recog", 5], ["stake", -7], ["rel.germany", -8], ["rel.estonia", -5]],
+        "weight": 72
+      },
+      { "id": "moscow", "effects": [["stake", 6], ["rel.germany", 3], ["rel.russia", 4], ["rel.finland", -2]] }
+    ]
+  },
+  {
+    "id": "august23",
+    "window": ["1939-07", "1939-08"],
+    "priority": 90,
+    "personal": true,
+    "options": [
+      { "id": "reassure", "historical": true, "effects": [["people", 2], ["candour", -4], ["fn", "honour", -1]], "weight": 74 },
+      {
+        "id": "worst",
+        "cost": 1,
+        "effects": [["arms", 5], ["men", 5], ["lines", 3], ["mood.army", 4], ["people", -2]],
+        "weight": 70
+      },
+      {
+        "id": "askboth",
+        "effects": [
+          ["recog", 6],
+          ["law", 2],
+          ["candour", 3],
+          ["rel.russia", -6],
+          ["rel.germany", -4],
+          ["stake", -2],
+          ["fn", "honour", 1]
+        ],
+        "weight": 82
+      }
+    ]
+  },
+  {
+    "id": "warbegins",
+    "window": ["1939-09", "1939-09"],
+    "priority": 90,
+    "options": [
+      { "id": "ration", "historical": true, "effects": [["people", -3], ["trade", 2], ["money", 1], ["farms", 1]] },
+      { "id": "ships", "effects": [["arms", 6], ["money", 1], ["trade", -2], ["recog", 1]], "weight": 58 },
+      { "id": "sellall", "effects": [["stake", 9], ["rel.russia", 5], ["trade", 5], ["rel.britain", -7], ["recog", -2]] }
+    ]
+  },
+  {
+    "id": "allparties",
+    "window": ["1939-09", "1939-09"],
+    "priority": 88,
+    "if": ["way", "==", "saeima"],
+    "personal": true,
+    "options": [
+      { "id": "lead", "effects": [["fn", "allParties", "lead"], ["trust", 9], ["law", 4], ["people", 4]], "weight": 92 },
+      {
+        "id": "join",
+        "effects": [["fn", "allParties", "join"], ["trust", 10], ["law", 4], ["people", 4], ["fn", "honour", 1]],
+        "weight": 92
+      }
+    ]
+  },
+  {
+    "id": "washington",
+    "window": ["1939-09", "1939-09"],
+    "priority": 78,
+    "ministry": "foreign",
+    "options": [
+      { "id": "file", "historical": true, "effects": [["candour", -5], ["people", 1], ["fn", "honour", -1]] },
+      {
+        "id": "print",
+        "effects": [
+          ["people", -3],
+          ["candour", 7],
+          ["law", 3],
+          ["recog", 3],
+          ["men", 3],
+          ["rel.russia", -5],
+          ["fn", "honour", 2],
+          ["flag.told", true]
+        ],
+        "weight": 86
+      },
+      { "id": "staff", "effects": [["men", 4], ["arms", 2], ["mood.army", 5], ["candour", 2]] }
+    ]
+  },
+  {
+    "id": "redarmy",
+    "window": ["1939-09", "1939-09"],
+    "priority": 70,
+    "personal": true,
+    "options": [
+      {
+        "id": "nothing",
+        "historical": true,
+        "effects": [["people", 1], ["rel.russia", 3], ["candour", -3], ["mood.army", -4]],
+        "weight": 72
+      },
+      {
+        "id": "quiet",
+        "shows": "estonia",
+        "effects": [["=", "callup", 1], ["men", 4], ["people", -2], ["mood.army", 6], ["rel.russia", -4]],
+        "weight": 78
+      },
+      {
+        "id": "full",
+        "shows": "estonia",
+        "effects": [
+          ["=", "callup", 2],
+          ["men", 6],
+          ["people", -3],
+          ["mood.army", 6],
+          ["rel.russia", -14],
+          ["rel.estonia", 7],
+          ["farms", -4],
+          ["recog", 3],
+          ["fn", "honour", 1]
+        ],
+        "weight": 96
+      }
+    ]
+  },
+  {
+    "id": "tallinncalls",
+    "window": ["1939-09", "1939-09"],
+    "priority": 60,
+    "personal": true,
+    "if": ["project.staff", ">=", 3],
+    "options": [
+      {
+        "id": "come",
+        "shows": "estonia",
+        "effects": [["flag.pledge", 1], ["rel.estonia", 10], ["fn", "honour", 2], ["fn", "estoniaAnswers"]]
+      },
+      { "id": "time", "shows": "estonia", "effects": [["flag.pledge", 0.4], ["rel.estonia", 2], ["fn", "estoniaAnswers"]] },
+      {
+        "id": "careful",
+        "shows": "estonia",
+        "effects": [["rel.estonia", -14], ["rel.russia", 3], ["fn", "honour", -2], ["fn", "estoniaAnswers"]]
+      }
+    ]
+  },
+  {
+    "id": "tallinnread",
+    "window": ["1939-09", "1939-09"],
+    "priority": 60,
+    "personal": true,
+    "if": ["project.staff", "<", 3],
+    "options": [
+      {
+        "id": "wait",
+        "historical": true,
+        "shows": "estonia",
+        "effects": [["rel.estonia", -5], ["candour", -1], ["fn", "estoniaAnswers"]]
+      },
+      {
+        "id": "ring",
+        "shows": "estonia",
+        "effects": [["flag.pledge", 0.6], ["rel.estonia", 7], ["fn", "honour", 1], ["fn", "estoniaAnswers"]]
+      },
+      {
+        "id": "prepare",
+        "shows": "estonia",
+        "effects": [["men", 4], ["lines", 5], ["mood.army", 3], ["rel.estonia", -2], ["fn", "estoniaAnswers"]]
+      }
+    ]
+  },
+  {
+    "id": "estonia_signed",
+    "called": true,
+    "window": ["1939-09", "1939-09"],
+    "personal": true,
+    "options": [
+      { "id": "kind", "historical": true, "effects": [["rel.estonia", 3]] },
+      { "id": "learn", "effects": [["rel.estonia", 2], ["flag.nerves", 1], ["candour", 2]] }
+    ]
+  },
+  {
+    "id": "estonia_stood",
+    "called": true,
+    "window": ["1939-09", "1939-09"],
+    "personal": true,
+    "options": [
+      {
+        "id": "stand",
+        "shows": "october",
+        "effects": [["rel.estonia", 12], ["recog", 6], ["people", 4], ["men", 3], ["rel.russia", -8], ["fn", "honour", 1]],
+        "weight": 94
+      },
+      { "id": "quietly", "shows": "october", "effects": [["rel.estonia", 6], ["mood.army", 4], ["lines", 2]] }
+    ]
+  },
+  {
+    "id": "kremlin",
+    "window": ["1939-10", "1939-10"],
+    "priority": 95,
+    "personal": true,
+    "if": ["flag.oldBases", "!=", true],
+    "options": [
+      {
+        "id": "sign",
+        "historical": true,
+        "show": ["flag.estonia", "!=", "stood"],
+        "effects": [["rel.russia", 8], ["people", -5], ["recog", -5], ["mood.army", -8], ["fn", "sign"]],
+        "weight": 96
+      },
+      {
+        "id": "betray",
+        "show": ["flag.estonia", "==", "stood"],
+        "effects": [
+          ["flag.estonia", "alone"],
+          ["rel.estonia", -60],
+          ["rel.finland", -20],
+          ["rel.russia", 8],
+          ["people", -7],
+          ["recog", -8],
+          ["mood.army", -11],
+          ["fn", "honour", -3],
+          ["fn", "sign"]
+        ],
+        "weight": 96
+      },
+      { "id": "bargain", "effects": [["fn", "haggle"]] },
+      {
+        "id": "consult",
+        "show": ["flag.consulted", "!=", true],
+        "effects": [
+          ["flag.consulted", true],
+          ["flag.pretexts", 1],
+          ["fn", "atLeastQuiet"],
+          ["men", 2],
+          ["lines", 2],
+          ["fn", "again", "kremlin"]
+        ]
+      },
+      { "id": "refuse", "shows": "october", "effects": [["rel.russia", -20], ["fn", "honour", 2], ["fn", "refuse"]] }
+    ]
+  },
+  {
+    "id": "kremlinold",
+    "window": ["1939-10", "1939-10"],
+    "priority": 95,
+    "personal": true,
+    "if": ["flag.oldBases", "==", true],
+    "options": [
+      {
+        "id": "sign",
+        "historical": true,
+        "show": ["flag.estonia", "!=", "stood"],
+        "effects": [["rel.russia", 8], ["people", -5], ["recog", -5], ["mood.army", -8], ["fn", "sign"]],
+        "weight": 96
+      },
+      {
+        "id": "betray",
+        "show": ["flag.estonia", "==", "stood"],
+        "effects": [
+          ["flag.estonia", "alone"],
+          ["rel.estonia", -60],
+          ["rel.finland", -20],
+          ["rel.russia", 8],
+          ["people", -7],
+          ["recog", -8],
+          ["mood.army", -11],
+          ["fn", "honour", -3],
+          ["fn", "sign"]
+        ],
+        "weight": 96
+      },
+      { "id": "bargain", "effects": [["fn", "haggle"]] },
+      {
+        "id": "consult",
+        "show": ["flag.consulted", "!=", true],
+        "effects": [
+          ["flag.consulted", true],
+          ["flag.pretexts", 1],
+          ["fn", "atLeastQuiet"],
+          ["men", 2],
+          ["lines", 2],
+          ["fn", "again", "kremlinold"]
+        ]
+      },
+      { "id": "refuse", "shows": "october", "effects": [["rel.russia", -22], ["fn", "honour", 2], ["fn", "refuse"]] }
+    ]
+  },
+  {
+    "id": "haggle",
+    "dynamic": true,
+    "window": ["1939-10", "1939-10"],
+    "personal": true,
+    "options": [
+      {
+        "id": "men",
+        "show": ["flag.asked_men", "!=", true],
+        "odds": { "base": 0.34, "mods": [["army", 0.006, 30], ["callup", 0.07], ["flag.nerves", 0.08], ["flag.consulted", 0.05]] },
+        "win": { "effects": [["fn", "gained", "men"]] },
+        "lose": { "effects": [["fn", "rebuffed", "men"]] }
+      },
+      {
+        "id": "places",
+        "show": ["flag.asked_places", "!=", true],
+        "odds": {
+          "base": 0.38,
+          "mods": [["lines", 0.004, 15], ["rel.russia", 0.003], ["flag.nerves", 0.08], ["stake", 0.004, 15]]
+        },
+        "win": { "effects": [["fn", "gained", "places"]] },
+        "lose": { "effects": [["fn", "rebuffed", "places"]] }
+      },
+      {
+        "id": "gates",
+        "show": ["flag.asked_gates", "!=", true],
+        "odds": { "base": 0.36, "mods": [["law", 0.005, 30], ["recog", 0.004, 45], ["flag.nerves", 0.08]] },
+        "win": { "effects": [["fn", "gained", "gates"], ["law", 3]] },
+        "lose": { "effects": [["fn", "rebuffed", "gates"]] }
+      },
+      { "id": "enough", "effects": [["fn", "signIt"]] }
+    ]
+  },
+  {
+    "id": "signed",
+    "called": true,
+    "window": ["1939-10", "1939-10"],
+    "personal": true,
+    "options": [
+      { "id": "thank", "effects": [["mood.officials", 2], ["people", -2], ["recog", -2]], "weight": 94 },
+      { "id": "read", "effects": [["law", 3], ["recog", 1], ["people", -2]], "weight": 94 }
+    ]
+  },
+  {
+    "id": "october_quiet",
+    "called": true,
+    "window": ["1939-10", "1939-10"],
+    "personal": true,
+    "options": [
+      { "id": "thanks", "effects": [["people", 6], ["mood.army", 6], ["recog", 4], ["law", 1]], "weight": 95 },
+      { "id": "finns", "effects": [["rel.finland", 13], ["people", 5], ["recog", 4], ["fn", "honour", 1]], "weight": 95 }
+    ]
+  },
+  {
+    "id": "october_war",
+    "called": true,
+    "window": ["1939-10", "1939-10"],
+    "personal": true,
+    "options": [
+      {
+        "id": "border",
+        "effects": [["flag.mainFront", "latgale"], ["fn", "spirit", 2], ["people", 4], ["men", -2], ["fn", "honour", 1]],
+        "weight": 100
+      },
+      { "id": "river", "effects": [["flag.mainFront", "riga"], ["lines", 6], ["people", -3], ["fn", "spirit", 1]], "weight": 100 },
+      { "id": "forest", "effects": [["flag.mainFront", "vidzeme"], ["fn", "spirit", 1], ["men", 2], ["arms", 1]], "weight": 100 }
+    ]
+  },
+  {
+    "id": "home",
+    "window": ["1939-10", "1939-10"],
+    "priority": 60,
+    "personal": true,
+    "if": [["way", "==", "leader"], ["flag.guests", ">", 0]],
+    "options": [
+      {
+        "id": "calm",
+        "historical": true,
+        "effects": [["people", 2], ["candour", -6], ["law", -2], ["fn", "honour", -1]],
+        "weight": 88
+      },
+      {
+        "id": "truth",
+        "effects": [
+          ["people", -3],
+          ["candour", 8],
+          ["law", 5],
+          ["mood.army", 3],
+          ["mood.workers", 5],
+          ["mood.farmers", 3],
+          ["rel.russia", -5],
+          ["recog", 3],
+          ["fn", "honour", 2],
+          ["flag.told", true]
+        ],
+        "weight": 92
+      }
+    ]
+  },
+  {
+    "id": "home_s",
+    "window": ["1939-10", "1939-10"],
+    "priority": 60,
+    "personal": true,
+    "if": [["way", "==", "saeima"], ["flag.guests", ">", 0]],
+    "options": [
+      { "id": "closed", "effects": [["trust", -2], ["law", 1], ["people", 1], ["fn", "honour", -1]], "weight": 86 },
+      {
+        "id": "open",
+        "effects": [
+          ["trust", 7],
+          ["law", 5],
+          ["people", -2],
+          ["recog", 4],
+          ["rel.russia", -5],
+          ["fn", "honour", 2],
+          ["flag.told", true]
+        ],
+        "weight": 92
+      }
+    ]
+  },
+  {
+    "id": "nineguns",
+    "window": ["1939-10", "1939-10"],
+    "priority": 44,
+    "ministry": "war",
+    "options": [
+      { "id": "pay", "cost": 1, "effects": [["arms", 5], ["rel.britain", 4]] },
+      { "id": "wait", "historical": true, "effects": [["rel.britain", 1]] },
+      {
+        "id": "swedes",
+        "odds": { "base": 0.4, "mods": [["rel.sweden", 0.006, 15], ["money", 0.02, 3]] },
+        "win": { "effects": [["arms", 8], ["money", -1], ["rel.sweden", 4]], "weight": 60 },
+        "lose": { "effects": [["rel.sweden", 1]] }
+      }
+    ]
+  },
+  {
+    "id": "turbine",
+    "window": ["1939-10", "1939-10"],
+    "priority": 40,
+    "if": ["project.dam", ">=", 4],
+    "options": [
+      { "id": "you", "historical": true, "effects": [["people", 3], ["trade", 2]], "weight": 66 },
+      { "id": "mixer", "effects": [["people", 5], ["mood.workers", 5], ["candour", 2], ["trade", 2]], "weight": 70 }
+    ]
+  },
+  {
+    "id": "repatriation",
+    "window": ["1939-11", "1939-11"],
+    "priority": 82,
+    "options": [
+      {
+        "id": "forever",
+        "historical": true,
+        "effects": [
+          ["people", 2],
+          ["fair", -7],
+          ["mood.minor", -10],
+          ["trade", -2],
+          ["rel.germany", 2],
+          ["stake", -6],
+          ["money", 1],
+          ["fn", "honour", -1]
+        ],
+        "weight": 80
+      },
+      {
+        "id": "stay",
+        "effects": [
+          ["fair", 9],
+          ["mood.minor", 9],
+          ["law", 3],
+          ["people", -1],
+          ["rel.germany", -4],
+          ["trade", 1],
+          ["fn", "honour", 2]
+        ],
+        "weight": 80
+      },
+      { "id": "price", "effects": [["stake", 7], ["money", 2], ["trade", 1], ["mood.minor", -3], ["fair", -2]] }
+    ]
+  },
+  {
+    "id": "tenants",
+    "window": ["1939-11", "1939-11"],
+    "priority": 74,
+    "if": ["flag.guests", ">", 0],
+    "options": [
+      { "id": "polite", "historical": true, "effects": [["rel.russia", 5], ["people", -3], ["candour", -2]] },
+      { "id": "fence", "effects": [["law", 3], ["people", 2], ["rel.russia", -4], ["recog", 1], ["mood.officials", 3]] },
+      { "id": "count", "effects": [["men", 3], ["mood.army", 5], ["lines", 3], ["candour", 3], ["rel.russia", -2]] }
+    ]
+  },
+  {
+    "id": "decrees",
+    "window": ["1939-11", "1939-11"],
+    "priority": 66,
+    "if": ["way", "==", "saeima"],
+    "personal": true,
+    "options": [
+      {
+        "id": "grant",
+        "effects": [["flag.decrees", true], ["law", -7], ["trust", -4], ["bloc.left", -7], ["bloc.right", 5]],
+        "weight": 80
+      },
+      {
+        "id": "no",
+        "effects": [["law", 5], ["trust", 4], ["bloc.left", 5], ["bloc.right", -5], ["people", 1], ["fn", "honour", 1]],
+        "weight": 74
+      }
+    ]
+  },
+  {
+    "id": "winterwar",
+    "window": ["1939-12", "1939-12"],
+    "priority": 84,
+    "if": ["war", "!=", true],
+    "options": [
+      {
+        "id": "abstain",
+        "historical": true,
+        "effects": [["rel.finland", -6], ["rel.russia", 3], ["candour", -3], ["people", -1], ["recog", -2], ["fn", "honour", -1]]
+      },
+      {
+        "id": "medicine",
+        "effects": [["rel.finland", 9], ["people", 3], ["rel.sweden", 4], ["rel.russia", -3], ["fn", "honour", 1]],
+        "weight": 66
+      },
+      {
+        "id": "vote",
+        "effects": [
+          ["recog", 10],
+          ["law", 3],
+          ["rel.finland", 14],
+          ["rel.sweden", 5],
+          ["people", 4],
+          ["rel.russia", -18],
+          ["flag.pretexts", 1],
+          ["fn", "honour", 2]
+        ],
+        "weight": 90
+      }
+    ]
+  },
+  {
+    "id": "customers",
+    "window": ["1939-12", "1939-12"],
+    "priority": 60,
+    "ministry": "finance",
+    "if": ["war", "!=", true],
+    "options": [
+      {
+        "id": "berlin",
+        "historical": true,
+        "effects": [["stake", 11], ["trade", 5], ["rel.germany", 6], ["rel.britain", -8], ["rel.finland", -3], ["recog", -3]]
+      },
+      { "id": "both", "effects": [["stake", 5], ["trade", 4], ["rel.russia", 6], ["rel.germany", 1], ["recog", -1]] },
+      { "id": "home", "effects": [["trade", -4], ["farms", 1], ["people", -2], ["recog", 3], ["law", 1], ["stake", -2]] }
+    ]
+  },
+  {
+    "id": "war_november",
+    "window": ["1939-11", "1939-11"],
+    "priority": 90,
+    "if": ["war", "==", true],
+    "options": [
+      { "id": "shells", "effects": [["arms", 6], ["people", -2], ["fn", "spirit", 1]] },
+      { "id": "doctors", "effects": [["men", 5], ["people", 3], ["fn", "spirit", 2], ["fn", "honour", 1]] },
+      { "id": "press", "effects": [["recog", 9], ["fn", "order", 8, "sweden"], ["people", 1], ["rel.finland", 6]], "weight": 76 }
+    ]
+  },
+  {
+    "id": "war_december",
+    "window": ["1939-12", "1939-12"],
+    "priority": 90,
+    "if": ["war", "==", true],
+    "options": [
+      { "id": "listen", "effects": [["flag.signals", 1], ["recog", 2]] },
+      {
+        "id": "attack",
+        "effects": [["men", -3], ["arms", 4], ["fn", "spirit", 3], ["fn", "honour", -2], ["flag.dead", 0.6]],
+        "weight": 84
+      },
+      {
+        "id": "finns",
+        "if": ["rel.finland", ">=", 30],
+        "effects": [["rel.finland", 18], ["fn", "spirit", 2], ["recog", 5], ["fn", "honour", 1], ["flag.signals", 1]],
+        "weight": 86
+      }
+    ]
+  },
+  {
+    "id": "war_february",
+    "window": ["1940-01", "1940-02"],
+    "priority": 90,
+    "if": ["war", "==", true],
+    "options": [
+      { "id": "hold", "effects": [["flag.signals", 1], ["lines", 4], ["fn", "spirit", 1]] },
+      { "id": "last", "effects": [["men", 9], ["people", -5], ["flag.dead", 1], ["fn", "honour", -1], ["fn", "spirit", 1]] },
+      { "id": "allies", "effects": [["recog", 6], ["arms", 5], ["rel.britain", 5], ["stake", -5]] }
+    ]
+  },
+  {
+    "id": "peace",
+    "window": ["1940-03", "1940-03"],
+    "priority": 96,
+    "personal": true,
+    "if": ["war", "==", true],
+    "options": [
+      {
+        "id": "keep",
+        "show": ["held", "<", 5],
+        "effects": [["fn", "peace", "nothing"], ["people", -4], ["recog", 5]],
+        "weight": 100
+      },
+      {
+        "id": "swap",
+        "show": [["held", "<", 5], ["flag.signals", ">=", 2]],
+        "effects": [["fn", "peace", "swap"], ["people", 3], ["recog", 4], ["law", 2]],
+        "weight": 100
+      },
+      {
+        "id": "latgale",
+        "show": ["held", "==", 5],
+        "effects": [["fn", "peace", "latgale"], ["people", -7], ["fair", -4], ["men", -2], ["recog", 5]],
+        "weight": 100
+      },
+      {
+        "id": "lease",
+        "show": ["held", "==", 5],
+        "effects": [["fn", "peace", "lease"], ["people", -2], ["recog", 3], ["law", 2]],
+        "weight": 100
+      },
+      { "id": "on", "shows": "thaw", "effects": [["fn", "honour", 1], ["fn", "fightOn"]] }
+    ]
+  },
+  {
+    "id": "peace_better",
+    "called": true,
+    "window": ["1940-03", "1940-03"],
+    "personal": true,
+    "options": [
+      { "id": "yes", "effects": [["fn", "peace", "nothing"], ["people", 5], ["recog", 9], ["mood.army", 8]], "weight": 100 }
+    ]
+  },
+  {
+    "id": "peace_worse",
+    "called": true,
+    "window": ["1940-03", "1940-03"],
+    "personal": true,
+    "options": [{ "id": "yes", "effects": [["fn", "peace", "nothing"], ["people", -7], ["recog", 5]], "weight": 100 }]
+  },
+  {
+    "id": "spoon",
+    "window": ["1940-01", "1940-02"],
+    "priority": 78,
+    "personal": true,
+    "if": ["war", "!=", true],
+    "options": [
+      { "id": "seed", "effects": [["people", 1], ["farms", 1], ["candour", -1]] },
+      {
+        "id": "coat",
+        "historical": true,
+        "effects": [["people", 3], ["men", 5], ["candour", 3], ["rel.russia", -3], ["fn", "honour", 1]],
+        "weight": 82
+      },
+      {
+        "id": "plain",
+        "effects": [
+          ["people", 2],
+          ["men", 7],
+          ["candour", 7],
+          ["law", 4],
+          ["rel.russia", -9],
+          ["flag.pretexts", 1],
+          ["recog", 3],
+          ["fn", "honour", 2],
+          ["flag.told", true]
+        ],
+        "weight": 90
+      }
+    ]
+  },
+  {
+    "id": "thaw",
+    "window": ["1940-03", "1940-03"],
+    "priority": 80,
+    "personal": true,
+    "if": ["war", "!=", true],
+    "options": [
+      {
+        "id": "proof",
+        "historical": true,
+        "effects": [["people", 1], ["candour", -5], ["rel.finland", -6], ["fn", "honour", -1]]
+      },
+      { "id": "study", "effects": [["men", 5], ["lines", 5], ["mood.army", 5], ["rel.finland", 4], ["candour", 3]] },
+      {
+        "id": "homes",
+        "effects": [["rel.finland", 13], ["rel.sweden", 5], ["people", 4], ["recog", 3], ["rel.russia", -5], ["fn", "honour", 2]],
+        "weight": 78
+      }
+    ]
+  },
+  {
+    "id": "denmark",
+    "window": ["1940-04", "1940-04"],
+    "priority": 84,
+    "personal": true,
+    "options": [
+      { "id": "guards", "effects": [["people", 1], ["men", 1]] },
+      { "id": "orders", "effects": [["men", 5], ["lines", 5], ["mood.army", 6], ["law", 2], ["rel.russia", -2]], "weight": 60 },
+      {
+        "id": "away",
+        "if": ["project.suitcase", "<", 3],
+        "effects": [["fn", "advance", "suitcase"], ["candour", 3], ["mood.officials", -3]]
+      }
+    ]
+  },
+  {
+    "id": "warminister",
+    "window": ["1940-04", "1940-04"],
+    "priority": 76,
+    "personal": true,
+    "if": ["way", "==", "leader"],
+    "options": [
+      {
+        "id": "dismiss",
+        "historical": true,
+        "effects": [
+          ["fn", "replace", "war", "agrees"],
+          ["mood.army", -11],
+          ["candour", -8],
+          ["mood.officials", 3],
+          ["fn", "honour", -1]
+        ],
+        "weight": 82
+      },
+      {
+        "id": "hear",
+        "effects": [
+          ["mood.army", 9],
+          ["candour", 9],
+          ["men", 3],
+          ["law", 2],
+          ["mood.officials", -5],
+          ["chair.war", "argues"],
+          ["fn", "honour", 1]
+        ],
+        "weight": 74
+      },
+      {
+        "id": "constitution",
+        "show": ["project.constitution", "<", 4],
+        "effects": [["mood.army", 5], ["law", 6], ["candour", 5], ["mood.guard", -5], ["people", 2]],
+        "weight": 76
+      }
+    ]
+  },
+  {
+    "id": "question",
+    "window": ["1940-04", "1940-04"],
+    "priority": 48,
+    "if": ["way", "==", "saeima"],
+    "options": [
+      { "id": "answer", "effects": [["trust", 5], ["law", 2], ["men", 3], ["rel.russia", -6], ["people", 3]], "weight": 72 },
+      { "id": "later", "effects": [["trust", -3], ["men", 3], ["lines", 3]] }
+    ]
+  },
+  {
+    "id": "fullpowers",
+    "window": ["1940-05", "1940-05"],
+    "priority": 86,
+    "personal": true,
+    "options": [
+      { "id": "sign", "historical": true, "effects": [["flag.powers", true], ["recog", 3], ["law", 3], ["fn", "honour", 1]] },
+      {
+        "id": "more",
+        "effects": [["flag.powers", true], ["recog", 6], ["law", 4], ["people", -2], ["candour", 2], ["fn", "honour", 2]],
+        "weight": 64
+      },
+      { "id": "no", "effects": [["people", 1], ["candour", -3], ["mood.officials", 2], ["fn", "honour", -1]] }
+    ]
+  },
+  {
+    "id": "may",
+    "window": ["1940-05", "1940-05"],
+    "priority": 78,
+    "personal": true,
+    "options": [
+      { "id": "trust", "historical": true, "shows": "come", "effects": [["rel.russia", 2], ["people", 1], ["candour", -2]] },
+      {
+        "id": "horses",
+        "shows": "come",
+        "effects": [["fn", "atLeastQuiet"], ["men", 5], ["lines", 3], ["people", -1], ["rel.russia", -6], ["mood.army", 6]],
+        "weight": 80
+      },
+      {
+        "id": "bells",
+        "shows": "come",
+        "effects": [
+          ["=", "callup", 2],
+          ["men", 8],
+          ["lines", 4],
+          ["people", -3],
+          ["farms", -4],
+          ["rel.russia", -16],
+          ["recog", 4],
+          ["mood.army", 8],
+          ["fn", "honour", 1]
+        ],
+        "weight": 96
+      }
+    ]
+  },
+  {
+    "id": "peat",
+    "window": ["1940-05", "1940-05"],
+    "priority": 50,
+    "options": [
+      {
+        "id": "order",
+        "historical": true,
+        "effects": [["farms", 3], ["trade", 1], ["people", -3], ["mood.workers", -8], ["mood.farmers", 3]]
+      },
+      { "id": "pay", "cost": 1, "effects": [["farms", 3], ["trade", 1], ["mood.workers", 5], ["people", 1]] }
+    ]
+  },
+  {
+    "id": "june14",
+    "window": ["1940-06", "1940-06"],
+    "priority": 99,
+    "personal": true,
+    "options": [
+      { "id": "wait", "historical": true, "shows": "come", "effects": [["fn", "juneDraw"]] },
+      {
+        "id": "speak",
+        "shows": "come",
+        "effects": [["recog", 9], ["law", 2], ["people", 2], ["rel.russia", -8], ["fn", "honour", 2], ["fn", "juneDraw"]],
+        "weight": 90
+      },
+      {
+        "id": "stand",
+        "shows": "come",
+        "effects": [["men", 4], ["lines", 5], ["mood.army", 5], ["people", -1], ["rel.russia", -8], ["fn", "juneDraw"]],
+        "weight": 88
+      }
+    ]
+  },
+  {
+    "id": "june15",
+    "called": true,
+    "window": ["1940-06", "1940-06"],
+    "personal": true,
+    "options": [
+      { "id": "incident", "historical": true, "effects": [["candour", -4], ["fn", "honour", -2]], "weight": 96 },
+      {
+        "id": "names",
+        "effects": [["recog", 5], ["law", 2], ["people", 3], ["fn", "honour", 2], ["flag.told", true]],
+        "weight": 99
+      }
+    ]
+  },
+  {
+    "id": "june16",
+    "called": true,
+    "window": ["1940-06", "1940-06"],
+    "personal": true,
+    "options": [
+      { "id": "accept", "historical": true, "effects": [["people", -6], ["law", -4], ["fn", "fall", "quiet"]], "weight": 100 },
+      {
+        "id": "protest",
+        "effects": [["flag.protested", true], ["recog", 6], ["law", 5], ["fn", "honour", 3], ["fn", "fall", "protest"]],
+        "weight": 100
+      },
+      {
+        "id": "resign",
+        "if": ["law", ">=", 34],
+        "effects": [
+          ["flag.protested", true],
+          ["law", 6],
+          ["recog", 3],
+          ["people", -2],
+          ["fn", "honour", 2],
+          ["fn", "fall", "protest"]
+        ],
+        "weight": 100
+      },
+      { "id": "resist", "shows": "june", "effects": [["fn", "honour", 1], ["fn", "stand"]] },
+      { "id": "berlin", "shows": "berlin", "effects": [["recog", -3], ["fn", "askBerlin"]] }
+    ]
+  },
+  {
+    "id": "june16_s",
+    "called": true,
+    "window": ["1940-06", "1940-06"],
+    "personal": true,
+    "options": [
+      { "id": "speakno", "shows": "house", "effects": [["fn", "honour", 3], ["fn", "rollcall", "no"]] },
+      { "id": "speakyes", "shows": "house", "effects": [["fn", "honour", -1], ["fn", "rollcall", "yes"]] },
+      { "id": "resist", "shows": "june", "effects": [["fn", "honour", 1], ["fn", "stand"]] },
+      { "id": "berlin", "shows": "berlin", "effects": [["recog", -3], ["trust", -5], ["fn", "askBerlin"]] }
+    ]
+  },
+  {
+    "id": "rollcall_no",
+    "called": true,
+    "dynamic": true,
+    "window": ["1940-06", "1940-06"],
+    "personal": true,
+    "options": [
+      { "id": "send", "effects": [["flag.protested", true], ["recog", 8], ["law", 9], ["fn", "fall", "protest"]], "weight": 100 }
+    ]
+  },
+  {
+    "id": "rollcall_yes",
+    "called": true,
+    "dynamic": true,
+    "window": ["1940-06", "1940-06"],
+    "personal": true,
+    "options": [{ "id": "go", "effects": [["people", -5], ["fn", "fall", "quiet"]], "weight": 100 }]
+  },
+  {
+    "id": "june15_quiet",
+    "called": true,
+    "window": ["1940-06", "1940-06"],
+    "personal": true,
+    "options": [{ "id": "breathe", "effects": [["people", 5], ["mood.army", 7]], "weight": 99 }]
+  },
+  {
+    "id": "june_note",
+    "called": true,
+    "window": ["1940-06", "1940-06"],
+    "personal": true,
+    "options": [
+      {
+        "id": "harbour",
+        "effects": [["=", "flag.guests", 2], ["rel.russia", 10], ["people", -5], ["law", -2], ["recog", -3]],
+        "weight": 84
+      },
+      {
+        "id": "minister",
+        "effects": [["rel.russia", 6], ["people", -2], ["law", -3], ["fn", "honour", -1], ["recog", -1]],
+        "weight": 78
+      },
+      {
+        "id": "no",
+        "odds": { "base": 0.42, "mods": [["army", 0.006, 45], ["unity", 0.006, 50], ["callup", 0.06]] },
+        "win": { "effects": [["people", 5], ["recog", 5], ["mood.army", 4], ["fn", "honour", 1]], "weight": 88 },
+        "lose": { "effects": [["=", "flag.guests", 2], ["rel.russia", -6], ["people", -5], ["recog", 2]], "weight": 92 }
+      }
+    ]
+  },
+  {
+    "id": "june_held",
+    "called": true,
+    "window": ["1940-06", "1940-06"],
+    "personal": true,
+    "options": [
+      {
+        "id": "sign",
+        "effects": [
+          ["region.latgale", "RED"],
+          ["=", "flag.guests", 0],
+          ["people", -4],
+          ["recog", 14],
+          ["men", -14],
+          ["arms", -14],
+          ["fn", "honour", 2]
+        ],
+        "weight": 100
+      }
+    ]
+  },
+  {
+    "id": "june_broken",
+    "called": true,
+    "window": ["1940-06", "1940-06"],
+    "personal": true,
+    "options": [{ "id": "cease", "effects": [["people", -4], ["recog", 9], ["law", 3], ["fn", "honour", 1]], "weight": 100 }]
+  },
+  {
+    "id": "june_berlin",
+    "called": true,
+    "window": ["1940-06", "1940-06"],
+    "personal": true,
+    "options": [
+      {
+        "id": "thank",
+        "effects": [["stake", 6], ["rel.germany", 6], ["rel.russia", -4], ["people", 1], ["recog", -6], ["law", -3]],
+        "weight": 98
+      }
+    ]
+  },
+  {
+    "id": "berlin_silent",
+    "called": true,
+    "window": ["1940-06", "1940-06"],
+    "personal": true,
+    "options": [{ "id": "word", "effects": [["people", -7], ["law", -4]], "weight": 100 }]
+  },
+  {
+    "id": "riga_falls",
+    "called": true,
+    "window": ["1939-10", "1940-06"],
+    "personal": true,
+    "options": [
+      { "id": "end", "effects": [["recog", 6], ["law", 3], ["flag.protested", true], ["fn", "honour", 1]], "weight": 100 }
+    ]
+  },
+  {
+    "id": "monday",
+    "called": true,
+    "window": ["1939-10", "1940-12"],
+    "personal": true,
+    "options": [
+      { "id": "post", "historical": true, "effects": [["fn", "honour", 1], ["fn", "fate", "post"]] },
+      {
+        "id": "powers",
+        "if": ["flag.powers", "==", true],
+        "effects": [["recog", 5], ["law", 3], ["fn", "honour", 1], ["fn", "fate", "powers"]]
+      },
+      { "id": "suitcase", "effects": [["money", -2], ["fn", "honour", -3], ["fn", "fate", "suitcase"]] },
+      { "id": "army", "if": ["flag.fought", "==", true], "effects": [["fn", "honour", 2], ["fn", "fate", "army"]] },
+      { "id": "hiding", "effects": [["fn", "fate", "hiding"]] },
+      { "id": "desk", "effects": [["law", -4], ["fn", "honour", -3], ["fn", "fate", "desk"]] }
+    ]
+  },
+  {
+    "id": "july40",
+    "called": true,
+    "window": ["1940-06", "1940-07"],
+    "personal": true,
+    "options": [
+      { "id": "write", "effects": [["recog", 4], ["law", 3], ["fn", "honour", 2]] },
+      { "id": "nothing", "historical": true, "effects": [] },
+      { "id": "vote", "effects": [["fn", "honour", -1]] }
+    ]
+  },
+  {
+    "id": "letter",
+    "called": true,
+    "window": ["1939-10", "1940-12"],
+    "personal": true,
+    "options": [
+      { "id": "nation", "effects": [["fn", "honour", 1], ["flag.told", true]] },
+      { "id": "one", "effects": [] },
+      { "id": "none", "effects": [] }
+    ]
+  },
+  {
+    "id": "nextdoor",
+    "window": ["1940-07", "1940-07"],
+    "priority": 90,
+    "options": [
+      {
+        "id": "in",
+        "effects": [
+          ["recog", 7],
+          ["people", 1],
+          ["fair", 4],
+          ["men", 4],
+          ["rel.russia", -10],
+          ["farms", 1],
+          ["fn", "honour", 2],
+          ["flag.pretexts", 1]
+        ],
+        "weight": 86
+      },
+      { "id": "through", "effects": [["recog", 4], ["rel.sweden", 6], ["rel.russia", -3], ["fn", "honour", 1]] },
+      {
+        "id": "list",
+        "effects": [["rel.russia", 8], ["recog", -9], ["law", -7], ["fair", -5], ["people", -4], ["fn", "honour", -3]]
+      }
+    ]
+  },
+  {
+    "id": "envoys",
+    "window": ["1940-08", "1940-09"],
+    "priority": 84,
+    "ministry": "foreign",
+    "options": [
+      {
+        "id": "print",
+        "effects": [["recog", 6], ["law", 4], ["rel.russia", -8], ["rel.finland", 4], ["fn", "honour", 2]],
+        "weight": 72
+      },
+      { "id": "guests", "effects": [["recog", 1], ["rel.russia", -1]] },
+      { "id": "keys", "effects": [["rel.russia", 7], ["recog", -7], ["law", -4], ["fn", "honour", -2]] }
+    ]
+  },
+  {
+    "id": "transit",
+    "window": ["1940-08", "1940-09"],
+    "priority": 80,
+    "ministry": "foreign",
+    "options": [
+      {
+        "id": "yes",
+        "effects": [
+          ["stake", 17],
+          ["rel.germany", 10],
+          ["rel.russia", -8],
+          ["rel.britain", -12],
+          ["recog", -6],
+          ["trade", 3],
+          ["arms", 5]
+        ],
+        "weight": 78
+      },
+      { "id": "goods", "effects": [["stake", 9], ["money", 1], ["rel.russia", -2], ["rel.britain", -4], ["recog", -1]] },
+      {
+        "id": "no",
+        "effects": [
+          ["recog", 5],
+          ["law", 3],
+          ["rel.britain", 6],
+          ["rel.sweden", 5],
+          ["stake", -5],
+          ["rel.germany", -7],
+          ["fn", "honour", 1]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "askagain",
+    "window": ["1940-08", "1940-09"],
+    "priority": 76,
+    "options": [
+      { "id": "trains", "effects": [["rel.russia", 4], ["trade", 1], ["people", -2], ["law", 1]] },
+      { "id": "commission", "effects": [["rel.russia", -2], ["mood.officials", 4], ["law", 2], ["recog", 1]] },
+      {
+        "id": "strip",
+        "effects": [["rel.russia", 10], ["=", "flag.guests", 2], ["people", -7], ["law", -5], ["recog", -4], ["lines", -6]],
+        "weight": 80
+      }
+    ]
+  },
+  {
+    "id": "election7",
+    "window": ["1940-10", "1940-11"],
+    "priority": 88,
+    "if": ["way", "==", "saeima"],
+    "personal": true,
+    "election": true,
+    "options": [
+      {
+        "id": "record",
+        "effects": [["law", 6], ["recog", 6], ["fn", "honour", 2], ["fn", "campaign", "record"], ["fn", "election", 6]],
+        "weight": 96
+      },
+      {
+        "id": "postpone",
+        "effects": [["law", -9], ["trust", -8], ["people", -3], ["recog", -4], ["fn", "honour", -2]],
+        "weight": 82
+      }
+    ]
+  },
+  {
+    "id": "election40",
+    "window": ["1940-10", "1940-11"],
+    "priority": 88,
+    "if": [["way", "==", "leader"], ["flag.saeima", "==", true]],
+    "personal": true,
+    "options": [
+      {
+        "id": "stand",
+        "odds": { "base": 0.5, "mods": [["people", 0.012, 52], ["law", 0.004, 50]] },
+        "win": { "effects": [["law", 7], ["people", 4], ["recog", 5], ["fn", "honour", 1]], "weight": 94 },
+        "lose": { "effects": [["law", 9], ["recog", 7], ["fn", "honour", 2], ["fn", "votedOut"]], "weight": 98 }
+      },
+      {
+        "id": "cancel",
+        "effects": [["law", -12], ["people", -5], ["candour", -9], ["recog", -5], ["mood.workers", -9], ["fn", "honour", -3]],
+        "weight": 82
+      }
+    ]
+  },
+  {
+    "id": "berlin12",
+    "window": ["1940-10", "1940-11"],
+    "priority": 70,
+    "personal": true,
+    "if": ["flag.out", "!=", "voted"],
+    "options": [
+      {
+        "id": "butter",
+        "shows": "november",
+        "effects": [["stake", 9], ["recog", -3], ["rel.britain", -5], ["fn", "novemberDraw"]]
+      },
+      { "id": "moscow", "shows": "november", "effects": [["rel.russia", 8], ["stake", -2], ["fn", "novemberDraw"]] },
+      { "id": "world", "shows": "november", "effects": [["recog", 8], ["law", 2], ["fn", "honour", 1], ["fn", "novemberDraw"]] }
+    ]
+  },
+  {
+    "id": "december_free",
+    "window": ["1940-12", "1940-12"],
+    "priority": 90,
+    "personal": true,
+    "if": ["flag.november", "==", "free"],
+    "options": [
+      { "id": "quiet", "effects": [["people", 3]], "weight": 80 },
+      { "id": "work", "effects": [["men", 3], ["lines", 3], ["mood.army", 3], ["candour", 1]], "weight": 78 }
+    ]
+  },
+  {
+    "id": "december_client",
+    "window": ["1940-12", "1940-12"],
+    "priority": 89,
+    "personal": true,
+    "if": ["flag.november", "==", "client"],
+    "options": [
+      {
+        "id": "yes",
+        "effects": [["fn", "client"], ["law", -10], ["fair", -14], ["recog", -10], ["mood.minor", -20], ["fn", "honour", -3]],
+        "weight": 98
+      },
+      {
+        "id": "no",
+        "shows": "alone",
+        "effects": [["stake", -30], ["law", 5], ["recog", 8], ["fair", 5], ["people", 3], ["fn", "honour", 3], ["fn", "shakeOff"]]
+      }
+    ]
+  },
+  {
+    "id": "shaken",
+    "called": true,
+    "window": ["1940-12", "1940-12"],
+    "personal": true,
+    "options": [{ "id": "on", "effects": [["people", 3], ["fn", "honour", 1]], "weight": 92 }]
+  },
+  {
+    "id": "late40",
+    "window": ["1940-12", "1940-12"],
+    "priority": 88,
+    "personal": true,
+    "if": ["flag.november", "==", "late"],
+    "options": [
+      {
+        "id": "protest",
+        "effects": [["flag.protested", true], ["recog", 5], ["law", 4], ["fn", "honour", 2], ["fn", "fall", "late"]],
+        "weight": 100
+      },
+      { "id": "yield", "effects": [["people", -5], ["fn", "fall", "late"]], "weight": 100 },
+      {
+        "id": "fight",
+        "effects": [["flag.dead", 2.5], ["flag.fought", true], ["recog", 7], ["fn", "honour", 2], ["fn", "fall", "late"]],
+        "weight": 100
+      }
+    ]
+  },
+  {
+    "id": "midnight",
+    "window": ["1940-12", "1940-12"],
+    "priority": 10,
+    "personal": true,
+    "if": ["flag.client", "!=", true],
+    "options": [
+      { "id": "here", "effects": [["people", 4]], "weight": 100 },
+      { "id": "ready", "effects": [["people", 2], ["men", 3], ["candour", 2], ["fn", "honour", 1]], "weight": 100 },
+      { "id": "names", "effects": [["recog", 3], ["law", 2], ["fn", "honour", 2]], "weight": 100 }
+    ]
+  },
+  {
+    "id": "midnight_client",
+    "window": ["1940-12", "1940-12"],
+    "priority": 9,
+    "personal": true,
+    "if": ["flag.client", "==", true],
+    "options": [
+      { "id": "read", "effects": [["people", -4]], "weight": 90 },
+      { "id": "own", "effects": [["people", 4], ["fn", "honour", 1]], "weight": 90 }
+    ]
+  },
+  {
+    "id": "e_bust",
+    "window": ["1934-07", "1939-06"],
+    "filler": true,
+    "if": ["way", "==", "leader"],
+    "options": [
+      { "id": "thank", "effects": [["mood.farmers", 5], ["candour", -3], ["mood.officials", 2]] },
+      { "id": "truth", "effects": [["candour", 5], ["mood.farmers", -1], ["people", 1]], "weight": 44 },
+      { "id": "cows", "effects": [["schools", 2], ["mood.farmers", 2]] }
+    ]
+  },
+  {
+    "id": "e_attendance",
+    "window": ["1934-07", "1939-08"],
+    "filler": true,
+    "if": ["way", "==", "leader"],
+    "options": [
+      { "id": "praise", "effects": [["mood.officials", 5], ["candour", -6]] },
+      { "id": "visit", "effects": [["candour", 6], ["people", 2], ["mood.officials", -3]] },
+      { "id": "formula", "effects": [["candour", 2], ["mood.officials", 1]] }
+    ]
+  },
+  {
+    "id": "e_street",
+    "window": ["1935-01", "1939-06"],
+    "filler": true,
+    "if": ["way", "==", "leader"],
+    "options": [
+      { "id": "wall", "effects": [["towns", 1], ["candour", -3], ["people", -1]] },
+      { "id": "keep", "effects": [["people", 3], ["candour", 3]] },
+      { "id": "other", "effects": [["people", 2], ["mood.workers", 4], ["mood.officials", -2]] }
+    ]
+  },
+  {
+    "id": "e_joke",
+    "window": ["1935-07", "1940-03"],
+    "filler": true,
+    "if": ["way", "==", "leader"],
+    "options": [
+      { "id": "ask", "effects": [["candour", 7], ["mood.workers", 2]] },
+      { "id": "free", "effects": [["law", 3], ["candour", 3], ["mood.workers", 4], ["mood.guard", -2]] },
+      { "id": "forbid", "effects": [["candour", -6], ["farms", -1], ["mood.officials", 2]] }
+    ]
+  },
+  {
+    "id": "e_twice",
+    "window": ["1934-07", "1939-08"],
+    "filler": true,
+    "if": [["way", "==", "leader"], ["chair.finance", "!=", "argues"]],
+    "options": [
+      { "id": "lower", "effects": [["candour", 4], ["trade", 1]] },
+      { "id": "keep", "effects": [["mood.officials", 3], ["candour", -3]] }
+    ]
+  },
+  {
+    "id": "e_echo",
+    "window": ["1935-01", "1939-12"],
+    "filler": true,
+    "if": [["way", "==", "leader"], ["candour", "<", 45]],
+    "options": [
+      { "id": "back", "effects": [["candour", 8], ["farms", 1], ["mood.officials", -4], ["mood.farmers", 2]] },
+      { "id": "brown", "effects": [["people", 2], ["mood.farmers", 2], ["candour", 1]], "weight": 43 }
+    ]
+  },
+  {
+    "id": "e_letterbox",
+    "window": ["1936-01", "1939-06"],
+    "filler": true,
+    "if": ["way", "==", "leader"],
+    "options": [
+      { "id": "answer", "effects": [["candour", 7], ["people", 1], ["schools", 1]] },
+      { "id": "burn", "effects": [["candour", -5], ["mood.officials", 1]] },
+      { "id": "clerk", "effects": [["candour", 5], ["mood.officials", -4]] }
+    ]
+  },
+  {
+    "id": "e_tulips",
+    "window": ["1934-07", "1937-12"],
+    "filler": true,
+    "if": [["way", "==", "saeima"], ["flag.officers", "==", true]],
+    "options": [
+      { "id": "thursday", "effects": [["trust", 3], ["mood.army", 4], ["flag.officers", false]] },
+      {
+        "id": "arrest",
+        "effects": [["trust", 1], ["law", 2], ["mood.army", -7], ["flag.officers", false], ["bloc.right", -4]],
+        "weight": 55
+      },
+      { "id": "ignore", "effects": [["trust", -2], ["mood.army", 2]] }
+    ]
+  },
+  {
+    "id": "e_filibuster",
+    "window": ["1934-10", "1939-08"],
+    "filler": true,
+    "if": ["way", "==", "saeima"],
+    "options": [
+      { "id": "soup", "effects": [["trust", 2], ["people", 2]] },
+      { "id": "sit", "effects": [["trust", 3], ["trade", 2]] },
+      { "id": "rule", "effects": [["trust", -1], ["law", 1], ["strength", 2]] }
+    ]
+  },
+  {
+    "id": "e_visitor",
+    "window": ["1935-01", "1938-12"],
+    "filler": true,
+    "if": ["way", "==", "saeima"],
+    "options": [
+      { "id": "pass", "effects": [["recog", 2], ["trust", 2], ["rel.estonia", 2], ["rel.lithuania", 2]] },
+      { "id": "better", "effects": [["trust", -1], ["bloc.centre", 2]] }
+    ]
+  },
+  {
+    "id": "e_scales",
+    "window": ["1935-07", "1939-08"],
+    "filler": true,
+    "if": ["way", "==", "saeima"],
+    "options": [
+      { "id": "again", "effects": [["trust", 3], ["law", 2]] },
+      { "id": "stands", "effects": [["trust", -2], ["strength", 2]] },
+      { "id": "door", "effects": [["trust", 1], ["towns", 1]] }
+    ]
+  },
+  {
+    "id": "e_list",
+    "window": ["1935-01", "1938-12"],
+    "filler": true,
+    "if": [["way", "==", "saeima"], ["party.id", "==", "lsdsp"]],
+    "options": [
+      { "id": "hire", "effects": [["party", 0.6], ["trust", 2]] },
+      { "id": "landlady", "effects": [["people", 1], ["party", 0.3]] }
+    ]
+  },
+  {
+    "id": "e_basket",
+    "window": ["1935-01", "1935-06"],
+    "filler": true,
+    "options": [
+      { "id": "hoop", "historical": false, "effects": [["schools", 3], ["people", 4]], "weight": 58 },
+      { "id": "speech", "effects": [["people", 1], ["candour", -1]], "weight": 48 },
+      { "id": "play", "effects": [["people", 5], ["recog", 1]], "weight": 60 }
+    ]
+  },
+  {
+    "id": "e_camera",
+    "window": ["1938-04", "1938-12"],
+    "filler": true,
+    "options": [
+      { "id": "sell", "historical": true, "effects": [["trade", 4], ["recog", 2], ["money", 1]], "weight": 56 },
+      { "id": "staff", "effects": [["lines", 4], ["mood.army", 4], ["trade", 1]] }
+    ]
+  },
+  {
+    "id": "e_schoolgirl",
+    "window": ["1936-01", "1939-12"],
+    "filler": true,
+    "options": [
+      { "id": "nobody", "effects": [["people", 1], ["candour", -2]] },
+      { "id": "thinking", "effects": [["men", 2], ["lines", 2], ["candour", 3]] },
+      { "id": "ask", "effects": [["people", 3], ["candour", 2]] }
+    ]
+  },
+  {
+    "id": "e_poster",
+    "window": ["1935-01", "1939-08"],
+    "filler": true,
+    "options": [
+      { "id": "back", "cost": 1, "effects": [["farms", 4], ["people", 2], ["mood.farmers", 4]] },
+      { "id": "cinema", "effects": [["people", 3], ["towns", 1], ["mood.farmers", -2]] },
+      { "id": "quiet", "effects": [["candour", -3], ["trust", -1], ["farms", 1]] }
+    ]
+  },
+  {
+    "id": "e_bear",
+    "window": ["1934-07", "1939-06"],
+    "filler": true,
+    "options": [
+      { "id": "asylum", "effects": [["people", 3], ["rel.russia", -3], ["recog", 1]], "weight": 48 },
+      { "id": "return", "effects": [["rel.russia", 4]] },
+      { "id": "commission", "effects": [["rel.russia", 3], ["law", 1], ["mood.officials", 2]] }
+    ]
+  },
+  {
+    "id": "e_festival",
+    "window": ["1935-07", "1938-12"],
+    "filler": true,
+    "options": [
+      { "id": "on", "effects": [["people", 2], ["candour", -2], ["mood.farmers", 2]], "weight": 50 },
+      { "id": "barn", "effects": [["people", 5], ["mood.farmers", 4]] }
+    ]
+  },
+  {
+    "id": "e_zoo",
+    "window": ["1936-07", "1939-06"],
+    "filler": true,
+    "options": [
+      { "id": "meat", "effects": [["people", 2], ["towns", 1]] },
+      { "id": "children", "effects": [["people", 3], ["schools", 1]], "weight": 45 }
+    ]
+  },
+  {
+    "id": "e_phrase",
+    "window": ["1938-01", "1939-08"],
+    "filler": true,
+    "options": [
+      { "id": "print", "effects": [["recog", 2], ["trade", 2], ["people", 1]] },
+      { "id": "page", "effects": [["men", 2], ["candour", 1], ["recog", 1]] }
+    ]
+  },
+  {
+    "id": "refusal",
+    "dynamic": true,
+    "window": ["1934-07", "1940-04"],
+    "priority": 60,
+    "options": [
+      { "id": "yield", "effects": [["candour", 6], ["law", 1.5], ["mood.officials", -2], ["people", 0.5]] },
+      { "id": "later", "effects": [["candour", -2], ["mood.officials", 2]] },
+      {
+        "id": "accept",
+        "effects": [["fn", "replace", "@chair", "agrees"], ["candour", -8], ["mood.officials", 3], ["mood.army", -2]]
+      }
+    ]
+  },
+  {
+    "id": "ultimatum",
+    "dynamic": true,
+    "window": ["1934-07", "1939-08"],
+    "priority": 40,
+    "personal": true,
+    "options": [
+      { "id": "give", "cost": 1, "effects": [["bloc.@bloc", 19]] },
+      {
+        "id": "word",
+        "odds": { "base": 0.5, "mods": [["trust", 0.006, 50], ["people", 0.004, 50]] },
+        "win": { "effects": [["bloc.@bloc", 11]] },
+        "lose": { "effects": [["bloc.@bloc", -10], ["trust", -1]] }
+      },
+      { "id": "door", "effects": [["bloc.@bloc", -11], ["party", 0.8], ["trust", 1]] }
+    ]
+  }
+]

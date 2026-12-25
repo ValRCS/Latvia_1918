@@ -1,0 +1,152 @@
+{
+  "latvia": {
+    "whole": {
+      "title": "Still Here",
+      "text": "It is the first of January 1941, and there is a country between Estonia, which is gone, and Lithuania, which is gone. It has no foreign soldiers in it and all its fields. Nobody can quite explain this. Historians will say that Moscow had other things to do. Those who were there will say that this is true, and that it had been given a great many other things to do. Most historians doubt that any of it was possible. In this campaign it was."
+    },
+    "smaller": {
+      "title": "Smaller, and Still Here",
+      "text": "There is a line on the map where there was none, and in every parish on this side of it there are people who come from the other. The country has been cut, and is standing up. It has an army, a government, a flag and a great many graves that it visits on Sundays. Most historians doubt that any of it was possible. In this campaign it was."
+    },
+    "guests": {
+      "title": "A House With Lodgers",
+      "text": "They are still there, on the coast, behind the fence, and every morning they raise their flag, and you raise yours. The government governs. The newspapers print what they like, or what you like. It is independence of the weakest kind, and people who have had it taken away next door look over the fence, and do not think it weak. Most historians doubt that even this was possible. In this campaign it was."
+    },
+    "client": {
+      "title": "Somebody’s Latvia",
+      "text": "There is a flag, an anthem and a head of state, and a telephone on which nobody dials out. Moscow has not come. Berlin has, in very good suits. The country is on the map, in the colour of somebody else. When spring comes it will be asked for soldiers, and for people on a list, and it will not be asked."
+    },
+    "protest": {
+      "title": "Taken, Not Given",
+      "text": "They came in, and nobody could prevent it. But nobody opened the door, and it is written down in five languages that nobody did. There is an envoy in London and another in Washington who still answer the telephone with the name of a country. It will take fifty-one years. The sentence will hold."
+    },
+    "quiet": {
+      "title": "It Happened Quietly",
+      "text": "The trams ran. The shops were open. In the morning there were tanks in front of the station, and by evening children were sitting on them. There was a government, and then another, and an election with one list, and in August there was no Latvia. No one had been told to resist and no one had been told that it was wrong. This is very nearly how it was."
+    },
+    "conquered": {
+      "title": "They Fought",
+      "text": "The country was taken street by street. It was not a sensible thing to do, and everybody had said so. There are places that children will be shown when their grandparents think that nobody is listening. Finland did the same and is still there. Latvia is not. Nobody will ever be able to say whether it was a mistake."
+    },
+    "late": {
+      "title": "Six Months More",
+      "text": "It survived June, when nobody else did, and it did not survive the winter. For half a year it was the last lighted window on that side of the sea. People were married in it, and born, and some got away who would not have. Then it was put out like the others."
+    }
+  },
+  "you": {
+    "office": {
+      "title": "At your desk, on New Year’s Eve",
+      "text": "You are still in office. There are forty letters on your desk, and tomorrow there will be more, and the war is not over. You put the lamp out yourself. It has been years since you did not know what the next day would bring, and you find that you have become used to it."
+    },
+    "voted": {
+      "title": "Out of office, by the ordinary way",
+      "text": "You are not in the government. Somebody else has that. You were asked to go by people who were allowed to ask, and you went, and nobody was surprised. On the tram a man offers you his seat. You tell him that you would rather stand."
+    },
+    "door": {
+      "title": "Shown the door",
+      "text": "A general came to see you with his cap under his arm. He was sorry. There was a car. You have a house by a lake now, and two very polite young men who carry your basket when you go for mushrooms. You read in the newspaper what became of it all."
+    },
+    "post": {
+      "title": "Stayed, and taken away",
+      "text": "You stayed at your place. For five weeks they let you sign things. Then there was a train, with a compartment of your own, that went east for a very long time. People at home will argue about you for the rest of the century. Nobody will be able to say that you had been elsewhere."
+    },
+    "powers": {
+      "title": "Abroad, with full powers",
+      "text": "You have two rooms, a seal and a list of people who have to be written to every week. You are, on paper, what is left of a state. It is a surprising amount. You will be buried here, in the rain, by a dozen people and a choir, and long after that somebody will come from Rīga to fetch the seal."
+    },
+    "suitcase": {
+      "title": "Abroad, with a suitcase",
+      "text": "You live by a lake with a view of mountains. You have written your memoirs. They explain everything. In the evening there is a band, and when it plays something from home you ask the waiter for the bill."
+    },
+    "army": {
+      "title": "With the army",
+      "text": "You were last seen at the edge of a wood, in a coat that was too large, carrying one end of a stretcher. There are four accounts of what happened after that. In all of them you were asked to leave, and in none of them did you."
+    },
+    "hiding": {
+      "title": "In a barn in Vidzeme",
+      "text": "You are called Jānis, or Anna, and you are somebody’s cousin, and not very bright. You can milk. At night the farmer’s daughter brings the newspaper and reads it to you as if you could not read. She has understood for a long time. She has never said a word."
+    },
+    "desk": {
+      "title": "At your desk",
+      "text": "You were useful for about five weeks. They were always polite, and one day they asked you to come along and help them with something, and to bring your glasses. In the archive your signature is on a hundred and sixty documents. It becomes smaller towards the end."
+    }
+  },
+  "pairs": {
+    "whole:voted": {
+      "title": "The Best Ending of All",
+      "text": "The country is there, and you are not in charge of it. You were voted out in an ordinary way, in one of the last places in Europe where that could still be done. You bring your successor the key of the safe and show where the light switch is. Outside, somebody recognises you and complains about the price of sugar. You could kiss him."
+    },
+    "smaller:voted": {
+      "title": "Thank You, and Goodbye",
+      "text": "You saved it, and they voted you out. They were quite right. They wanted somebody who had not signed that piece of paper. An old woman from Latgale, who can see her own roof from the new border, tells you that she voted against you, and gives you a jar of honey. You carry it home on the tram, very carefully."
+    },
+    "guests:voted": {
+      "title": "Somebody Else’s Lodgers",
+      "text": "They are still behind the fence, and you are no longer the one who has to count them. You were voted out, properly, with a recount. The Soviet ambassador asked you afterwards who had ordered it. You tried to explain. He nodded, and wrote down a name."
+    },
+    "quiet:post": {
+      "title": "You Stayed in Yours",
+      "text": "You had said that you would stay in your place, and that they should stay in theirs. It was repeated in every kitchen, and for some it was a comfort, and for others it was the moment at which they understood that nobody would tell them what to do. You kept your word. For five weeks you signed. Then the train went east. It is very nearly how it was."
+    },
+    "quiet:desk": {
+      "title": "The Pen",
+      "text": "It was all done in order. Every paper had a number, a stamp, and at the bottom, for five weeks, your name. When there was nothing more to sign they thanked you. It had cost nobody’s life on the seventeenth of June. It is the only sentence that you ever repeated about it, and nobody has asked you about the days that came after."
+    },
+    "quiet:suitcase": {
+      "title": "The First Train Out",
+      "text": "By the time the tanks came to the station, you were having breakfast in Stockholm. There was a statement on the wireless in your voice, recorded the day before, that asked everybody to remain at their posts. You heard it in the hotel. You asked for more coffee, and could not drink it."
+    },
+    "conquered:suitcase": {
+      "title": "He Gave the Order",
+      "text": "You had said: resist, to the last. Then there was a boat. They did resist. You learned the names from the newspapers, in a reading room, day after day, in alphabetical order. In the third week the librarian stopped bringing them to you without being asked."
+    },
+    "conquered:army": {
+      "title": "To the End of the Street",
+      "text": "You gave the order, and then went to where it was being carried out. It made no difference to the war, and a great deal to four hundred people at a railway bridge. In the summer of 1941, and in 1945, and in 1988, there were flowers there in the morning, and nobody had seen who put them down."
+    },
+    "conquered:powers": {
+      "title": "The Voice From Another Room",
+      "text": "The country was fighting while you were on the water, with the seal under your shirt. You have never got over it. But there had to be one person who could say, in a room full of ministers with their eyes on the clock, that this state had not given up, had not signed, and was not finished. You said it every year, until people knew it by heart. Then you said it again."
+    },
+    "protest:powers": {
+      "title": "Fifty-One Years",
+      "text": "You have the paper that says you may, and the sentence that says it was by force. With those two things you go from door to door for the rest of your life. Some are opened. The gold stays in the vaults, the ships sail under their own flag, and in Washington there is one more name on the list than there are countries on the map. In 1991 somebody reads your letters, and finds that everything is in order."
+    },
+    "protest:post": {
+      "title": "Somebody Was at Home",
+      "text": "You told the world that it was by force, and then sat down and waited for them. They found this difficult. They had brought a paper for you to sign, and you corrected the spelling, and gave it back without a signature. The train was in July. In the villages they said to each other that somebody had been at home."
+    },
+    "late:powers": {
+      "title": "With the Seal, in Winter",
+      "text": "The boat needed two nights, because of the ice. You had had six months more than the others to prepare, and you had used them. There were already an office, a letterhead and a school for thirty children. When people asked what your country had done with its extra half-year, you showed them the list of those who had got out."
+    },
+    "client:office": {
+      "title": "Head of State",
+      "text": "You are still in office. It is a beautiful office. Your signature is needed several times a day, and they send a very pleasant young man to show you where. You kept them out of the country, the ones from the east. You did it by letting in the others. In the spring he brings you a paper about soldiers, and one about Jews, and asks you, very politely, not to hold things up."
+    },
+    "whole:office": {
+      "title": "Nobody Can Explain It",
+      "text": "You did not win. You were never winning. It only cost too much each time, in October and in June and in November, by a little, and that little was a road, a telephone call, a sentence that somebody had not been afraid to say to you, and a great many people who came because they were asked. You put the lamp out yourself. From the window you can see three stars, and behind them some real ones."
+    },
+    "smaller:office": {
+      "title": "After the War, During the War",
+      "text": "You sign letters to mothers. You have asked that each should be written by hand, and there are evenings when you regret it, and on those evenings you write more. The country has stopped at a line that you drew with somebody else’s pencil. It is behind you all, and it is still standing, and it would like to know what you mean to do about bread."
+    }
+  },
+  "conduct": {
+    "steadfast": { "title": "Steadfast", "text": "You said how things were while it still cost something to say so." },
+    "dignified": { "title": "Dignified", "text": "You did not always speak. When you did, it was true." },
+    "silent": { "title": "Silent", "text": "You knew. You thought it better not to mention it." },
+    "convenient": { "title": "Convenient", "text": "Whoever sat opposite you got what he had come for." },
+    "comfortable": { "title": "Comfortable", "text": "You looked after somebody. It was you." }
+  },
+  "ranks": {
+    "0": { "title": "A blank page", "text": "It has been cut out very neatly." },
+    "1": { "title": "A line in somebody else’s book", "text": "With the dates, and a question mark." },
+    "2": { "title": "As it was", "text": "You did about as well as the people who really had to." },
+    "3": { "title": "Somebody to argue about", "text": "There will be two books about you. Each will be right about the other." },
+    "4": { "title": "Remembered", "text": "By name, in kitchens, by people who were not born." },
+    "5": { "title": "A square with your name on it", "text": "It is a small square. There are always people sitting on it." },
+    "6": { "title": "What nobody thought possible", "text": "Historians will prove that you cannot have done it." }
+  }
+}

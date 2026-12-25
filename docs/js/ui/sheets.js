@@ -11,11 +11,11 @@ const monthName = (key) => { const [y, m] = key.split('-').map(Number); return `
 const fillText = (t, s) => t.replace('{mySeats}', String(s.flags.mySeats ?? 0));
 const price = (o) => (o.cost ? h('span', { class: 'price' }, `${o.cost} ${o.cost === 1 ? 'coin' : 'coins'} from the reserve`) : null);
 
-/** G is the chapter's turn engine. */
-export function eventSheet(s, c, on, G) {
+/** G is the chapter's turn engine. odds: how to show the chances of an option, if not as one figure. */
+export function eventSheet(s, c, on, G, { odds = null } = {}) {
   const e = G.currentEvent(s, c);
   const mine = G.mine ? G.mine(s, e) : s.office === 'pm' || e.personal;
-  const opts = G.eventOptions(s, e);
+  const opts = G.eventOptions(s, e, c);
   const lean = s.leanings[e.id];
   const leaning = e.options.find((o) => o.id === lean);
   const oddsLine = (o) => o.odds !== null && h('span', { class: 'odds' }, `${oddsWord(o.odds)}, ${percent(o.odds)}`);
@@ -25,7 +25,7 @@ export function eventSheet(s, c, on, G) {
     e.text.map((t) => h('p', {}, fillText(t, s))),
     e.voices?.length ? h('ul', { class: 'voices' }, e.voices.map(([who, says]) => h('li', {}, h('q', {}, says), h('span', {}, who)))) : null,
     mine
-      ? h('div', { class: 'options' }, opts.map((x) => h('button', { type: 'button', disabled: !x.enabled, 'data-option': x.option.id, onclick: () => on.decide(x.option.id) }, h('strong', {}, x.option.label), h('span', { class: 'hint' }, x.enabled ? x.option.hint : x.why ?? 'Not possible as things stand.'), x.enabled && price(x.option), x.enabled && oddsLine(x))))
+      ? h('div', { class: 'options' }, opts.map((x) => h('button', { type: 'button', disabled: !x.enabled, 'data-option': x.option.id, onclick: () => on.decide(x.option.id) }, h('strong', {}, x.option.label), h('span', { class: 'hint' }, x.enabled ? x.option.hint : x.why ?? 'Not possible as things stand.'), x.enabled && price(x.option), x.enabled && (odds ? odds(x) : oddsLine(x)))))
       : h('div', { class: 'options opposition' },
         h('p', { class: 'leaning' }, 'This is the cabinet’s decision. It is leaning towards: ', h('strong', {}, leaning.label), '.'),
         h('button', { type: 'button', 'data-stance': 'back', onclick: () => on.respond('back') }, h('strong', {}, 'Stand with the cabinet'), h('span', { class: 'hint' }, 'Steadies the government. You share the credit, or the blame.')),
@@ -52,10 +52,10 @@ export function outcomeSheet(s, c, out, on, { chips = deltaChips(out.deltas, c),
 }
 
 const WAR_ROWS = [['men', (x) => men(x)], ['arms', (x) => men(x)], ['treasury', (x) => `${x.toFixed(0)} m`], ['food', (x) => x.toFixed(0)], ['people', (x) => x.toFixed(0)], ['conf', (x) => x.toFixed(0)]];
-export function paperSheet(s, c, on, { rows = WAR_ROWS, names = STAT_NAMES, during = 'this month', plain = false } = {}) {
+export function paperSheet(s, c, on, { rows = WAR_ROWS, names = STAT_NAMES, during = 'this month', plain = false, more = null } = {}) {
   const p = s.paper; const N = c.news;
   const isPm = s.office === 'pm';
-  return h('article', { class: 'paper' },
+  return h('article', { class: `paper ${p.bare ? 'bare' : ''}` },
     h('header', { class: 'masthead' }, h('p', { class: 'folio' }, h('span', {}, `No. ${p.no}`), h('span', {}, `${p.place}, ${p.date}`), h('span', {}, 'Price: what you have')), h('h1', { id: 'sheet-title' }, N.title), h('p', { class: 'tagline' }, N.tagline)),
     h('div', { class: 'lead' }, h('h2', {}, p.lead.head), h('p', {}, p.lead.body)),
     h('div', { class: 'columns' }, p.items.map((i) => h('section', { class: `k-${i.kind}` }, h('h3', {}, i.head), h('p', {}, i.body))),
@@ -65,7 +65,7 @@ export function paperSheet(s, c, on, { rows = WAR_ROWS, names = STAT_NAMES, duri
     h('div', { class: 'below' },
       h('aside', { class: 'record' }, h('h3', {}, 'What the record shows'), p.archive.map((a) => h('p', {}, h('strong', {}, `${monthName(a.month)}. `), a.text)), p.archive.length === 0 && h('p', {}, 'No entry.')),
       h('table', { class: 'change' }, h('caption', {}, 'The state of the state'), h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, ''), h('th', { scope: 'col' }, 'Before'), h('th', { scope: 'col' }, 'Now'))),
-        h('tbody', {}, rows.map(([k, f]) => h('tr', {}, h('th', { scope: 'row' }, k === 'conf' && !isPm ? 'Cabinet’s majority' : names[k]), h('td', {}, f(p.before[k])), h('td', { class: f(p.after[k]) === f(p.before[k]) ? '' : p.after[k] > p.before[k] ? 'up' : 'down' }, f(p.after[k]))))))),
+        h('tbody', {}, rows.map(([k, f]) => h('tr', {}, h('th', { scope: 'row' }, k === 'conf' && !isPm ? 'Cabinet’s majority' : names[k]), h('td', {}, f(p.before[k])), h('td', { class: f(p.after[k]) === f(p.before[k]) ? '' : p.after[k] > p.before[k] ? 'up' : 'down' }, f(p.after[k])))), more))),
     h('p', { class: 'fiction' }, N.note ?? 'Republikas Rīts is an invented newspaper reporting your campaign. “From abroad” and “What the record shows” are real history.'),
     h('div', { class: 'sheet-actions' }, h('button', { type: 'button', class: 'primary', onclick: on.closePaper }, s.over ? 'See how it ends' : 'Fold the paper')));
 }
@@ -132,7 +132,7 @@ export function sourcesSheet(on) {
 
 export function menuSheet(s, on) {
   return h('article', { class: 'doc menu' }, h('h1', { id: 'sheet-title' }, 'Menu'),
-    h('p', {}, !storageWorks ? 'This browser is not keeping campaigns. Save yours to a file before you leave.' : s ? 'Your campaign is kept in this browser after every decision. To play on with another browser or computer, save it and open it there.' : 'A campaign file can be opened on any computer. A finished 1918–1920 campaign can go on to 1920–1934 from its last page.'),
+    h('p', {}, !storageWorks ? 'This browser is not keeping campaigns. Save yours to a file before you leave.' : s ? 'Your campaign is kept in this browser after every decision. To play on with another browser or computer, save it and open it there.' : 'A campaign file can be opened on any computer. A finished campaign can go on to the next chapter from its last page.'),
     h('div', { class: 'menu-list' },
       h('button', { type: 'button', onclick: on.closeModal }, s ? 'Continue' : 'Back'), h('button', { type: 'button', onclick: () => on.modal('help') }, 'How to play'), h('button', { type: 'button', onclick: () => on.modal('sources') }, 'History and sources'),
       s && on.saves('Save this campaign'),

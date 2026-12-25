@@ -4,12 +4,14 @@ import assert from 'node:assert/strict';
 import { readContent } from '../tools/content-node.mjs';
 import * as War from '../tools/bots.mjs';
 import * as Peace from '../tools/bots-1920.mjs';
+import * as Last from '../tools/bots-1934.mjs';
 import * as G1 from '../docs/js/engine/turn.js';
 import * as G2 from '../docs/js/engine/republic/turn.js';
+import * as G3 from '../docs/js/engine/thirties/turn.js';
 import { fileName, fileText, pretty, readText } from '../docs/js/ui/save.js';
 import { story } from '../docs/js/ui/story.js';
 
-const c1 = readContent('1918'); const c2 = readContent('1920');
+const c1 = readContent('1918'); const c2 = readContent('1920'); const c3 = readContent('1934');
 const PARTIES = ['lzs', 'dem', 'lsdsp'];
 const RED = (c) => ({ regions: { ...c.start.regions, latgale: 'RED' } });
 
@@ -41,6 +43,18 @@ function play2(party, seed, bot, see) {
   see?.(s);
   return s;
 }
+const opening3 = (way, party, seed) => ({ from: Last.opening(c3, way, party), way, seed: `file-${seed}` });
+function play3(way, party, seed, bot, see) {
+  const s = G3.newGame(c3, opening3(way, party, seed));
+  const r = Peace.lcg(seed);
+  while (s.phase !== 'over') {
+    see?.(s);
+    if (bot === 'random' && s.talks?.kind === 'lead' && r() < 0.2) G3.declineLead(s, c3); else Last.step(s, c3, bot, r);
+  }
+  see?.(s);
+  return s;
+}
+const WAYS = ['leader', 'saeima'];
 const plain = (s) => JSON.parse(JSON.stringify(s));
 
 test('a file holds the whole campaign, at every moment of the game', () => {
@@ -51,8 +65,8 @@ test('a file holds the whole campaign, at every moment of the game', () => {
     assert.deepEqual(readText(text), plain(s));
     widest = Math.max(widest, text.length);
   };
-  for (const [i, party] of PARTIES.entries()) for (const bot of ['sensible', 'random']) { play1(party, i + 1, bot, check(c1)); play2(party, i + 1, bot, check(c2)); }
-  for (const p of ['1918 event', '1918 act', '1918 paper', '1918 over', '1920 talks', '1920 budget', '1920 event', '1920 act', '1920 paper', '1920 over']) assert.ok(phases.has(p), p);
+  for (const [i, party] of PARTIES.entries()) for (const bot of ['sensible', 'random']) { play1(party, i + 1, bot, check(c1)); play2(party, i + 1, bot, check(c2)); for (const way of WAYS) play3(way, party, i + 1, bot, check(c3)); }
+  for (const p of ['1918 event', '1918 act', '1918 paper', '1918 over', '1920 talks', '1920 budget', '1920 event', '1920 act', '1920 paper', '1920 over', '1934 talks', '1934 budget', '1934 event', '1934 act', '1934 paper', '1934 over']) assert.ok(phases.has(p), p);
   assert.ok(widest < 150_000, `${widest} characters`);
 });
 
@@ -62,6 +76,12 @@ test('a campaign goes on from a file exactly as it would have without it', () =>
     let s = G2.newGame(c2, opening2('lzs', seed)); const r = Peace.lcg(seed);
     while (s.phase !== 'over') { Peace.step(s, c2, 'sensible', r); s = G2.resume(readText(fileText(s, c2)), c2); }
     assert.deepEqual(plain(s), plain(whole));
+    for (const way of WAYS) {
+      const last = play3(way, 'dem', seed, 'random');
+      s = G3.newGame(c3, opening3(way, 'dem', seed)); const q = Peace.lcg(seed);
+      while (s.phase !== 'over') { if (s.talks?.kind === 'lead' && q() < 0.2) G3.declineLead(s, c3); else Last.step(s, c3, 'random', q); s = G3.resume(readText(fileText(s, c3)), c3); }
+      assert.deepEqual(plain(s), plain(last));
+    }
   }
 });
 
@@ -113,7 +133,10 @@ test('the record is complete: giving the same commands again plays the same camp
     assert.deepEqual(plain(replay(G1, c1, G1.newGame(c1, { party, seed: `file-${seed}`, leader: 'Ž. Ķēniņš' }), a.log)), a);
     const b = plain(play2(party, seed, bot));
     assert.deepEqual(plain(replay(G2, c2, G2.newGame(c2, opening2(party, seed)), b.log)), b);
-    for (const x of [...a.log, ...b.log]) kinds.add(x.do);
+    const way = WAYS[seed % 2];
+    const d = plain(play3(way, party, seed, bot));
+    assert.deepEqual(plain(replay(G3, c3, G3.newGame(c3, opening3(way, party, seed)), d.log)), d);
+    for (const x of [...a.log, ...b.log, ...d.log]) kinds.add(x.do);
   }
   for (const k of ['act', 'decide', 'respond', 'focus', 'form', 'decline', 'accept', 'refuse', 'budget']) assert.ok(kinds.has(k), k);
 });
@@ -121,7 +144,7 @@ test('the record is complete: giving the same commands again plays the same camp
 test('the story tells every turn and every decision in finished sentences', () => {
   for (let seed = 1; seed <= 16; seed++) {
     const party = PARTIES[seed % 3]; const bot = seed % 2 ? 'random' : 'sensible';
-    for (const [s, c] of [[play1(party, seed, bot), c1], [play2(party, seed, bot), c2]]) {
+    for (const [s, c] of [[play1(party, seed, bot), c1], [play2(party, seed, bot), c2], [play3('leader', party, seed, bot), c3], [play3('saeima', party, seed, bot), c3]]) {
       const told = story(s, c);
       assert.equal(told.length, s.history.length);
       assert.equal(told.flatMap((x) => x.decisions).length, s.log.length);
@@ -142,7 +165,7 @@ test('the file is made for people: short lines, plain letters, a telling name', 
 });
 
 test('a campaign that waits on a dispatch we have since removed goes on without it', () => {
-  for (const [G, c, begin] of [[G1, c1, () => G1.newGame(c1, { party: 'lzs', seed: 'gone' })], [G2, c2, () => { const s = G2.newGame(c2, { from: Peace.history(c2, 'lsdsp'), seed: 'gone' }); while (s.phase !== 'event') Peace.step(s, c2, 'sensible', Peace.lcg(1)); return s; }]]) {
+  for (const [G, c, begin] of [[G1, c1, () => G1.newGame(c1, { party: 'lzs', seed: 'gone' })], [G2, c2, () => { const s = G2.newGame(c2, { from: Peace.history(c2, 'lsdsp'), seed: 'gone' }); while (s.phase !== 'event') Peace.step(s, c2, 'sensible', Peace.lcg(1)); return s; }], [G3, c3, () => { const s = G3.newGame(c3, opening3('leader', 'lzs', 'gone')); while (s.phase !== 'event') Last.step(s, c3, 'sensible', Peace.lcg(1)); return s; }]]) {
     const s = begin();
     assert.equal(s.phase, 'event');
     const same = plain(s);

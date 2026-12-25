@@ -7,16 +7,18 @@ A turn-based political simulation of Latvia between 1918 and 1940, played in the
 | Chapter | Years | Status |
 | --- | --- | --- |
 | The War of Independence | 1918–1920 | Playable |
-| The Parliamentary Republic | 1920–1934 | Playable, new in version 0.3 |
-| After the Coup | 1934–1940 | Later |
+| The Parliamentary Republic | 1920–1934 | Playable |
+| Between Two Neighbours | 1934–1940 | Playable, new in version 0.5 |
 
 In **1918–1920** you keep the country alive, from the proclamation of the republic to the peace treaty with Soviet Russia. A campaign is about 18 turns. If you finish it holding Rīga and at least two more regions, with a ceasefire, your Latvia goes on into the second chapter.
 
 In **1920–1934** you try to govern it. No party ever has a majority, every partner has a price, and there is one budget a year to pay them from. A campaign is 31 turns, mostly half-years, and ends on the night of 15 May 1934. You can begin here from history without playing the first chapter.
 
+In **1934–1940** you have six years’ warning. Either the Saeima has been closed and you sit in the leader’s chair, where nobody contradicts you and nobody tells you anything. Or the Saeima was saved, and a hundred people have to agree on what to do about Moscow and Berlin. A campaign is 28 turns, faster as 1940 comes nearer. An independent Latvia at the end of it is unlikely, and possible for a player with a plan. What becomes of Latvia and what becomes of you are told separately. You can begin from history, or from your own chapter 2.
+
 The browser keeps your campaign after every decision. **Save** writes all of it to a readable file, which can be loaded on any other computer. It can also save to [your Google Drive](design/google-drive.md) and open campaigns from there.
 
-You lead a political party. You may be head of government or in opposition, and you will probably be both. Latvia sits in the middle of the map with Estonia, Soviet Russia, Poland, Lithuania, Germany, Sweden and Finland around it and British ships offshore. The interface owes a great deal to *Conflict: Middle East Political Simulator* (1990). The writing, art and code are original.
+In the first two chapters you lead a political party. You may be head of government or in opposition, and you will probably be both. Latvia sits in the middle of the map with Estonia, Soviet Russia, Poland, Lithuania, Germany, Sweden and Finland around it and British ships offshore. The interface owes a great deal to *Conflict: Middle East Political Simulator* (1990). The writing, art and code are original.
 
 ## Run it locally
 
@@ -27,6 +29,7 @@ npm start                # serves docs/ at http://localhost:8080/Latvia_1918/
 npm test                 # data checks, rules, and several thousand automatic campaigns
 npm run balance          # chapter 1: plays 2,700 campaigns and prints how they end
 npm run balance:1920     # chapter 2: the same with 2,200
+npm run balance:1934     # chapter 3: 200 campaigns for each kind of player, both ways
 npm run hooks            # once per clone: commits then stamp the version and time shown on the first screen
 ```
 
@@ -38,9 +41,10 @@ Opening `docs/index.html` directly from disk does not work, because browsers do 
 | --- | --- |
 | `docs/` | The game. GitHub Pages serves this folder as it is, so anything here is public. |
 | `docs/data/` | The list of chapters and the map. |
-| `docs/data/1918/`, `docs/data/1920/` | Everything written for each chapter: events, actions, countries, regions, news and history notes, as JSON. Most changes to the game happen here. |
-| `docs/js/engine/` | The rules. No browser code, so it also runs in Node. Chapter 2 is in `republic/`. |
-| `docs/js/ui/` | The map, panels and sheets. Chapter 2 is in `republic/`. |
+| `docs/data/1918/`, `1920/`, `1934/` | Events, actions, countries, regions and news of each chapter, as JSON. Most changes to the game happen here. |
+| `docs/data/lang/en/1934/` | The wording of chapter 3, apart from its rules, so that it can be translated. In chapters 1 and 2 wording and rules share a file. |
+| `docs/js/engine/` | The rules. No browser code, so it also runs in Node. Chapter 2 is in `republic/`, chapter 3 in `thirties/`. |
+| `docs/js/ui/` | The map, panels and sheets, with the same two folders. |
 | `design/` | Notes on the game, the simulation model, the architecture and the history. |
 | `tests/`, `tools/` | Tests, the balance simulator, the local server and the map generator. |
 
@@ -52,6 +56,7 @@ Opening `docs/index.html` directly from disk does not work, because browsers do 
 - [History](design/history.md): sources, and where the game departs from the record
 - [Strategy](design/strategy.md): what has been decided, and what has not
 - [Chapter 2, 1920–1934](design/chapter-2-1920-1934.md): how it works, and what it is based on
+- [Chapter 3, 1934–1940](design/chapter-3-1934-1940.md): how it works, what it is based on, and how likely each ending is
 - [Google Drive](design/google-drive.md): how saving there works, and how to switch it on
 - [Playtests](design/playtests/): feedback from people, and [how to run a test](design/playtests/how-to-test.md)
 

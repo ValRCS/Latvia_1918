@@ -9,6 +9,7 @@ import { belt, MEANING_1920 } from '../belt.js';
 import { hemicycle, swatch } from './chamber.js';
 import { arrow } from './panels.js';
 import { coins, listing, moodOf } from './words.js';
+import { samePerson, wayOf } from '../../engine/thirties/start.js';
 
 const cap = (t) => t[0].toUpperCase() + t.slice(1);
 
@@ -37,7 +38,7 @@ export function talksSheet(s, c, view, on) {
   const chosen = ids.flatMap((id) => (picks[id] ?? []).map((i) => S.blocs[id].prices[i])).filter((p) => p.type === 'line');
   const lines = [...new Set(chosen.map((p) => p.line))];
   const jobs = ids.flatMap((id) => (picks[id] ?? []).map((i) => S.blocs[id].prices[i])).filter((p) => p.type === 'ministry').length;
-  const [title, text] = WHY[s.talks.why] ?? WHY.rival;
+  const [title, text] = view.whys?.[s.talks.why] ?? WHY[s.talks.why] ?? WHY.rival;
   return h('article', { class: 'telegram talks' },
     h('header', {}, h('span', {}, 'Rīga Castle'), h('span', {}, label(s.t, s.span))),
     h('h2', { id: 'sheet-title' }, title), h('p', {}, text),
@@ -74,34 +75,47 @@ export function joinSheet(s, c, on) {
     h('p', {}, `${cap(S.blocs[t.head].name)} are putting a cabinet together${others.length ? `, with ${listing(others.map((id) => S.blocs[id].name))}` : ''}. They are a few seats short. You are a few seats.`),
     h('p', {}, 'A minister has a desk, a line in the budget and a share of the blame. You could also stay outside, where the air is better and the view is worse.'),
     h('div', { class: 'options' },
-      t.posts.map((m) => h('button', { type: 'button', 'data-post': m, onclick: () => on.acceptPost(m) }, h('strong', {}, `Accept, as ${S.ministries[m].title}`), h('span', { class: 'hint' }, `Your own field is ${S.lines[S.ministries[m].line].name.toLowerCase()}. Decisions about it will come to you.`))),
+      t.posts.map((m) => h('button', { type: 'button', 'data-post': m, onclick: () => on.acceptPost(m) }, h('strong', {}, `Accept, as ${S.ministries[m].title}`), h('span', { class: 'hint' }, `Dispatches about ${S.ministries[m].name.toLowerCase()} will come to your desk, and you will answer them.`))),
       h('button', { type: 'button', 'data-post': 'none', onclick: on.declinePost }, h('strong', {}, 'Stay in opposition'), h('span', { class: 'hint' }, 'Free to complain, and first in line when it falls.'))));
 }
 
-/** view.lines: { farms: n, … } */
+/** view.lines: { farms: n, … }. view.budget, if a chapter has rules of its own: effect(line, coins), now(line), verb, small print. */
 export function budgetSheet(s, c, view, on) {
   const S = c.scenario; const inc = income(s, c); const lines = view.lines;
   const spent = LINES.reduce((a, k) => a + lines[k], 0);
   const left = inc.total - spent;
   const most = ceiling(s, c);
   const after = Math.floor(s.stats.money) + left;
+  const own = view.budget ?? {};
+  const effect = own.effect ?? ((k, n) => lineEffect(s.stats[k], n));
+  const now = own.now ?? ((k) => String(Math.round(s.stats[k])));
   const demands = Object.entries(s.cabinet.promises).flatMap(([id, list]) => list.filter((p) => p.type === 'line').map((p) => ({ id, ...p })));
   return h('article', { class: 'telegram budget' },
     h('header', {}, h('span', {}, 'The Ministry of Finance'), h('span', {}, `January ${yearOf(s.t)}`)),
     h('h2', { id: 'sheet-title' }, `${coins(inc.total)} for ${yearOf(s.t)}`),
     h('details', {}, h('summary', {}, 'Where they come from'), h('dl', { class: 'ledger' }, inc.rows.map(([t, x]) => [h('dt', {}, t), h('dd', {}, signed(x))]))),
     h('ul', { class: 'budget-lines' }, LINES.map((k) => {
-      const d = lineEffect(s.stats[k], lines[k]);
+      const d = effect(k, lines[k]);
       const wants = demands.filter((p) => p.line === k);
       return h('li', {}, h('div', { class: 'b-name' }, h('strong', {}, S.lines[k].name), h('span', {}, S.lines[k].hint), wants.map((p) => h('span', { class: lines[k] >= p.min ? 'met' : 'unmet' }, `${cap(S.blocs[p.id].name)} were promised ${p.min}`))),
         h('div', { class: 'stepper' }, h('button', { type: 'button', 'aria-label': `One coin less for ${S.lines[k].name}`, disabled: lines[k] <= 0, onclick: () => on.coin(k, -1) }, '−'),
           h('span', { class: 'coins', role: 'img', 'aria-label': coins(lines[k]) }, Array.from({ length: 6 }, (_, i) => h('i', { class: i < lines[k] ? '' : 'none' }))),
           h('button', { type: 'button', 'aria-label': `One coin more for ${S.lines[k].name}`, disabled: lines[k] >= 6 || spent >= most, onclick: () => on.coin(k, 1) }, '+')),
-        h('div', { class: `b-now ${d > 0.6 ? 'up' : d < -0.6 ? 'down' : ''}` }, h('b', {}, String(Math.round(s.stats[k]))), h('span', {}, arrow(d))));
+        h('div', { class: `b-now ${d > 0.6 ? 'up' : d < -0.6 ? 'down' : ''}` }, h('b', {}, now(k)), h('span', {}, arrow(d))));
     })),
     h('div', { class: `reserve ${left < 0 ? 'down' : ''}` }, h('strong', {}, left > 0 ? `${coins(left)} into the reserve` : left < 0 ? `${coins(-left)} out of the reserve` : 'Nothing into the reserve'), h('span', {}, `It will hold ${after}. The reserve pays for railways, dams and bad years.`)),
     s.t >= 1930 * 12 && s.t < 1933 * 12 && h('p', { class: 'small-print' }, 'In the crisis, trade, towns and farms sink every half-year whatever you do. Coins only slow it.'),
-    h('div', { class: 'sheet-actions' }, h('button', { type: 'button', class: 'primary', 'data-budget': true, onclick: on.budget }, 'Put it to the vote')));
+    own.note && h('p', { class: 'small-print' }, own.note),
+    h('div', { class: 'sheet-actions' }, h('button', { type: 'button', class: 'primary', 'data-budget': true, onclick: on.budget }, own.verb ?? 'Put it to the vote')));
+}
+
+/** What comes after 15 May 1934, and who will be there. */
+function onward(s, on) {
+  const r = { regime: s.over.regime, place: s.over.id };
+  const same = samePerson(r);
+  return [h('p', {}, wayOf(r) === 'saeima' ? `With the Saeima still sitting, everything after this is unwritten. The world outside goes on as it did. ${same ? 'You are still there.' : 'You are not: your party will need somebody else.'}` : `The next chapter runs from the coup to New Year’s Eve 1940. ${same ? 'You are in the chair.' : 'Somebody else is in the chair. You can be that somebody.'}`),
+    h('p', {}, 'Your result is kept in this browser, but browsers forget, so save the campaign to a file as well.'),
+    h('button', { type: 'button', class: 'primary', onclick: () => on.goOn(s) }, 'Go on to 1934–1940')];
 }
 
 export function endingSheet(s, c, on) {
@@ -118,7 +132,7 @@ export function endingSheet(s, c, on) {
     h('table', { class: 'change' }, h('tbody', {}, o.rows.map(([n, v, m]) => h('tr', {}, h('th', { scope: 'row' }, n), h('td', {}, `${v} / ${m}`))))),
     h('section', {}, h('h3', {}, 'What you leave standing'), h('p', { class: 'end-text' }, `${built.length ? `${listing(built)}. ` : 'Nothing was finished, though a great deal was begun. '}You were head of government for ${Math.floor(pmTurns / 12)} years and ${pmTurns % 12} months of nearly fourteen years, and lost office ${s.flags.timesOut ?? 0} ${s.flags.timesOut === 1 ? 'time' : 'times'}.${s.flags.regained ? ` ${c.regions[s.flags.regained].name} came home, which never happened anywhere else.` : ''}`)),
     h('section', { class: `onward ${o.lost ? '' : 'ok'}` }, h('h2', {}, o.lost ? 'This Latvia ends here' : o.regime === 'parliament' ? 'Another history begins here' : 'This Latvia goes on'),
-      h('p', {}, o.lost ? 'The republic did not reach the spring of 1934. You can begin again from 1920.' : `${o.regime === 'parliament' ? 'With the Saeima still sitting, everything after this is unwritten.' : 'The next chapter runs from the coup to 1940.'} It is still being prepared. Save the campaign to a file, so that you can take this Latvia into it.`)),
+      o.lost ? h('p', {}, 'The republic did not reach the spring of 1934. You can begin again from 1920.') : onward(s, on)),
     h('h3', {}, 'Your front pages'), h('ol', { class: 'fronts' }, s.history.map((x) => h('li', {}, h('span', {}, label(x.t, x.span)), ` ${x.head}`))),
     h('div', { class: 'sheet-actions' }, on.saves('Save'), h('button', { type: 'button', class: 'primary', onclick: on.newGame }, 'Play again')));
 }

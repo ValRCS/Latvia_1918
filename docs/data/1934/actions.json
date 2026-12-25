@@ -1,0 +1,359 @@
+[
+  { "id": "project", "group": "project", "office": ["pm", "minister", "opposition"], "special": "project" },
+  { "id": "work", "group": "region", "office": "pm", "special": "work" },
+  {
+    "id": "visit",
+    "group": "region",
+    "office": "any",
+    "cool": 12,
+    "effects": [["people", 1.5], ["candour", 2.5], ["party", 0.6]]
+  },
+  { "id": "dinner", "group": "pillar", "office": ["pm", "minister", "opposition"], "special": "dinner", "cool": 6 },
+  { "id": "appoint", "group": "chair", "office": "pm", "special": "appoint", "show": ["way", "==", "leader"] },
+  {
+    "id": "plain",
+    "group": "regime",
+    "office": "pm",
+    "cool": 9,
+    "show": ["way", "==", "leader"],
+    "effects": [["candour", 7], ["people", 2], ["mood.officials", -2]],
+    "weight": 41
+  },
+  {
+    "id": "parade",
+    "group": "regime",
+    "office": "pm",
+    "cool": 9,
+    "show": [["way", "==", "leader"], ["date", "<", "1940-06"]],
+    "effects": [["people", 6], ["candour", -5], ["mood.guard", 5], ["mood.farmers", 3]],
+    "weight": 45
+  },
+  {
+    "id": "portrait",
+    "group": "regime",
+    "office": "pm",
+    "once": true,
+    "from": "1934-07",
+    "show": ["way", "==", "leader"],
+    "effects": [["people", 3], ["candour", -8], ["mood.officials", 7], ["fair", -2]],
+    "weight": 48
+  },
+  {
+    "id": "freepaper",
+    "group": "regime",
+    "office": "pm",
+    "once": true,
+    "from": "1934-07",
+    "show": ["way", "==", "leader"],
+    "effects": [["candour", 11], ["law", 4], ["recog", 3], ["mood.officials", -5], ["mood.workers", 4], ["people", -1]],
+    "weight": 62
+  },
+  {
+    "id": "wireless",
+    "group": "regime",
+    "office": "pm",
+    "cool": 12,
+    "show": ["way", "==", "leader"],
+    "inWar": true,
+    "effects": [["people", 5], ["candour", -1]]
+  },
+  {
+    "id": "guardmoney",
+    "group": "regime",
+    "office": "pm",
+    "cool": 12,
+    "show": ["way", "==", "leader"],
+    "cost": 1,
+    "effects": [["mood.guard", 10], ["men", 4], ["arms", 2], ["mood.army", -4]]
+  },
+  {
+    "id": "reshuffle",
+    "group": "parliament",
+    "office": "pm",
+    "special": "reshuffle",
+    "cool": 6,
+    "show": [["way", "==", "saeima"], ["flag.truce", "!=", true]]
+  },
+  {
+    "id": "dine",
+    "group": "bloc",
+    "office": ["pm", "minister", "opposition"],
+    "special": "dinner",
+    "cool": 6,
+    "show": ["way", "==", "saeima"]
+  },
+  {
+    "id": "speech",
+    "group": "parliament",
+    "office": ["pm", "minister"],
+    "cool": 9,
+    "inWar": true,
+    "effects": [["people", 5], ["trust", 2], ["law", 1]],
+    "show": ["way", "==", "saeima"]
+  },
+  {
+    "id": "members",
+    "group": "parliament",
+    "office": "any",
+    "cool": 6,
+    "effects": [["party", 1.1]],
+    "show": ["way", "==", "saeima"]
+  },
+  {
+    "id": "defend",
+    "group": "parliament",
+    "office": "any",
+    "cool": 9,
+    "effects": [["trust", 5], ["law", 2], ["people", -1]],
+    "show": ["way", "==", "saeima"]
+  },
+  {
+    "id": "officers",
+    "group": "parliament",
+    "office": ["pm", "minister"],
+    "cool": 9,
+    "effects": [["mood.army", 9], ["men", 1.5], ["bloc.left", -2]],
+    "show": ["way", "==", "saeima"]
+  },
+  {
+    "id": "motion",
+    "group": "parliament",
+    "office": "opposition",
+    "special": "motion",
+    "cool": 6,
+    "show": [["way", "==", "saeima"], ["flag.truce", "!=", true]]
+  },
+  {
+    "id": "tour",
+    "group": "parliament",
+    "office": "opposition",
+    "cool": 6,
+    "effects": [["party", 1.4], ["strength", -4]],
+    "show": ["way", "==", "saeima"]
+  },
+  {
+    "id": "resign",
+    "group": "parliament",
+    "office": ["pm", "minister"],
+    "special": "resign",
+    "show": [["way", "==", "saeima"], ["flag.truce", "!=", true]]
+  },
+  {
+    "id": "train",
+    "group": "defence",
+    "office": ["pm", "minister"],
+    "inWar": true,
+    "cool": 3,
+    "effects": [["men", 6], ["people", -1.3]]
+  },
+  {
+    "id": "guns",
+    "group": "defence",
+    "office": ["pm", "minister"],
+    "cost": 1,
+    "cool": 3,
+    "effects": [["fn", "order", 9, "abroad"], ["people", -0.8]]
+  },
+  {
+    "id": "dig",
+    "group": "defence",
+    "office": ["pm", "minister"],
+    "inWar": true,
+    "cool": 3,
+    "effects": [["lines", 8], ["rel.russia", -2]]
+  },
+  {
+    "id": "inspect",
+    "group": "defence",
+    "office": "pm",
+    "cool": 6,
+    "show": ["way", "==", "leader"],
+    "inWar": true,
+    "effects": [["fn", "inspect"], ["candour", 5], ["mood.army", 2]]
+  },
+  {
+    "id": "quiet",
+    "group": "defence",
+    "office": ["pm", "minister"],
+    "special": "callup",
+    "level": 1,
+    "from": "1939-09",
+    "show": [["callup", "<", 1], ["flag.fallen", "==", false]],
+    "inWar": true,
+    "effects": [["=", "callup", 1], ["people", -2]]
+  },
+  {
+    "id": "loud",
+    "group": "defence",
+    "office": "pm",
+    "special": "callup",
+    "level": 2,
+    "from": "1939-09",
+    "show": [["callup", "<", 2], ["flag.fallen", "==", false]],
+    "inWar": true,
+    "effects": [["=", "callup", 2], ["people", -3], ["rel.russia", -10], ["farms", -3]],
+    "weight": 92
+  },
+  {
+    "id": "standdown",
+    "group": "defence",
+    "office": "pm",
+    "show": [["callup", ">", 0], ["flag.fallen", "==", false]],
+    "effects": [["=", "callup", 0], ["people", 4], ["farms", 1]]
+  },
+  { "id": "counter", "group": "front", "office": "pm", "special": "counter", "inWar": true },
+  {
+    "id": "geneva",
+    "group": "defence",
+    "office": "pm",
+    "once": true,
+    "inWar": true,
+    "show": ["war", "==", true],
+    "effects": [["recog", 12], ["fn", "order", 5, "sweden"], ["fn", "spirit", 1]],
+    "weight": 70
+  },
+  {
+    "id": "volunteers",
+    "group": "defence",
+    "office": "pm",
+    "once": true,
+    "inWar": true,
+    "show": ["war", "==", true],
+    "effects": [["men", 9], ["arms", -3], ["fn", "spirit", 3], ["mood.workers", 5]],
+    "weight": 72
+  },
+  {
+    "id": "gb-guns",
+    "group": "country:britain",
+    "office": ["pm", "minister"],
+    "cool": 12,
+    "cost": 2,
+    "from": "1935-01",
+    "to": "1939-07",
+    "odds": { "base": 0.42, "mods": [["rel.britain", 0.005, 25], ["recog", 0.004, 45]] },
+    "win": { "effects": [["fn", "order", 16, "britain"], ["rel.britain", 4]], "weight": 54 },
+    "lose": { "effects": [["money", 1], ["fn", "order", 5, "britain"]] }
+  },
+  {
+    "id": "gb-bacon",
+    "group": "country:britain",
+    "office": ["pm", "minister"],
+    "once": true,
+    "from": "1934-07",
+    "to": "1939-07",
+    "effects": [["farms", 4], ["trade", 3], ["rel.britain", 7], ["stake", -2]],
+    "weight": 50
+  },
+  {
+    "id": "ee-secrets",
+    "group": "country:estonia",
+    "office": ["pm", "minister"],
+    "cool": 12,
+    "to": "1940-05",
+    "effects": [["rel.estonia", 7], ["recog", 1], ["mood.army", 3]]
+  },
+  {
+    "id": "ee-week",
+    "group": "country:estonia",
+    "office": ["pm", "minister"],
+    "cool": 24,
+    "to": "1940-05",
+    "effects": [["rel.estonia", 10], ["rel.finland", 2], ["people", 2]]
+  },
+  {
+    "id": "fi-officers",
+    "group": "country:finland",
+    "office": ["pm", "minister"],
+    "once": true,
+    "from": "1936-01",
+    "to": "1939-07",
+    "effects": [["rel.finland", 9], ["men", 4], ["arms", 1]]
+  },
+  {
+    "id": "fi-winter",
+    "group": "country:finland",
+    "office": "pm",
+    "once": true,
+    "from": "1939-12",
+    "to": "1940-01",
+    "inWar": true,
+    "if": ["war", "!=", true],
+    "effects": [["rel.finland", 14], ["rel.russia", -3], ["fn", "honour", 2], ["flag.pretexts", 1], ["recog", 2]]
+  },
+  {
+    "id": "se-guns",
+    "group": "country:sweden",
+    "office": ["pm", "minister"],
+    "cool": 12,
+    "cost": 2,
+    "from": "1935-01",
+    "effects": [["fn", "order", 13, "sweden"], ["rel.sweden", 5]],
+    "weight": 48
+  },
+  {
+    "id": "se-loan",
+    "group": "country:sweden",
+    "office": "pm",
+    "once": true,
+    "from": "1936-01",
+    "to": "1939-07",
+    "effects": [["money", 3], ["flag.debt", 1], ["rel.sweden", 4]]
+  },
+  {
+    "id": "lt-smile",
+    "group": "country:lithuania",
+    "office": ["pm", "minister"],
+    "cool": 18,
+    "to": "1940-05",
+    "effects": [["rel.lithuania", 12], ["rel.poland", -6], ["recog", 1]]
+  },
+  {
+    "id": "pl-hands",
+    "group": "country:poland",
+    "office": ["pm", "minister"],
+    "cool": 12,
+    "to": "1939-07",
+    "effects": [["farms", 5], ["rel.poland", 6], ["mood.farmers", 3]]
+  },
+  {
+    "id": "pl-staff",
+    "group": "country:poland",
+    "office": "pm",
+    "once": true,
+    "from": "1935-01",
+    "to": "1939-04",
+    "effects": [["rel.poland", 12], ["men", 3], ["recog", 3], ["rel.lithuania", -12], ["rel.russia", -7], ["stake", -4]]
+  },
+  {
+    "id": "de-trade",
+    "group": "country:germany",
+    "office": ["pm", "minister"],
+    "cool": 6,
+    "effects": [["stake", 10], ["trade", 3], ["rel.germany", 6], ["rel.britain", -4], ["rel.finland", -1], ["recog", -1.5]]
+  },
+  {
+    "id": "de-cool",
+    "group": "country:germany",
+    "office": ["pm", "minister"],
+    "cool": 12,
+    "show": ["stake", ">", 25],
+    "effects": [["stake", -12], ["trade", -2], ["recog", 3], ["rel.britain", 4]]
+  },
+  {
+    "id": "ru-trade",
+    "group": "country:russia",
+    "office": ["pm", "minister"],
+    "cool": 12,
+    "inWar": false,
+    "effects": [["trade", 4], ["rel.russia", 8], ["stake", -1]]
+  },
+  {
+    "id": "ru-border",
+    "group": "country:russia",
+    "office": "pm",
+    "once": true,
+    "from": "1938-01",
+    "to": "1940-04",
+    "effects": [["rel.russia", 9], ["flag.commission", true], ["law", 2]]
+  }
+]

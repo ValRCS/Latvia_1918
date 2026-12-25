@@ -1,0 +1,30 @@
+{
+  "kurzeme": {
+    "coast": true,
+    "adjacent": ["zemgale"],
+    "work": { "from": "1934-07", "each": [["farms", 2.5], ["towns", 1]], "finish": [["farms", 4], ["trade", 3]] }
+  },
+  "zemgale": {
+    "adjacent": ["kurzeme", "riga", "vidzeme", "latgale"],
+    "work": { "from": "1936-01", "each": [["schools", 3], ["farms", 1]], "finish": [["schools", 5], ["farms", 3], ["people", 2]] }
+  },
+  "riga": {
+    "coast": true,
+    "adjacent": ["zemgale", "vidzeme"],
+    "work": { "from": "1935-07", "each": [["towns", 3]], "finish": [["towns", 5], ["people", 2], ["mood.officials", 5]] }
+  },
+  "vidzeme": {
+    "bordersRussia": true,
+    "adjacent": ["riga", "latgale", "zemgale"],
+    "work": { "from": "1935-01", "each": [["trade", 2.5], ["towns", 1]], "finish": [["trade", 4], ["farms", 2], ["lines", 3]] }
+  },
+  "latgale": {
+    "bordersRussia": true,
+    "adjacent": ["zemgale", "vidzeme"],
+    "work": {
+      "from": "1935-07",
+      "each": [["schools", 2], ["towns", 2]],
+      "finish": [["people", 4], ["towns", 3], ["schools", 3], ["fair", 2]]
+    }
+  }
+}

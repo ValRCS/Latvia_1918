@@ -13,7 +13,7 @@ The automatic save grows from about 3 KB to about 26 KB. Most of a finished one 
 | The campaign | `s` | the campaign | after every decision |
 | The game itself: events, weights, texts | `c` | the visit | no, read from `docs/data` each time |
 | What is on the screen: tab, open sheet, partners being considered, coins laid out | `view` in `main.js` | until the next sheet or chapter | no |
-| Finished campaigns that may go on | `latvia1918.results` | the latest five | yes |
+| Finished campaigns that may go on | `latvia1918.results`, `latvia1920.results` | the latest five of each | yes |
 
 Reloading the page in the middle of cabinet talks therefore brings the talks back, but not the partners you had marked.
 
@@ -138,6 +138,22 @@ classDiagram
 
 Every phase has a promise about `cabinet` and `talks`: in `talks` there is a `talks` object, in `event`, `act` and `budget` there is a cabinet, and `budget` only comes to a head of government. Tests check this at every step of some 400 campaigns.
 
+**Chapter 3**
+
+| Field | Meaning |
+| --- | --- |
+| `way` | `leader` (the chair) or `saeima` (the hundred) |
+| `stats` | As in chapter 2, without a separate army figure to change: `men`, `arms`, `lines`, `law`, `stake`, `candour` are new. `army` is worked out from men and arms |
+| `pillars.<id>` | `mood` of the officers, the Home Guard, the farmers, the officials, the town workers and the minorities. With a Saeima only the officers |
+| `chairs.<id>` | Five ministers: `kind` (`argues`, `agrees`, `friend`), `name`, `since`. Only in the leader’s way |
+| `blocs`, `chamber`, `cabinet`, `talks` | As in chapter 2. Empty in the leader’s way, apart from a cabinet with only the player in it |
+| `told` | What was reported to the leader this turn, and how far it leaned. The truth is always inside |
+| `callup` | 0 nobody, 1 quietly, 2 everybody |
+| `orders` | Guns on their way, with the turn in which they are due |
+| `war` | `null`, or the war that has begun |
+| `flags.guests` | Soviet bases: 1 few and far away, 2 as Moscow wished |
+| `flags.fallen`, `flags.fate`, `flags.honour` | How the state fell, what became of the player, and how he behaved |
+
 ## 4. What one chapter hands to the next
 
 `resultOf(s, c)` in `chapters.js` turns a finished chapter 1 into this:
@@ -154,7 +170,7 @@ Every phase has a promise about `cabinet` and `talks`: in `talks` there is a `ta
 
 [`docs/data/1920/start.json`](../../docs/data/1920/start.json) is history written in the same shape. `start.js` turns either into the opening of chapter 2.
 
-`resultOf1920(s)` in `republic/endings.js` does the same for chapter 3. Nothing reads it yet. Two things to know when something does:
+`resultOf1920(s)` in `republic/endings.js` does the same for chapter 3, and `thirties/start.js` reads it. Two things to know:
 
 - Use `place` and `regime`, not `office`. `office` still says who governed on 14 May; `place` says where the player stood on the 16th.
 - `regions` has another shape there: owner and buildings, not only the owner.
@@ -189,7 +205,7 @@ The first two kinds belong together. The other two would be better elsewhere.
 { "t": "1922-01", "turn": 4, "do": "act", "id": "project", "target": "lats" }
 ```
 
-**The record is complete.** With the same opening, seed and rules, giving the recorded commands again plays the same campaign to the last digit. A test does this for 24 campaigns. Nothing in the game uses it yet, but undo, replays and comparing two versions of the rules could all be built on it.
+**The record is complete.** With the same opening, seed and rules, giving the recorded commands again plays the same campaign to the last digit. A test does this for 36 campaigns, 12 of each chapter. Nothing in the game uses it yet, but undo, replays and comparing two versions of the rules could all be built on it.
 
 Campaigns begun before version 0.3.1 have short entries for standing actions only, `[month, id, …]`. Both forms are understood.
 
@@ -225,7 +241,8 @@ Campaigns begun before version 0.3.1 have short entries for standing actions onl
 | --- | --- |
 | `latvia1918.save` | The current campaign of chapter 1 |
 | `latvia1920.save` | The current campaign of chapter 2 |
-| `latvia1918.results` | Up to five results for the next chapter |
+| `latvia1934.save` | The current campaign of chapter 3 |
+| `latvia1918.results`, `latvia1920.results` | Up to five results each for the next chapter |
 | `latvia.chapter` | The chapter opened last |
 | `latvia.save` | Where the Save button saves: `drive` or `file` |
 | `latvia.drive` | The address of the Google account in use, if Drive is |

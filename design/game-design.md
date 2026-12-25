@@ -1,6 +1,6 @@
 # Game design
 
-Status: describes chapter 1, and the principles of both chapters. December 2026. Chapter 2 has [its own page](chapter-2-1920-1934.md).
+Status: describes chapter 1, and the principles of all chapters. December 2026. [Chapter 2](chapter-2-1920-1934.md) and [chapter 3](chapter-3-1934-1940.md) have their own pages.
 
 ## The player
 

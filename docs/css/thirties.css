@@ -1,0 +1,45 @@
+/* Chapter 3: the last years before the war. Everything it shares with chapters 1 and 2 is in style.css and republic.css. */
+
+/* ---------- desk ---------- */
+.tabs.six { grid-template-columns: repeat(6, auto); } .tabs.six button { font-size: 13.5px; padding-inline: 1px; }
+.mini { position: relative; } .mini.band { display: block; } .mini.band i { position: absolute; top: 0; } .bars b { white-space: nowrap; }
+.bars li:has(.band) { grid-template-columns: 150px 1fr minmax(30px, auto); }
+.blocs .band { margin: 6px 0 5px; } .told .band { margin: 6px 0 9px; } .told h3 { margin: 0; }
+.chairs { display: grid; } .chairs > li { padding: 10px 0; border-bottom: 1px solid var(--line); } .chairs summary { cursor: pointer; font-size: 13px; color: var(--amber); text-decoration: underline; text-underline-offset: 3px; padding: 3px 0; }
+.chairs .kind { font-size: 13px; font-weight: 600; } .kind.argues { color: var(--good); } .kind.agrees { color: var(--amber); } .kind.friend { color: var(--mist); } .kinds { display: grid; gap: 7px; padding-bottom: 5px; } .kinds .dine { margin: 0; text-align: left; }
+.gap { margin-top: 14px; } .dine.on { background: var(--amber); color: #2a1c00; border-color: var(--amber); }
+.action .shows { color: var(--amber); font-weight: 400; }
+.front .action { margin-top: 8px; }
+
+/* ---------- Moscow’s sum ---------- */
+.sum { border-top: 3px solid var(--carmine); padding-top: 14px; } .sum-test { color: var(--carmine-lit); font-size: 13px; font-weight: 600; } .sum-chance { font: 20px/1.35 var(--print); margin: 12px 0 14px !important; }
+.sum-columns { display: grid; gap: 18px; margin-bottom: 12px; } .sum h4 { margin: 0 0 6px; font-size: 14px; font-weight: 600; } .sum .ledger { font-size: 13.5px; color: #dbe4e3; gap: 3px 12px; } .sum .ledger dt:nth-last-of-type(1), .sum .ledger dd:last-child { border-top: 1px solid var(--line); padding-top: 4px; }
+.sum-bar { height: 8px; background: var(--night); margin-top: 7px; } .sum-bar i { display: block; height: 100%; } .sum-draws .sum-bar i { background: var(--red); } .sum-costs .sum-bar i { background: var(--linen); }
+
+/* ---------- map ---------- */
+.piece { display: none; pointer-events: none; } .piece.shown { display: block; }
+.land.occupied { fill: url(#h-RED); } .map.dark .land:not(.russia):not(.occupied) { filter: brightness(.72) saturate(.7); } .map.dark .waterlines { opacity: .5; } .ships.closed .ship { fill: #50686d; }
+.base circle { fill: #7c2a1e; stroke: #ffd9c8; stroke-width: 1.2; } .base path, .base .ring { fill: none; stroke: #ffe9df; stroke-width: 1.4; stroke-linecap: round; }
+
+/* ---------- sheets ---------- */
+.options .shows { color: #1f4d60; font-weight: 600; } .options button:disabled .hint { font-style: italic; }
+.told-head th { font-size: 12.5px; padding-top: 10px; color: #55534c; border: 0; }
+.paper.bare .masthead { border-top: 12px solid var(--news-ink); padding-top: 8px; } .paper.bare .lead { border-block: 4px solid var(--news-ink); margin-top: 14px; } .paper.bare .tagline, .paper.bare .masthead .folio span:last-child { display: none; }
+.roll { max-width: 420px; } .roll .swatch { width: 11px; height: 11px; margin: 0 8px 0 0; } .roll .mine td { font-weight: 600; }
+.telegram .roll td, .telegram .roll th { border-color: #b3c2c0; }
+.fates { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 20px 0 0; } .fates > div { border-top: 4px solid var(--news-ink); padding-top: 8px; } .fates dt { font-size: 13px; } .fates dd { margin: 0; font: 25px/1.08 var(--head); } .fates .why { font: 15px/1.4 var(--print); margin-top: 5px; }
+.ending.fallen h1 { color: #2a2926; }
+.told-chart { display: block; width: 100%; height: auto; margin-top: 8px; } .told-chart .grid { stroke: #bdbbb2; stroke-width: 1; } .told-chart .tick { font: 12px var(--body); fill: #4c4a45; text-anchor: middle; } .told-chart .end { text-anchor: end; } .told-band { fill: #c9a9a5; } .told-line { fill: none; stroke: var(--carmine); stroke-width: 3; stroke-linejoin: round; }
+.chart-key { display: flex; gap: 22px; font-size: 13px; margin-top: 4px; } .chart-key span::before { content: ''; display: inline-block; width: 22px; margin-right: 8px; vertical-align: middle; } .k-band::before { height: 12px; background: #c9a9a5; } .k-line::before { height: 3px; background: var(--carmine); }
+
+/* ---------- first screen ---------- */
+.start .from .start-hint { grid-column: 1 / -1; margin: 0; font-size: 16px; }
+
+@media (max-width: 1240px) { .bars li:has(.band) { grid-template-columns: 132px 1fr minmax(28px, auto); } .tabs.six button { font-size: 13px; } }
+@media (max-width: 900px) {
+  .tabs.six { display: flex; overflow-x: auto; scrollbar-width: none; } .tabs.six button { flex: 1 0 auto; padding: 12px 6px; font-size: 13.5px; }
+  .fates { grid-template-columns: minmax(0, 1fr); gap: 12px; } .chairs summary { padding: 8px 0; }
+  .sum-columns { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 620px) and (max-width: 900px) { .sum-columns { grid-template-columns: 1fr 1fr; } }
+.bars + .small { margin-top: 12px; }
