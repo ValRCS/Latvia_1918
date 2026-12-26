@@ -1,6 +1,25 @@
 # Plan for version 0.7: what the paper says, and what stands at the border
 
-Status: **proposed** on 26 December 2026. Nothing of it is in the game yet. The pictures come from a prototype that runs on the real rules and the real map. It is not in the repository.
+Status: **built** in version 0.7.0, on 26 December 2026. Valdis accepted all four recommendations at the end. The pictures show the finished game. The section that follows says what came out differently; the rest is the plan as it was agreed, with its numbers brought up to date where they changed.
+
+## What 0.7.0 changed, and where it differs from the plan
+
+- **Done:** all of A, B and C, in the order of the plan.
+- **Odds:** the same 300 campaigns, played by the automatic players in 0.6.1 and in 0.7.0 with the same dice, took the same course in all 300, turn by turn. Nothing had to be balanced again.
+- **Campaigns saved by 0.6.1** go on: 940 of chapter 3, 255 of chapter 2 and 384 of chapter 1 were loaded in the middle and played to the end. They collect old newspapers from then on.
+- **More public versions than planned:** 70 decisions in chapter 3 instead of 55, with 91 texts, and 24 in chapter 2 instead of 15, with 28. A campaign of chapter 3 prints about 11 of them under the regime and about 9 with a Saeima, in 23 to 25 numbers.
+- **A public story is printed once in a campaign.** If the same decision comes again, the paper has nothing.
+- **Two signs more:** three fir trees for ground that is easier to defend than to attack, and, in chapter 3, rifles for the divisions that the Finns keep busy. Without them the rows did not explain the odds.
+- **The army of chapter 3 is one group of signs on the map until there is a war,** not a count for each region. Nobody has decided yet where it will stand.
+- **The replaced campaign** is kept once for each chapter, beside the current one. A finished campaign never pushes out an unfinished one. Loading a file sets the current campaign aside in the same way.
+- **Tanks:** the sources do not agree on how many Latvia had. The help page says “fewer than thirty, which is not enough for a sign”.
+- **Keys:** in all three chapters. Each answer shows its number, except on a telephone. Enter also turns the page of a result and closes the newspaper.
+- **The notice about a newer version** looks for the first time after 11 minutes, then every 10, and only while the page is visible. It asks the game’s own site for one small file.
+
+Found while building, not in the plan:
+
+- **Seventeen stories in chapter 1 spoke to the player:** “your officers”, “you sign”. They were results that had been printed as news, the fault that 0.5.2 repaired in chapter 3. They have been rewritten, together with four reports about motions and resignations. A test now reads the newspapers of whole campaigns in all three chapters and finds no “you”, apart from “thank you”.
+- **The help page of chapter 3 did not open** in the first version of the signs, and no test saw it. All help pages, the sources, the menu, the last pages and every old number of several campaigns are now built in a test.
 
 Asked for by Valdis on 26 December 2026: public versions of private stories; pictograms that show how strong the armies are, at first rifles and perhaps armour; and other small improvements.
 
@@ -9,7 +28,7 @@ Asked for by Valdis on 26 December 2026: public versions of private stories; pic
 | Part | What the player gets | Changes the odds? |
 | --- | --- | --- |
 | **A. Armies in pictograms** | Rifles, tanks and trenches on the map wherever armies are in the field, in chapters 1 and 3. In quiet years only on the Defence tab | No |
-| **B. Public versions of private stories** | About 90 short texts in chapters 2 and 3. A campaign of chapter 3 meets 10 to 13 of them | No |
+| **B. Public versions of private stories** | About 120 short texts in chapters 2 and 3. A campaign of chapter 3 prints about ten of them | No |
 | **C. Small improvements** | Old newspapers can be read again; a new campaign asks before it replaces the old one; keys for answers; a notice when there is a newer version; an easy way to report something odd | No |
 
 No rule changes, so nothing has to be balanced again, and campaigns saved in 0.6.1 go on.
@@ -33,15 +52,15 @@ Always showing them would tell the player that the 1920s are about armies, and t
 
 ### What it looks like
 
-September 1939. Yours are dark, the pale blue rifle is Estonian, and the Red Army is waiting on its side:
+September 1939. Yours are dark, the blue rifles are Estonian, and the Red Army is waiting on its side:
 
-![September 1939: eight Latvian signs, eight Soviet ones](images/army-signs-autumn-1939.png)
+![September 1939: the Latvian army and the Red Army, each on its own side](images/army-signs-autumn-1939.png)
 
 At war. The plate takes the place of today’s “Hold 80%”:
 
 ![War in October 1939: a plate with both sides and the odds](images/army-signs-war-1939.png)
 
-October 1919. Twelve rifles against seven, and still 97%. The second row says why: an Estonian armoured train, two lines of trenches, the Daugava, and British ships:
+October 1919. Bermondt has twelve rifles, and Rīga still holds with 97%. The row below the line says why: beside the men there are an armoured train from Estonia, a trench, the Daugava and a British ship:
 
 ![October 1919: Bermondt before Rīga](images/army-signs-october-1919.png)
 
@@ -61,7 +80,7 @@ A sign stands for **strength in this battle**, not for heads. That is what makes
 | --- | --- | --- |
 | One sign | About 3,000 men who can fight | A tenth of 100 points of the war rule |
 | Theirs | The attack that is planned, from the rules | The attack is 82 points, so 8 signs. In June 1940 it is 10, or 11 with garrisons inside the country |
-| Yours | The part of the army that stands on this front | Army, trenches, Estonia, the Finnish front, the ground |
+| Yours | The part of the army that stands on this front, and what helps it | Army, trenches, Estonia, the Finnish front, the ground |
 | Equal rows | Nearly an even chance, unless a helper is drawn | An even chance |
 
 Checked against the rules, with automatic campaigns:
@@ -78,11 +97,13 @@ Checked against the rules, with automatic campaigns:
 | Tank | Part of the Red Army’s strength, 3 signs of its 8 | Chapter 3 |
 | Trench | Fortifications | Both |
 | Armoured train | Borrowed from Estonia. The game already has them, and nobody has seen them | Chapter 1 |
-| Ship, river | British guns, the Daugava | Chapter 1 |
+| Ship | British guns | Chapter 1 |
+| Waves | The Daugava, at Rīga | Both |
+| Fir trees | Ground that is easier to defend than to attack | Both |
 
 The outline does something that no figure has done so far. A dictator usually sees two to four rifles that may not exist. A Saeima in chapter 3 sees none of those, because there everything is shouted.
 
-**Latvia gets no tank.** On 1 September 1939 it had 27, some of them from the First World War. The Soviet Union had set aside more than 3,000 for the Baltic states in June 1940. The help page can say it in one line: 27 are not enough for a sign. Aeroplanes stay out as well: no rule knows them, and a sign without a rule would be decoration.
+**Latvia gets no tank.** On 1 September 1939 it had fewer than thirty, some of them from the First World War. The Soviet Union had set aside more than 3,000 for the Baltic states in June 1940. The help page says it in one line. Aeroplanes stay out as well: no rule knows them, and a sign without a rule would be decoration.
 
 ### Details that the prototype showed
 
@@ -96,9 +117,9 @@ The outline does something that no figure has done so far. A dictator usually se
 
 ### How it is built
 
-- `docs/js/engine/forces.js`, new: from a campaign to a list of fronts, sides, kinds and numbers. No drawing. This is what the tests check.
+- `docs/js/engine/forces.js` and `docs/js/engine/thirties/forces.js`, new: from a campaign to a list of fronts, sides, kinds and numbers. No drawing. This is what the tests check.
 - `docs/js/ui/signs.js`, new: draws rows and plates. `map.js` and `thirties/borders.js` call it instead of the badges “Hold” and “Main front”.
-- `scenario.json` of chapter 1 and `rules.json` of chapter 3 get a block `signs`: what a sign is worth, how many at most, how many are tanks. It can be adjusted there like every other weight.
+- `scenario.json` of chapter 1 and `rules.json` of chapter 3 get a block `signs`: what a sign is worth, and in chapter 3 how much of the Red Army is drawn as tanks. It can be adjusted there like every other weight.
 
 ## B. Public versions of private stories
 
@@ -106,14 +127,14 @@ The idea and its rules are in the [design note](newspaper-public-versions.md). W
 
 ### How many
 
-| | Decisions | With a headline | Printed as they are | **Silent today** | To get a public version |
+| | Decisions | With a headline | Printed as they are | **Silent in 0.6.1** | With a public version now |
 | --- | --- | --- | --- | --- | --- |
-| Chapter 2 | 213 | 108 | 56 | **49** | 15 |
-| Chapter 3 | 354 | 178 | 35 | **141** | 55 |
+| Chapter 2 | 213 | 108 | 56 | **49** | 24 |
+| Chapter 3 | 354 | 178 | 35 | **141** | 70 |
 
-A campaign of chapter 3 contains about 23 silent decisions. With this choice 10 to 13 of them leave a trace, in 8 to 10 of the 28 numbers. More would turn a surprise into a habit. The other 86 stay silent, and some have to: whoever writes a last letter, or decides where to be on Monday, is not in the newspaper.
+A campaign of chapter 3 contains about 23 silent decisions. About ten of them now leave a trace, in one number of every two or three. More would turn a surprise into a habit. The other 71 stay silent, and some have to: whoever writes a last letter, or decides where to be on Monday, is not in the newspaper.
 
-Some 20 of the 55 need two texts, one for a press that is told what to write and one for a free one. That makes about 90 texts.
+Eighteen of the texts in chapter 3 exist twice, one for a press that is told what to write and one for a free one. Some decisions have a text of their own for success and for failure.
 
 ### Two kinds of newspaper
 
@@ -124,6 +145,8 @@ Some 20 of the 55 need two texts, one for a press that is told what to write and
 | After the Saeima has been reopened | Changes to the free kind | – |
 
 ### Texts, first drafts
+
+The texts in the game are in `events.json` of chapter 2 and in `docs/data/lang/en/1934/events.json`. Several differ from these drafts.
 
 | What the player did | Under the regime | With a free press |
 | --- | --- | --- |
@@ -144,7 +167,7 @@ Some 20 of the 55 need two texts, one for a press that is told what to write and
 ### Rules for the printing
 
 - **At most one in a number,** never as the lead, and never in the number in which Rīga falls.
-- **In wartime** only the quiet ones.
+- **In wartime** only the quiet ones, marked `quiet` in the data.
 - **From June 1940** none, if the country has been occupied.
 - **No consequences.** Moscow does not read about the lights. It would be tempting, but the player could not see it coming.
 
@@ -162,6 +185,8 @@ Chosen by one question: what has cost a player something so far?
 | **4** | **Keys:** 1 to 4 move to an answer, Enter takes it | A campaign has more than 60 dispatches. A number alone does not decide anything, so a slip costs nothing |
 | **5** | **“There is a newer version. Reload”** on the page | The site changes while a game is open, and the player sees nothing of it |
 | **6** | **“Report something odd”** in the menu: copies version, turn and dispatch as text, without the leader’s name | Reports so far had to describe from memory where it happened. Also useful for the test with somebody new |
+
+![An old number, with what the paper did not know](images/old-number.png)
 
 Keeping all newspapers adds about 28 KB to a campaign, which doubles its file. That is no problem for the browser or for Google Drive. Campaigns from before 0.7 collect their numbers from then on.
 
@@ -194,6 +219,8 @@ Keeping all newspapers adds about 28 KB to a campaign, which doubles its file. T
 
 ## Decisions for Valdis
 
+He agreed with all four recommendations on 26 December 2026.
+
 | # | Question | Recommendation | Alternative |
 | --- | --- | --- | --- |
 | 1 | When are armies on the map? | Whenever they are in the field: all of chapter 1, and chapter 3 from September 1939 or a call-up | Only during an attack; or always, with a switch |
@@ -203,6 +230,6 @@ Keeping all newspapers adds about 28 KB to a campaign, which doubles its file. T
 
 ## Sources
 
-- Latvian armour on 1 September 1939 (27 tanks, 6 armoured cars): https://telegramnewsen.blogspot.com/2022/09/autotank-brigade-of-latvian-army.html. A second page gives the same number of tanks. To be checked against a better source before the help page quotes it.
+- Latvian armour on 1 September 1939 (27 tanks, 6 armoured cars): https://telegramnewsen.blogspot.com/2022/09/autotank-brigade-of-latvian-army.html. Another list adds up to about 29. Hence “fewer than thirty” in the game. A better source would be welcome.
 - Soviet forces set aside for the Baltic states in June 1940 (435,000 men, more than 3,000 tanks): https://en.wikipedia.org/wiki/Soviet_occupation_of_the_Baltic_states_(1940)
 - *Conflict: Middle East Political Simulator* (1990): https://en.wikipedia.org/wiki/Conflict:_Middle_East_Political_Simulator. The article describes a bar that shows how a war is going, and a sign on the map for nuclear sites. Whether the game also drew armies could not be confirmed.

@@ -5,13 +5,16 @@ import { label } from './engine/calendar.js';
 import { openingFrom, resultOf } from './engine/chapters.js';
 import { h, $ } from './ui/dom.js';
 import { mountMap, cropMap } from './ui/map.js';
-import { menuSheet, restartSheet } from './ui/sheets.js';
+import { againSheet, menuSheet, numbers, oldPaperSheet, restartSheet } from './ui/sheets.js';
 import { moment } from './ui/format.js';
 import { makeSaving } from './ui/saving.js';
 import { BUILD, COMMITTED } from './engine/version.js';
 import { play as play1918 } from './ui/play-1918.js';
 import { play as play1920 } from './ui/republic/play.js';
 import { play as play1934 } from './ui/thirties/play.js';
+import { reportSheet } from './ui/report.js';
+import { keys } from './ui/keys.js';
+import { watchForNewer } from './ui/newer.js';
 import * as Save from './ui/save.js';
 
 const BOOKS = { 1918: play1918, 1920: play1920, 1934: play1934 };
@@ -25,6 +28,7 @@ let book = null;
 const dialog = () => $('#sheet');
 const small = matchMedia('(max-width: 900px)');
 const selected = () => (view.panel.type === 'tab' ? null : view.panel.id);
+let asked = null; // a new campaign that waits for an answer, because there is an old one
 const reset = () => Object.assign(view, fresh(), { picks: null, lines: null });
 
 /** Loads a chapter and puts its map, rules and screens in place. */
@@ -56,9 +60,13 @@ const common = {
   region: (id) => openPlace('region', id),
   country: (id) => openPlace('country', id),
   modal: (id) => { view.modal = id; render(); },
+  /** Opens an old number of the newspaper. */
+  oldPaper: (no) => { view.modal = 'papers'; view.number = no; render(); },
   closeModal: () => { view.modal = null; render(); },
   leave: () => { app.s = null; reset(); render(); scrollTo(0, 0); },
-  newGame() { Save.clear(app.c.chapter.id); common.leave(); },
+  newGame() { const { id } = app.c.chapter; Save.setAside(id, app.s ?? undefined); Save.clear(id); common.leave(); },
+  /** The campaign that a newer one took the place of, and the newer one in its stead. */
+  async bringBack() { const s = Save.bringBack(app.c.chapter.id); if (s) await resume(s); else render(); },
   saves: saving.both,
   openDrive: saving.open,
   async importSave(ev) {
@@ -72,6 +80,13 @@ const common = {
   begin(ev) {
     ev.preventDefault();
     const data = new FormData(ev.target);
+    const own = Save.load(app.c.chapter.id);
+    if (Save.begun(own) && !own.over) { asked = { own, data }; common.modal('again'); } else common.beginNew(data);
+  },
+  /** The new campaign that was asked for on the first screen. */
+  beginAsked() { const { data } = asked; asked = null; common.beginNew(data); },
+  beginNew(data) {
+    Save.setAside(app.c.chapter.id);
     const seed = `${Date.now()}-${Math.random()}`;
     const party = data.get('party');
     const leader = String(data.get('leader') ?? '').trim().slice(0, 40);
@@ -164,6 +179,7 @@ function startScreen() {
   const { c } = app;
   const P = c.scenario.parties;
   const saved = Save.load(c.chapter.id);
+  const old = Save.before(c.chapter.id);
   const choose = book.choices && beginWith(book.choices());
   const from = choose ? choose.node : c.start && beginFrom(Save.results());
   const noParty = choose ? !choose.asks.asksParty : c.start && view.from !== 'history';
@@ -174,6 +190,7 @@ function startScreen() {
     saved && h('div', { class: 'resume' },
       h('button', { type: 'button', class: 'primary continue', onclick: () => resume(saved) }, saved.over ? 'See your last campaign' : `Continue: ${saved.leader}, ${label(saved.t, saved.span)}`),
       saving.both('Save it', { class: 'quiet' })),
+    old && h('p', { class: 'before' }, saved ? 'The one before it is still here: ' : 'Your last campaign is still here: ', h('button', { type: 'button', class: 'link', 'data-action': 'bring-back', onclick: common.bringBack }, `${old.leader}, ${Save.reached(old)}`)),
     h('form', { onsubmit: common.begin }, from,
       h('fieldset', { id: 'own-party', hidden: noParty }, h('legend', {}, 'Choose your party'),
         Object.entries(P).map(([id, p]) => card('party', id, id === view.party, () => { view.party = id; $('#leader').placeholder = p.defaultLeader; }, h('strong', {}, p.name), h('em', { lang: 'lv' }, p.native), h('span', {}, p.blurb), h('b', {}, p.difficulty)))),
@@ -191,7 +208,10 @@ function sheet() {
   if (view.modal === 'menu') return ['menu', menuSheet(app.s, app.on)];
   if (view.modal === 'help') return ['help', book.help()];
   if (view.modal === 'sources') return ['sources', book.sources()];
+  if (view.modal === 'papers' && numbers(app.s).length) return [`papers-${view.number}`, oldPaperSheet(app.s, app.c, app.on, view.number)];
+  if (view.modal === 'report' && app.s) return ['report', reportSheet(app.s, app.c, app.on)];
   if (view.modal === 'restart') return ['restart', restartSheet(app.on)];
+  if (view.modal === 'again' && asked) return ['again', againSheet(asked.own, app.on, saving.keep)];
   const keeping = saving.sheet();
   if (keeping) return [view.modal, keeping];
   return app.s ? book.sheet() : null;
@@ -258,6 +278,8 @@ async function start() {
   small.addEventListener('change', () => { cropMap(small.matches); if (app.s) book.draw(selected()); });
   // Dispatches and the newspaper must be dealt with; only optional sheets close on Escape.
   dialog().addEventListener('cancel', (e) => { e.preventDefault(); if (view.modal) app.on.closeModal(); else if (view.outcome) app.on.closeOutcome(); });
+  document.addEventListener('keydown', keys({ sheet: dialog, goOn: () => !view.modal && (!!view.outcome || app.s?.phase === 'paper') }));
+  watchForNewer($('#newer'));
   render();
 }
 start();

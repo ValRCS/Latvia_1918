@@ -6,6 +6,7 @@ import { majority, seatsOf } from '../../engine/republic/lang.js';
 import { label, yearOf } from '../../engine/calendar.js';
 import { signed } from '../format.js';
 import { belt, MEANING_1920 } from '../belt.js';
+import { frontPages } from '../sheets.js';
 import { hemicycle, swatch } from './chamber.js';
 import { arrow } from './panels.js';
 import { coins, listing, moodOf } from './words.js';
@@ -126,14 +127,14 @@ export function endingSheet(s, c, on) {
   return h('article', { class: 'ending' },
     h('p', { class: 'folio' }, h('span', {}, label(last.t, last.span)), h('span', {}, `${s.leader}, ${S.parties[s.party].name}`)),
     h('h1', { id: 'sheet-title' }, o.title), h('p', { class: 'end-text' }, o.text),
-    belt(s, 0, MEANING_1920),
+    belt(s, 0, MEANING_1920, on),
     h('div', { class: 'verdict' }, h('div', { class: 'score' }, h('strong', {}, String(o.score)), h('span', {}, 'out of 100'), h('span', {}, `History itself: about ${o.history}`)), h('div', {}, h('h2', {}, o.rank.title), h('p', {}, o.rank.text))),
     !o.lost && h('p', { class: 'small-print' }, 'The score was counted on 14 May, before your last decision. It says what the republic had to show by then, and nothing about the night that followed.'),
     h('table', { class: 'change' }, h('tbody', {}, o.rows.map(([n, v, m]) => h('tr', {}, h('th', { scope: 'row' }, n), h('td', {}, `${v} / ${m}`))))),
     h('section', {}, h('h3', {}, 'What you leave standing'), h('p', { class: 'end-text' }, `${built.length ? `${listing(built)}. ` : 'Nothing was finished, though a great deal was begun. '}You were head of government for ${Math.floor(pmTurns / 12)} years and ${pmTurns % 12} months of nearly fourteen years, and lost office ${s.flags.timesOut ?? 0} ${s.flags.timesOut === 1 ? 'time' : 'times'}.${s.flags.regained ? ` ${c.regions[s.flags.regained].name} came home, which never happened anywhere else.` : ''}`)),
     h('section', { class: `onward ${o.lost ? '' : 'ok'}` }, h('h2', {}, o.lost ? 'This Latvia ends here' : o.regime === 'parliament' ? 'Another history begins here' : 'This Latvia goes on'),
       o.lost ? h('p', {}, 'The republic did not reach the spring of 1934. You can begin again from 1920.') : onward(s, on)),
-    h('h3', {}, 'Your front pages'), h('ol', { class: 'fronts' }, s.history.map((x) => h('li', {}, h('span', {}, label(x.t, x.span)), ` ${x.head}`))),
+    h('h3', {}, 'Your front pages'), frontPages(s, on),
     h('div', { class: 'sheet-actions' }, on.saves('Save'), h('button', { type: 'button', class: 'primary', onclick: on.newGame }, 'Play again')));
 }
 
@@ -145,13 +146,14 @@ export function helpSheet(on) {
       h('li', {}, h('strong', {}, 'Dispatches. '), 'Something has happened. Decide.'),
       h('li', {}, h('strong', {}, 'Decisions. '), 'Three if you govern, two if you do not. Projects, partners, regions and other countries all draw on the same ones.'),
       h('li', {}, h('strong', {}, 'End the turn. '), 'Partners may walk out, the Saeima may vote you down, and the newspaper tells you what happened.')),
+    h('p', {}, 'What nobody was told is not in the newspaper. Sometimes it has noticed something all the same. On a keyboard 1 to 4 move to an answer, and Enter takes it.'),
     h('h2', {}, 'Cabinets'), h('p', {}, 'No party ever wins a majority. Invite other parties until more than half of the seats are behind you. Each has a price: coins on a line of the budget every year, yearly progress on a project, or a ministry, which costs a coin a year and cannot be broken. Partners who feel cheated leave.'),
     h('p', {}, 'The Saeima tab shows your chance of losing office in the coming half-year, and why. Losing office is not losing the game. You can be a minister in somebody else’s cabinet, or lead the opposition and bring it down.'),
     h('h2', {}, 'Money'), h('p', {}, 'Farms, schools, towns, trade and the army each need about two coins a year to stand still, more if the figure is high and fewer if it is low. The reserve pays for projects, for building in the regions and for bad years. There will be bad years.'),
     h('h2', {}, 'If a region is missing'), h('p', {}, 'The army cannot bring it back. Four occasions will come, years apart, and each has to succeed. It costs money, trade and friends, and it very rarely works. Nothing like it happened in reality.'),
     h('h2', {}, 'The spring of 1934'), h('p', {}, 'The score is counted on 14 May 1934. What you do on the night after that decides how the story goes on, not how many points you have.'),
     h('h2', {}, 'Saving'), h('p', {}, 'The browser keeps your campaign after every decision. “Save” writes all of it to a file, which any other browser or computer can load.', on.openDrive() && ' It can also save to your Google Drive, where you find it again on any computer. It asks which you want the first time.'),
-    h('h2', {}, 'The belt'), h('ul', {}, Object.values(MEANING_1920).slice(0, 4).map((m) => h('li', {}, m))),
+    h('h2', {}, 'The belt'), h('p', {}, 'Select a sign to read the newspaper of that turn again, and below it what the paper did not know. The menu has all past numbers too.'), h('ul', {}, Object.values(MEANING_1920).slice(0, 4).map((m) => h('li', {}, m))),
     h('div', { class: 'sheet-actions' }, h('button', { type: 'button', class: 'primary', onclick: on.closeModal }, 'Back')));
 }
 

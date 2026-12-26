@@ -65,7 +65,7 @@ These need no knowledge of the code.
 
 | File | Weights |
 | --- | --- |
-| `events.json` | `window`, `priority`, `chance`, `weight` (place in the newspaper). In each option: `effects`, `odds` (`base`, `mods`, `min`, `max`), `cost` (chapter 2), `lean` (how much a rival cabinet likes it) |
+| `events.json` | `window`, `priority`, `chance`, `weight` (place in the newspaper). In each option: `public` (what the paper makes of it, see [public versions](../newspaper-public-versions.md)), `effects`, `odds` (`base`, `mods`, `min`, `max`), `cost` (chapter 2), `lean` (how much a rival cabinet likes it) |
 | `actions.json` | `ap` (decisions), `cost`, `cool` (months before it can be repeated), `from`, `to`, `once`, `effects`, `odds`. In chapter 3 also `war` (may it be done in a war?) and `variants` |
 | `endings.json` | The score each rank needs, and `history` |
 
@@ -79,6 +79,7 @@ These need no knowledge of the code.
 | → `tables.red` `ger` `est` | Strength of the outside armies by month |
 | → `tables.redCommit` … | How much of each army attacks, and `redTargets`, on how many fronts |
 | → `tables.attackShare` 0.65, `occupierShare`, `redReserves` | How much of an army can attack or defend at once |
+| → `signs.worth` 3 | How many thousand men one sign on the map stands for. It changes the picture, not the odds |
 | → `election.baseline` | The real result of 1920 |
 | `regions.json` | `income`, `food`, `mouths`, `recruits`, `terrain`, `flagShare` for each region |
 
@@ -102,7 +103,7 @@ These need no knowledge of the code.
 | `rules.json` → `sum` | What draws Moscow and what it would cost. **`coast`, `moment` and `army` decide nearly everything.** Change them by one or two points at a time |
 | → `sum.relations` | After a peace: where a treaty puts relations with Moscow, points for each step, and the most that they can be worth |
 | → `sum.unfinished` | How much more dangerous the autumn is after a war and a peace, whatever one does. The answers of that summer (`flag.given`, `flag.refused`) stand in `events.json` |
-| → `army`, `neighbours`, `war` | What unity does to guns, when Estonia refuses, battles. `war.concentrated`: what a second attack on the only way in is worth |
+| → `army`, `neighbours`, `war` | What unity does to guns, when Estonia refuses, battles. `war.concentrated`: what a second attack on the only way in is worth. `war.signs` belongs to the picture only: points for one sign (10), and how much of the Red Army is drawn as tanks (0.35) |
 | → `leash` | When Berlin’s friendship protects, and when it becomes a leash |
 | → `reports`, `regime`, `palace` | How wide the ranges are, what ministers and pillars do, what endangers the chair |
 | → `season`, `opening`, `conduct`, `score` | Half a year, the start, the last page |

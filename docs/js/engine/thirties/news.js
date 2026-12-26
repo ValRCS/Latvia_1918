@@ -3,6 +3,7 @@ import { pick, rand } from '../rng.js';
 import { label, monthKey } from '../calendar.js';
 import { test } from './lang.js';
 import { report } from './reports.js';
+import { among, isOpen, onePublic } from '../press.js';
 
 /** The most stories in one number, without the leading article. */
 const MOST = 5;
@@ -22,7 +23,7 @@ export function buildPaper(s, c, { before, season, battles }) {
   const lastNumber = !!F.fallen; const inWar = !!s.war || battles.length > 0;
   // When the state has fallen, only what was really announced is printed. The rest is nobody’s business.
   // When Rīga has been taken in a war, the last number has room for nothing but that.
-  const items = lastNumber && battles.length ? [] : s.notes.filter((n, i, all) => n.head && (!lastNumber || n.w >= 60) && all.findIndex((x) => x.head === n.head) === i);
+  const items = lastNumber && battles.length ? [] : s.notes.filter(isOpen).filter((n, i, all) => n.head && (!lastNumber || n.w >= 60) && all.findIndex((x) => x.head === n.head) === i);
   for (const b of battles) {
     const r = c.regions[b.region]; const all = N.battles[b.held ? 'held' : 'lost'];
     const t = tell(all.filter((x) => (b.region === 'riga' ? x.riga : !x.riga)));
@@ -63,7 +64,7 @@ export function buildPaper(s, c, { before, season, battles }) {
   const plain = ({ head, body, kind }) => ({ head, body, kind });
   return {
     no: s.turn, date: label(s.t, s.span), place: 'RĪGA', bare: lastNumber, ...(inWar && !lastNumber ? { tagline: N.warTagline } : {}),
-    lead: plain(lead), items: items.slice(0, MOST).map(plain),
+    lead: plain(lead), items: among(items, MOST, onePublic(s, { war: inWar, last: lastNumber })),
     cabinet: s.notes.filter((n) => n.kind === 'cabinet').map((n) => n.body),
     world: months.map((m) => N.world[m]).filter(Boolean).slice(0, 2),
     voice,

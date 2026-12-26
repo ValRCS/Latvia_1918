@@ -655,7 +655,7 @@
     "window": ["1939-09", "1939-09"],
     "priority": 90,
     "options": [
-      { "id": "ration", "print": true, "historical": true, "effects": [["people", -3], ["trade", 2], ["money", 1], ["farms", 1]] },
+      { "id": "ration", "weight": 54, "historical": true, "effects": [["people", -3], ["trade", 2], ["money", 1], ["farms", 1]] },
       { "id": "ships", "effects": [["arms", 6], ["money", 1], ["trade", -2], ["recog", 1]], "weight": 58 },
       { "id": "sellall", "effects": [["stake", 9], ["rel.russia", 5], ["trade", 5], ["rel.britain", -7], ["recog", -2]] }
     ]
@@ -1203,7 +1203,7 @@
     "priority": 90,
     "if": ["war", "==", true],
     "options": [
-      { "id": "listen", "effects": [["flag.signals", 1], ["recog", 2]] },
+      { "id": "listen", "effects": [["flag.signals", 1], ["recog", 2]], "public": { "quiet": true } },
       {
         "id": "attack",
         "effects": [["men", -3], ["arms", 4], ["fn", "spirit", 3], ["fn", "honour", -2], ["flag.dead", 0.6]],
@@ -1231,9 +1231,9 @@
     "priority": 90,
     "if": ["war", "==", true],
     "options": [
-      { "id": "hold", "effects": [["flag.signals", 1], ["lines", 4], ["fn", "spirit", 1]] },
+      { "id": "hold", "effects": [["flag.signals", 1], ["lines", 4], ["fn", "spirit", 1]], "public": { "quiet": true } },
       { "id": "last", "effects": [["men", 9], ["people", -5], ["flag.dead", 1], ["fn", "honour", -1], ["fn", "spirit", 1]] },
-      { "id": "allies", "effects": [["recog", 6], ["arms", 5], ["rel.britain", 5], ["stake", -5]] }
+      { "id": "allies", "effects": [["recog", 6], ["arms", 5], ["rel.britain", 5], ["stake", -5]], "public": { "quiet": true } }
     ]
   },
   {
@@ -2362,9 +2362,9 @@
     "filler": true,
     "if": ["way", "==", "leader"],
     "options": [
-      { "id": "wall", "print": true, "effects": [["towns", 1], ["candour", -3], ["people", -1]] },
+      { "id": "wall", "weight": 47, "effects": [["towns", 1], ["candour", -3], ["people", -1]] },
       { "id": "keep", "effects": [["people", 3], ["candour", 3]] },
-      { "id": "other", "print": true, "effects": [["people", 2], ["mood.workers", 4], ["mood.officials", -2]] }
+      { "id": "other", "weight": 47, "effects": [["people", 2], ["mood.workers", 4], ["mood.officials", -2]] }
     ]
   },
   {

@@ -201,7 +201,11 @@
         "id": "vilnius",
         "label": "Ask what the exception means",
         "hint": "Out loud. Kaunas will love you for it.",
-        "result": "There is a long pause. “Specific problems,” says the Estonian. “Vilnius,” says the Lithuanian, with tears in his eyes. It is signed."
+        "result": "There is a long pause. “Specific problems,” says the Estonian. “Vilnius,” says the Lithuanian, with tears in his eyes. It is signed.",
+        "public": {
+          "head": "A PAUSE IN GENEVA",
+          "body": "It occurred shortly before the signing, lasted about a minute, and was understood by everybody."
+        }
       }
     ]
   },
@@ -254,19 +258,37 @@
         "id": "polite",
         "label": "Thank everybody, and go home",
         "hint": "It was only a game.",
-        "result": "The report says that a frank exchange took place. The map is rolled up and put on top of a cupboard. It is found again in 1939."
+        "result": "The report says that a frank exchange took place. The map is rolled up and put on top of a cupboard. It is found again in 1939.",
+        "public": {
+          "head": "MANOEUVRES ON PAPER",
+          "body": "The staffs of the two allies have met at Valga. The map has been put away very carefully."
+        }
       },
       {
         "id": "admit",
         "label": "Ask the Estonians to show you the hole",
         "hint": "Your generals will not forgive you before spring.",
-        "result": "They show you. It is a large hole. An Estonian colonel fetches a chair for your chief of staff without being asked."
+        "result": "They show you. It is a large hole. An Estonian colonel fetches a chair for your chief of staff without being asked.",
+        "public": {
+          "regime": {
+            "head": "FRIENDLY MEETING OF STAFFS",
+            "body": "It took place at Valga. A chair was fetched. Nothing else is known."
+          },
+          "free": {
+            "head": "WHAT HAPPENED AT VALGA?",
+            "body": "Our officers have come home from a war game in Estonia and are asking for spades. The Ministry of War says that this is about gardens."
+          }
+        }
       },
       {
         "id": "again",
         "label": "Play it again, with the sides exchanged",
         "hint": "It takes three more days and all the coffee in Valga.",
-        "result": "You play Estonia, and lose Tallinn on the Wednesday. After that the conversation is much easier."
+        "result": "You play Estonia, and lose Tallinn on the Wednesday. After that the conversation is much easier.",
+        "public": {
+          "head": "STAFF TALKS EXTENDED",
+          "body": "They lasted three days longer than planned. The Ministry of War puts it down to thoroughness, and the station buffet at Valga to coffee."
+        }
       }
     ]
   },
@@ -348,7 +370,11 @@
         "id": "wait",
         "label": "Agree in principle, if everybody else does",
         "hint": "Nobody else will.",
-        "result": "Your answer is praised in all capitals for its clarity. In December the pact is described as “no longer significant”."
+        "result": "Your answer is praised in all capitals for its clarity. In December the pact is described as “no longer significant”.",
+        "public": {
+          "head": "LATVIA IN FAVOUR",
+          "body": "Of everybody agreeing. This has been welcomed in Paris, Berlin, Warsaw and Moscow, which is rare."
+        }
       },
       {
         "id": "yes",
@@ -608,7 +634,11 @@
         "id": "deals",
         "label": "Use the corridors to sell flax",
         "hint": "It is where everybody is.",
-        "result": "You sell four thousand tons of flax and a church organ."
+        "result": "You sell four thousand tons of flax and a church organ.",
+        "public": {
+          "head": "OUR MAN IN GENEVA",
+          "body": "He was seen in the corridor with a Belgian and a handful of flax. The Council was meeting next door."
+        }
       }
     ]
   },
@@ -825,7 +855,17 @@
         "id": "think",
         "label": "Ask your own staff what you would do with two days",
         "hint": "Say nothing outside. Learn something inside.",
-        "result": "The staff needs three days to answer. It then understands the question."
+        "result": "The staff needs three days to answer. It then understands the question.",
+        "public": {
+          "regime": {
+            "head": "EXERCISE OF THE GENERAL STAFF",
+            "body": "It had been planned for two days and took three. The Ministry of War is satisfied with it."
+          },
+          "free": {
+            "head": "LIGHTS ON THE THIRD EVENING",
+            "body": "The general staff has been set a question, and seems to have been given two days for it. We counted eleven lighted windows on the third."
+          }
+        }
       }
     ]
   },
@@ -977,7 +1017,11 @@
         "id": "drop",
         "label": "Put it in the drawer with the hymn",
         "hint": "You have never liked marching.",
-        "result": "The hawk is folded and put away. Moths take an interest in it, and are the only creatures ever to have been members."
+        "result": "The hawk is folded and put away. Moths take an interest in it, and are the only creatures ever to have been members.",
+        "public": {
+          "head": "CAMPHOR",
+          "body": "The Ministry of Public Affairs has ordered two pounds of it. It is said to be for something green."
+        }
       },
       {
         "id": "found",
@@ -1014,7 +1058,11 @@
         "id": "both",
         "label": "Give the captain a table, a map and a month",
         "hint": "He will draw something that Moscow would not like to see.",
-        "result": "He works at night. When the chief of staff sees the drawing, he sits down. “I did not know we had such a long back,” he says."
+        "result": "He works at night. When the chief of staff sees the drawing, he sits down. “I did not know we had such a long back,” he says.",
+        "public": {
+          "head": "MAPS SOLD OUT",
+          "body": "A young captain has bought every map of eastern Latvia that was to be had in Rīga. He says that he is fond of walking."
+        }
       },
       {
         "id": "kaunas",
@@ -1045,7 +1093,17 @@
         "id": "alone",
         "label": "Answer that Latvia alone looks after its independence",
         "hint": "Polite, short, and signed in full.",
-        "result": "It is a good answer. Moscow files it, next to the treaty of 1920."
+        "result": "It is a good answer. Moscow files it, next to the treaty of 1920.",
+        "public": {
+          "regime": {
+            "head": "AN EXCHANGE OF LETTERS",
+            "body": "One has come from Moscow, and one has gone there. The Foreign Ministry describes both as friendly."
+          },
+          "free": {
+            "head": "TWO LETTERS",
+            "body": "One has come from Moscow, and one has gone there. The Foreign Ministry calls both of them friendly, and will not show us either."
+          }
+        }
       },
       {
         "id": "thanks",
@@ -1082,7 +1140,11 @@
         "id": "protest",
         "label": "Say that you do not wish to be saved without being asked",
         "hint": "Together with Helsinki and Tallinn.",
-        "result": "All three say it in the same week. In Moscow it is concluded that you have something to hide."
+        "result": "All three say it in the same week. In Moscow it is concluded that you have something to hide.",
+        "public": {
+          "head": "ALL THREE SAY NO THANK YOU",
+          "body": "Rīga, Tallinn and Helsinki have said the same thing in the same week. It is described as a coincidence."
+        }
       },
       {
         "id": "ask",
@@ -1099,7 +1161,11 @@
         "id": "quiet",
         "label": "Say nothing, and look healthy",
         "hint": "It offends nobody. It also stops nobody.",
-        "result": "You look healthy. Three gentlemen go on discussing it."
+        "result": "You look healthy. Three gentlemen go on discussing it.",
+        "public": {
+          "head": "NO STATEMENT",
+          "body": "The Foreign Ministry has nothing to say about the talks in Moscow. It invited the press to come and hear it."
+        }
       }
     ]
   },
@@ -1138,7 +1204,17 @@
         "id": "moscow",
         "label": "Sign, and show Moscow the text the evening before",
         "hint": "So that nobody can say that it was a surprise.",
-        "result": "Moscow reads it and says that it is not surprised. It seems, on reflection, an odd thing to say."
+        "result": "Moscow reads it and says that it is not surprised. It seems, on reflection, an odd thing to say.",
+        "public": {
+          "regime": {
+            "head": "RAILWAY NEWS",
+            "body": "On the eve of the signing in Berlin, the Moscow express left Rīga four minutes late. A passenger with an envelope had been waited for."
+          },
+          "free": {
+            "head": "ONE ENVELOPE FEWER",
+            "body": "An official of the Foreign Ministry took the night train to Moscow on the eve of the signing in Berlin. He went with an envelope, and came back without it."
+          }
+        }
       }
     ]
   },
@@ -1200,6 +1276,8 @@
     "options": [
       {
         "id": "ration",
+        "headline": "PETROL IS RATIONED",
+        "body": "By evening the only motor car in the streets of Rīga was a hearse. By October it is to have a horse, like everybody else.",
         "label": "Ration petrol today, before anybody asks",
         "hint": "Unpopular until about November.",
         "result": "By evening the only motor car in the streets of Rīga is a hearse. By October it too has a horse."
@@ -1215,7 +1293,11 @@
         "id": "sellall",
         "label": "Offer both neighbours a trade agreement",
         "hint": "They both need butter. It is a kind of insurance.",
-        "result": "Berlin takes the butter and Moscow takes the pigs. Each asks, in passing, what the other is paying."
+        "result": "Berlin takes the butter and Moscow takes the pigs. Each asks, in passing, what the other is paying.",
+        "public": {
+          "head": "A FULL HOTEL",
+          "body": "Two trade delegations have arrived in Rīga on the same day. The management has put them on different floors, and serves breakfast twice."
+        }
       }
     ]
   },
@@ -1271,7 +1353,17 @@
         "id": "file",
         "label": "File it",
         "hint": "There is no proof. There never is, in September.",
-        "result": "It is stamped, numbered and placed in a cabinet with a good lock. The cabinet will be opened one day by other people."
+        "result": "It is stamped, numbered and placed in a cabinet with a good lock. The cabinet will be opened one day by other people.",
+        "public": {
+          "regime": {
+            "head": "A NEW LOCK",
+            "body": "The Foreign Ministry has ordered one for its archive. The old one had been satisfactory."
+          },
+          "free": {
+            "head": "NOTHING FROM WASHINGTON",
+            "body": "The Foreign Ministry confirms that a report has arrived, and that there is nothing in it. It has been locked away."
+          }
+        }
       },
       {
         "id": "print",
@@ -1285,7 +1377,11 @@
         "id": "staff",
         "label": "Read it aloud to the general staff",
         "hint": "Behind closed doors. Then ask what they would need.",
-        "result": "You read it twice. A colonel asks to hear the part about the Daugava again. Then he goes out, and you hear him giving orders on the stairs."
+        "result": "You read it twice. A colonel asks to hear the part about the Daugava again. Then he goes out, and you hear him giving orders on the stairs.",
+        "public": {
+          "head": "COFFEE FOR THE GENERAL STAFF",
+          "body": "It was sent for twice on Thursday evening. In between somebody sent for the large map of the Daugava."
+        }
       }
     ]
   },
@@ -1359,19 +1455,40 @@
         "id": "come",
         "label": "Promise to come",
         "hint": "With every man you have, by the end of the week. It cannot be taken back.",
-        "result": "You say it in one sentence. There is a long crackling. “Thank you,” says the voice, and then something in Estonian, to somebody else in the room."
+        "result": "You say it in one sentence. There is a long crackling. “Thank you,” says the voice, and then something in Estonian, to somebody else in the room.",
+        "public": {
+          "regime": {
+            "head": "THE LINE TO TALLINN",
+            "body": "It was engaged for some time last Wednesday night. The exchange apologises to its other subscribers."
+          },
+          "free": {
+            "head": "A CALL FROM TALLINN",
+            "body": "It came last Wednesday, before midnight. The Ministry says that it was about the weather. Our correspondent there reports that it was raining."
+          }
+        }
       },
       {
         "id": "time",
         "label": "Tell them to ask for time",
         "hint": "Moscow has a great deal of it, and you have some.",
-        "result": "“We have asked,” says the voice. “We were given until tomorrow. It was meant as a kindness.”"
+        "result": "“We have asked,” says the voice. “We were given until tomorrow. It was meant as a kindness.”",
+        "public": {
+          "head": "A SHORT CALL",
+          "body": "It came from Tallinn last Wednesday night. The exchange says that it was the shortest this year."
+        }
       },
       {
         "id": "careful",
         "label": "Say that Latvia will decide when Latvia is asked",
         "hint": "It will be asked on Monday.",
-        "result": "“I see,” says the voice. It is quite polite. After a moment you notice that you are listening to an empty line."
+        "result": "“I see,” says the voice. It is quite polite. After a moment you notice that you are listening to an empty line.",
+        "public": {
+          "regime": { "head": "NO NEWS FROM TALLINN", "body": "The Foreign Ministry has confirmed this. Nobody had asked." },
+          "free": {
+            "head": "WHO RANG?",
+            "body": "Somebody in Tallinn rang somebody in Rīga last Wednesday night. The exchange says that the line stayed open for a while after both had stopped speaking."
+          }
+        }
       }
     ]
   },
@@ -1400,13 +1517,27 @@
         "id": "ring",
         "label": "Ring them, and promise what you have",
         "hint": "It is late, and there is no plan. They may not even believe you.",
-        "result": "It takes forty minutes to find the right person. He listens to you to the end. “It is good of you,” he says. “Where would you stand?” You look at the map. Nobody has ever drawn it."
+        "result": "It takes forty minutes to find the right person. He listens to you to the end. “It is good of you,” he says. “Where would you stand?” You look at the map. Nobody has ever drawn it.",
+        "public": {
+          "head": "FORTY MINUTES",
+          "body": "That is how long it took the exchange on Tuesday to find a certain person in Tallinn. It regrets the delay, and has since written down the number."
+        }
       },
       {
         "id": "prepare",
         "label": "Think about Monday",
         "hint": "They will come to you next. Use the days.",
-        "result": "The lights in the staff building burn until morning. When a small state is given four days, it finds out how long four days are."
+        "result": "The lights in the staff building burn until morning. When a small state is given four days, it finds out how long four days are.",
+        "public": {
+          "regime": {
+            "head": "ELECTRICITY",
+            "body": "At the general staff the electric light has been on for four nights. It is being tested, says the Ministry of War. It works."
+          },
+          "free": {
+            "head": "WHAT ARE THEY READING?",
+            "body": "The general staff has had its lamps on for four nights. The Ministry of War says that it is a stocktaking. It has not said what is in stock."
+          }
+        }
       }
     ]
   },
@@ -1435,7 +1566,17 @@
         "id": "learn",
         "label": "Ask them exactly what was said, hour by hour",
         "hint": "It is going to be said to you.",
-        "result": "They tell you everything: who shouted, who offered chocolates, and at what point the maps came out. You write it all down. You have the timetable of your own next week."
+        "result": "They tell you everything: who shouted, who offered chocolates, and at what point the maps came out. You write it all down. You have the timetable of your own next week.",
+        "public": {
+          "regime": {
+            "head": "COURTESY VISIT",
+            "body": "An official of the Foreign Ministry has spent a day in Tallinn. He found his hosts talkative."
+          },
+          "free": {
+            "head": "ONE DAY IN TALLINN",
+            "body": "An official of the Foreign Ministry has been there and back. He took one notebook with him, and came home with three."
+          }
+        }
       }
     ]
   },
@@ -1466,7 +1607,11 @@
         "id": "quietly",
         "label": "Say it to them, and not to anybody else",
         "hint": "Moscow need not know everything at once.",
-        "result": "The two chiefs of staff speak on the Friday telephone, on a Thursday. They do not talk about fishing."
+        "result": "The two chiefs of staff speak on the Friday telephone, on a Thursday. They do not talk about fishing.",
+        "public": {
+          "head": "TELEPHONES",
+          "body": "The line to Tallinn that is tested on Fridays was also tested on Thursday. It works."
+        }
       }
     ]
   },
@@ -1505,19 +1650,43 @@
         "id": "bargain",
         "label": "Bargain",
         "hint": "Over how many, where, and until when. They despise people who do not. They also look at their watches.",
-        "result": "Your minister asks for more tea, and takes out a pencil of his own."
+        "result": "Your minister asks for more tea, and takes out a pencil of his own.",
+        "public": {
+          "regime": { "head": "TALKS IN MOSCOW", "body": "They continue. Our delegation is reported to like the tea." },
+          "free": {
+            "head": "STILL AT THE TABLE",
+            "body": "Our delegation has been in the Kremlin since the afternoon. It has asked for more tea, for another chair, and for the window to be opened. The window does not open."
+          }
+        }
       },
       {
         "id": "consult",
         "label": "Go home “to consult”",
         "hint": "As the Finns will do. It buys a few days, if you use them. They will remember it.",
-        "result": "He says that he has no powers to sign, and must take the train. They are amused. They ask how long the train takes. While it is on its way, forty thousand postcards are written."
+        "result": "He says that he has no powers to sign, and must take the train. They are amused. They ask how long the train takes. While it is on its way, forty thousand postcards are written.",
+        "public": {
+          "regime": {
+            "head": "MINISTER ON HIS WAY HOME",
+            "body": "He is coming by the slow train. The Foreign Ministry says that he likes to look at the country."
+          },
+          "free": {
+            "head": "WHERE IS THE MINISTER?",
+            "body": "He left Moscow on Tuesday. The train usually takes a night. We hear that he has changed at places where one does not change."
+          }
+        }
       },
       {
         "id": "refuse",
         "label": "Say no",
         "hint": "Either they come, or they find that it can wait.",
-        "result": "Your minister stands up. He says that Latvia has a treaty with the Soviet Union already, from 1920, and is satisfied with it. Then he looks for his hat. Nobody helps him."
+        "result": "Your minister stands up. He says that Latvia has a treaty with the Soviet Union already, from 1920, and is satisfied with it. Then he looks for his hat. Nobody helps him.",
+        "public": {
+          "regime": { "head": "MINISTER BACK FROM MOSCOW", "body": "He has brought his hat." },
+          "free": {
+            "head": "BACK FROM MOSCOW",
+            "body": "The minister came down from the train without a word, and shook hands with the driver of the engine. His secretary carried the briefcase. It looked empty."
+          }
+        }
       }
     ],
     "variants": [
@@ -1567,19 +1736,43 @@
         "id": "bargain",
         "label": "Bargain",
         "hint": "You know them by now. They know you too.",
-        "result": "Your minister takes out the old agreement, and begins to read them the paragraph about curtains."
+        "result": "Your minister takes out the old agreement, and begins to read them the paragraph about curtains.",
+        "public": {
+          "regime": { "head": "TALKS IN MOSCOW", "body": "They continue. Our delegation is reported to like the tea." },
+          "free": {
+            "head": "STILL AT THE TABLE",
+            "body": "Our delegation has been in the Kremlin since the afternoon. It has asked for more tea, for another chair, and for the window to be opened. The window does not open."
+          }
+        }
       },
       {
         "id": "consult",
         "label": "Go home “to consult”",
         "hint": "It buys a few days, if you use them. They will remember it.",
-        "result": "He says that he must take the train. They ask how long the train takes. While it is on its way, forty thousand postcards are written."
+        "result": "He says that he must take the train. They ask how long the train takes. While it is on its way, forty thousand postcards are written.",
+        "public": {
+          "regime": {
+            "head": "MINISTER ON HIS WAY HOME",
+            "body": "He is coming by the slow train. The Foreign Ministry says that he likes to look at the country."
+          },
+          "free": {
+            "head": "WHERE IS THE MINISTER?",
+            "body": "He left Moscow on Tuesday. The train usually takes a night. We hear that he has changed at places where one does not change."
+          }
+        }
       },
       {
         "id": "refuse",
         "label": "Say no, and ask them to leave Liepāja",
         "hint": "Either they come, or they find that it can wait.",
-        "result": "Your minister puts the old agreement on the table, and tears it across. It is good paper, and takes him two attempts."
+        "result": "Your minister puts the old agreement on the table, and tears it across. It is good paper, and takes him two attempts.",
+        "public": {
+          "regime": { "head": "MINISTER BACK FROM MOSCOW", "body": "He has brought his hat." },
+          "free": {
+            "head": "BACK FROM MOSCOW",
+            "body": "The minister came down from the train without a word, and shook hands with the driver of the engine. His secretary carried the briefcase. It looked empty."
+          }
+        }
       }
     ],
     "variants": [
@@ -1846,13 +2039,21 @@
         "id": "pay",
         "label": "Pay in advance",
         "hint": "A coin now, and perhaps something by way of Norway.",
-        "result": "Three guns come through Bergen, Stockholm and a fishing harbour that is not on the map. The invoice is for nine."
+        "result": "Three guns come through Bergen, Stockholm and a fishing harbour that is not on the map. The invoice is for nine.",
+        "public": {
+          "head": "COD FROM BERGEN",
+          "body": "Three crates have arrived, by a roundabout way. It took eight men to lift each of them."
+        }
       },
       {
         "id": "wait",
         "label": "Ask again in the spring",
         "hint": "One would not like to be a nuisance.",
-        "result": "The request is placed in a tray marked “Spring”."
+        "result": "The request is placed in a tray marked “Spring”.",
+        "public": {
+          "head": "A PARCEL FROM LONDON",
+          "body": "The Ministry of War is expecting one in spring. It will not say what is in it. London will not say either."
+        }
       },
       {
         "id": "swedes",
@@ -1978,7 +2179,11 @@
         "id": "polite",
         "label": "Give them the houses. It is only houses",
         "hint": "One does not quarrel with tenants who have tanks.",
-        "result": "They say thank you, and ask for a road."
+        "result": "They say thank you, and ask for a road.",
+        "public": {
+          "head": "TO LET",
+          "body": "A dozen houses near Liepāja have been taken for the winter. The tenants are quiet, pay nothing, and have asked about a cinema."
+        }
       },
       {
         "id": "fence",
@@ -1990,7 +2195,8 @@
         "id": "count",
         "label": "Count them",
         "hint": "Bakers know how much bread. Laundries know how many shirts.",
-        "result": "A laundress in Priekule gives you a better figure than two intelligence departments. It includes the colonel’s initials."
+        "result": "A laundress in Priekule gives you a better figure than two intelligence departments. It includes the colonel’s initials.",
+        "public": { "head": "BUSINESS IN PRIEKULE", "body": "The laundry there is doing well. It has bought an abacus." }
       }
     ]
   },
@@ -2099,7 +2305,11 @@
         "id": "both",
         "label": "Half and half",
         "hint": "Each will look at the other’s half.",
-        "result": "It works for as long as the halves are equal. An official is appointed to weigh the pigs."
+        "result": "It works for as long as the halves are equal. An official is appointed to weigh the pigs.",
+        "public": {
+          "head": "AN UNUSUAL POST",
+          "body": "The Ministry of Agriculture has engaged a man with a pair of scales. He is to be present whenever two trains are loaded on the same day."
+        }
       },
       {
         "id": "home",
@@ -2165,7 +2375,11 @@
         "id": "listen",
         "label": "Answer that you are listening",
         "hint": "Without any obligation. In March it may be worth something.",
-        "result": "The courier goes back with one sentence in his shoe. He is asked in Stockholm whether it was cold. He says that it was quiet."
+        "result": "The courier goes back with one sentence in his shoe. He is asked in Stockholm whether it was cold. He says that it was quiet.",
+        "public": {
+          "head": "BACK FROM STOCKHOLM",
+          "body": "A traveller reports that it is cold there too. He is having one of his shoes mended."
+        }
       },
       {
         "id": "attack",
@@ -2208,7 +2422,11 @@
         "id": "hold",
         "label": "Hold on, and let it be known in Stockholm that you would talk",
         "hint": "Until the snow goes. In March it may be worth something.",
-        "result": "The answer from Moscow takes nine days. It is an answer."
+        "result": "The answer from Moscow takes nine days. It is an answer.",
+        "public": {
+          "head": "POST FROM SWEDEN",
+          "body": "It takes nine days at present. Whoever is waiting for something is asked to go on waiting."
+        }
       },
       {
         "id": "last",
@@ -2220,7 +2438,11 @@
         "id": "allies",
         "label": "Ask London for the men now, not in April",
         "hint": "If you ask in public, they will have to say something.",
-        "result": "They say something. It has three sub-clauses and a tribute to your gallantry. A Danish ship brings forty anti-tank guns, sent by nobody."
+        "result": "They say something. It has three sub-clauses and a tribute to your gallantry. A Danish ship brings forty anti-tank guns, sent by nobody.",
+        "public": {
+          "head": "HERRING FROM DENMARK",
+          "body": "Forty long crates have come by ship, without the name of a sender. They have already left Rīga again, in an easterly direction."
+        }
       }
     ]
   },
@@ -2489,7 +2711,11 @@
         "id": "seed",
         "label": "Speak about seed corn",
         "hint": "Those who understand will understand.",
-        "result": "You speak about seed corn for twenty minutes. It is good advice. In the kitchens they look at each other, and wind the clock."
+        "result": "You speak about seed corn for twenty minutes. It is good advice. In the kitchens they look at each other, and wind the clock.",
+        "public": {
+          "head": "IN THE SHOPS",
+          "body": "On the Monday after the wireless talk about seed corn nobody bought any. A great many rucksacks were sold."
+        }
       },
       {
         "id": "coat",
@@ -2534,7 +2760,11 @@
         "id": "study",
         "label": "Send for somebody who was there",
         "hint": "With maps, and without a uniform.",
-        "result": "A thin major with two fingers missing speaks for an hour about small things: string, skis, sugar, bottles. The generals take notes like schoolboys."
+        "result": "A thin major with two fingers missing speaks for an hour about small things: string, skis, sugar, bottles. The generals take notes like schoolboys.",
+        "public": {
+          "head": "A GUEST FROM THE NORTH",
+          "body": "A Finnish gentleman has spoken to a small circle about household matters. The next morning three shops near the staff building had no string left."
+        }
       },
       {
         "id": "homes",
@@ -2579,7 +2809,17 @@
         "label": "Plan where the government would go if it had to",
         "hint": "A ship, a list, and who may sign. It is an unpleasant afternoon.",
         "needs": "That has been arranged already.",
-        "result": "There is a ship, and a list. Everybody looks to see whether he is on it, and then pretends to have been looking for somebody else."
+        "result": "There is a ship, and a list. Everybody looks to see whether he is on it, and then pretends to have been looking for somebody else.",
+        "public": {
+          "regime": {
+            "head": "SHIPPING NEWS",
+            "body": "A steamer in the harbour has had steam up since Tuesday. It is not in the timetable."
+          },
+          "free": {
+            "head": "A STEAMER IS WAITING",
+            "body": "It has had steam up since Tuesday. The harbour master does not know for whom, and has been asked not to wonder."
+          }
+        }
       }
     ],
     "variants": [
@@ -2731,7 +2971,17 @@
         "id": "sign",
         "label": "Sign it, and send it tonight",
         "hint": "With the ciphers.",
-        "result": "The courier carries it in a hollow book. It is a history of Latvia. Nobody at any of the borders asks him how it ends."
+        "result": "The courier carries it in a hollow book. It is a history of Latvia. Nobody at any of the borders asks him how it ends.",
+        "public": {
+          "regime": {
+            "head": "LIGHTS AT THE FOREIGN MINISTRY",
+            "body": "They were on until two. The Ministry says that somebody had forgotten to put them out."
+          },
+          "free": {
+            "head": "BOOKS FOR LONDON",
+            "body": "The Foreign Ministry has sent our envoy a history of Latvia, by special courier. We hear that he already has two."
+          }
+        }
       },
       {
         "id": "more",
@@ -2745,7 +2995,11 @@
         "id": "no",
         "label": "Put it aside",
         "hint": "It would look as though you had given up.",
-        "result": "It lies on the desk for a week under a paperweight in the shape of a sheaf of wheat. Then somebody tidies up."
+        "result": "It lies on the desk for a week under a paperweight in the shape of a sheaf of wheat. Then somebody tidies up.",
+        "public": {
+          "head": "THREE LAWYERS",
+          "body": "They have been seen leaving the Foreign Ministry. They went in a week ago with a paper of two pages, and are said to have left it there."
+        }
       }
     ]
   },
@@ -2885,7 +3139,17 @@
         "id": "none",
         "label": "Nobody. It is only paper",
         "hint": "They will do as they are told. They will also remember it.",
-        "result": "They stay, and dig. At night some of them walk home, plough until it is light, and are back for the roll-call. The sergeants count very slowly."
+        "result": "They stay, and dig. At night some of them walk home, plough until it is light, and are back for the roll-call. The sergeants count very slowly.",
+        "public": {
+          "regime": {
+            "head": "NOTHING UNUSUAL AT THE BORDER",
+            "body": "The Ministry of War says that everything is as agreed. It said so twice."
+          },
+          "free": {
+            "head": "PLOUGHING AFTER MIDNIGHT",
+            "body": "It has been heard in eleven parishes near the border. The Ministry of War says that the men are on leave. It has not said from what."
+          }
+        }
       }
     ]
   },
@@ -2965,7 +3229,11 @@
         "id": "forms",
         "label": "By the proper way, on application",
         "hint": "There are three forms. The treasury is grateful.",
-        "result": "The first form asks for the number of the house. A man from the border writes: “None. That is why I am writing.”"
+        "result": "The first form asks for the number of the house. A man from the border writes: “None. That is why I am writing.”",
+        "public": {
+          "head": "A NEW EDITION",
+          "body": "The form for people who are going home to the border has been reprinted. There is now a little more room for remarks."
+        }
       }
     ]
   },
@@ -3004,7 +3272,11 @@
         "id": "camera",
         "label": "Lend the commission a photographer",
         "hint": "He has a very small camera, and is interested in birds. If they notice, they will quote it.",
-        "result": "He takes four hundred pictures of larks. Behind each lark there is a road, a bridge or a barracks."
+        "result": "He takes four hundred pictures of larks. Behind each lark there is a road, a bridge or a barracks.",
+        "public": {
+          "head": "LARKS",
+          "body": "They are being photographed along the new border for the Museum of Nature. The museum was very pleased to hear of it."
+        }
       }
     ]
   },
@@ -3043,7 +3315,11 @@
         "id": "camera",
         "label": "Lend the commission a photographer",
         "hint": "He has a very small camera, and is interested in gulls. If they notice, they will quote it.",
-        "result": "He takes four hundred pictures of gulls. Behind each gull there is a crane, a gun or a stack of crates with a number on it."
+        "result": "He takes four hundred pictures of gulls. Behind each gull there is a crane, a gun or a stack of crates with a number on it.",
+        "public": {
+          "head": "A CALENDAR OF GULLS",
+          "body": "A photographer has been at work in the harbour of Liepāja for three weeks. He has enough gulls, he says, for thirty-three years."
+        }
       }
     ]
   },
@@ -3293,7 +3569,11 @@
         "id": "no",
         "label": "Thank him, and buy the salt in Sweden",
         "hint": "Dearer, and nobody can turn it off. He will report that you preferred to pay more.",
-        "result": "It is good salt, and tastes of principle. The man packs up his samples one by one, and leaves you the doll."
+        "result": "It is good salt, and tastes of principle. The man packs up his samples one by one, and leaves you the doll.",
+        "public": {
+          "head": "SALT",
+          "body": "It has come from Sweden, and costs more. A gentleman with a case of samples has taken the night train home."
+        }
       }
     ]
   },
@@ -3895,7 +4175,11 @@
         "id": "through",
         "label": "Let them through to Sweden",
         "hint": "At night. Officially there is nobody.",
-        "result": "The fishermen have never caught so little fish, and have never been out so often."
+        "result": "The fishermen have never caught so little fish, and have never been out so often.",
+        "public": {
+          "head": "POOR CATCHES",
+          "body": "The fishermen of Kurzeme have been out every night this month, and bring home almost nothing. They do not seem to mind."
+        }
       },
       {
         "id": "list",
@@ -3940,7 +4224,11 @@
         "id": "guests",
         "label": "Let them stay as private persons",
         "hint": "With their flags indoors.",
-        "result": "They move into a house in Mežaparks. On national days somebody passing can see through the curtain that there is a light on, and something blue."
+        "result": "They move into a house in Mežaparks. On national days somebody passing can see through the curtain that there is a light on, and something blue.",
+        "public": {
+          "head": "NEW NEIGHBOURS IN MEŽAPARKS",
+          "body": "Two quiet gentlemen have moved in. They have asked where one can buy blue cloth."
+        }
       },
       {
         "id": "keys",
@@ -3977,7 +4265,11 @@
         "id": "goods",
         "label": "Goods, yes. Uniforms, no",
         "hint": "Sealed wagons, Latvian guards, and a bill.",
-        "result": "The wagons go through sealed. A customs officer from Liepāja, who has a good nose, writes in his report: “Oranges.”"
+        "result": "The wagons go through sealed. A customs officer from Liepāja, who has a good nose, writes in his report: “Oranges.”",
+        "public": {
+          "head": "A SMELL OF FRUIT",
+          "body": "It was noticed at the goods station in Liepāja, when a sealed train went through. There is no fruit in the shops."
+        }
       },
       {
         "id": "no",
@@ -4013,7 +4305,11 @@
         "id": "trains",
         "label": "Trains, yes. The strip, no",
         "hint": "With Latvian engine drivers. It is what the Finns do.",
-        "result": "The trains run. Through a misunderstanding in the timetable they always run at night, slowly, and with a stop at every station."
+        "result": "The trains run. Through a misunderstanding in the timetable they always run at night, slowly, and with a stop at every station.",
+        "public": {
+          "head": "COMPLAINTS FROM THE LINE",
+          "body": "People who live along the railway to the coast say that one train takes the whole night to pass. The Railway Board is looking for the mistake. It is looking thoroughly."
+        }
       },
       {
         "id": "commission",
@@ -4040,7 +4336,11 @@
             "id": "trains",
             "label": "The trains, as agreed. The strip, no",
             "hint": "What has been signed has been signed. It ends at the rails.",
-            "result": "He eats one of the cakes himself. The trains go on running, on the rails, and nowhere else."
+            "result": "He eats one of the cakes himself. The trains go on running, on the rails, and nowhere else.",
+            "public": {
+              "head": "RAILWAY TO THE COAST",
+              "body": "The trains will go on running, and on the rails, the Railway Board announces. It had not been known that there was any doubt."
+            }
           }
         ]
       }
@@ -4134,13 +4434,21 @@
         "id": "butter",
         "label": "Remind Berlin of the butter",
         "hint": "It will be a long time before you can stop.",
-        "result": "The telegram says how many tons, how much peat and how many eggs. It is the most humiliating thing that you have ever signed. The envoy carries it across the street himself."
+        "result": "The telegram says how many tons, how much peat and how many eggs. It is the most humiliating thing that you have ever signed. The envoy carries it across the street himself.",
+        "public": {
+          "head": "STATISTICS",
+          "body": "The Ministry of Agriculture has sent its figures for butter to Berlin. It says that this is usual in November. It was not usual last November."
+        }
       },
       {
         "id": "moscow",
         "label": "Assure Moscow that nothing is directed against it",
         "hint": "Which is true. It has never helped before.",
-        "result": "The answer comes at once, and is very warm. You read it several times, looking for the place where it is warm."
+        "result": "The answer comes at once, and is very warm. You read it several times, looking for the place where it is warm.",
+        "public": {
+          "head": "A WARM REPLY",
+          "body": "Moscow has answered a message of which nobody here had heard. The answer is said to be very warm."
+        }
       },
       {
         "id": "world",
@@ -4431,13 +4739,21 @@
         "id": "visit",
         "label": "Go and count them",
         "hint": "On an ordinary Tuesday.",
-        "result": "There are six people in the hall, and a goose. The parish secretary turns the colour of the flag. “The rest are at work,” he says, and it is the first true sentence that you have had from him."
+        "result": "There are six people in the hall, and a goose. The parish secretary turns the colour of the flag. “The rest are at work,” he says, and it is the first true sentence that you have had from him.",
+        "public": {
+          "head": "A FULL HALL",
+          "body": "The parish festival was attended by everybody who had been invited, by one guest who had not, and by a goose."
+        }
       },
       {
         "id": "formula",
         "label": "Ask the Bureau of Statistics to explain it",
         "hint": "They like that sort of thing.",
-        "result": "They need four pages and a square root. The conclusion is that it is possible, if some of them were very fat."
+        "result": "They need four pages and a square root. The conclusion is that it is possible, if some of them were very fat.",
+        "public": {
+          "head": "A CORRECTION",
+          "body": "In our last number the attendance in one parish was given as 104 per cent. The Bureau of Statistics informs us that this was correct."
+        }
       }
     ]
   },
@@ -4455,6 +4771,8 @@
     "options": [
       {
         "id": "wall",
+        "headline": "A STREET WITHOUT AN END",
+        "body": "In a suburb of Rīga a wall has gone. The street now leads through the kitchen garden of some Carmelites, who wave.",
         "label": "Have the wall removed",
         "hint": "Behind it is a very surprised convent.",
         "result": "The wall goes. The street now leads through the kitchen garden of some Carmelites, who wave."
@@ -4463,10 +4781,16 @@
         "id": "keep",
         "label": "Leave everything as it is, and shake hands with the boy",
         "hint": "He will be an engineer.",
-        "result": "The photograph is not published. It is copied by hand, which has not happened to a photograph before."
+        "result": "The photograph is not published. It is copied by hand, which has not happened to a photograph before.",
+        "public": {
+          "head": "A POPULAR STREET",
+          "body": "It has six houses, and is much visited by photographers. The police do not know why, and have sent a photographer."
+        }
       },
       {
         "id": "other",
+        "headline": "GLUE STREET",
+        "body": "That is what it is called from now on. The workers have put a pot of flowers under the sign.",
         "label": "Ask them to name it after the glue",
         "hint": "It was there first.",
         "result": "It becomes Glue Street. The workers put a pot of flowers under the sign. It holds."
@@ -4492,7 +4816,11 @@
         "id": "ask",
         "label": "Promise the cook that nothing will happen to her",
         "hint": "And then keep your face still.",
-        "result": "She tells it with a ladle in her hand. You hold out until the pig comes in. They hear you laughing on the second floor, and somebody runs for a doctor."
+        "result": "She tells it with a ladle in her hand. You hold out until the pig comes in. They hear you laughing on the second floor, and somebody runs for a doctor.",
+        "public": {
+          "head": "A DOCTOR AT THE CASTLE",
+          "body": "He was sent for in a hurry on Tuesday. He was not needed. He left smiling, and will not say why."
+        }
       },
       {
         "id": "free",
@@ -4527,7 +4855,11 @@
         "id": "lower",
         "label": "Lower it, and ask him what he really thinks",
         "hint": "He may never have been asked.",
-        "result": "He turns pale. He asks for a glass of water. Then it turns out that he has quite sensible views on lemons, and has had them for years."
+        "result": "He turns pale. He asks for a glass of water. Then it turns out that he has quite sensible views on lemons, and has had them for years.",
+        "public": {
+          "head": "LEMONS",
+          "body": "They will be cheaper. The Ministry of Finance says that this had always been its opinion. It said so rather quietly."
+        }
       },
       {
         "id": "keep",
@@ -4553,7 +4885,11 @@
         "id": "back",
         "label": "Turn the car round",
         "hint": "It is six kilometres. The farm will not be expecting you.",
-        "result": "The barn is empty, and the farmer is sitting in it on a bucket. You sit down on another. He tells you what his debts are, and who owns the curtains."
+        "result": "The barn is empty, and the farmer is sitting in it on a bucket. You sit down on another. He tells you what his debts are, and who owns the curtains.",
+        "public": {
+          "head": "MOTOR CAR TURNS ROUND",
+          "body": "It happened near Bauska, towards evening. The driver says that something had been forgotten. It took four hours to find."
+        }
       },
       {
         "id": "brown",
@@ -4581,7 +4917,11 @@
         "id": "answer",
         "label": "Answer it",
         "hint": "By hand. All six pages.",
-        "result": "He writes back that he is sorry about page four. You write that page four was the best. After that a letter comes from Alsunga every month, addressed to “The Wrong Tray, The Castle”."
+        "result": "He writes back that he is sorry about page four. You write that page four was the best. After that a letter comes from Alsunga every month, addressed to “The Wrong Tray, The Castle”.",
+        "public": {
+          "head": "POST FOR ALSUNGA",
+          "body": "The schoolmaster there now receives a letter every month, in a very good envelope. The postman has begun to iron his uniform."
+        }
       },
       {
         "id": "burn",
@@ -4613,7 +4953,11 @@
         "id": "thursday",
         "label": "Go and look, on Thursday",
         "hint": "Through the front door, with a bottle.",
-        "result": "They stand up when you come in. On the table is the telephone exchange. You put the bottle on it. By midnight they have admitted that it would not have worked, and are arguing about whose fault it was."
+        "result": "They stand up when you come in. On the table is the telephone exchange. You put the bottle on it. By midnight they have admitted that it would not have worked, and are arguing about whose fault it was.",
+        "public": {
+          "head": "GARDENERS’ CLUB DISSOLVED",
+          "body": "It used to meet in Mežaparks on Thursday evenings. A guest came with a bottle, and it was found that nobody was interested in gardening."
+        }
       },
       {
         "id": "arrest",
@@ -4627,7 +4971,11 @@
         "id": "ignore",
         "label": "Let him garden",
         "hint": "He is seventy next year.",
-        "result": "In April they come up, in rows of four, at equal distances. One has to admit that they are well drilled."
+        "result": "In April they come up, in rows of four, at equal distances. One has to admit that they are well drilled.",
+        "public": {
+          "head": "SPRING IN MEŽAPARKS",
+          "body": "A retired officer has the straightest tulips in Rīga. Passers-by report that one lowers one’s voice."
+        }
       }
     ]
   },
@@ -4741,7 +5089,11 @@
         "id": "hire",
         "label": "Hire him",
         "hint": "He has shown that he can stop.",
-        "result": "He types your speeches. Whenever something in them is not quite true, he makes a mistake at that place. It takes you a year to notice."
+        "result": "He types your speeches. Whenever something in them is not quite true, he makes a mistake at that place. It takes you a year to notice.",
+        "public": {
+          "head": "A READER WRITES",
+          "body": "He has noticed misprints in the speeches of a leading Social Democrat, always at the most interesting places. He asks whether that is a coincidence."
+        }
       },
       {
         "id": "landlady",
@@ -4815,7 +5167,11 @@
         "id": "staff",
         "label": "Give the first twenty to the general staff",
         "hint": "They have cousins with lakes near the border.",
-        "result": "By autumn you know what stands behind every wood for forty kilometres, and what a Soviet lieutenant looks like from inside a basket of mushrooms."
+        "result": "By autumn you know what stands behind every wood for forty kilometres, and what a Soviet lieutenant looks like from inside a basket of mushrooms.",
+        "public": {
+          "head": "A HEALTHY PASTIME",
+          "body": "More people than ever are walking along the eastern border. They stop often, and seem to look at everything through one hand."
+        }
       }
     ]
   },
@@ -4847,7 +5203,11 @@
         "id": "ask",
         "label": "Ask what she would do",
         "hint": "There is a map on the wall.",
-        "result": "She goes up to the map with the pointer. “Everybody here,” she says, “and nobody goes home.” Then, after some thought, “And the cows here.” A colonel in your party is taking notes."
+        "result": "She goes up to the map with the pointer. “Everybody here,” she says, “and nobody goes home.” Then, after some thought, “And the cows here.” A colonel in your party is taking notes.",
+        "public": {
+          "head": "GEOGRAPHY",
+          "body": "A colonel has borrowed the wall map of a country school. He brought it back after a week, with two pins in it."
+        }
       }
     ]
   },
@@ -5029,13 +5389,24 @@
           "0": { "result": "You put the paper away and ask what is next on the agenda. Nobody can remember." },
           "1": { "result": "You say, “Good.” Somebody drops a pencil. One can hear it roll the whole length of the table." },
           "2": { "result": "You thank {name}. The secretary asks how that should be put in the minutes. You say: as it was." }
-        }
+        },
+        "public": [
+          { "head": "A SHORT CABINET MEETING", "body": "It ended early. Several ministers were seen on the stairs, breathing." },
+          {
+            "head": "CABINET MEETS AGAIN",
+            "body": "It is reported that a question was asked, and that somebody answered it. The stenographer has asked for a rise."
+          }
+        ]
       },
       {
         "id": "later",
         "label": "Put it off until {name} is on holiday",
         "hint": "That is what holidays are for.",
-        "result": "{name} does not go on holiday that year."
+        "result": "{name} does not go on holiday that year.",
+        "public": {
+          "head": "NO HOLIDAY THIS YEAR",
+          "body": "One member of the cabinet will not be going away this summer. The hotel in Jūrmala confirms that the room is free."
+        }
       },
       {
         "id": "accept",
@@ -5061,7 +5432,17 @@
         "id": "give",
         "label": "Give them {gift}",
         "hint": "A coin. It will last until autumn.",
-        "result": "They had prepared a speech in case you should refuse. They hold it all the same. It is quite good."
+        "result": "They had prepared a speech in case you should refuse. They hold it all the same. It is quite good.",
+        "public": [
+          {
+            "head": "A DELEGATION",
+            "body": "It went up to the cabinet office with long faces, and came down with something under its arm."
+          },
+          {
+            "head": "ON THE STAIRS OF THE CABINET OFFICE",
+            "body": "Five gentlemen were heard to say “thank you”. The doorkeeper has asked us to print the date."
+          }
+        ]
       },
       {
         "id": "word",
@@ -5070,7 +5451,14 @@
         "win": {
           "result": "They believe you. You really do look into it. It is much more complicated than anybody had thought, and quite interesting."
         },
-        "lose": { "result": "“That is what you said about the ferry,” says one of them. You had forgotten the ferry." }
+        "lose": { "result": "“That is what you said about the ferry,” says one of them. You had forgotten the ferry." },
+        "public": [
+          { "head": "THE GOVERNMENT WILL LOOK INTO IT", "body": "This was learned yesterday. It was not learned what." },
+          {
+            "head": "A PROMISE",
+            "body": "Somebody has been promised something. Both sides say that they are satisfied, and neither will say with what."
+          }
+        ]
       },
       {
         "id": "door",

@@ -1,18 +1,19 @@
 // The map: Latvia in the middle, everyone else around it.
 import { svg } from './dom.js';
-import { offensiveOdds, holdOdds, HOSTILE } from '../engine/war.js';
+import { forces1918 } from '../engine/forces.js';
 import { percent, relWord } from './format.js';
+import { drawForces } from './signs.js';
 
 const SEAT_CITY = { riga: 'Rīga', jelgava: 'Jelgava', liepaja: 'Liepāja', cesis: 'Cēsis', rezekne: 'Rēzekne' };
 const REGION_LABEL = { kurzeme: [391, 432], zemgale: [604, 530], riga: [574, 474], vidzeme: [668, 372], latgale: [806, 470] };
 // Name, text anchor, and offset from the dot. Border towns are labelled inwards.
 const CITY_DOTS = [['Liepāja', 'start', 7, 4], ['Jelgava', 'start', 7, 4], ['Cēsis', 'start', 7, 4], ['Valka', 'end', -7, 8], ['Daugavpils', 'start', 7, -9], ['Rēzekne', 'end', -7, 4], ['Ventspils', 'start', 7, 4]];
 const FOREIGN = [['Tallinn', 'start'], ['Pskov', 'start'], ['Petrograd', 'end'], ['Kaunas', 'start'], ['Vilnius', 'start'], ['Königsberg', 'start'], ['Stockholm', 'end'], ['Helsinki', 'start']];
-// Where arrows leave and arrive, and where the odds are written, chosen to keep the names readable.
+// Where arrows leave and arrive, chosen to keep the names readable. The odds stand on the plates of signs.js.
 const FROM = { kurzeme: [402, 488], zemgale: [592, 548], riga: [590, 425], vidzeme: [690, 330], latgale: [762, 528] };
 const TO = { kurzeme: [424, 462], zemgale: [486, 512], riga: [548, 462], vidzeme: [735, 408], latgale: [782, 540] };
-const ODDS = { kurzeme: [391, 464], zemgale: [656, 566], riga: [500, 398], vidzeme: [700, 412], latgale: [808, 548] };
 let narrow = false;
+let act = null; // what a click on the map does
 
 const ANCHOR = { RED: { latgale: [965, 470], vidzeme: [915, 335], default: [965, 470] }, EST: { default: [735, 222] }, WRA: { default: [480, 640] }, GER: { default: [350, 610] } };
 
@@ -21,6 +22,7 @@ let layers = {};
 
 export function mountMap(host, c, on) {
   const M = c.map;
+  act = on;
   root = svg('svg', { viewBox: M.viewBox.join(' '), class: 'map', preserveAspectRatio: 'xMidYMid meet', role: 'group', 'aria-label': 'Map of Latvia and its neighbours' });
   const defs = svg('defs', {},
     hatch('h-RED', 'var(--red)', 'rgba(255,214,190,.24)', 45), hatch('h-GER', 'var(--grey)', 'rgba(230,240,230,.2)', 135),
@@ -96,10 +98,8 @@ export const layer = (selector) => (selector === '.map' ? root : root?.querySele
 /** An attack by the Red Army on a region, for chapter 3. */
 export const warArrow = (s, c, target) => arrow(origin(s, c, { side: 'RED', target }), TO[target], 'RED');
 
-export function badge(x, y, text, cls) {
-  const w = text.length * 7.6 + 16;
-  return svg('g', { class: `badge ${cls}`, transform: `translate(${x} ${y})${narrow ? ' scale(1.35)' : ''}` }, svg('rect', { x: -w / 2, y: -11, width: w, height: 21, rx: 3 }), svg('text', { y: 4.5 }, text));
-}
+/** Armies and fronts, for the chapters that have them. */
+export const showForces = (s, c, F, props) => drawForces(layers.overlay, s, F, { small: narrow, open: (id) => act.region(id), names: Object.fromEntries(Object.entries(c.regions).map(([id, r]) => [id, r.name])), ...props });
 
 /** Land, borders and relations: the same in war and peace. */
 function drawLand(s, c, selected) {
@@ -152,21 +152,6 @@ export function drawMap(s, c, selected) {
     g.append(svg('text', { x, y: y - 6, class: `region-name ${light ? 'on-light' : ''}` }, r.name));
     const fort = s.regions[id].fort;
     if (fort > 0) for (let i = 0; i < fort; i++) g.append(svg('path', { class: 'fort', d: 'M-6 5L-6 -1L-3 -1L-3 -4L3 -4L3 -1L6 -1L6 5Z', transform: `translate(${x - (fort - 1) * 7 + i * 14} ${y + 6})` }));
-    if (s.focus === id) g.append(badge(ODDS[id][0], ODDS[id][1] + (id === 'riga' ? -25 : 25), 'Main front', 'focus'));
-  }
-  if (inPlay) {
-    const shown = new Set();
-    for (const m of s.plan) {
-      if (HOSTILE.includes(m.side) && s.regions[m.target].owner === 'LV' && !shown.has(m.target)) {
-        shown.add(m.target);
-        const p = holdOdds(s, c, m.target);
-        g.append(badge(...ODDS[m.target], `Hold ${percent(p)}`, p >= 0.65 ? 'ok' : p >= 0.4 ? 'warn' : 'bad'));
-      }
-    }
-    if (s.orders.offensive) {
-      const r = s.orders.offensive;
-      g.append(badge(...ODDS[r], `Attack ${percent(offensiveOdds(s, c, r))}`, 'attack'));
-    }
   }
   const [sx, sy] = s.seat === 'saratov' ? [286, 520] : M.cities[SEAT_CITY[s.seat]];
   const seat = svg('g', { class: 'seat', transform: `translate(${sx} ${sy})` });
@@ -174,6 +159,7 @@ export function drawMap(s, c, selected) {
   else seat.append(flag());
   if (s.seat === 'riga') g.append(svg('circle', { cx: sx, cy: sy, r: 3.5, class: 'dot on-light' }));
   g.append(seat);
+  if (inPlay) showForces(s, c, forces1918(s, c), { odds: percent });
 }
 function flag() {
   return svg('g', { class: 'flag' }, svg('line', { x1: 0, y1: 0, x2: 0, y2: -30, class: 'pole' }),

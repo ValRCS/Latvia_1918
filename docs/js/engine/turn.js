@@ -11,6 +11,7 @@ import './special.js';
 import { buildPaper } from './news.js';
 import { finalReport } from './endings.js';
 import { outcome, record } from './log.js';
+import { bind, keepPrivate } from './press.js';
 import { BUILD } from './version.js';
 
 export const SAVE_VERSION = 1;
@@ -111,6 +112,7 @@ function takeOption(s, c, e, optionId, ctx) {
   const out = resolve(s, o, { ...ctx, c });
   if (!o.keepOpen) s.done[e.id] = o.id;
   if (out.headline) s.notes.push({ w: out.weight ?? e.weight ?? 60, kind: 'event', head: out.headline, body: out.body ?? out.text });
+  else keepPrivate(s, e, o, out);
   clampAll(s);
   return { ...out, option: o };
 }
@@ -224,6 +226,7 @@ function perform(s, c, a, region) {
     const won = rand(s) < motionChance(s, c);
     const deltas = apply(s, c, won ? [['fn', 'takeOffice'], ['people', 2]] : [['party', -3], ['conf', 5]]);
     out = { won, risky: true, deltas, headline: won ? 'CABINET FALLS ON MOTION OF NO CONFIDENCE' : 'MOTION OF NO CONFIDENCE DEFEATED', weight: won ? 85 : 55,
+      body: won ? 'The motion was carried. By evening the council had asked the mover to form a government.' : 'It failed. The cabinet’s friends are said to have enjoyed the debate more than its author did.',
       text: won ? 'The motion carries. By evening the council has asked you to form a government.' : 'The motion fails. The cabinet’s friends enjoy your speech more than you did.' };
   } else {
     out = resolve(s, { ...a, effects: (a.effects ?? []).map((e) => (e[0] === 'fort' ? [`fort.${region}`, e[1]] : e)) }, { c });
@@ -353,6 +356,7 @@ export function endTurn(s, c) {
   delete s.flags.ordered;
 
   s.paper = buildPaper(s, c, { reports, bad, moved, politics, before });
+  bind(s);
   s.history.push({ t: s.t, span: s.span, owners: Object.fromEntries(Object.entries(s.regions).map(([r, x]) => [r, x.owner])), office: s.office, motif: motif(s, reports, politics, owners), head: s.paper.lead.head, stats: roundStats(s.stats) });
 
   const ending = checkEnding(s, c);

@@ -175,3 +175,26 @@ test('a campaign that waits on a dispatch we have since removed goes on without 
     assert.ok(s.phase === 'act' || c.eventById[s.queue[0]], s.phase);
   }
 });
+
+test('a replaced campaign is set aside, and comes back whole', async () => {
+  const kept = new Map(); const had = globalThis.localStorage;
+  globalThis.localStorage = { getItem: (k) => kept.get(k) ?? null, setItem: (k, v) => kept.set(k, String(v)), removeItem: (k) => kept.delete(k) };
+  try {
+    const Save = await import('../docs/js/ui/save.js');
+    const states = []; play1('lzs', 4, 'sensible', (s) => states.push(JSON.stringify(s)));
+    const first = JSON.parse(states[Math.floor(states.length / 2)]); const other = { ...JSON.parse(states[Math.floor(states.length / 3)]), seed: 'other' }; const done = JSON.parse(states.at(-1));
+    assert.equal(Save.setAside('1918'), false, 'there is nothing to set aside');
+    Save.store(JSON.parse(states[0]));
+    assert.equal(Save.setAside('1918'), false, 'a campaign without a decision is nothing to keep');
+    Save.store(first); assert.ok(Save.setAside('1918'));
+    Save.store(other);
+    assert.deepEqual(Save.before('1918'), first);
+    assert.deepEqual(Save.bringBack('1918'), first);
+    assert.deepEqual(Save.load('1918'), first);
+    assert.deepEqual(Save.before('1918'), other, 'the two change places');
+    Save.store(done);
+    assert.equal(Save.setAside('1918'), false, 'a finished campaign does not push out an unfinished one');
+    assert.deepEqual(Save.before('1918'), other);
+    assert.equal(Save.before('1934'), null, 'each chapter has its own');
+  } finally { if (had === undefined) delete globalThis.localStorage; else globalThis.localStorage = had; }
+});

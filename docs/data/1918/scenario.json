@@ -214,6 +214,9 @@
       "others": "Others"
     }
   },
+  "signs": {
+    "worth": 3
+  },
   "tables": {
     "red": {
       "1918-11": 10,

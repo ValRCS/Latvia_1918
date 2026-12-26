@@ -1,8 +1,7 @@
 // The map of chapter 3: borders that change, neighbours that disappear, garrisons, and a war that did not take place.
 import { svg } from '../dom.js';
-import { badge, drawPeace, layer, warArrow } from '../map.js';
-import { holdChance, targets } from '../../engine/thirties/front.js';
-import { spread } from '../../engine/thirties/reports.js';
+import { drawPeace, layer, showForces, warArrow } from '../map.js';
+import { forces1934 } from '../../engine/thirties/forces.js';
 import { parseMonth as T } from '../../engine/calendar.js';
 import { chanceText, list } from './words.js';
 import { isGone, standing } from '../../engine/thirties/situation.js';
@@ -27,7 +26,6 @@ export function mountBorders(c) {
   });
 }
 
-const HOLD_AT = { kurzeme: [391, 464], zemgale: [656, 566], riga: [500, 398], vidzeme: [700, 412], latgale: [808, 548] };
 const HARBOURS = { kurzeme: [['Liepāja', -17, -13], ['Ventspils', -17, -13]] };
 const anchor = (x, y, name) => svg('g', { class: 'base', transform: `translate(${x} ${y})` }, svg('title', {}, name), svg('circle', { r: 9 }), svg('path', { d: 'M0 -5V5M-4.5 1.5Q-4 5 0 5Q4 5 4.5 1.5M-2.5 -2H2.5' }), svg('circle', { cx: 0, cy: -5.6, r: 1.3, class: 'ring' }));
 
@@ -48,10 +46,8 @@ export function drawThirties(s, c, selected) {
   const g = layer('.overlay');
   const guests = s.flags.guests || (s.flags.oldBases ? 1 : 0);
   if (guests && !s.flags.fallen) for (const [name, dx, dy] of HARBOURS.kurzeme.slice(0, guests === 1 ? 1 : 2)) { const [x, y] = c.map.cities[name]; g.append(anchor(x + dx, y + dy, `Soviet base, ${name}`)); }
-  if (s.war && s.phase === 'act') {
-    const at = targets(s, c);
-    for (const r of at) g.append(warArrow(s, c, r));
-    for (const r of at) { const [lo, hi] = spread(s, c, (v) => holdChance(v, c, r)); const mid = (lo + hi) / 2; g.append(badge(...HOLD_AT[r], `Hold ${chanceText(lo, hi)}`, mid >= 0.65 ? 'ok' : mid >= 0.4 ? 'warn' : 'bad')); }
-    if (s.flags.mainFront) { const [x, y] = HOLD_AT[s.flags.mainFront]; g.append(badge(x, y + (s.flags.mainFront === 'riga' ? -25 : 25), 'Main front', 'focus')); }
-  }
+  if (s.phase !== 'act') return;
+  const F = forces1934(s, c);
+  for (const { region } of F.fronts) g.append(warArrow(s, c, region));
+  showForces(s, c, F, { odds: chanceText, words: list(c, 'signs'), inside: HARBOURS.kurzeme.slice(0, 1).map(([name]) => { const [x, y] = c.map.cities[name]; return [x - 46, y - 2]; }) });
 }

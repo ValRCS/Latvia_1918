@@ -16,7 +16,9 @@ In **1920–1934** you try to govern it. No party ever has a majority, every par
 
 In **1934–1940** you have six years’ warning. Either the Saeima has been closed and you sit in the leader’s chair, where nobody contradicts you and nobody tells you anything. Or the Saeima was saved, and a hundred people have to agree on what to do about Moscow and Berlin. A campaign is 28 turns, faster as 1940 comes nearer. An independent Latvia at the end of it is unlikely, and possible for a player with a plan. What becomes of Latvia and what becomes of you are told separately. You can begin from history, or from your own chapter 2.
 
-The browser keeps your campaign after every decision. **Save** writes all of it to a readable file, which can be loaded on any other computer. It can also save to [your Google Drive](design/google-drive.md) and open campaigns from there.
+Where armies are in the field, the map shows them in signs that can be counted: every sign weighs the same, so equal rows are about an even chance. Every number of the newspaper is kept and can be read again, with what it did not know printed below it.
+
+The browser keeps your campaign after every decision, and the one before it. **Save** writes all of it to a readable file, which can be loaded on any other computer. It can also save to [your Google Drive](design/google-drive.md) and open campaigns from there.
 
 In the first two chapters you lead a political party. You may be head of government or in opposition, and you will probably be both. Latvia sits in the middle of the map with Estonia, Soviet Russia, Poland, Lithuania, Germany, Sweden and Finland around it and British ships offshore. The interface owes a great deal to *Conflict: Middle East Political Simulator* (1990). The writing, art and code are original.
 

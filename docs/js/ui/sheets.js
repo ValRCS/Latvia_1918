@@ -5,7 +5,8 @@ import { oddsWord, percent, men, STAT_NAMES } from './format.js';
 import { deltaChips, electionChart } from './panels.js';
 import { continuation } from '../engine/chapters.js';
 import { belt, MEANING } from './belt.js';
-import { storageWorks } from './save.js';
+import { reached, storageWorks } from './save.js';
+import { signKey } from './signs.js';
 
 const monthName = (key) => { const [y, m] = key.split('-').map(Number); return `${MONTHS[m - 1]} ${y}`; };
 const fillText = (t, s) => t.replace('{mySeats}', String(s.flags.mySeats ?? 0));
@@ -56,19 +57,48 @@ export function paperSheet(s, c, on, { rows = WAR_ROWS, names = STAT_NAMES, duri
   const p = s.paper; const N = c.news;
   const isPm = s.office === 'pm';
   return h('article', { class: `paper ${p.bare ? 'bare' : ''}` },
-    h('header', { class: 'masthead' }, h('p', { class: 'folio' }, h('span', {}, `No. ${p.no}`), h('span', {}, `${p.place}, ${p.date}`), h('span', {}, 'Price: what you have')), h('h1', { id: 'sheet-title' }, N.title), h('p', { class: 'tagline' }, p.tagline ?? N.tagline)),
-    h('div', { class: 'lead' }, h('h2', {}, p.lead.head), h('p', {}, p.lead.body)),
-    h('div', { class: 'columns' }, p.items.map((i) => h('section', { class: `k-${i.kind}` }, h('h3', {}, i.head), h('p', {}, i.body))),
-      p.cabinet.length ? h('section', {}, h('h3', {}, 'FROM THE CABINET OFFICE'), h('p', {}, `Ministers were busy ${during} with the following: ${p.cabinet.map((x) => (plain ? x : x[0].toLowerCase() + x.slice(1))).join('; ')}.`)) : null,
-      p.world.length ? h('section', { class: 'world' }, h('h3', {}, 'FROM ABROAD'), p.world.map((w) => h('p', {}, w))) : null,
-      p.voice && h('section', { class: 'voice' }, h('h3', {}, 'OTHERS WRITE'), h('p', {}, p.voice.text), h('p', { class: 'by' }, p.voice.from))),
+    page(p, N, during, plain),
     h('div', { class: 'below' },
-      h('aside', { class: 'record' }, h('h3', {}, 'What the record shows'), p.archive.map((a) => h('p', {}, h('strong', {}, `${monthName(a.month)}. `), a.text)), p.archive.length === 0 && h('p', {}, 'No entry.')),
+      record(p),
       h('table', { class: 'change' }, h('caption', {}, 'The state of the state'), h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, ''), h('th', { scope: 'col' }, 'Before'), h('th', { scope: 'col' }, 'Now'))),
         h('tbody', {}, rows.map(([k, f]) => h('tr', {}, h('th', { scope: 'row' }, k === 'conf' && !isPm ? 'Cabinet’s majority' : names[k]), h('td', {}, f(p.before[k])), h('td', { class: f(p.after[k]) === f(p.before[k]) ? '' : p.after[k] > p.before[k] ? 'up' : 'down' }, f(p.after[k])))), more))),
     h('p', { class: 'fiction' }, N.note ?? 'Republikas Rīts is an invented newspaper reporting your campaign. “From abroad” and “What the record shows” are real history.'),
     h('div', { class: 'sheet-actions' }, h('button', { type: 'button', class: 'primary', onclick: on.closePaper }, s.over ? 'See how it ends' : 'Fold the paper')));
 }
+/** Title, leading article and columns: the same on the day and in the bound volume. */
+function page(p, N, during, plain) {
+  return [
+    h('header', { class: 'masthead' }, h('p', { class: 'folio' }, h('span', {}, `No. ${p.no}`), h('span', {}, `${p.place}, ${p.date}`), h('span', {}, 'Price: what you have')), h('h1', { id: 'sheet-title' }, N.title), h('p', { class: 'tagline' }, p.tagline ?? N.tagline)),
+    h('div', { class: 'lead' }, h('h2', {}, p.lead.head), h('p', {}, p.lead.body)),
+    h('div', { class: 'columns' }, p.items.map((i) => h('section', { class: `k-${i.kind}` }, h('h3', {}, i.head), h('p', {}, i.body))),
+      p.cabinet.length ? h('section', {}, h('h3', {}, 'FROM THE CABINET OFFICE'), h('p', {}, `Ministers were busy ${during} with the following: ${p.cabinet.map((x) => (plain ? x : x[0].toLowerCase() + x.slice(1))).join('; ')}.`)) : null,
+      p.world.length ? h('section', { class: 'world' }, h('h3', {}, 'FROM ABROAD'), p.world.map((w) => h('p', {}, w))) : null,
+      p.voice && h('section', { class: 'voice' }, h('h3', {}, 'OTHERS WRITE'), h('p', {}, p.voice.text), h('p', { class: 'by' }, p.voice.from)))];
+}
+const record = (p) => h('aside', { class: 'record' }, h('h3', {}, 'What the record shows'), p.archive.map((a) => h('p', {}, h('strong', {}, `${monthName(a.month)}. `), a.text)), p.archive.length === 0 && h('p', {}, 'No entry.'));
+
+const closed = (text) => `${/[.?!…”]$/.test(text) ? text : `${text}.`} `;
+/** The numbers that can be read again. Campaigns from before version 0.7 have them only from then on. */
+export const numbers = (s) => (Array.isArray(s?.papers) ? s.papers : []);
+
+/** An old number, and below it what the paper did not know. */
+export function oldPaperSheet(s, c, on, no) {
+  const all = numbers(s); const at = Math.max(0, all.findIndex((p) => p.no === no)); const p = all[at];
+  const turn = (i, words, mark) => h('button', { type: 'button', 'data-action': mark, disabled: !all[i], onclick: () => on.oldPaper(all[i].no) }, words);
+  const plain = c.chapter.id !== '1918';
+  return h('article', { class: `paper old ${p.bare ? 'bare' : ''}` },
+    h('nav', { class: 'volume', 'aria-label': 'Past numbers' }, turn(at - 1, 'Earlier', 'earlier'),
+      h('select', { 'aria-label': 'Choose a number', onchange: (e) => on.oldPaper(Number(e.target.value)) }, all.map((x) => h('option', { value: x.no, selected: x === p }, `${x.date}: ${x.lead.head}`))),
+      turn(at + 1, 'Later', 'later')),
+    page(p, c.news, p.date.includes('–') ? 'in these months' : 'this month', plain),
+    h('div', { class: 'below' }, record(p),
+      h('aside', { class: 'unsaid' }, h('h3', {}, 'What the paper did not know'),
+        p.unsaid?.length ? h('ul', {}, p.unsaid.map((x) => h('li', {}, h('strong', {}, closed(x.title)), h('em', {}, closed(x.label)), x.text, x.paper && h('span', { class: 'made-of-it' }, `What it made of that: “${x.paper}”`))))
+          : h('p', {}, 'Nothing, this time.'))),
+    h('div', { class: 'sheet-actions' }, h('button', { type: 'button', class: 'primary', onclick: on.closeModal }, 'Close the volume')));
+}
+/** The list of front pages on the last page. A headline opens its number, if there is one. */
+export const frontPages = (s, on) => h('ol', { class: 'fronts' }, s.history.map((x, i) => h('li', {}, h('span', {}, label(x.t, x.span)), ' ', numbers(s).some((p) => p.no === i + 1) ? h('button', { type: 'button', class: 'front-link', 'data-open': `paper-${i + 1}`, onclick: () => on.oldPaper(i + 1) }, x.head) : x.head)));
 
 /** Can this Latvia go on to the next chapter? */
 function onward(s, c, on) {
@@ -85,14 +115,14 @@ export function endingSheet(s, c, on) {
     h('p', { class: 'folio' }, h('span', {}, label(s.history.at(-1).t, s.history.at(-1).span)), h('span', {}, `${s.leader}, ${c.scenario.parties[s.party].name}`)),
     h('h1', { id: 'sheet-title' }, o.title), h('p', { class: 'end-text' }, o.text),
     !o.lost && h('p', { class: 'end-text' }, o.office === 'pm' ? 'You are still Minister President, which is more than most people manage here.' : 'Somebody else is Minister President. The desk was always borrowed.'),
-    belt(s, 0),
+    belt(s, 0, undefined, on),
     h('div', { class: 'verdict' },
       h('div', { class: 'score' }, h('strong', {}, String(o.score)), h('span', {}, 'out of 100'), h('span', {}, `History itself: about ${o.history}`)),
       h('div', {}, h('h2', {}, o.rank.title), h('p', {}, o.rank.text))),
     h('table', { class: 'change' }, h('tbody', {}, o.rows.map(([n, v, m]) => h('tr', {}, h('th', { scope: 'row' }, n), h('td', {}, `${v} / ${m}`))))),
     onward(s, c, on),
     s.election && electionChart(s, c),
-    h('h3', {}, 'Your front pages'), h('ol', { class: 'fronts' }, s.history.map((x) => h('li', {}, h('span', {}, label(x.t, x.span)), ` ${x.head}`))),
+    h('h3', {}, 'Your front pages'), frontPages(s, on),
     h('div', { class: 'sheet-actions' }, on.saves('Save'), h('button', { type: 'button', class: 'primary', onclick: on.newGame }, 'Play again')));
 }
 
@@ -100,13 +130,15 @@ export function helpSheet(on) {
   return h('article', { class: 'doc' }, h('h1', { id: 'sheet-title' }, 'How to play'),
     h('p', {}, 'You lead a political party in Latvia from November 1918 to August 1920. Keep the country alive, and if possible keep your job. They are separate problems.'),
     h('h2', {}, 'A turn'), h('ol', {}, h('li', {}, h('strong', {}, 'Dispatches. '), 'Something has happened. Decide.'), h('li', {}, h('strong', {}, 'Decisions. '), 'You have three a month (two in opposition or at sea), and everything draws on the same three: the army, other countries, home affairs and politics. Use the tabs, or select a country or a region on the map.'), h('li', {}, h('strong', {}, 'End the turn. '), 'Battles are fought, bills are paid and the newspaper tells you what happened.')),
-    h('p', {}, 'A turn lasts a month while the country is in crisis. Once the fighting stops, turns last a quarter.'),
+    h('p', {}, 'A turn lasts a month while the country is in crisis. Once the fighting stops, turns last a quarter. On a keyboard 1 to 4 move to an answer, and Enter takes it.'),
     h('h2', {}, 'Abroad'), h('p', {}, 'You cannot win this war alone. Britain has ships, rifles and access to American flour, Estonia has armoured trains, and Poland has an army next to Latgale. Everybody wants something. Britain is the two ships off the coast.'),
-    h('h2', {}, 'The map'), h('ul', {}, h('li', {}, 'Pale land is yours. Everything else in Latvia is held by somebody: the Red Army, German troops, Bermondt’s army or the Estonians.'), h('li', {}, 'Arrows show attacks expected this turn. “Hold 62%” is your real chance of keeping that region. It changes as you dig in, recruit, or call the fleet.'), h('li', {}, 'When you are attacked in two places, make one the main front. It is free.')),
+    h('h2', {}, 'The map'), h('ul', {}, h('li', {}, 'Pale land is yours. Everything else in Latvia is held by somebody: the Red Army, German troops, Bermondt’s army or the Estonians.'), h('li', {}, 'Arrows show attacks expected this turn. Each has a plate: above the line whoever comes, below it whoever stands there. “Hold 62%” is your real chance of keeping that region. It changes as you dig in, recruit, or call the fleet.'), h('li', {}, 'When you are attacked in two places, make one the main front. It is free.')),
+    h('h2', {}, 'The signs'), h('p', {}, 'They stand for strength, not for heads. Below an enemy flag they show how firmly somebody holds a region, and so where to strike.'),
+    signKey([['rifle', 'LV', 'About three thousand men who can fight. Yours are pale, the Red Army is red, Bermondt yellow, the Germans grey, the Estonians blue'], ['rifle', 'LV', 'Men without a rifle. Do not count on them', true], ['trench', 'LV', 'A line of trenches'], ['train', 'EST', 'An armoured train, borrowed from Estonia'], ['river', 'LAND', 'The Daugava'], ['forest', 'LAND', 'Ground that is easier to defend than to attack'], ['ship', 'GB', 'British warships']]),
     h('h2', {}, 'In and out of office'), h('p', {}, 'If the People’s Council loses confidence in you, a rival cabinet takes over and governs by itself. You can then back it, denounce it, lobby it, or move a vote of no confidence when it is weak. Losing office is not losing the game.'),
     h('h2', {}, 'History'), h('p', {}, 'After each decision you are told what really happened. Options taken in reality are marked “As in history”, but only after you have chosen. Some minor episodes are invented, and say so.'),
     h('h2', {}, 'Saving'), h('p', {}, 'The browser keeps your campaign after every decision. “Save” writes all of it to a file, which any other browser or computer can load.', on.openDrive() && ' It can also save to your Google Drive, where you find it again on any computer. It asks which you want the first time.'),
-    h('h2', {}, 'The belt'), h('p', {}, 'Each turn weaves one sign into the belt at the bottom of the screen.'), h('ul', {}, Object.values(MEANING).map((m) => h('li', {}, m))),
+    h('h2', {}, 'The belt'), h('p', {}, 'Each turn weaves one sign into the belt at the bottom of the screen. Select a sign to read the newspaper of that turn again, and below it what the paper did not know. The menu has all past numbers too.'), h('ul', {}, Object.values(MEANING).map((m) => h('li', {}, m))),
     h('div', { class: 'sheet-actions' }, h('button', { type: 'button', class: 'primary', onclick: on.closeModal }, 'Back')));
 }
 
@@ -135,13 +167,22 @@ export function menuSheet(s, on) {
     h('p', {}, !storageWorks ? 'This browser is not keeping campaigns. Save yours to a file before you leave.' : s ? 'Your campaign is kept in this browser after every decision. To play on with another browser or computer, save it and open it there.' : 'A campaign file can be opened on any computer. A finished campaign can go on to the next chapter from its last page.'),
     h('div', { class: 'menu-list' },
       h('button', { type: 'button', onclick: on.closeModal }, s ? 'Continue' : 'Back'), h('button', { type: 'button', onclick: () => on.modal('help') }, 'How to play'), h('button', { type: 'button', onclick: () => on.modal('sources') }, 'History and sources'),
+      numbers(s).length > 0 && h('button', { type: 'button', 'data-action': 'papers', onclick: () => on.oldPaper(numbers(s).at(-1).no) }, 'Past numbers of the newspaper'),
       s && on.saves('Save this campaign'),
+      s && h('button', { type: 'button', 'data-action': 'report', onclick: () => on.modal('report') }, 'Report something odd'),
       s && h('button', { type: 'button', onclick: on.leave }, 'Back to the first screen (your campaign is kept)'),
       on.openDrive() && h('button', { type: 'button', onclick: on.openDrive() }, 'Open a campaign from Google Drive'),
       h('label', { class: 'file' }, 'Load a campaign from a file', h('small', {}, 'It takes the place of the campaign of the same chapter in this browser.'), h('input', { type: 'file', accept: 'application/json,.json', onchange: on.importSave })),
       s && h('button', { type: 'button', class: 'danger', onclick: () => on.modal('restart') }, 'Start a new campaign')));
 }
 export function restartSheet(on) {
-  return h('article', { class: 'doc menu' }, h('h1', { id: 'sheet-title' }, 'Start again?'), h('p', {}, 'This replaces the campaign of this chapter that is saved in this browser. The other chapters are not touched.'),
+  return h('article', { class: 'doc menu' }, h('h1', { id: 'sheet-title' }, 'Start again?'), h('p', {}, 'The present campaign is set aside. The first screen can bring it back, until you replace another one. The other chapters are not touched.'),
     h('div', { class: 'sheet-actions' }, h('button', { type: 'button', onclick: on.closeModal }, 'Keep playing'), h('button', { type: 'button', class: 'primary', onclick: on.newGame }, 'Start a new campaign')));
+}
+/** On the first screen, when a new campaign would take the place of one that is not finished. */
+export function againSheet(own, on, keep) {
+  return h('article', { class: 'doc menu' }, h('h1', { id: 'sheet-title' }, 'Begin a new campaign?'),
+    h('p', {}, h('strong', {}, 'Here now: '), `${own.leader}, ${reached(own)}, turn ${own.turn}`),
+    h('p', {}, 'It will be set aside. This screen can bring it back, until you replace another one.'),
+    h('div', { class: 'sheet-actions' }, h('button', { type: 'button', onclick: on.closeModal }, 'Keep it'), keep(own), h('button', { type: 'button', class: 'primary', 'data-action': 'begin-new', onclick: on.beginAsked }, 'Begin a new one')));
 }

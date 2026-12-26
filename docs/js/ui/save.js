@@ -23,6 +23,31 @@ export function load(chapter = '1918') {
 }
 export function clear(chapter) { try { localStorage.removeItem(KEYS[chapter]); } catch { /* nothing to clear */ } }
 
+// ------------------------------------------------------------ the campaign before this one
+
+const aside = (chapter) => `latvia${chapter}.before`;
+/** Has anything been decided in it? */
+export const begun = (s) => !!s && (s.turn > 1 || (s.log?.length ?? 0) > 0);
+/** The campaign that the present one of a chapter took the place of, if there is one. */
+export function before(chapter) {
+  try { const s = validate(JSON.parse(localStorage.getItem(aside(chapter)))); return s && chapterOf(s) === chapter ? s : null; } catch { return null; }
+}
+/** Keeps the campaign of a chapter before something else takes its place. A finished one never pushes out an unfinished one. */
+export function setAside(chapter, s = load(chapter)) {
+  if (!begun(s)) return false;
+  const old = before(chapter);
+  if (s.over && old && !old.over) return false;
+  try { localStorage.setItem(aside(chapter), JSON.stringify(s)); return true; } catch { return false; }
+}
+/** The two change places, so that nothing is lost by changing one’s mind. Returns the campaign to go on with. */
+export function bringBack(chapter) {
+  const s = before(chapter); const now = load(chapter);
+  if (!s) return null;
+  try { if (begun(now)) localStorage.setItem(aside(chapter), JSON.stringify(now)); else localStorage.removeItem(aside(chapter)); } catch { return null; }
+  store(s);
+  return s;
+}
+
 /** Which chapter was open last. */
 export function lastChapter(id) {
   try { if (id) localStorage.setItem('latvia.chapter', id); return localStorage.getItem('latvia.chapter'); } catch { return null; }

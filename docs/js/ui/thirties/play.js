@@ -93,7 +93,7 @@ export function play(app) {
 
   function footer() {
     const { s, c } = app;
-    return [belt(s, G.TURNS, list(c, 'belt')), h('button', { type: 'button', id: 'end-turn', class: `primary end ${view.confirmEnd ? 'confirm' : ''}`, disabled: s.phase !== 'act', onclick: on.endTurn },
+    return [belt(s, G.TURNS, list(c, 'belt'), app.on), h('button', { type: 'button', id: 'end-turn', class: `primary end ${view.confirmEnd ? 'confirm' : ''}`, disabled: s.phase !== 'act', onclick: on.endTurn },
       view.confirmEnd ? t('end.unused', { n: s.ap }) : t(`end.${{ 6: 'half', 3: 'quarter', 2: 'two' }[s.span] ?? 'month'}`))];
   }
 

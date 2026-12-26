@@ -108,8 +108,15 @@ small.up, .gauge .up { color: var(--good); } small.down { color: var(--bad); }
 @keyframes march { to { stroke-dashoffset: -23; } }
 .move.RED { stroke: #ff7657; } .move.GER { stroke: #d3ded8; } .move.WRA { stroke: #ffc04d; } .move.EST { stroke: #9ed6ff; } .move.LV { stroke: var(--carmine); }
 .arrow-head.RED { fill: #ff7657; } .arrow-head.GER { fill: #d3ded8; } .arrow-head.WRA { fill: #ffc04d; } .arrow-head.EST { fill: #9ed6ff; } .arrow-head.LV { fill: var(--carmine); }
-.badge rect { fill: var(--night); stroke: var(--mist); } .badge text { font: 600 13px var(--body); fill: #fff; text-anchor: middle; }
-.badge.ok rect { stroke: var(--good); } .badge.warn rect { stroke: var(--amber); } .badge.bad rect { fill: #6d2417; stroke: var(--bad); } .badge.attack rect { fill: var(--carmine); stroke: #fff; } .badge.focus rect { fill: var(--amber); stroke: none; } .badge.focus text { fill: #2a1c00; }
+.sign { fill: var(--linen); } .sign.RED { fill: #ff8a6d; } .sign.WRA { fill: #ffc04d; } .sign.GER { fill: #d3ded8; } .sign.EST { fill: #9ed6ff; } .sign.POL { fill: #f0b7c4; } .sign.LIT { fill: #b9d68c; } .sign.FIN { fill: #cfe3f5; } .sign.LAND { fill: #7fbcd3; } .sign.LAND[data-kind=forest] { fill: #9fc79a; } .sign.GB { fill: #e4d3a1; }
+.sign.fresh { fill: var(--amber); } .sign.unsure { fill: none; stroke: var(--linen); stroke-width: 1.3; opacity: .8; }
+.standing .sign:not(.unsure) { paint-order: stroke; stroke: rgba(18, 30, 34, .8); stroke-width: 2.2; stroke-linejoin: round; } .standing .and-more { fill: #fff; paint-order: stroke; stroke: rgba(18, 30, 34, .8); stroke-width: 3; }
+.standing.ink .sign.LV { fill: #2a2523; stroke: rgba(244, 241, 234, .95); } .standing.ink .sign.EST { fill: #2f6d95; stroke: rgba(244, 241, 234, .95); } .standing.ink .sign.FIN { fill: #5b7f9c; stroke: rgba(244, 241, 234, .95); } .standing.ink .sign.fresh { fill: #b06f00; } .standing.ink .sign.unsure { fill: none; stroke: #2a2523; }
+.and-more { font: 600 12px var(--body); fill: #fff; }
+.front-plate { pointer-events: auto; cursor: pointer; } .front-plate .back { fill: var(--night); fill-opacity: .95; stroke: var(--mist); stroke-width: 1.5; } .front-plate line { stroke: var(--line); }
+.front-plate text { font: 600 13px var(--body); fill: #fff; } .front-plate .odds { text-anchor: end; } .front-plate .main-tab rect { fill: var(--amber); } .front-plate .main-tab text { fill: #2a1c00; font-size: 12px; text-anchor: end; } .front-plate.main .back { stroke-width: 2.4; }
+.front-plate.ok .back { stroke: var(--good); } .front-plate.warn .back { stroke: var(--amber); } .front-plate.bad .back { fill: #45190f; stroke: var(--bad); } .front-plate.attack .back { fill: #4c1620; stroke: #fff; } .front-plate:hover .back { stroke-width: 2.6; }
+.sign-row { display: block; width: 100%; max-width: 420px; } .versus { display: grid; gap: 3px; margin: 8px 0; } .sign-key { width: 42px; height: 22px; vertical-align: -5px; margin-right: 10px; }
 .fort { fill: #2a2523; stroke: var(--linen); stroke-width: 1; }
 .flag .pole { stroke: #1a1a1a; stroke-width: 2; } .flag rect { stroke: rgba(0, 0, 0, .25); stroke-width: .4; }
 .seat .ship { fill: var(--linen); } .seat-text { font: italic 15px var(--print); fill: var(--linen); text-anchor: middle; }
@@ -232,3 +239,16 @@ dialog .link { color: var(--carmine); } dialog h3 { color: inherit; } dialog :fo
   .election li { grid-template-columns: 104px 1fr 28px 54px; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+.doc .signs-key { list-style: none; padding: 0; display: grid; gap: 5px; margin: 8px 0 14px; } .doc .signs-key li { display: flex; align-items: center; margin: 0; } .signs-key .sign-key { flex: none; background: var(--night); padding: 3px 5px; width: 52px; height: 28px; border-radius: 2px; margin-right: 12px; }
+
+/* ---------- the bound volume ---------- */
+.volume { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; margin: -4px 0 14px; } .volume button { padding: 9px 14px; border: 1px solid #8d8b84; border-radius: 3px; } .volume button:hover:not(:disabled) { border-color: var(--carmine); } .volume button:disabled { opacity: .4; }
+.volume select { font: inherit; color: inherit; background: #f3f2ee; border: 1px solid #8d8b84; border-radius: 3px; padding: 8px 10px; min-width: 0; width: 100%; text-overflow: ellipsis; }
+.unsaid { padding-top: 12px; } .unsaid h3 { font-weight: 600; font-size: 13px; margin-bottom: 8px; } .unsaid li { font: 15.5px/1.45 var(--print); padding: 0 0 10px; } .unsaid p { font: 15.5px/1.45 var(--print); } .unsaid strong { font-weight: 700; } .made-of-it { display: block; font: 13px/1.4 var(--body); color: #4c4a45; margin-top: 2px; }
+.belt-hit { fill: transparent; cursor: pointer; } .belt g:hover > .belt-hit { fill: rgba(157, 47, 61, .14); }
+.front-link { font: inherit; text-align: left; } .front-link:hover, .front-link:focus-visible { color: var(--carmine); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- keys, a newer version, a report ---------- */
+@media (hover: hover) and (pointer: fine) { .options { counter-reset: answer; } .options > button { counter-increment: answer; position: relative; padding-right: 42px; } .options > button::after { content: counter(answer); position: absolute; right: 12px; top: 12px; min-width: 20px; text-align: center; font: 600 12px/18px var(--body); color: #5d7378; border: 1px solid #a9bbbb; border-radius: 3px; } }
+#newer { position: fixed; left: 50%; bottom: 74px; transform: translateX(-50%); z-index: 5; background: var(--form); color: var(--form-ink); padding: 10px 16px; border-radius: 3px; box-shadow: 0 8px 30px rgba(0, 0, 0, .45); font-size: 14px; max-width: calc(100vw - 24px); } #newer .link { color: var(--carmine); font-weight: 600; margin-left: 12px; }
+#report-text { width: 100%; font: 14px/1.5 ui-monospace, Consolas, monospace; color: inherit; background: #f7faf8; border: 1px solid #8da5a5; border-radius: 3px; padding: 12px 14px; margin-top: 12px; resize: vertical; }

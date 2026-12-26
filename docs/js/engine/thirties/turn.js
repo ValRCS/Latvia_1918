@@ -22,6 +22,7 @@ import { buildPaper } from './news.js';
 import { finalReport } from './endings.js';
 import { dress, retold } from '../wording.js';
 import { record } from '../log.js';
+import { bind } from '../press.js';
 import { BUILD } from '../version.js';
 
 const { apply: applyEffects, clamp, clampAll, cabinetSeats, chance, get, majority, resolve, test, PILLARS } = lang;
@@ -313,7 +314,7 @@ function perform(s, c, a, target, chances) {
     s.flags.dead = Math.round(((s.flags.dead ?? 0) + 0.8) * 10) / 10;
     if (won) { s.regions[target].owner = 'LV'; s.marks.push('star'); }
     const name = c.regions[target].name;
-    return { won, risky: true, title: a.label, deltas: apply(s, c, won ? [['people', 6], ['men', -3], ['arms', -2]] : [['people', -2], ['men', -5], ['arms', -5]]), text: text(c, won ? 'counterWon' : 'counterLost', { region: name }), headline: text(c, won ? 'counterWonHead' : 'counterLostHead', { REGION: name.toUpperCase() }), weight: 88 };
+    return { won, risky: true, title: a.label, deltas: apply(s, c, won ? [['people', 6], ['men', -3], ['arms', -2]] : [['people', -2], ['men', -5], ['arms', -5]]), text: text(c, won ? 'counterWon' : 'counterLost', { region: name }), headline: text(c, won ? 'counterWonHead' : 'counterLostHead', { REGION: name.toUpperCase() }), weight: 88, ...(won ? {} : { body: text(c, 'counterLostBody') }) };
   }
   if (a.special === 'motion') {
     const won = rand(s) < motionChance(s);
@@ -324,7 +325,7 @@ function perform(s, c, a, target, chances) {
   if (a.special === 'reshuffle') { s.talks = { kind: 'lead', why: 'reshuffle' }; s.phase = 'talks'; return { ...sure, deltas: [], text: '', silent: true }; }
   if (a.special === 'resign') {
     const wasPm = s.office === 'pm';
-    const out = { ...sure, deltas: apply(s, c, [['party', 1.2], ...(wasPm ? [['trust', 1]] : [])]), headline: text(c, wasPm ? 'resignHead' : 'walkHead'), weight: 80, text: text(c, 'resign') };
+    const out = { ...sure, deltas: apply(s, c, [['party', 1.2], ...(wasPm ? [['trust', 1]] : [])]), headline: text(c, wasPm ? 'resignHead' : 'walkHead'), weight: 80, text: text(c, 'resign'), body: text(c, 'resignBody') };
     s.marks.push('chevron');
     if (wasPm) { s.cabinet = null; s.office = 'opposition'; P.rivalForms(s, c, { asked: false }); } else {
       const ids = s.cabinet.in.filter((x) => x !== s.bloc);
@@ -344,7 +345,7 @@ function settleAfterFall(s, c) {
   if (s.phase !== 'act') settle(s, c);
 }
 
-const cycle = makeCycle({ lang, clampAll, maxActions, mine: (s, e) => mine(s, e), first, last: (s, c) => last(s, c), fill, subject, lean: cabinetLeaning, lobbyChance, stance, why, odds: oddsOf, cost: costOf, perform, view, dress: dressed, words: WORDS });
+const cycle = makeCycle({ lang, clampAll, maxActions, mine: (s, e) => mine(s, e), first, last: (s, c) => last(s, c), fill, subject, lean: cabinetLeaning, lobbyChance, stance, why, odds: oddsOf, cost: costOf, perform, view, dress: dressed, press: (s) => (s.way === 'saeima' || s.flags.saeima ? 'free' : 'regime'), words: WORDS });
 export const { currentEvent, eventOptions, decide, respond, listActions, act } = cycle;
 /** Picks up a saved campaign. One that signed its peace before version 0.6.1 has its relations with Moscow reopened now. */
 export function resume(s, c) {
@@ -458,6 +459,7 @@ export function endTurn(s, c) {
   }
 
   s.paper = buildPaper(s, c, { before, season, battles });
+  bind(s);
   s.history.push({ t: s.t, span: s.span, office: s.office, motif: motif(s), head: s.paper.lead.head, stats: rounded(s.stats), ...(s.way === 'leader' ? { told: toldNow(s, c) } : {}), owners: Object.values(s.regions).map((r) => r.owner === 'LV') });
   s.marks = [];
 

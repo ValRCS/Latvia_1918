@@ -4,7 +4,7 @@ What a campaign consists of, field by field. Back to the [overview](README.md).
 
 The whole campaign is one plain JavaScript object, `s`. It holds only text, numbers, lists and objects, so `JSON.stringify(s)` **is** the save file. To look inside a running campaign, press **Save** and open [the file](#7-the-campaign-file) in any editor.
 
-The automatic save grows from about 3 KB to about 26 KB. Most of a finished one is `history` and `log`.
+The automatic save grows from about 3 KB to 45 KB in chapter 1 and to 60 or 70 KB in the other two. More than half of a finished one is `papers`, and most of the rest `history` and `log`.
 
 ## 1. Kinds of state
 
@@ -41,7 +41,9 @@ Reloading the page in the middle of cabinet talks therefore brings the talks bac
 | `queue` | ids | Dispatches still to come this turn |
 | `leanings` | id → id | What a rival cabinet wants to do about them |
 | `notes` | list | What happened this turn, with weights. Becomes the newspaper |
+| `kept` | list | The private decisions of this turn: `title`, `label`, `text`, and `paper`, the headline if a public version was printed. Goes into `papers` at the end of the turn |
 | `paper` | object | The newspaper now on the table, as finished text |
+| `papers` | list | The bound volume: every number so far without its table of figures, with `unsaid`, the private decisions of that turn. Missing in campaigns begun before 0.7, which start it with their next number |
 | `history` | list | One entry a turn: figures, office, headline, woven sign. Feeds the belt and the last page |
 | `log` | list | The record: every command the player gave, in order. See [below](#6-the-record) |
 | `opening` | figures | Values at the start of the turn, for “before and now” |
@@ -242,6 +244,7 @@ Campaigns begun before version 0.3.1 have short entries for standing actions onl
 | `latvia1918.save` | The current campaign of chapter 1 |
 | `latvia1920.save` | The current campaign of chapter 2 |
 | `latvia1934.save` | The current campaign of chapter 3 |
+| `latvia1918.before`, `latvia1920.before`, `latvia1934.before` | The campaign that the current one of the chapter took the place of. “Bring it back” lets the two change places. A finished one never pushes out an unfinished one |
 | `latvia1918.results`, `latvia1920.results` | Up to five results each for the next chapter |
 | `latvia.chapter` | The chapter opened last |
 | `latvia.save` | Where the Save button saves: `drive` or `file` |
@@ -256,4 +259,4 @@ Campaigns begun before version 0.3.1 have short entries for standing actions onl
 
 Most of the state is language-free: ids and numbers. These fields hold finished English sentences, which matters for [a second language](evolution.md#3-latvian-and-english):
 
-`paper` · `notes` · `history[].head` · `over` (title, text, rank, names of the parts) · `score.rows` · `cabinetName` (chapter 1) · `cabinet.promises[].label` (chapter 2)
+`paper` · `papers` · `kept` · `notes` · `history[].head` · `over` (title, text, rank, names of the parts) · `score.rows` · `cabinetName` (chapter 1) · `cabinet.promises[].label` (chapter 2)

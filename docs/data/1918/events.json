@@ -495,6 +495,7 @@
     ],
     "result": "They hear you out politely. In the morning the barracks are empty and so is the armoury.",
     "headline": "MUTINEERS VANISH WITH THEIR RIFLES",
+    "body": "Their barracks were found empty in the morning, and so was the armoury. Nobody had heard anything, which was the first thing that everybody said.",
     "weight": 66
    }
   },
@@ -868,6 +869,7 @@
    ],
    "result": "He inspects your guard of honour, all nineteen of them, and salutes as if there were a thousand.",
    "headline": "GENERAL VON DER GOLTZ TAKES COMMAND",
+   "body": "He inspected the guard of honour, all nineteen men of it, and saluted as if there were a thousand.",
    "weight": 62
   },
   {
@@ -907,6 +909,7 @@
    ],
    "result": "The general accepts the arrangement so quickly that you read it again.",
    "headline": "GERMANS TO HOLD FRONT, LATVIANS THE PORT",
+   "body": "The general has accepted the arrangement. He did so remarkably quickly.",
    "weight": 62
   },
   {
@@ -973,6 +976,7 @@
     ],
     "result": "London thanks you for your views and forwards them, by mistake or not, to the general.",
     "headline": "ALLIES SATISFIED WITH GERMAN COMMAND",
+    "body": "London has thanked the government for its views, and has forwarded them to the general.",
     "weight": 58
    }
   }
@@ -1519,6 +1523,7 @@
    ],
    "result": "The army marches better. The American report on you contains the word “regrettably”.",
    "headline": "ARMY SHARES IN AMERICAN FLOUR",
+   "body": "The soldiers are marching better. The American mission has sent home a report in which the word “regrettably” occurs.",
    "weight": 50
   },
   {
@@ -1738,6 +1743,7 @@
     ],
     "result": "The brigade is held at the front by German orders and German machine guns. You reach the Saratov two days late, in a fishing boat.",
     "headline": "COUP SUCCEEDS; GOVERNMENT ESCAPES TO SEA",
+    "body": "The brigade could not come. It was held at the front by German orders and German machine guns. The last of those who escaped has reached the Saratov in a fishing boat, two days late.",
     "weight": 99
    }
   },
@@ -2473,6 +2479,7 @@
     ],
     "result": "They win. Their commander sends you a short telegram and a long list of border villages.",
     "headline": "ESTONIANS WIN AT CĒSIS",
+    "body": "Their commander has sent the government a short telegram, and a long list of border villages.",
     "weight": 94
    },
    "lose": {
@@ -2783,6 +2790,7 @@
    ],
    "result": "You land in Rīga behind a British band.",
    "headline": "GOVERNMENT RESTORED BY ALLIED ORDER",
+   "body": "The ministers have come ashore in Rīga, behind a British band.",
    "weight": 98
   },
   {
@@ -2827,6 +2835,7 @@
     ],
     "result": "London finds your stubbornness trying and gives you nearly everything.",
     "headline": "GOVERNMENT RETURNS ON ITS OWN TERMS",
+    "body": "London is said to have found the talks trying, and has given way on nearly everything.",
     "weight": 98
    },
    "lose": {
@@ -2854,6 +2863,7 @@
     ],
     "result": "You are put ashore with a list of conditions pinned to the gangway.",
     "headline": "GOVERNMENT RETURNS, CHASTENED",
+    "body": "The ministers were put ashore, and a list of conditions with them.",
     "weight": 96
    }
   }
@@ -3200,6 +3210,7 @@
    ],
    "result": "The meetings are short and everyone agrees. You begin to miss the arguments.",
    "headline": "ONE-PARTY CABINET RAISES EYEBROWS",
+   "body": "Its meetings are short, and everybody agrees. The stenographer has asked whether she is still needed.",
    "weight": 58
   }
  ]
@@ -3840,6 +3851,7 @@
     ],
     "result": "The squadron awaits instructions. You can see it awaiting them from your window.",
     "headline": "ALLIED SHIPS HOLD THEIR FIRE",
+    "body": "The squadron is awaiting instructions. From the embankment one can see it doing so.",
     "weight": 80
    }
   }
@@ -4259,6 +4271,7 @@
    ],
    "result": "Your army is cold, proud and by itself. It is used to all three.",
    "headline": "ARMY LOOKS EAST",
+   "body": "It is cold, proud and by itself. It is used to all three.",
    "weight": 48
   },
   {
@@ -4285,6 +4298,7 @@
    ],
    "result": "Moscow is interested. It asks which line you had in mind, and you cannot think how to say it.",
    "headline": "QUIET ON THE LATGALE FRONT",
+   "body": "Not a shot has been heard for days. The staff puts it down to the frost.",
    "weight": 44
   }
  ]
@@ -4747,7 +4761,7 @@
     ],
     "result": "They remember the winter, and who was there.",
     "headline": "NATION VOTES",
-    "body": "Queues at every polling station. The count shows your party rewarded for its record.",
+    "body": "There were queues at every polling station. It has paid to have a record that one can show.",
     "weight": 97
    },
    "lose": {
@@ -4973,6 +4987,7 @@
    ],
    "result": "Someone else gets the car. You get the land law.",
    "headline": "PARTY TRADES OFFICE FOR PROGRAMME",
+   "body": "It will not be in the cabinet. It has been given the land law instead, and seems to be content.",
    "weight": 78
   },
   {
@@ -4991,6 +5006,7 @@
    ],
    "result": "You take the seat by the window and sharpen a pencil.",
    "headline": "PARTY CHOOSES OPPOSITION",
+   "body": "Somebody has to, it says. It has asked for the seats by the window.",
    "weight": 74
   }
  ]

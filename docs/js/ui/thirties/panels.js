@@ -7,6 +7,8 @@ import { PILLARS, cabinetSeats, majority } from '../../engine/thirties/lang.js';
 import { report, spread } from '../../engine/thirties/reports.js';
 import { CHAIRS, KINDS, palaceParts, palaceRisk } from '../../engine/thirties/regime.js';
 import { holdChance, targets } from '../../engine/thirties/front.js';
+import { COMPARED_FROM, forces1934, ifTheyCame } from '../../engine/thirties/forces.js';
+import { versus } from '../signs.js';
 import { label, parseMonth as T, yearOf } from '../../engine/calendar.js';
 import { percent, relWord, signed } from '../format.js';
 import { hemicycle, swatch } from '../republic/chamber.js';
@@ -135,15 +137,19 @@ function defence(s, c, on, K) {
   const { t, words, link } = K; const st = s.stats; const N = words('names'); const D = words('defence');
   const row = (k) => { const r = report(s, c, k); return [N[k], '', r.lo, r.hi]; };
   const at = s.war ? targets(s, c) : [];
-  const steps = s.projects.staff ?? 0;
+  const steps = s.projects.staff ?? 0; const signs = words('signs');
+  const fronts = s.war && s.phase === 'act' ? forces1934(s, c).fronts : [];
   return [
     h('section', {}, h('h2', {}, t('defence.title')), bars([[t('defence.readiness'), t('defence.readinessText'), report(s, c, 'army').lo, report(s, c, 'army').hi], row('men'), row('arms'), [N.lines, '', st.lines]]),
       h('p', { class: 'small' }, t('defence.readinessText'), ' ', t((s.projects.east ?? 0) > 0 ? 'defence.turned' : 'defence.west'))),
     h('section', {}, h('p', { class: s.callup ? 'order' : 'lede' }, D.callup[s.callup]),
       s.orders.length > 0 && [h('h3', { class: 'gap' }, t('defence.orders')), h('dl', { class: 'ledger' }, s.orders.map((o) => [h('dt', {}, D.order[o.from]), h('dd', {}, t(o.due <= s.turn + 1 ? 'defence.due' : 'defence.later'))])), s.t >= T('1939-09') && h('p', { class: 'small' }, t('defence.sea'))]),
+    !s.war && !s.flags.fallen && s.t >= COMPARED_FROM && h('section', { class: 'if-they-came' }, h('h3', {}, signs.title), versus(s, ifTheyCame(s, c), { place: 'desk', words: signs, titles: [signs.come, signs.stand] }),
+      h('p', { class: 'small' }, signs.note, ' ', s.way === 'leader' ? signs.noteRange : '')),
     s.war && h('section', { class: 'front' }, h('h3', {}, t('defence.front')), h('p', { class: 'small' }, t('defence.frontText')), (s.flags.dead ?? 0) > 0 && h('p', { class: 'small' }, t('defence.dead', { n: Math.round(s.flags.dead * 10) * 100 })),
-      h('ul', { class: 'blocs' }, Object.entries(c.regions).map(([id, r]) => { const lv = s.regions[id].owner === 'LV'; const [a, b] = spread(s, c, (v) => holdChance(v, c, id)); const back = !lv && G.listActions(s, c, 'front', id)[0];
+      h('ul', { class: 'blocs' }, Object.entries(c.regions).sort(([a], [b]) => at.includes(b) - at.includes(a)).map(([id, r]) => { const lv = s.regions[id].owner === 'LV'; const [a, b] = spread(s, c, (v) => holdChance(v, c, id)); const back = !lv && G.listActions(s, c, 'front', id)[0];
         return h('li', {}, h('div', {}, h('div', { class: 'bloc-top' }, link(r.name, id), h('span', { class: !lv ? 'bad' : at.includes(id) ? 'warn' : '' }, !lv ? t('defence.lost') : at.includes(id) ? t('defence.hold', { p: chanceText(a, b) }) : t('defence.calm'))),
+          fronts.filter((f) => f.region === id).map((f) => versus(s, f, { place: `desk-${id}`, words: signs })),
           lv && s.phase === 'act' && h('button', { type: 'button', class: `dine ${s.flags.mainFront === id ? 'on' : ''}`, 'data-action': `focus:${id}`, 'aria-pressed': String(s.flags.mainFront === id), onclick: () => on.focus(id) }, t(s.flags.mainFront === id ? 'defence.main' : 'defence.make')),
           back && K.button(back))); }))),
     s.t < T('1939-10') && s.flags.estonia !== 'signed' && h('section', {}, h('h3', {}, t('defence.staff')), h('p', { class: 'small' }, D.staffText[steps], ' ', steps < 4 && link(c.scenario.projects.staff.name, 'projects'))),

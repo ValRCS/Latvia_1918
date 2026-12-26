@@ -14,6 +14,7 @@ import './special.js';
 import { buildPaper } from './news.js';
 import { finalReport, tally } from './endings.js';
 import { record } from '../log.js';
+import { bind } from '../press.js';
 import { BUILD } from '../version.js';
 
 const { apply: applyEffects, cabinetSeats, clamp, majority, test } = lang;
@@ -277,12 +278,12 @@ function perform(s, c, a, target, chances) {
   } else if (a.special === 'reshuffle') { s.talks = { kind: 'lead', why: 'reshuffle' }; s.phase = 'talks'; out = { won: true, risky: false, deltas: [], text: '', silent: true }; }
   else if (a.special === 'motion') {
     const won = rand(s) < motionChance(s);
-    out = { won, risky: true, deltas: apply(s, c, won ? [['party', 0.6], ['trust', -2]] : [['party', -0.8], ['strength', 8]]), headline: won ? 'CABINET FALLS ON VOTE OF NO CONFIDENCE' : 'CABINET SURVIVES A VOTE', weight: won ? 85 : 52,
+    out = { won, risky: true, deltas: apply(s, c, won ? [['party', 0.6], ['trust', -2]] : [['party', -0.8], ['strength', 8]]), headline: won ? 'CABINET FALLS ON VOTE OF NO CONFIDENCE' : 'CABINET SURVIVES A VOTE', weight: won ? 85 : 52, ...(won ? {} : { body: 'It failed. The cabinet’s friends are said to have enjoyed the debate more than its author did.' }),
       text: won ? 'The motion carries by a handful of votes. The ministers clear their desks with practised hands.' : 'The motion fails. The cabinet’s friends enjoy your speech more than you did.' };
     if (won) { s.marks.push('chevron'); P.lookForCabinet(s, c, 'motion'); settleAfterFall(s, c); }
   } else if (a.special === 'resign') {
     const wasPm = s.office === 'pm';
-    out = { won: true, risky: false, deltas: apply(s, c, [['party', 1.2], ...(wasPm ? [['trust', 1]] : [])]), headline: wasPm ? 'HEAD OF GOVERNMENT RESIGNS' : 'MINISTER WALKS OUT', weight: 80, text: 'You leave with your papers, your hat and, for the moment, your reputation.' };
+    out = { won: true, risky: false, deltas: apply(s, c, [['party', 1.2], ...(wasPm ? [['trust', 1]] : [])]), headline: wasPm ? 'HEAD OF GOVERNMENT RESIGNS' : 'MINISTER WALKS OUT', weight: 80, text: 'You leave with your papers, your hat and, for the moment, your reputation.', body: `${s.leader} left with some papers, a hat and, for the moment, a reputation.` };
     s.marks.push('chevron');
     if (wasPm) { s.cabinet = null; s.office = 'opposition'; P.rivalForms(s, c, { asked: false }); }
     else {
@@ -337,6 +338,7 @@ export function endTurn(s, c) {
   clampAll(s);
 
   s.paper = buildPaper(s, c, { before, season });
+  bind(s);
   s.history.push({ t: s.t, span: s.span, office: s.office, motif: motif(s), head: s.paper.lead.head, stats: rounded(s.stats), seats: s.cabinet ? cabinetSeats(s) : 0 });
   s.marks = [];
 

@@ -36,21 +36,21 @@ flowchart TB
     D3["1934/ · 10 files<br/>lang/en/1934/ · 9 files"]
     DS["chapters.json · map.json"]
   end
-  subgraph ENGINE["docs/js/engine · the rules, no browser code (4,100 lines)"]
+  subgraph ENGINE["docs/js/engine · the rules, no browser code (4,500 lines)"]
     LOAD["content.js<br/>load and assemble"]
-    SH["Shared<br/>dsl · rng · calendar · chapters"]
+    SH["Shared<br/>dsl · rng · calendar · chapters<br/>press · forces"]
     R1["Chapter 1<br/>turn · war · economy · ai<br/>special · news · endings"]
     CY["cycle.js<br/>turn cycle of chapters 2 and 3"]
     R2["Chapter 2 · republic/<br/>turn · parliament · economy · ai<br/>special · start · news · endings"]
-    R3["Chapter 3 · thirties/<br/>turn · regime · reports · sum · front<br/>economy · special · start · news · endings"]
+    R3["Chapter 3 · thirties/<br/>turn · regime · reports · sum · front<br/>economy · special · start · news · endings · forces"]
   end
-  subgraph UI["docs/js/ui · the screens (2,800 lines)"]
-    U0["Shared<br/>map · sheets · belt · dom · format<br/>saving · save · story · drive"]
+  subgraph UI["docs/js/ui · the screens (3,000 lines)"]
+    U0["Shared<br/>map · sheets · belt · dom · format<br/>saving · save · story · drive<br/>signs · keys · newer · report"]
     U1["Chapter 1<br/>play-1918 · panels"]
     U2["Chapter 2 · republic/<br/>play · panels · sheets · chamber · words"]
     U3["Chapter 3 · thirties/<br/>play · panels · sheets · sum · advice · borders · words"]
   end
-  MAIN["main.js · the shell (263 lines)<br/>first screen, menu, files, redraw"]
+  MAIN["main.js · the shell (285 lines)<br/>first screen, menu, files, redraw"]
   CSS["docs/css<br/>style.css · republic.css · thirties.css"]
   STORE[("Browser storage,<br/>campaign files,<br/>Google Drive")]
   TOOLS["tools/ and tests/<br/>automatic players, balance, checks"]
@@ -92,7 +92,7 @@ Almost every function takes the same two arguments:
 | Holds | This campaign: date, figures, who holds what, what was decided | This game: events, actions, places, tables, texts |
 | Comes from | `newGame()` or a save | The JSON files of the chapter |
 | Changes | With every decision | Never while the game runs |
-| Saved | Yes, 3 to 26 KB | No |
+| Saved | Yes, 3 to 70 KB | No |
 
 Because `c` is not saved, **a change to an event or a weight takes effect at once in campaigns that are already running**. That is convenient for tuning. It also means that two saves made on different days may have been played under different rules; a save records the release (`build`) but not the content.
 
@@ -100,7 +100,7 @@ Because `c` is not saved, **a change to an event or a weight takes effect at onc
 
 | Choice | Why | What it costs |
 | --- | --- | --- |
-| **Static files, no build, no dependencies** | GitHub Pages can serve it. Anybody can read, copy and change it. Nothing will need upgrading in five years | 56 small requests on the first visit, 325 to 370 KB compressed. Editors get little help from types |
+| **Static files, no build, no dependencies** | GitHub Pages can serve it. Anybody can read, copy and change it. Nothing will need upgrading in five years | 95 to 104 small requests on the first visit, 410 to 460 KB compressed. Editors get little help from types |
 | **Rules without browser code** | Thousands of automatic campaigns can be played in seconds, about 15 ms each | Every value the screen shows must be asked for |
 | **Events in JSON with a small rule language** | Writers can add an event without touching code, and a test can check every reference | Anything that needs real calculation has to become a named function in `special.js` |
 | **One plain state object, changed in place** | Simple to save, inspect and compare | There is no undo and no list of past states. A screen could change the state by accident, and in one place it does ([evolution.md](evolution.md#7-weaknesses-found)) |
@@ -399,8 +399,11 @@ After any of these: reload the page, then run `npm test`.
 | **The same thing in other words** | `more` in the data, `retold()` in `engine/wording.js` | A list of other results, headlines and texts for what is done often. The second time the first of them is used, and so on, round and round. No dice are needed: the record of the campaign is counted. A variant with a result of its own has a list of its own |
 | **War closes what it should** | `war` on every action: `true`, `false` or `"only"` | A test fails if an action does not say |
 | **Borders that change** | `ui/thirties/borders.js` | Memel, Poland and Vilnius are pieces of the old outlines, seen through rough windows. The map file stayed as it is |
+| **Armies in signs** (0.7) | `engine/forces.js`, `engine/thirties/forces.js`, `ui/signs.js` | The rules side turns a campaign into fronts, sides, kinds and numbers: `{ region, them, us, odds }`. The screen only draws them, on the map and on the Defence tab. A test compares the length of the rows with the odds |
+| **What the paper is not told** (0.7) | `engine/press.js` | Private decisions, their public versions and the volume of old numbers, for all three chapters. See [public versions](../newspaper-public-versions.md) |
+| **Small helpers of the screen** (0.7) | `ui/keys.js`, `ui/newer.js`, `ui/report.js` | Numbers and Enter; the notice about a newer version; the text of a report |
 
 - In `data/` the split is strict: a test joins the files and fails if a rule has no words, or if words belong to no rule.
 - Adding a dispatch to chapter 3 means one entry in each of the two `events.json` files, with the same `id`. The same goes for a variant: its condition stands among the rules, its words in the wording.
-- The newspaper prints a result if the option has a headline, or `"print": true`. Everything else is private. That holds for chapter 2 as well.
+- The newspaper prints a result if the option has a headline, or `"print": true`. Everything else is private, and may have a `public` version. That holds for chapter 2 as well. A result that is printed never says “you”: a test reads whole campaigns for it.
 - `tools/bots-1934.mjs` holds the automatic players. Each has a plan, from “guns only” to “two buyers”.

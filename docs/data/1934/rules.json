@@ -107,7 +107,8 @@
     "menPerBattle": 1.6,
     "armsPerBattle": 2.2,
     "june": 100,
-    "juneWithGuests": 112
+    "juneWithGuests": 112,
+    "signs": { "worth": 10, "tanks": 0.35 }
   },
   "conduct": { "steadfast": 8, "dignified": 3 },
   "score": { "independence": { "whole": 30, "smaller": 24, "guests": 20, "client": 6 } }

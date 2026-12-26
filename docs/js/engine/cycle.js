@@ -4,6 +4,7 @@
 
 import { outcome, record } from './log.js';
 import { retold } from './wording.js';
+import { keepPrivate } from './press.js';
 import { rand, pick } from './rng.js';
 import { label, parseMonth } from './calendar.js';
 
@@ -41,6 +42,7 @@ export function pickFresh(s, n, key) {
  * perform     (s, c, action, target) => outcome of a special action
  * dress       (s, item) => the action as it is worded, and works, in the present situation
  * view        (s, c, item) => more to show beside an option or action, such as a range of odds
+ * press       (s) => 'free' or 'regime', for the public versions of private stories
  * words       wording for reasons and defaults: see WORDS
  */
 export function makeCycle(H) {
@@ -95,7 +97,8 @@ export function makeCycle(H) {
     if (!e.dynamic) s.done[e.id] = o.id;
     if (out.headline) s.notes.push({ w: out.weight ?? e.weight ?? 60, kind: 'event', head: out.headline, body: out.body ?? out.text });
     else if (o.print) s.notes.push({ w: e.filler ? 47 : e.dynamic ? 30 : 54, kind: 'event', head: e.title.toUpperCase(), body: out.text });
-    // What has neither a headline nor leave to be printed is between you and whoever was in the room.
+    // What has neither a headline nor leave to be printed is between you and whoever was in the room. The paper may have heard something.
+    else keepPrivate(s, e, o, out, H.press?.(s));
     H.clampAll(s);
     return { ...out, option: o };
   }

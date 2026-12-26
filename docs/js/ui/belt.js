@@ -40,8 +40,8 @@ function sign(kind, px) {
   return g;
 }
 
-/** total: how many turns to leave room for, or 0 for a finished belt. */
-export function belt(s, total, meaning = MEANING) {
+/** total: how many turns to leave room for, or 0 for a finished belt. on.oldPaper(no): a sign opens the newspaper of its turn. */
+export function belt(s, total, meaning = MEANING, on = null) {
   const px = 3; const cell = 9 * px + 12; const H = 9 * px + 16;
   const n = total ? Math.max(total, s.history.length + 1) : s.history.length;
   const W = n * cell + (total ? 12 : 6);
@@ -59,7 +59,12 @@ export function belt(s, total, meaning = MEANING) {
   s.history.forEach((x, i) => {
     const g = sign(x.motif, px);
     g.setAttribute('transform', `translate(${i * cell + 9} 8)`);
-    g.append(svg('title', {}, `${label(x.t, x.span)} – ${x.head}`));
+    const old = on?.oldPaper && Array.isArray(s.papers) && s.papers.some((p) => p.no === i + 1);
+    g.append(svg('title', {}, `${label(x.t, x.span)} – ${x.head}${old ? '. Read it again' : ''}`));
+    if (old) { // the whole square can be pressed, not only the threads
+      g.append(svg('rect', { x: -6, y: -8, width: cell, height: H, class: 'belt-hit' }));
+      g.addEventListener('click', () => on.oldPaper(i + 1));
+    }
     root.append(g);
   });
   return h('div', { class: 'belt-wrap', title: 'Your campaign, woven turn by turn' }, root);

@@ -399,6 +399,7 @@
       },
       {
         "id": "trade",
+        "public": { "head": "LATVIA’S SPEECH IN GENEVA", "body": "It was not held. It is said to have been the most profitable of the session." },
         "label": "Skip the speech and work the corridor",
         "hint": "More is sold there than in the hall.",
         "effects": [["recog", 4], ["trade", 5]],
@@ -541,6 +542,7 @@
       },
       {
         "id": "trade",
+        "public": { "head": "A JUNCTION", "body": "A village of sixty people is to have one. It is not known what the trains will do there. In the Saeima the vote for the presidency went smoothly." },
         "label": "Sell your votes for a favour",
         "hint": "There is a railway junction you have always wanted.",
         "effects": [["party", 0.6], ["trust", -4], ["trade", 3], ["mood.latgale", 4]],
@@ -1110,6 +1112,7 @@
       },
       {
         "id": "box",
+        "public": { "head": "HALF A TONE", "body": "At the Song Festival one voice from the best box was too low throughout. The wireless has it on record. The choir has decided not to ask." },
         "label": "Pay for it, and take the best box",
         "hint": "People should see who paid.",
         "effects": [["people", 4], ["party", 1.3], ["trust", -1]],
@@ -1158,6 +1161,7 @@
       },
       {
         "id": "officers",
+        "public": { "head": "FOUR MAJORS", "body": "They have asked to be posted to the coast. None of them can swim." },
         "label": "Have a quiet word with the officers",
         "hint": "Find out who admires Warsaw, and post them to the lighthouses.",
         "effects": [["flag.loyal", 8], ["army", -2], ["trust", 4], ["mood.right", -4]],
@@ -1408,7 +1412,8 @@
         "odds": { "base": 0.2, "mods": [["recog", 0.006, 50], ["flag.lats", 0.1]] },
         "win": {
           "effects": [["money", 2], ["rel.sweden", 6], ["recog", 4]],
-          "result": "He looks at you for some time. “You are the first,” he says, and signs."
+          "result": "He looks at you for some time. “You are the first,” he says, and signs.",
+          "public": { "head": "MATCHES", "body": "Mr Kreuger has left Rīga. He is said to have been surprised. It is not known when that last happened." }
         },
         "lose": {
           "effects": [["rel.sweden", -4]],
@@ -1417,6 +1422,7 @@
       },
       {
         "id": "no",
+        "public": { "head": "THE PORTER OF THE FINANCE MINISTRY", "body": "He has bought a bicycle. He says that he held a door open for somebody." },
         "label": "Show him the door, politely",
         "hint": "Matches are a small thing. So are you, to him.",
         "effects": [["trust", 3], ["mood.left", 4], ["rel.sweden", -6]],
@@ -1940,6 +1946,7 @@
       },
       {
         "id": "refuse",
+        "public": { "head": "TALKS END WITHOUT A STATEMENT", "body": "There had been talks, then." },
         "label": "Refuse, and tell nobody why",
         "hint": "Some prices are the thing itself.",
         "effects": [["trust", 3], ["recog", 4], ["flag.q", 0]],
@@ -1965,6 +1972,7 @@
     "options": [
       {
         "id": "pay",
+        "public": { "head": "AN HONEST DEBTOR", "body": "In New York they are asking which country it is that has never been late. We can say that it is a small one, and that it would rather not be named." },
         "label": "Go on paying whoever sends the bill",
         "hint": "A small country lives on its signature.",
         "effects": [["recog", 6], ["trust", 2]],
@@ -2195,6 +2203,7 @@
       },
       {
         "id": "count",
+        "public": { "head": "A FAITHFUL READER", "body": "A gentleman has been sitting opposite the barracks for a week, reading a newspaper. It is always the same number." },
         "label": "Find out quietly who has been visiting the barracks",
         "hint": "You may not like the list.",
         "effects": [["flag.warned", 1], ["flag.loyal", 3], ["army", -1]],
@@ -2202,6 +2211,7 @@
       },
       {
         "id": "admire",
+        "public": { "head": "A REMARK", "body": "It was made about Estonia, in company, by somebody well known. By the end of the evening it had been in several other companies." },
         "label": "Remark that he seems to have managed it very quietly",
         "hint": "Somebody will repeat it.",
         "effects": [["trust", -6], ["mood.right", 7], ["flag.hinted", true]],
@@ -2307,6 +2317,7 @@
     "options": [
       {
         "id": "listen",
+        "public": { "head": "A LATE EVENING", "body": "There was a light in the flat of a well-known politician until three. It was the budget, we are told. There is no budget in April." },
         "label": "Ask them to sit down",
         "hint": "You are only listening. That is what everyone says afterwards.",
         "effects": [["flag.plan", "yours"], ["flag.loyal", 10], ["trust", -3]],
@@ -2315,6 +2326,7 @@
       },
       {
         "id": "refuse",
+        "public": { "head": "A SHORT VISIT", "body": "The Minister of War has paid a call, and stayed for four minutes. His driver had just lit a cigarette." },
         "label": "Show them out, and say nothing",
         "hint": "They will think again. So will you.",
         "effects": [["flag.plan", "refused"], ["flag.loyal", -8]],
@@ -2366,6 +2378,7 @@
       },
       {
         "id": "club",
+        "public": { "head": "GYMNASTICS", "body": "Four hundred members of the Workers’ Sports Guard are spending their nights in the People’s House. It is a course, says the instructor. He was wearing boots." },
         "label": "Warn the Workers’ Sports Guard and the unions",
         "hint": "They have batons, bicycles and good hearts.",
         "effects": [["flag.warned", 3], ["mood.left", 6], ["mood.right", -6], ["trust", 1]],
@@ -2401,6 +2414,7 @@
     "options": [
       {
         "id": "warn",
+        "public": { "head": "NERVES", "body": "It has been a long session. A physician advises deputies to sleep more, and to read less into staircases." },
         "label": "Tell the Speaker and anyone who will listen",
         "hint": "Few will.",
         "effects": [["flag.warned", 2], ["trust", 4], ["mood.left", 6]],
@@ -2409,6 +2423,7 @@
       },
       {
         "id": "call",
+        "public": { "head": "SEEN IN TOWN", "body": "A politician, leaving a general’s house at a late hour. Both say that they are old friends. They say it in the same words." },
         "label": "Call on one of the generals, as an old friend",
         "hint": "You will learn something. So will he.",
         "effects": [["flag.loyal", 10], ["flag.known", true]],
@@ -2416,6 +2431,7 @@
       },
       {
         "id": "none",
+        "public": { "head": "NO MORE CREAKING", "body": "The back stairs of the Saeima have been oiled. The caretaker says that it was not he." },
         "label": "Keep it to yourself",
         "hint": "It is only coats.",
         "effects": [["trust", -1]],
@@ -2833,6 +2849,10 @@
     "options": [
       {
         "id": "give",
+        "public": [
+          { "head": "A DELEGATION", "body": "It went up to the cabinet office with long faces, and came down with something under its arm." },
+          { "head": "ON THE STAIRS OF THE CABINET OFFICE", "body": "Five gentlemen were heard to say “thank you”. The doorkeeper has asked us to print the date." }
+        ],
         "label": "Give them {gift}",
         "hint": "It costs a coin. It will be remembered until spring.",
         "cost": 1,
@@ -2842,6 +2862,10 @@
       },
       {
         "id": "word",
+        "public": [
+          { "head": "THE GOVERNMENT WILL LOOK INTO IT", "body": "This was learned yesterday. It was not learned what." },
+          { "head": "A PROMISE", "body": "Somebody has been promised something. Both sides say that they are satisfied, and neither will say with what." }
+        ],
         "label": "Promise to look into it personally",
         "hint": "Free, if they believe you.",
         "odds": { "base": 0.5, "mods": [["trust", 0.006, 50], ["people", 0.004, 50]] },
@@ -2945,6 +2969,7 @@
     "options": [
       {
         "id": "no",
+        "public": { "head": "POTATOES", "body": "They will go on being peeled by hand, a businessman regrets. He has a relative in politics, he says, but one would not know it." },
         "label": "Say no",
         "hint": "Christmas will be difficult.",
         "effects": [["trust", 3], ["party", 0.3]],
@@ -2998,6 +3023,7 @@
       },
       {
         "id": "blind",
+        "public": { "head": "A BEAUTIFUL SUNSET", "body": "It was admired along the whole coast of Kurzeme by the coastguard, which was facing it." },
         "label": "Look at the sunset",
         "hint": "It is a fine coast.",
         "effects": [["people", 3], ["rel.finland", -4], ["trade", 1]],
@@ -3202,6 +3228,7 @@
     "options": [
       {
         "id": "flip",
+        "public": { "head": "AN EXHIBIT", "body": "A coin is standing on its edge on the stairs of two ministries. Both have entered it in their inventories, and nobody may touch it." },
         "label": "Toss a coin",
         "hint": "A lats, if you have one.",
         "effects": [["trust", -1], ["people", 3]],
@@ -3374,6 +3401,7 @@
       },
       {
         "id": "you",
+        "public": { "head": "THE NEW COIN", "body": "It will show a girl. There was another suggestion, says the Bank of Latvia, and it will not say whose head that was." },
         "label": "Suggest a head of government instead",
         "hint": "It is done in other countries.",
         "effects": [["people", -4], ["trust", -3], ["party", 0.3]],
@@ -3436,6 +3464,7 @@
       },
       {
         "id": "talk",
+        "public": { "head": "NIGHT TRAM", "body": "One was seen in the suburbs at four in the morning, with a single passenger. The drivers had been on strike until half past three." },
         "label": "Sit down with them until somebody gives in",
         "hint": "Bring sandwiches.",
         "odds": { "base": 0.5, "mods": [["towns", 0.006, 45], ["mood.left", 0.004, 45]] },
@@ -3443,7 +3472,7 @@
           "effects": [["towns", 4], ["people", 4], ["trust", 3]],
           "result": "At four in the morning they settle for the stoves, and drive you home."
         },
-        "lose": { "effects": [["people", -4], ["towns", -2]], "result": "At four in the morning they eat your sandwiches and go on striking." }
+        "lose": { "effects": [["people", -4], ["towns", -2]], "result": "At four in the morning they eat your sandwiches and go on striking.", "public": { "head": "BREAKFAST", "body": "The tram drivers are still on strike. Before sunrise they were seen eating sandwiches from the state chancellery." } }
       },
       {
         "id": "army",
@@ -3562,6 +3591,7 @@
     "options": [
       {
         "id": "read",
+        "public": { "head": "A TRIUMPH AT VALMIERA", "body": "The temperance societies have never applauded so long. The brewers were expecting a speaker on the same evening. They are still waiting." },
         "label": "Read it, and change one word",
         "hint": "“Never”, in the right places.",
         "odds": { "base": 0.55 },
@@ -3569,7 +3599,7 @@
           "effects": [["party", 1.4], ["people", 2]],
           "result": "“Beer has never made this nation strong!” It is the greatest success of your career."
         },
-        "lose": { "effects": [["party", -0.6], ["people", 1]], "result": "You miss one. The brewers have it framed." }
+        "lose": { "effects": [["party", -0.6], ["people", 1]], "result": "You miss one. The brewers have it framed.", "public": { "head": "A SPEECH AT VALMIERA", "body": "The temperance societies had not expected it. The brewers have asked for the text." } }
       },
       {
         "id": "honest",

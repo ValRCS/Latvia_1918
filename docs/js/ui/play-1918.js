@@ -75,7 +75,7 @@ export function play(app) {
   function footer() {
     const { s, c } = app;
     const total = parseMonth('1920-03') - parseMonth(c.scenario.start) + 2;
-    return [belt(s, total), h('button', { type: 'button', id: 'end-turn', class: `primary end ${view.confirmEnd ? 'confirm' : ''}`, disabled: s.phase !== 'act', onclick: on.endTurn },
+    return [belt(s, total, undefined, app.on), h('button', { type: 'button', id: 'end-turn', class: `primary end ${view.confirmEnd ? 'confirm' : ''}`, disabled: s.phase !== 'act', onclick: on.endTurn },
       view.confirmEnd ? `End with ${s.ap} unused?` : s.span > 1 ? 'End quarter' : 'End month')];
   }
 
@@ -98,6 +98,6 @@ export function play(app) {
     keep() { if (app.s.over && continuation(app.s, app.c).ok) Save.keepResult(resultOf(app.s, app.c)); },
     title: 'Latvia 1918',
     blurb: 'You have a flag, a borrowed theatre and a few hundred men. Every army in the region is passing through. Last until the peace treaty.',
-    foot: 'November 1918 to August 1920, about 18 turns, 30 to 45 minutes. Starting a new campaign replaces the one in progress.',
+    foot: 'November 1918 to August 1920, about 18 turns, 30 to 45 minutes.',
   };
 }

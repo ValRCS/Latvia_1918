@@ -36,6 +36,7 @@
     "appointedBody": "{old} has asked to be relieved, and was surprised to read it. {name} takes over on Monday.",
     "counterWon": "It works. By evening the flag is up again in {region}, on a broom handle, the wrong way round, and nobody minds.",
     "counterLost": "It fails, at the second village. Those who come back do not say much. You read the list yourself.",
+    "counterLostBody": "It got as far as the second village. Those who have come back do not say much.",
     "counterWonHead": "{REGION} IS OURS AGAIN",
     "counterLostHead": "ATTACK IN {REGION} FAILS",
     "motionWon": "Fifty-one hands. The government packs its papers. The President has already put his spectacles on.",
@@ -43,6 +44,7 @@
     "motionWonHead": "NO CONFIDENCE",
     "motionLostHead": "THE GOVERNMENT SURVIVES A VOTE",
     "resign": "You resign. It is a good speech, and quite a few people have come to hear it. Then you go out by the side door, where the umbrellas are.",
+    "resignBody": "It was a good speech, and quite a few people had come to hear it. Afterwards the side door was used, where the umbrellas are.",
     "resignHead": "THE GOVERNMENT RESIGNS",
     "walkHead": "A MINISTER WALKS OUT",
     "formsHead": "{LEADER} FORMS A CABINET",
@@ -323,6 +325,29 @@
       "truce": "A cabinet of everybody",
       "truceText": "All parties sit in one cabinet, and nobody will bring it down until this is over. They still shout.",
       "officers": "The officers, who tried it once"
+    },
+    "signs": {
+      "hold": "hold {p}",
+      "attack": "attack {p}",
+      "main": "Main front",
+      "them": "Against you",
+      "us": "For you",
+      "unsure": "Not certain",
+      "kinds": {
+        "rifle": ["rifle", "rifles"],
+        "tank": ["tank", "tanks"],
+        "trench": ["line of trenches", "lines of trenches"],
+        "train": ["armoured train", "armoured trains"],
+        "ship": ["warships", "warships"],
+        "river": ["the river", "the river"],
+        "forest": ["the ground", "the ground"]
+      },
+      "sides": { "EST": "Estonian", "FIN": "Finnish" },
+      "title": "If they came",
+      "come": "What they would send against one place",
+      "stand": "What would stand there",
+      "note": "Every sign weighs the same. Equal rows are an even chance.",
+      "noteRange": "An outlined rifle is one that some reports have, and others do not."
     },
     "defence": {
       "title": "Defence",
@@ -824,7 +849,14 @@
           "A turn",
           [
             "Half a year at first, then a quarter, and from the summer of 1939 a month or two.",
-            "First the budget, every January. Then dispatches. Then your decisions, two or three of them. Then the newspaper."
+            "First the budget, every January. Then dispatches. Then your decisions, two or three of them. Then the newspaper. On a keyboard 1 to 4 move to an answer, and Enter takes it."
+          ]
+        ],
+        [
+          "The newspaper",
+          [
+            "It prints what is public. What was said between you and whoever was in the room is not, but sometimes the paper has noticed something all the same. Under the regime that sounds like a statement, and with a free press like a rumour.",
+            "Select a sign to read the newspaper of that turn again, and below it what the paper did not know. The menu has all past numbers too."
           ]
         ],
         [
@@ -845,6 +877,24 @@
           "If it comes to war",
           [
             "Choose a main front, dig, take back what you can, and hold Rīga until March 1940. Everybody is called up without your order, and most other business has to wait. In March there will be a peace, and it will cost something. After it they do not attack in June. They count again in autumn."
+          ]
+        ],
+        [
+          "The signs",
+          [
+            "From July 1938 the Defence page compares **what would come and what would stand**. Your army is on the map as soon as you call anybody up. From September 1939 both armies are. In war every front has a plate: above the line whoever comes, below it whoever stands there.",
+            "A sign stands for strength, not for heads. All weigh the same, so equal rows are an even chance."
+          ],
+          [
+            ["rifle", "LV", "Your army, as strong as the country behind it"],
+            ["rifle", "LV", "Some reports have it, and others do not. A Saeima knows better", true],
+            ["rifle", "EST", "Estonia, if it stands beside you"],
+            ["rifle", "FIN", "Divisions that the Finns keep busy"],
+            ["trench", "LV", "Trenches. They count in full only if the plans face east"],
+            ["river", "LAND", "The Daugava"],
+            ["forest", "LAND", "Ground that is easier to defend than to attack"],
+            ["rifle", "RED", "The Red Army"],
+            ["tank", "RED", "Its tanks. Latvia has fewer than thirty, which is not enough for a sign"]
           ]
         ],
         [

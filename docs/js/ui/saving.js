@@ -125,8 +125,7 @@ export function makeSaving(app, put) {
   async function take(s, kept = () => false) {
     const chapter = Save.chapterOf(s);
     const own = app.s && Save.chapterOf(app.s) === chapter ? app.s : Save.load(chapter);
-    const begun = own && (own.log?.length || own.turn > 1);
-    if (!begun || kept(own) || (own.turn <= s.turn && Save.goesOnFrom(s, Save.campaignId(own), Save.trail(own)))) { await put(s); return; }
+    if (!Save.begun(own) || kept(own) || (own.turn <= s.turn && Save.goesOnFrom(s, Save.campaignId(own), Save.trail(own)))) { await put(s); return; }
     next = { s, own };
     view.modal = 'replace';
     app.render();
@@ -172,12 +171,16 @@ export function makeSaving(app, put) {
     const what = (x) => `${x.leader}, ${Save.reached(x)}`;
     return paper('Replace the campaign in this browser?',
       h('p', {}, h('strong', {}, 'Here now: '), what(own)), h('p', {}, h('strong', {}, 'To be opened: '), what(s)),
-      h('p', {}, 'The campaign here has decisions that the other one does not. A browser keeps only one campaign of each chapter.'),
-      h('div', { class: 'sheet-actions' }, back('Keep it'), h('button', { type: 'button', 'data-save': 'file', 'data-words': 'Save it to a file first', onclick: () => keepOwn(own) }, 'Save it to a file first'), primary('Replace it', () => put(s))));
+      h('p', {}, 'The campaign here has decisions that the other one does not. It will be set aside, and the first screen can bring it back until another one is replaced.'),
+      h('div', { class: 'sheet-actions' }, back('Keep it'), keep(own), primary('Replace it', () => { Save.setAside(Save.chapterOf(own), own); return put(s); })));
   }
   async function keepOwn(own) { Save.exportFile(own, await app.content(Save.chapterOf(own))); say('file', 'Saved'); }
 
+  /** For other sheets that are about to replace a campaign. */
+  const keep = (own) => h('button', { type: 'button', 'data-save': 'file', 'data-words': 'Save it to a file first', onclick: () => keepOwn(own) }, 'Save it to a file first');
+
   return {
+    keep,
     /** Reads the settings. Without a client ID the game offers files only. */
     async ready(url = './data/drive.json') {
       try {

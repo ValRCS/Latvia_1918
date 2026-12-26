@@ -88,7 +88,7 @@ export function play(app) {
 
   function footer() {
     const { s } = app;
-    return [belt(s, 31, MEANING_1920), h('button', { type: 'button', id: 'end-turn', class: `primary end ${view.confirmEnd ? 'confirm' : ''}`, disabled: s.phase !== 'act', onclick: on.endTurn },
+    return [belt(s, 31, MEANING_1920, app.on), h('button', { type: 'button', id: 'end-turn', class: `primary end ${view.confirmEnd ? 'confirm' : ''}`, disabled: s.phase !== 'act', onclick: on.endTurn },
       view.confirmEnd ? `End with ${s.ap} unused?` : s.span >= 4 ? 'End half-year' : s.span === 2 ? 'End winter' : 'End month')];
   }
 

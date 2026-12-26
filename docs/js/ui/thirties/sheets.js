@@ -3,6 +3,8 @@ import { h, svg } from '../dom.js';
 import { label } from '../../engine/calendar.js';
 import { samePerson, wayOf } from '../../engine/thirties/start.js';
 import { belt } from '../belt.js';
+import { frontPages } from '../sheets.js';
+import { signKey } from '../signs.js';
 import { swatch } from '../republic/chamber.js';
 import { listing } from '../republic/words.js';
 import { chanceText, chanceWord, list, speaker } from './words.js';
@@ -46,14 +48,14 @@ export function endingSheet(s, c, on) {
   return h('article', { class: `ending ${o.free ? '' : 'fallen'}` },
     h('p', { class: 'folio' }, h('span', {}, label(last.t, last.span)), h('span', {}, s.way === 'leader' ? s.leader : `${s.leader}, ${S.parties[s.party].name}`)),
     h('h1', { id: 'sheet-title' }, o.title), o.texts.map((x) => h('p', { class: 'end-text' }, x)), o.war && h('p', { class: 'end-text' }, o.war), o.out && h('p', { class: 'end-text' }, t('ending.out')),
-    belt(s, 0, list(c, 'belt')),
+    belt(s, 0, list(c, 'belt'), on),
     h('dl', { class: 'fates' }, h('div', {}, h('dt', {}, t('ending.latvia')), h('dd', {}, E.latvia[o.latvia].title)), h('div', {}, h('dt', {}, t('ending.you')), h('dd', {}, o.fate)), h('div', {}, h('dt', {}, t('ending.conduct')), h('dd', {}, o.how.title), h('dd', { class: 'why' }, o.how.text))),
     h('div', { class: 'verdict' }, h('div', { class: 'score' }, h('strong', {}, String(o.score)), h('span', {}, t('ending.of')), h('span', {}, t('ending.history', { n: o.history }))), h('div', {}, h('h2', {}, o.rank.title), h('p', {}, o.rank.text))),
     h('table', { class: 'change' }, h('tbody', {}, o.rows.map(([id, v, m]) => h('tr', {}, h('th', { scope: 'row' }, t(`score.${id}`)), h('td', {}, `${v} / ${m}`))))),
     o.free && h('p', { class: 'small-print' }, t('ending.free')),
     rollCall(s, c), toldChart(s, c),
     h('section', {}, h('h3', {}, t('ending.saved')), h('p', { class: 'end-text' }, `${built.length ? `${listing(built)}.` : t('ending.built')} ${o.dead ? t('ending.dead', { n: (Math.round(o.dead * 10) * 100).toLocaleString('en-GB') }) : ''}`)),
-    h('h3', {}, t('ending.fronts')), h('ol', { class: 'fronts' }, s.history.map((x) => h('li', {}, h('span', {}, label(x.t, x.span)), ` ${x.head}`))),
+    h('h3', {}, t('ending.fronts')), frontPages(s, on),
     h('div', { class: 'sheet-actions' }, on.saves('Save'), h('button', { type: 'button', class: 'primary', onclick: on.newGame }, t('ending.again'))));
 }
 
@@ -62,7 +64,7 @@ const rich = (text) => text.split('**').map((x, i) => (i % 2 ? h('strong', {}, x
 export function helpSheet(c, on) {
   const t = speaker(c); const H = list(c, 'help');
   return h('article', { class: 'doc' }, h('h1', { id: 'sheet-title' }, H.title), h('p', {}, H.intro),
-    H.parts.map(([title, ps], i) => [h('h2', {}, title), ps.map((p) => h('p', {}, rich(p), i === H.parts.length - 1 && on.openDrive() && H.drive))]),
+    H.parts.map(([title, ps, key], i) => [h('h2', {}, title), ps.map((p) => h('p', {}, rich(p), i === H.parts.length - 1 && on.openDrive() && H.drive)), key && signKey(key)]),
     h('h2', {}, H.beltTitle), h('ul', {}, Object.values(list(c, 'belt')).map((m) => h('li', {}, m))),
     h('div', { class: 'sheet-actions' }, h('button', { type: 'button', class: 'primary', onclick: on.closeModal }, t('help.back'))));
 }
