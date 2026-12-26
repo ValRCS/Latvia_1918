@@ -2698,6 +2698,18 @@
         "hint": "They will need them, to find it.",
         "result": "On the thirteenth day the answer is ready. In the meantime they have also written the plan."
       }
+    ],
+    "variants": [
+      {
+        "id": "west",
+        "options": [
+          {
+            "id": "answer",
+            "hint": "“There is one. It is being turned round. I am glad that everybody has heard me.”",
+            "headline": "“IT IS BEING TURNED ROUND”"
+          }
+        ]
+      }
     ]
   },
   {
@@ -5012,7 +5024,12 @@
         "id": "yield",
         "label": "Let {name} be right",
         "hint": "In front of everybody.",
-        "result": "You say that you had not seen it that way. There is a small noise in the room. It is six people breathing in."
+        "result": "You say that you had not seen it that way. There is a small noise in the room. It is six people breathing in.",
+        "more": {
+          "0": { "result": "You put the paper away and ask what is next on the agenda. Nobody can remember." },
+          "1": { "result": "You say, “Good.” Somebody drops a pencil. One can hear it roll the whole length of the table." },
+          "2": { "result": "You thank {name}. The secretary asks how that should be put in the minutes. You say: as it was." }
+        }
       },
       {
         "id": "later",

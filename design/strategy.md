@@ -122,7 +122,7 @@ The [architecture](architecture/README.md) was analysed on 25 December 2026. Wha
 ## Order of work
 
 1. ~~Release 0.2. Foundation for chapters. Agree the outline of chapter 2. Build it.~~ Done on 25 December 2026.
-2. Play chapters 2 and 3, then test all three with someone new. Chapter 3 was played on 26 December 2026. The [improvement plan](chapter-3-improvement-plan.md) follows from it: 0.5.2 and 0.6.0 (war, peace and the summer after) are done. 0.6.1 comes next, then 0.7 with the [public versions of private stories](newspaper-public-versions.md). See [how to test](playtests/how-to-test.md).
+2. Play chapters 2 and 3, then test all three with someone new. Chapter 3 was played on 26 December 2026. The [improvement plan](chapter-3-improvement-plan.md) follows from it: 0.5.2, 0.6.0 (war, peace and the summer after) and 0.6.1 (polish) are done. Next comes 0.7 with the [public versions of private stories](newspaper-public-versions.md). See [how to test](playtests/how-to-test.md).
 3. Correct what they find. A historian reads May 1934 and June 1940.
 4. Language files (F1), then Latvian.
 5. ~~Plan chapter 3, and build it.~~ Done on 26 December 2026.

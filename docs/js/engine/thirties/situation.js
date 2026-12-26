@@ -32,7 +32,7 @@ export function estonia(s) {
 /** What a neighbour's name should be followed by, if it is more than a matter of friendship. An id of ui.standing, or null. */
 export function standing(s, id) {
   if (isGone(s, id)) return null;
-  if (id === 'russia') return s.war ? 'war' : s.flags.peace ? 'treaty' : null;
+  if (id === 'russia') return s.war ? 'war' : s.flags.peace ? 'treaty' : s.done.june_held ? 'truce' : null;
   if (id === 'estonia') return { fighting: 'fighting', bases: 'bases', peace: 'peace' }[estonia(s)] ?? null;
   if (id === 'finland') return s.t < T('1939-12') ? null : s.t >= T('1940-03') ? 'peace' : s.war ? 'fighting' : 'war';
   if (id === 'lithuania') return s.t >= T('1939-10') ? 'bases' : null;

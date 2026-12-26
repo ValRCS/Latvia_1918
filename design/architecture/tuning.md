@@ -100,7 +100,8 @@ These need no knowledge of the code.
 | Where | What |
 | --- | --- |
 | `rules.json` → `sum` | What draws Moscow and what it would cost. **`coast`, `moment` and `army` decide nearly everything.** Change them by one or two points at a time |
-| → `sum.unfinished` | How much more dangerous the autumn is after a war and a peace. The answers of that summer (`flag.given`, `flag.refused`) stand in `events.json` |
+| → `sum.relations` | After a peace: where a treaty puts relations with Moscow, points for each step, and the most that they can be worth |
+| → `sum.unfinished` | How much more dangerous the autumn is after a war and a peace, whatever one does. The answers of that summer (`flag.given`, `flag.refused`) stand in `events.json` |
 | → `army`, `neighbours`, `war` | What unity does to guns, when Estonia refuses, battles. `war.concentrated`: what a second attack on the only way in is worth |
 | → `leash` | When Berlin’s friendship protects, and when it becomes a leash |
 | → `reports`, `regime`, `palace` | How wide the ranges are, what ministers and pillars do, what endangers the chair |

@@ -5,7 +5,7 @@ import { test } from './lang.js';
 
 export function buildPaper(s, c, { before, season }) {
   const N = c.news;
-  const items = s.notes.filter((n) => n.head);
+  const items = s.notes.filter((n, i, all) => n.head && all.findIndex((x) => x.head === n.head) === i);
   if (season.empty) items.push({ kind: 'home', w: 50, ...pick(s, N.empty) });
   else if (season.prices && rand(s) < 0.7) items.push({ kind: 'home', w: 42, ...pick(s, N.prices) });
   if (s.t >= parseMonth('1930-07') && s.t < parseMonth('1933-07') && rand(s) < 0.6) items.push({ kind: 'home', w: 45, ...pick(s, N.slump) });

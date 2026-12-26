@@ -1,6 +1,23 @@
 # Chapter 3: improvement plan after the first playthrough
 
-Status: **agreed** on 26 December 2026. Valdis accepted all five recommendations at the end. **0.5.2 and 0.6.0 are done**, 0.6.1 and 0.7 are not. The findings describe version 0.5.1. The playtest itself is recorded [here](playtests/2026-12-26-valdis-chapter-3.md).
+Status: **agreed** on 26 December 2026. Valdis accepted all five recommendations at the end. **0.5.2, 0.6.0 and 0.6.1 are done**, 0.7 is not. The findings describe version 0.5.1. The playtest itself is recorded [here](playtests/2026-12-26-valdis-chapter-3.md).
+
+## What 0.6.1 changed, and where it differs from the plan
+
+- **Done:** E3, the rest of C3 and C4, the wartime newspaper, new small stories, and a last reading.
+- **How it was read:** all 131 dispatches, long parts of five campaigns turn by turn as a player sees them, and the war newspapers of five more. Two whole campaigns were played with a mouse, one of them at the size of a telephone. The counts below come from several hundred automatic campaigns each.
+- **Relations with Moscow.** Letting them count was not enough: after a war they stood at −98 in nearly every campaign, and could only stay there. A treaty now begins a new page, at −30. From then on they are worth up to 4 points against or for Latvia in autumn. The fixed line “They do not like to leave things unfinished” fell from 10 points to 5.5, so that the danger is about the same and more of it can be influenced.
+- **Every country page has “What it is good for”,** not only Moscow’s. It says truthfully what friendship changes. For Poland and Sweden that is little.
+- **Country pages by period:** 3 to 11 descriptions for each of the eight. The list of countries also stops speaking of eight governments when three of them have gone.
+- **The wartime newspaper** has a line of its own under the title, a story about the neighbours in nearly every number, and 20 quiet small stories. Two lost regions no longer get the same article. If Rīga falls, that number has nothing else in it.
+
+Found in the reading, not in the plan, and repaired:
+
+- **After the Saeima has been called back** the game went on joking about a silenced country: a hymn competition, “I have no opinion”, eleven people in custody for a joke, the festival of 15 May. In 114 of 120 campaigns of the leader the automatic players call it back, so this was the usual case.
+- **The same words again and again.** A visit to a region is made nine times in a campaign and always met the same old woman. Sixteen decisions now have two to eleven results, and three of them also two to four headlines or articles. The advisers, the budget news and the yearly refusal have more than one wording, too.
+- **“Winter” in October 1939,** a plan that “faces east” although nobody had turned it round, half a common staff described as none at all, “What is new? – Nothing” in the month of a peace, and the same headline twice in one number.
+
+Checked: five new tests. 945 campaigns saved by 0.6.0 can be finished. A campaign that had already signed its peace gets its new page when it is opened. Odds as in 0.6.0 (after an own peace 76% against 77%).
 
 ## What 0.6.0 changed, and where it differs from the plan
 

@@ -3,6 +3,7 @@
 // A chapter supplies its language and the hooks below, and keeps what is its own: money, politics, endings.
 
 import { outcome, record } from './log.js';
+import { retold } from './wording.js';
 import { rand, pick } from './rng.js';
 import { label, parseMonth } from './calendar.js';
 
@@ -48,6 +49,7 @@ export function makeCycle(H) {
   const T = parseMonth;
   const dress = H.dress ?? ((s, item) => item);
   /** Which wording was on the table, if it was not the usual one. */
+  const times = (s, same) => (s.log ?? []).filter(same).length;
   const worn = (x) => (x.worn ? { worn: x.worn } : {});
 
   const eventNow = (s, c, id) => { const e = c.eventById[id]; return e ? H.fill?.(s, c, e) ?? (H.fill && (e.dynamic || e.regional) ? null : e) : null; };
@@ -88,7 +90,7 @@ export function makeCycle(H) {
     const o = e.options.find((x) => x.id === optionId);
     if (!o || !open(s, o) || (o.show && !test(s, o.show))) throw new Error(`Option ${optionId} is not available for ${e.id}`);
     if (o.cost) s.stats.money -= o.cost;
-    const out = resolve(s, o, { ...ctx, c });
+    const out = resolve(s, retold(o, times(s, (x) => x.event === e.id && x.option === o.id)), { ...ctx, c });
     if (o.cost) out.deltas.unshift({ path: 'money', from: s.stats.money + o.cost, to: s.stats.money });
     if (!e.dynamic) s.done[e.id] = o.id;
     if (out.headline) s.notes.push({ w: out.weight ?? e.weight ?? 60, kind: 'event', head: out.headline, body: out.body ?? out.text });
@@ -173,7 +175,7 @@ export function makeCycle(H) {
     if (a.cost) s.stats.money -= a.cost;
     if (a.cool) s.cool[target ? `${a.id}:${target}` : a.id] = s.t + a.cool;
     if (a.once) s.flags[`did_${a.id}`] = true;
-    const out = (a.special && H.perform(s, c, a, target, () => oddsOf(s, c, a, target))) || resolve(s, a, { c });
+    const out = (a.special && H.perform(s, c, a, target, () => oddsOf(s, c, a, target))) || resolve(s, retold(a, times(s, (x) => x.do === 'act' && x.id === a.id)), { c });
     if (a.cost && out.deltas) out.deltas.unshift({ path: 'money', from: s.stats.money + a.cost, to: s.stats.money });
     H.clampAll(s);
     if (out.headline) s.notes.push({ w: out.weight ?? 35, kind: 'action', head: out.headline, body: out.body ?? out.text });

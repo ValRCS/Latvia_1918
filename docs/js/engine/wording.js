@@ -30,7 +30,14 @@ export function overlay(rules, words) {
 export function dress(item, holds) {
   const on = (item?.variants ?? []).filter((v) => holds(v));
   if (!on.length) return item;
-  return on.reduce((x, { id, if: when, ...v }) => overlay(x, v), { ...item, worn: on.map((v) => v.id) });
+  // Other ways of telling the result belong to the result that they were written for.
+  return on.reduce((x, { id, if: when, ...v }) => ({ ...overlay(x, v), ...(v.result && !v.more ? { more: undefined } : {}) }), { ...item, worn: on.map((v) => v.id) });
+}
+
+/** What is done again and again is not told in the same words every time. n: how often it has been done before. */
+export function retold(item, n) {
+  const i = n % ((item.more?.length ?? 0) + 1);
+  return i ? { ...item, ...item.more[i - 1] } : item;
 }
 
 /** A sentence of the interface or the engine by its name, with its blanks filled in. */

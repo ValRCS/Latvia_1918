@@ -39,7 +39,7 @@ function worth(s, c, effects, w) {
     let k = 0;
     if (path in w && head !== 'army') k = w[path];
     if (path === 'stake' && w.careful && s.stats.stake + d > ENOUGH) k = -w.stake; // the advisers warn of it, and a person would listen
-    else if (head === 'rel') k = key === 'estonia' ? w.estonia : key === 'finland' ? w.finland : key === 'russia' ? w.russia : w.abroad;
+    else if (head === 'rel') k = key === 'estonia' ? w.estonia : key === 'finland' ? w.finland : key === 'russia' ? (s.flags.peace ? 0.07 : w.russia) : w.abroad;
     else if (head === 'mood' || head === 'bloc') k = path === 'mood.army' ? w.army : w.mood;
     else if (path === 'flag.pretexts') k = -1.2;
     else if (path === 'flag.dead') k = -3;

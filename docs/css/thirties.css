@@ -7,7 +7,7 @@
 .blocs .band { margin: 6px 0 5px; } .told .band { margin: 6px 0 9px; } .told h3 { margin: 0; }
 .chairs { display: grid; } .chairs > li { padding: 10px 0; border-bottom: 1px solid var(--line); } .chairs summary { cursor: pointer; font-size: 13px; color: var(--amber); text-decoration: underline; text-underline-offset: 3px; padding: 3px 0; }
 .chairs .kind { font-size: 13px; font-weight: 600; } .kind.argues { color: var(--good); } .kind.agrees { color: var(--amber); } .kind.friend { color: var(--mist); } .kinds { display: grid; gap: 7px; padding-bottom: 5px; } .kinds .dine { margin: 0; text-align: left; }
-.gap { margin-top: 14px; } .dine.on { background: var(--amber); color: #2a1c00; border-color: var(--amber); }
+.gap, .good-for { margin-top: 14px; } .good-for h3 { margin-bottom: 4px; } .dine.on { background: var(--amber); color: #2a1c00; border-color: var(--amber); }
 .action .shows { color: var(--amber); font-weight: 400; }
 .front .action { margin-top: 8px; }
 

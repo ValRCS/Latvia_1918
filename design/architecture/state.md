@@ -183,7 +183,7 @@ Every phase has a promise about `cabinet` and `talks`: in `talks` there is a `ta
 | --- | --- |
 | Story, set and read by the data files | `treaty`, `landPromise`, `sovietTrade`, `warned`, `plan` |
 | Hidden figures used by the rules | `plot`, `loyal`, `thunder`, `inflation`, `debt` |
-| Bookkeeping by the engine | `did_<action>`, `usedNews` (chapter 3: `printed`, with the month), `emptyAt`, `peaceAt`, `before` (the regions on the day before the war), `winter`, `stoodAgain`, `brokeAgain` (how the last weeks went), `given` and `refused` (points in Moscow’s sum), `trains`, `used`, `movedAt`, `workedThisTurn` |
+| Bookkeeping by the engine | `did_<action>`, `usedNews` (chapter 3: `printed`, with the month), `emptyAt`, `peaceAt`, `before` (the regions on the day before the war), `winter`, `stoodAgain`, `brokeAgain` (how the last weeks went), `given` and `refused` (points in Moscow’s sum), `trains`, `reopened` (the treaty has put relations with Moscow on a new page), `used`, `movedAt`, `workedThisTurn` |
 | One note made by the interface | `metAbroad`: the hint on the map has done its work |
 
 The first two kinds belong together. The other two would be better elsewhere.

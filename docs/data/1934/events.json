@@ -1455,7 +1455,8 @@
     "options": [
       { "id": "answer", "effects": [["trust", 5], ["law", 2], ["men", 3], ["rel.russia", -6], ["people", 3]], "weight": 72 },
       { "id": "later", "print": true, "effects": [["trust", -3], ["men", 3], ["lines", 3]] }
-    ]
+    ],
+    "variants": [{ "id": "west", "if": ["project.east", "==", 0], "options": [{ "id": "answer" }] }]
   },
   {
     "id": "fullpowers",
@@ -2370,7 +2371,7 @@
     "id": "e_joke",
     "window": ["1935-07", "1940-03"],
     "filler": true,
-    "if": ["way", "==", "leader"],
+    "if": [["way", "==", "leader"], ["flag.saeima", "!=", true]],
     "options": [
       { "id": "ask", "effects": [["candour", 7], ["mood.workers", 2]] },
       { "id": "free", "effects": [["law", 3], ["candour", 3], ["mood.workers", 4], ["mood.guard", -2]] },
@@ -2401,7 +2402,7 @@
     "id": "e_letterbox",
     "window": ["1936-01", "1939-06"],
     "filler": true,
-    "if": [["way", "==", "leader"], ["region.kurzeme", "==", "LV"]],
+    "if": [["way", "==", "leader"], ["flag.saeima", "!=", true], ["region.kurzeme", "==", "LV"]],
     "options": [
       { "id": "answer", "effects": [["candour", 7], ["people", 1], ["schools", 1]] },
       { "id": "burn", "effects": [["candour", -5], ["mood.officials", 1]] },
@@ -2548,7 +2549,7 @@
     "window": ["1934-07", "1940-04"],
     "priority": 60,
     "options": [
-      { "id": "yield", "effects": [["candour", 6], ["law", 1.5], ["mood.officials", -2], ["people", 0.5]] },
+      { "id": "yield", "effects": [["candour", 6], ["law", 1.5], ["mood.officials", -2], ["people", 0.5]], "more": [{}, {}, {}] },
       { "id": "later", "effects": [["candour", -2], ["mood.officials", 2]] },
       {
         "id": "accept",

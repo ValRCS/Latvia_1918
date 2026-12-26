@@ -16,6 +16,7 @@ import { advice, objective } from './advice.js';
 import { band, chanceText, chanceWord, chips, figure, list, moodOfPillar, moodWord, span, speaker } from './words.js';
 import { sumIsOpen, sumPage } from './sum.js';
 import { isGone, standing } from '../../engine/thirties/situation.js';
+import { relations } from '../../engine/thirties/sum.js';
 
 export const tabsOf = (s) => ['situation', s.way === 'leader' ? 'regime' : 'parliament', 'projects', 'abroad', 'defence', 'budget'];
 const cap = (t) => t[0].toUpperCase() + t.slice(1);
@@ -175,7 +176,7 @@ export function effect(s, c, line, n) {
 function abroad(s, c, on, K) {
   const { t, words } = K;
   return [
-    h('section', {}, h('h2', {}, t('abroad.title')), h('p', { class: 'lede' }, s.office === 'opposition' ? t('abroad.out') : t('abroad.lede', { n: s.ap }))),
+    h('section', {}, h('h2', {}, t('abroad.title')), h('p', { class: 'lede' }, s.office === 'opposition' ? t('abroad.out') : t(s.t >= T('1940-07') ? 'abroad.ledeLate' : s.t >= T('1939-10') ? 'abroad.ledeWar' : 'abroad.lede', { n: s.ap }))),
     h('ul', { class: 'countries' }, Object.entries(c.countries).map(([id, plain]) => {
       const k = G.dressed(s, plain);
       const gone = isGone(s, id); const v = Math.round(s.rel[id]); const n = G.listActions(s, c, `country:${id}`).filter((x) => x.enabled).length;
@@ -184,13 +185,16 @@ function abroad(s, c, on, K) {
     })),
   ];
 }
+/** What relations with Moscow are worth in its own sum, in words. */
+const worth = (x, t) => (Math.abs(x) < 0.05 ? t('abroad.neither') : t(x > 0 ? 'abroad.forYou' : -x < 1 ? 'abroad.against' : 'abroad.against1', { x: Math.abs(x).toFixed(1) }));
 function country(s, c, id, on, K) {
   const { t, words, link } = K; const k = G.dressed(s, c.countries[id]); const v = Math.round(s.rel[id]); const gone = isGone(s, id); const P2 = c.scenario.projects;
   const near = { estonia: 'staff', finland: 'north', sweden: 'north' }[id];
   return [
     h('section', {}, h('button', { type: 'button', class: 'link back', onclick: () => on.tab('abroad') }, t('abroad.all')), h('h2', {}, k.name),
       gone ? [h('p', { class: 'holder RED' }, words('gone')[id][0]), h('p', {}, words('gone')[id][1])]
-        : [h('div', { class: 'relation' }, h('div', { class: 'rel-track', role: 'img', 'aria-label': `Relations ${v} on a scale from −100 to 100` }, h('i', { class: v >= 0 ? 'pos' : 'neg', style: v >= 0 ? { left: '50%', width: `${v / 2}%` } : { left: `${50 + v / 2}%`, width: `${-v / 2}%` } })), h('span', {}, relation(s, id, t))), h('p', {}, k.about)],
+        : [h('div', { class: 'relation' }, h('div', { class: 'rel-track', role: 'img', 'aria-label': `Relations ${v} on a scale from −100 to 100` }, h('i', { class: v >= 0 ? 'pos' : 'neg', style: v >= 0 ? { left: '50%', width: `${v / 2}%` } : { left: `${50 + v / 2}%`, width: `${-v / 2}%` } })), h('span', {}, relation(s, id, t))), h('p', {}, k.about),
+          h('div', { class: 'good-for' }, h('h3', {}, t('abroad.use')), h('p', { class: 'small' }, k.use, ' ', id === 'russia' && s.flags.peace && s.t < T('1940-12') && worth(relations(s, c), t)))],
       id === 'germany' && h('p', { class: 'small' }, t('abroad.stake', { x: Math.round(s.stats.stake) })),
       near && !gone && (s.projects[near] ?? 0) < P2[near].steps && h('p', { class: 'small' }, 'See also ', link(P2[near].name, 'projects'), ' under Projects.')),
     !gone && K.actions(`country:${id}`),

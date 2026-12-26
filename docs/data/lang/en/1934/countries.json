@@ -3,15 +3,40 @@
     "name": "Britain",
     "capital": "London",
     "offers": "Guns with a waiting list, and somewhere to keep the gold",
-    "about": "It buys nearly all your bacon and has a great deal on its mind. The ships off the coast are now a memory, and a photograph in the Foreign Office corridor.",
+    "use": "London lends guns more readily to somebody it knows, until the summer of 1939. Its friendship does not count in Moscow’s sum. That people abroad know of you does, a little.",
+    "about": "It buys your bacon by the shipload, and has a great deal on its mind. The ships off your coast are now a memory, and a photograph in the Foreign Office corridor.",
     "envoyLabel": "Visit London and Geneva",
     "envoy": "Remind London that you exist, and Geneva that it does.",
     "envoyWin": "You are given tea, sympathy and a copy of a speech about small nations.",
     "envoyLose": "The Foreign Secretary is in the country, or at lunch.",
     "variants": [
+      {
+        "id": "rearming",
+        "offers": "Guns with a longer waiting list, and somewhere to keep the gold",
+        "about": "It has begun to build aeroplanes and to dig trenches in its parks. It would like to know where Latvia stands, and hopes not to be asked the same thing."
+      },
       { "id": "munich", "envoyLose": "The Foreign Secretary is at Munich, or at lunch." },
       {
+        "id": "atwar",
+        "offers": "A safe for the gold, and good wishes",
+        "use": "It can do nothing for you now except know that you exist. That counts a little in Moscow’s sum, as people abroad who would talk about it.",
+        "about": "It is at war, and the way through the Baltic is closed. Some of your ships are in its harbours and much of your gold is in its cellars. It is having to queue for its own guns.",
+        "envoyWin": "You are given tea without sugar, sympathy, and the promise that you will be mentioned.",
+        "envoyLose": "The Foreign Office has moved the maps of the Baltic to the basement, to make room."
+      },
+      {
+        "id": "alone",
+        "offers": "A voice on the wireless in the evening",
+        "about": "France has gone, and it stands there by itself. It says so every evening on the wireless, in a calm voice. It has no guns to spare. It is collecting shotguns.",
+        "envoyLabel": "Send a courier to London",
+        "envoy": "By way of Stockholm, Petsamo and New York. It takes a month.",
+        "envoyWin": "He arrives with a smoked ham for the legation, and is asked to describe a country in which the lights are on.",
+        "envoyLose": "He is received in a cellar, very politely, between two alarms, and asked to come again when it is quieter."
+      },
+      {
         "id": "war",
+        "about": "It is at war itself, and deeply moved by yours. In the cinemas people stand up when Latvia is shown. It has promised to send what it can spare.",
+        "offers": "Sympathy, and what can be spared",
         "envoyLabel": "Ask London and Geneva for help",
         "envoy": "Tell London what is needed, and Geneva what has happened.",
         "envoyWin": "You are given a list of what can be spared. It is a short list, and every word of it is true.",
@@ -24,14 +49,20 @@
     "name": "Estonia",
     "capital": "Tallinn",
     "offers": "The only army that might ring you first",
+    "use": "Friendship and a common staff (Projects) decide whether Tallinn says no when it is asked. If it says no, it is one of the longest lines in Moscow’s sum.",
     "about": "It has a leader of its own now, and a general who thinks that your left flank is made of cardboard. He is not entirely wrong.",
     "envoy": "Spend three days with the leader, the general and a sauna.",
     "envoyWin": "The sauna is very hot. By midnight the word “alliance” has been used without irony.",
     "envoyLose": "The general is unable to receive you. He is on manoeuvres, against a map of Latvia.",
     "variants": [
       {
+        "id": "constitution",
+        "about": "Since January 1938 it has had a constitution again, and since the spring a president and a parliament. The general is still there. He has looked at your left flank again, and has asked whether it is meant to be like that."
+      },
+      {
         "id": "bases",
         "offers": "News of what it is like",
+        "use": "Its friendship no longer changes what Moscow decides. What it hears can still be useful.",
         "about": "It has twenty-five thousand Soviet soldiers in it, which is more than its own army had in peacetime. It says that its independence has not been touched. It says so rather often.",
         "envoy": "Go and ask how it is, somewhere with the wireless on.",
         "envoyWin": "You walk along the beach with the general for two hours. He tells you what they ask for, in which order, and how they look while they wait.",
@@ -39,16 +70,19 @@
       },
       {
         "id": "stood",
+        "use": "It is standing next to you. That is one of the longest lines in Moscow’s sum.",
         "about": "It said no in September, and nothing happened. It listens to the engines on the other side of its border every night, as you do, and in the morning the two of you compare."
       },
       {
         "id": "alone",
         "offers": "Correct relations",
+        "use": "Its friendship no longer changes what Moscow decides.",
         "about": "It said no, and a few days later you said yes. It has been very correct with you since then."
       },
       {
         "id": "fighting",
         "offers": "The other half of the front",
+        "use": "It holds the north. As long as it does, nobody can come at you from there.",
         "about": "It said no before you did, and was attacked on the same morning. It is holding the north. Its general has stopped mentioning your left flank.",
         "envoyLabel": "Send somebody to Tallinn",
         "envoy": "By night, in a car without lights.",
@@ -58,6 +92,7 @@
       {
         "id": "peace",
         "offers": "An ally, as long as it lasts",
+        "use": "It has stood beside you once. That counts in Moscow’s sum, even if it should not be able to do so again.",
         "about": "It fought beside you all winter, and signed on the same night. Moscow left it nearly all its land, and took a harbour at Paldiski, fifty kilometres from Tallinn, with room for an army."
       }
     ]
@@ -66,11 +101,27 @@
     "name": "Finland",
     "capital": "Helsinki",
     "offers": "An example, and a forest",
-    "about": "Decided some years ago that it is Scandinavian. It looks at its long eastern border in the evenings, and sharpens something.",
+    "use": "A friendly Finland counts in Moscow’s sum, up to the end. It counts for more if you have worked together (Projects).",
+    "about": "It is making up its mind to be Scandinavian. It looks at its long eastern border in the evenings, and sharpens something.",
     "envoy": "Go and listen to how quiet it is.",
     "envoyWin": "Nobody says anything until the coffee. Then the marshal says one sentence, and you write it down.",
     "envoyLose": "They receive you kindly and seat you next to Denmark.",
     "variants": [
+      {
+        "id": "nordic",
+        "about": "It has decided that it is Scandinavian, and has said so in its parliament. It looks at its long eastern border in the evenings, and sharpens something."
+      },
+      {
+        "id": "olympic",
+        "about": "It is getting ready for the Olympic Games of 1940, and is building bunkers across an isthmus. It hopes to need only one of the two."
+      },
+      {
+        "id": "talks",
+        "offers": "An example, if it holds",
+        "about": "It is talking in Moscow. It has said no twice, politely, and has sent the children of Helsinki to the country in case it has to say it again.",
+        "envoyWin": "You are asked how it was, in that room. You tell them about the length of the table, and they write it down.",
+        "envoyLose": "They receive you kindly. Everybody in the building has a rucksack beside his desk."
+      },
       {
         "id": "attacked",
         "offers": "An example",
@@ -81,32 +132,84 @@
       },
       {
         "id": "after",
-        "about": "It has lost a tenth of its land, and is still there. It looks at its new eastern border in the evenings, and sharpens something."
+        "about": "It has lost a tenth of its land, and is still there. It looks at its new eastern border in the evenings, and sharpens something.",
+        "envoy": "Go and listen to how quiet it is.",
+        "envoyWin": "Nobody says anything until the coffee. Then the marshal says one sentence, and you write it down.",
+        "envoyLose": "They receive you kindly and seat you next to Denmark."
       },
-      { "id": "denmark", "envoyLose": "They receive you kindly and seat you next to Sweden, which is looking at its plate." }
+      { "id": "denmark", "envoyLose": "They receive you kindly and seat you next to Sweden, which is looking at its plate." },
+      {
+        "id": "asked",
+        "about": "It is being asked for things: its nickel, an island without guns, a minister. It answers one question at a time, and slowly. It looks at its new eastern border in the evenings, and sharpens something."
+      },
+      {
+        "id": "trains",
+        "about": "Since September German trains have been running through its north. They are on their way to Norway, it says. It says so to everybody, and most often to itself."
+      }
     ]
   },
   "sweden": {
     "name": "Sweden",
     "capital": "Stockholm",
     "offers": "Turbines, good guns, and a place to go to",
+    "use": "Stockholm sells guns to anybody who pays. Friendship helps when there is a queue. It does not count in Moscow’s sum.",
     "about": "Neutral since 1814 and very good at it. It makes the best anti-aircraft gun in the world and is sorry that it has to.",
     "envoy": "Talk about turbines, timber and, as you are leaving, guns.",
     "envoyWin": "The Swedes agree about the turbines at once, and about the guns in a lowered voice.",
-    "envoyLose": "Stockholm explains neutrality to you for two hours. You had come about herring."
+    "envoyLose": "Stockholm explains neutrality to you for two hours. You had come about herring.",
+    "variants": [
+      {
+        "id": "buying",
+        "about": "It has begun to buy its own guns. One now has to ask twice, and to stand in the queue behind the Swedes."
+      },
+      {
+        "id": "atwar",
+        "offers": "Good guns, a courier, and a place to go to",
+        "about": "Neutral again, and this time with a call-up. Stockholm is the last town in the north in which everybody’s envoys still use the same hotel.",
+        "envoy": "Talk about timber and couriers and, as you are leaving, guns.",
+        "envoyWin": "The Swedes agree about the couriers at once, and about the guns in a lowered voice."
+      },
+      {
+        "id": "norway",
+        "offers": "A place to go to",
+        "use": "It changes nothing in Moscow’s sum. It is only that it is there, and that at night one can see its lights from the sea.",
+        "about": "There are Germans on two sides of it now. It is still neutral. It says so more quietly than it used to.",
+        "envoyLose": "Stockholm explains neutrality to you for two hours. This time you listen."
+      },
+      {
+        "id": "war",
+        "use": "Of all that is ordered abroad, what comes from here still arrives.",
+        "about": "It is not at war. It says that it is not neutral either, not in its heart, and sends blankets, volunteers, and crates without a sender."
+      }
+    ]
   },
   "lithuania": {
     "name": "Lithuania",
     "capital": "Kaunas",
     "offers": "A third signature, and Vilnius",
+    "use": "A friendly Lithuania counts in Moscow’s sum for autumn 1939, a little. After that it will have troubles of its own.",
     "about": "Partner in the Baltic Entente since 1934. The treaty has a paragraph that says it does not apply to the only thing Lithuania cares about.",
     "envoy": "Bring Kaunas closer to a common policy. Bring your own map.",
     "envoyWin": "You are told that you are brothers. You are told it four times, and by the fourth you believe it.",
     "envoyLose": "You are asked to say “Vilnius” in public. You say “lunch”.",
     "variants": [
       {
+        "id": "before",
+        "about": "It would like a Baltic treaty with Estonia and you. It would like there to be something in it about Vilnius."
+      },
+      {
+        "id": "telephone",
+        "about": "In March 1938 Poland gave it forty-eight hours to open an embassy, and it did. One can now telephone from Kaunas to Vilnius. Hardly anybody knows a number."
+      },
+      {
+        "id": "memel",
+        "offers": "A third signature, and no harbour",
+        "about": "It lost its only port within three days of March 1939. It has begun to take an interest in yours, and asks how one keeps such a thing."
+      },
+      {
         "id": "vilnius",
         "offers": "A third signature, and a capital that it has just been given",
+        "use": "It no longer counts in Moscow’s sum. It has been given a present, and somebody to look after it.",
         "about": "In October Moscow gave it Vilnius, with twenty thousand Soviet soldiers inside. It is happy about the first half of that.",
         "envoy": "Bring Kaunas closer to a common policy. It has one already, with somebody else.",
         "envoyWin": "You are told that you are brothers. There is somebody in the corridor, so it is said quietly.",
@@ -118,24 +221,65 @@
     "name": "Poland",
     "capital": "Warsaw",
     "offers": "Harvest workers, and a large army for the time being",
+    "use": "Friendship with Warsaw does not count in Moscow’s sum. It annoys Kaunas, Berlin and Moscow.",
     "about": "Large, proud, and sitting between two neighbours who have begun to write to each other.",
     "envoy": "Admire the cavalry.",
     "envoyWin": "The cavalry is magnificent. You say so. You do not say anything else.",
-    "envoyLose": "Warsaw wants to know whose side you are on. You had been hoping to ask it that."
+    "envoyLose": "Warsaw wants to know whose side you are on. You had been hoping to ask it that.",
+    "variants": [
+      {
+        "id": "teschen",
+        "about": "It has helped itself to a piece of Czechoslovakia, and is still pleased about it. The next map is being drawn without it."
+      },
+      {
+        "id": "guaranteed",
+        "about": "It has a guarantee from London, and is the first of all your neighbours to have said no to Berlin aloud. It has begun to call up its reservists.",
+        "envoyWin": "The cavalry is still magnificent. The general who shows it to you asks how many aeroplanes you have, and does not seem to be joking."
+      }
+    ]
   },
   "germany": {
     "name": "Germany",
     "capital": "Berlin",
     "offers": "It buys everything. That is the difficulty",
+    "use": "Whether Berlin likes you is of no importance. What it would miss is.",
     "about": "It takes your butter, sells you your machines, and has opinions about sixty thousand of your citizens. It is learning to have opinions about everything.",
     "envoy": "Go to Berlin, be correct, count the flags.",
     "envoyWin": "You are shown a very long street. At the end of it is another customer.",
-    "envoyLose": "You are kept waiting in a very large room. It has been built for that."
+    "envoyLose": "You are kept waiting in a very large room. It has been built for that.",
+    "variants": [
+      {
+        "id": "austria",
+        "about": "It has swallowed Austria, and did not even have to chew. It still takes your butter. It still has opinions about sixty thousand of your citizens."
+      },
+      {
+        "id": "prague",
+        "about": "It took Prague and Memel within eight days of March. From Memel to Liepāja it is less than a hundred kilometres. It still takes your butter."
+      },
+      {
+        "id": "atwar",
+        "about": "It is at war with nearly everybody else who used to buy your butter. It has signed something with Moscow about you, and will not say what. It says so very politely.",
+        "envoyLose": "You are kept waiting in a very large room. On the wall there is a map, and somebody has turned it round."
+      },
+      {
+        "id": "repatriated",
+        "about": "It has called its people home, and they have left you their furniture. It buys everything that you have. Ask it about Moscow, and it speaks of the weather."
+      },
+      {
+        "id": "west",
+        "offers": "It buys everything. There is nobody else",
+        "about": "It has Paris, Brussels, Oslo and Copenhagen, and most of your trade. It has begun to look east again. If you ask why, it praises your butter.",
+        "envoy": "Go to Berlin, be correct, try not to be remembered.",
+        "envoyWin": "You are asked how you like the new Europe. You say that you have not seen all of it yet.",
+        "envoyLose": "You are kept waiting in a very large room, with the envoys of eleven countries. Seven of the countries no longer exist."
+      }
+    ]
   },
   "russia": {
     "name": "Soviet Union",
     "capital": "Moscow",
     "offers": "Correct relations, on correct paper",
+    "use": "Good relations sell wagons and make conversations polite. They help a little if you ever have to bargain. They do not count in Moscow’s sum.",
     "about": "It promised in 1920 to want nothing of yours for ever, and in 1932 not to take it. In 1934 it extended the second promise to 1945. It likes promising.",
     "envoyLabel": "Be correct with Moscow",
     "envoy": "Dine at the embassy, praise the ballet, sign the visitors’ book in a clear hand.",
@@ -143,18 +287,72 @@
     "envoyLose": "The ambassador asks why your new road goes towards his country. You say that it also goes away from it.",
     "variants": [
       {
+        "id": "silence",
+        "about": "People who went there from here twenty years ago have stopped writing. The embassy says that it knows of nobody by those names. All its promises are still in force."
+      },
+      {
+        "id": "guarantor",
+        "about": "It is offering to protect countries that have not asked for it. You are on the list. It is negotiating about you with London and Paris, and has let you know through the newspapers."
+      },
+      {
+        "id": "poland",
+        "about": "It has taken the eastern half of Poland, to protect it. Now it has a great many divisions with nothing to do, and has asked the Estonians to come to Moscow.",
+        "envoyWin": "The ambassador says that nothing has changed. He says it standing up.",
+        "envoyLose": "The ambassador is in Moscow, for consultations. So is his luggage."
+      },
+      {
+        "id": "guests",
+        "offers": "Correct relations, and twenty-five thousand lodgers",
+        "use": "Good relations sell wagons and keep the garrisons polite. They do not count in Moscow’s sum.",
+        "about": "It has a treaty with you, soldiers on your coast, and a sentry in front of them. It says that your independence has not been touched. It has put that in writing, which is what worries people.",
+        "envoy": "Dine at the embassy, praise the sentries, and count the uniforms at the other tables.",
+        "envoyWin": "The ambassador says that the treaty is being kept in an exemplary manner. He raises his glass to its duration.",
+        "envoyLose": "The ambassador asks why people in Liepāja look out of their windows. You say that it is on account of the view."
+      },
+      { "id": "fewguests", "offers": "Correct relations, and a few lodgers" },
+      {
+        "id": "waiting",
+        "offers": "Correct relations, on correct paper",
+        "use": "Good relations sell wagons. They do not count in Moscow’s sum.",
+        "about": "It asked for bases in October, was told no, and said that it could wait. It has not said for what.",
+        "envoy": "Dine at the embassy, praise the ballet, and do not look at the clock.",
+        "envoyWin": "The ambassador says that there has been a misunderstanding, and that it is still there.",
+        "envoyLose": "The ambassador asks how the exercises are going. You say that everybody is learning a great deal."
+      },
+      {
+        "id": "after",
+        "about": "In June it took both your neighbours. They had the same promises as you, on the same paper. It writes to you about once a month.",
+        "envoyWin": "The new ambassador says that he has always been fond of Rīga. He says it as one speaks of a house that one has looked at.",
+        "envoyLose": "The new ambassador shows you a film about tractors. Afterwards he asks what you thought of the ending."
+      },
+      {
+        "id": "stopped",
+        "offers": "A piece of paper",
+        "about": "It came in June, and stopped on the seventh day along a line that nobody had chosen. There is a piece of paper about it. Nobody has read it aloud."
+      },
+      {
         "id": "war",
         "offers": "Nothing that you would want",
+        "use": "There is nothing to be mended until somebody signs something.",
         "about": "It promised in 1920 to want nothing of yours for ever, in 1932 not to take it, and in 1934 not to take it before 1945. In October 1939 it came with tanks and a wind band."
       },
       {
         "id": "peace",
         "offers": "A treaty, the newest of several",
+        "use": "Since the peace it matters how you get on. A treaty has begun a new page, and what is on it when they count again in autumn stands in Moscow’s sum.",
         "about": "It promised in 1920, in 1932 and in 1934. In March 1940 it promised again. The paper gets better each time.",
         "envoyLabel": "Open the embassy again",
         "envoy": "Somebody has to. There is still glass on the stairs.",
         "envoyWin": "The ambassador says that the misunderstanding is over. He has a list of it in front of him, and does not read it out.",
         "envoyLose": "The ambassador asks after the health of your army. You say that it is resting, and has kept its boots on."
+      },
+      {
+        "id": "peaceafter",
+        "about": "It promised in 1920, in 1932, in 1934, and in March 1940. In June it took both your neighbours, who had the same promises on the same paper. To you it writes notes.",
+        "envoyLabel": "Dine at the embassy",
+        "envoy": "The glass has been swept up. There is a new ambassador, and he has a new cook.",
+        "envoyWin": "He says that Moscow has great respect for anybody who keeps a treaty. You say that you keep yours in a drawer that does not lock.",
+        "envoyLose": "He shows you a film about tractors. Afterwards he asks what you thought of the ending."
       }
     ]
   }

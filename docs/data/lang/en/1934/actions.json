@@ -6,12 +6,49 @@
     "label": "Go there without telling anybody",
     "desc": "One car, no band, and somebody’s kitchen.",
     "result": "An old woman tells you what a sack of flour costs, what her son thinks of you, and where your driver has parked. All three are useful.",
+    "more": {
+      "0": {
+        "result": "A miller stops the wheel so that he can hear you better. You had not said anything yet. So you say something."
+      },
+      "1": {
+        "result": "You are taken for the vet. By the time it has been cleared up you have held a calf, and know everything about the co-operative dairy."
+      },
+      "2": {
+        "result": "In the school they are doing fractions. The teacher asks the class what is left if one takes away the stove. You write it down."
+      },
+      "3": {
+        "result": "The landlady says that you remind her of somebody. Of whom? Of somebody who pays his bills late. She means the state."
+      },
+      "4": { "result": "A boy shows you the bridge that has been reported as mended. He shows it to you from below." },
+      "5": {
+        "result": "They offer you the good chair. You take the bench. After a while they talk to each other as if you were not there, which is what you had come for."
+      },
+      "6": {
+        "result": "The postman has six minutes, and uses all of them. He knows who has stopped writing, who has stopped paying, and who has bought a map."
+      },
+      "7": { "result": "It is washing day. You are given one end of a sheet. One is told a great deal while holding a sheet." },
+      "8": {
+        "result": "Two neighbours have not spoken since 1931, because of a ditch. Each of them explains it to you. You find that you are on the side of the ditch."
+      },
+      "9": { "result": "An old man asks whether you have come about the pension. You had not. You have now." }
+    },
     "variants": [
       {
         "id": "war",
         "label": "Go and see them",
         "desc": "One car, no lights. Whoever is there will tell you how it is.",
-        "result": "A sergeant asks you for a match, then for the date, and then whether you are who he thinks you are. He tells you what is missing. It is a short list, and he has had time to learn it by heart."
+        "result": "A sergeant asks you for a match, then for the date, and then whether you are who he thinks you are. He tells you what is missing. It is a short list, and he has had time to learn it by heart.",
+        "more": {
+          "0": {
+            "result": "There are forty men in a barn, and one stove. They move up. Somebody gives you the place beside the stove, and you give it back."
+          },
+          "1": {
+            "result": "A telephone operator has not been relieved for two days. She asks you to hold the line for a minute. You hold it. At the other end somebody asks for bandages, and you write it down."
+          },
+          "2": {
+            "result": "You meet the baker’s cart. He has been under fire twice this week, he says, and both times the bread had already been paid for."
+          }
+        }
       }
     ]
   },
@@ -23,16 +60,47 @@
     "desc": "A week of third-class carriages and an ordinary hat. You will be told things.",
     "result": "In the slow train a man explains to you at length what is wrong with the government. He is right in four places out of six.",
     "headline": "LEADER’S WHEREABOUTS NOT KNOWN",
-    "body": "The Ministry of Public Affairs is confident that he is somewhere."
+    "body": "The Ministry of Public Affairs is confident that he is somewhere.",
+    "more": {
+      "0": {
+        "result": "You are asked to help with a wardrobe. On the stairs you learn what coal costs, and at the top what people say about it.",
+        "headline": "A GENTLEMAN WITH A WARDROBE",
+        "body": "He was seen on a staircase in the Maskava suburb. He had taken the lower end."
+      },
+      "1": {
+        "result": "In the third class a woman gives you half of her sandwich and all of her opinion.",
+        "headline": "LEADER BELIEVED TO BE IN A TRAIN",
+        "body": "The railway asks all passengers in ordinary hats to say whether they are he."
+      },
+      "2": {
+        "result": "You queue for paraffin for a whole morning. Nobody recognises you. It is the longest conversation that you have had for a year.",
+        "headline": "A QUEUE FOR PARAFFIN",
+        "body": "It moved faster than usual. Nobody can say why."
+      }
+    }
   },
   {
     "id": "parade",
-    "needs": "Nobody stands in a field with a torch at this time of year. There is 15 May, midsummer, the harvest, and 18 November.",
+    "needs": "Nobody stands in a field with a torch at this time of year. There is May, midsummer, the harvest, and 18 November.",
     "label": "Hold a festival",
     "desc": "Torches, wheat, choirs, you. It works every time. That is what is wrong with it.",
     "result": "Sixty thousand people cheer. Afterwards you ask an official whether they meant it. He says, “All of them,” before you have finished.",
     "headline": "UNFORGETTABLE HARVEST FESTIVAL",
     "body": "It was more unforgettable than last year’s, and will be surpassed by the next.",
+    "more": {
+      "0": {
+        "result": "A little girl with a sheaf in her arms forgets her poem. She looks at you for some time, and says, “It was very long.” Nobody remembers anything else about that day.",
+        "body": "It has been compared with last year’s. Both have won."
+      },
+      "1": {
+        "result": "The torches are lit, the choirs sing, and the wind turns. It is explained afterwards that the smoke was spontaneous.",
+        "body": "It lasted until it was over. Nobody left before that."
+      },
+      "2": {
+        "result": "It rains. Nobody goes home. You would like to think that it is because of you. Somebody has mislaid the key to the gate.",
+        "body": "The weather had been informed."
+      }
+    },
     "variants": [
       {
         "id": "midsummer",
@@ -43,6 +111,23 @@
         "id": "may",
         "desc": "Torches, flags, choirs, you. It is the anniversary of the night on which you saved everybody from themselves. It works a little less every year.",
         "headline": "UNFORGETTABLE FIFTEENTH OF MAY"
+      },
+      {
+        "id": "restored",
+        "desc": "Torches, wheat, choirs, you, and now also a leader of the opposition. It still works. It works for him, too.",
+        "result": "Sixty thousand people come, and nobody has counted them in advance. The opposition has a stand of its own, and sells sausages. You are heckled from it, in verse.",
+        "more": {
+          "0": {
+            "result": "This year the opposition has brought a band of its own. It plays the same march as yours, half a bar ahead."
+          }
+        },
+        "body": "There were three speeches, two of them against the government. The sausages were praised by all parties."
+      },
+      {
+        "id": "firstofmay",
+        "desc": "Flags, choirs, you. It is the anniversary of the day in 1920 on which the first elected assembly met. Nobody mentions the other anniversary, two weeks later.",
+        "headline": "UNFORGOTTEN FIRST OF MAY",
+        "body": "Twenty years ago the Constituent Assembly met. Some of those who sat in it were there. One of them made a speech."
       },
       {
         "id": "november",
@@ -71,7 +156,14 @@
     "id": "wireless",
     "label": "Speak on the wireless",
     "desc": "Twenty minutes. Nobody can interrupt, which is the trouble with it.",
-    "result": "You speak well. You always do. In a flat in Rīga somebody turns you off, and you will never know."
+    "result": "You speak well. You always do. In a flat in Rīga somebody turns you off, and you will never know.",
+    "more": {
+      "0": {
+        "result": "You read for twenty minutes. The sound engineer says that it was very clear. You ask him whether it was good. He says that it was very clear."
+      },
+      "1": { "result": "In the pauses one can hear the clock. Several people write in to say that they liked the clock." },
+      "2": { "result": "In a farmhouse an old woman tells the others to take off their caps. Afterwards she asks who it was." }
+    }
   },
   {
     "id": "guardmoney",
@@ -96,25 +188,45 @@
     "id": "speech",
     "label": "Tell the country how things are",
     "desc": "In a parliament one can say it, because somebody would anyway.",
-    "result": "You say what is known, what is not, and what it will cost. The opposition calls it alarming, and votes for it."
+    "result": "You say what is known, what is not, and what it will cost. The opposition calls it alarming, and votes for it.",
+    "more": {
+      "0": {
+        "result": "You explain it with a map, a pointer and no adjectives. The next morning there is not a map to be had in Rīga."
+      },
+      "1": { "result": "“Is that all?” somebody asks from the gallery. You say no, and tell them the rest." },
+      "2": {
+        "result": "Halfway through the lamps go out. You finish in the dark. People say afterwards that this was the best part."
+      }
+    }
   },
   {
     "id": "members",
     "label": "Tend the party",
     "desc": "Branches, subscriptions, a congress with a buffet.",
-    "result": "Three hundred delegates agree on the wording of a resolution. The buffet had no such difficulties."
+    "result": "Three hundred delegates agree on the wording of a resolution. The buffet had no such difficulties.",
+    "more": {
+      "0": {
+        "result": "A resolution is adopted against the resolution of last year. Both were moved by the same delegate, who has been thanked twice."
+      }
+    }
   },
   {
     "id": "defend",
     "label": "Defend parliament in public",
     "desc": "It is now the only one between Finland and Czechoslovakia. Some people think that this proves something.",
-    "result": "“They have one man who decides everything,” says a voice from the back. “And who tells him when he is wrong?” you ask. It is quiet for a moment."
+    "result": "“They have one man who decides everything,” says a voice from the back. “And who tells him when he is wrong?” you ask. It is quiet for a moment.",
+    "more": {
+      "0": {
+        "result": "An old man stands up and says that he has voted fourteen times and been disappointed fourteen times. He would like to be asked again."
+      }
+    }
   },
   {
     "id": "officers",
     "label": "Dine with the officers",
     "desc": "Some of them were in the lorries. All of them know who was.",
     "result": "There is a long silence after the soup. Then a major says that he had been told it was an exercise. It is the best conversation you have had in that building.",
+    "more": { "0": { "result": "You have brought your own salt. Somebody laughs, and then, after a moment, the whole table." } },
     "variants": [
       {
         "id": "war",
@@ -141,6 +253,14 @@
     "label": "Call reservists to summer exercises",
     "desc": "Two weeks in a field. They have forgotten where the safety catch is, and will be glad to be shown.",
     "result": "Twelve thousand men sleep in tents, eat peas and complain. By the second Thursday they have begun to resemble an army.",
+    "more": {
+      "0": {
+        "result": "The same twelve thousand, the same peas. This time they find the safety catch by themselves, and some of them find the enemy, who is wearing a white armband."
+      },
+      "1": {
+        "result": "A battalion captures a hill that belongs to a bishop. He gives them coffee, and an account of the damage."
+      }
+    },
     "variants": [
       {
         "id": "winter",
@@ -179,13 +299,26 @@
     "id": "guns",
     "label": "Order guns abroad",
     "desc": "They arrive in two turns. If there is a war in the world by then, most of them do not.",
-    "result": "The order is signed in four copies. The manufacturer thanks you, and puts you in a queue behind everybody else who has read a newspaper."
+    "result": "The order is signed in four copies. The manufacturer thanks you, and puts you in a queue behind everybody else who has read a newspaper.",
+    "more": {
+      "0": {
+        "result": "The salesman unrolls a catalogue. On page four is a gun that you have already ordered. It has become dearer."
+      },
+      "1": {
+        "result": "You order in three countries, so as not to depend on one. All three write that they are waiting for a part from the other two."
+      }
+    }
   },
   {
     "id": "dig",
     "label": "Dig",
     "desc": "Trenches, bunkers, tank traps. They help most when the plans face the same way as they do.",
     "result": "It rains. The trenches fill up. The engineers say that this is also an obstacle.",
+    "more": {
+      "0": { "result": "The farmers want to know who will fill it in again. You say that you hope to be asked that one day." },
+      "1": { "result": "They find a boot from 1916, a cannon ball that nobody can put a date to, and a great deal of water." },
+      "2": { "result": "A bunker is finished. It has a very fine view of another bunker." }
+    },
     "variants": [
       {
         "id": "winter",
@@ -199,7 +332,12 @@
     "id": "inspect",
     "label": "Inspect a regiment without warning",
     "desc": "You will see the army as it is, this turn. So will its colonel.",
-    "result": "Half of the machine-guns are on the list, and the other half are in the shed. You count them yourself. The colonel counts with you, a little behind."
+    "result": "Half of the machine-guns are on the list, and the other half are in the shed. You count them yourself. The colonel counts with you, a little behind.",
+    "more": {
+      "0": {
+        "result": "This time the guns are all there. The horses are not. The colonel says that they are on loan to the harvest, and that he had been about to write."
+      }
+    }
   },
   {
     "id": "quiet",
@@ -278,6 +416,11 @@
     "label": "Exchange what the listeners hear",
     "desc": "Both of you read other people’s wireless messages. You have never compared them.",
     "result": "It turns out that you have been reading the same Soviet telegrams, and guessing the same words wrong.",
+    "more": {
+      "0": {
+        "result": "Between you, you now have every second word. It is either an order to a tank brigade or a recipe for soup."
+      }
+    },
     "variants": [
       {
         "id": "war",
@@ -290,7 +433,13 @@
     "id": "ee-week",
     "label": "Hold a week of friendship",
     "desc": "Choirs, football, a joint exhibition of cheese.",
-    "result": "You lose the football and win the cheese. Both sides think that they have been generous."
+    "result": "You lose the football and win the cheese. Both sides think that they have been generous.",
+    "more": {
+      "0": { "result": "This time you win the football and lose the cheese. There is an inquiry into the cheese." },
+      "1": {
+        "result": "The choirs sing each other’s songs. The Estonians ask what “līgo” means, and are told, at length, until morning."
+      }
+    }
   },
   {
     "id": "fi-officers",
@@ -318,6 +467,18 @@
     "result": "The gun is demonstrated on a target drawn by an aeroplane. There is then no target, and a discussion about the string.",
     "headline": "SWEDISH MACHINERY FOR LATVIA",
     "body": "It is agricultural, in the sense that it will stand in a field.",
+    "more": {
+      "0": {
+        "result": "The engineer who shows you round apologises for the noise. He had wanted to build bridges.",
+        "headline": "CRATES FROM KARLSKOGA",
+        "body": "They are said to contain spare parts for something that has not arrived yet."
+      },
+      "1": {
+        "result": "This time nothing is demonstrated. “You have seen it,” says the Swede. “It has not become any quieter.”",
+        "headline": "ANOTHER SHIP FROM SWEDEN",
+        "body": "It lay lower in the water than one would expect of timber."
+      }
+    },
     "variants": [
       {
         "id": "war",
@@ -358,6 +519,12 @@
     "label": "Sell Berlin more of everything",
     "desc": "Butter, flax, plywood, and the habit of needing them. What Berlin needs it does not like to see taken by others.",
     "result": "It is all paid for in blocked marks, which can be spent on German machines, German aspirin and German advice.",
+    "more": {
+      "0": {
+        "result": "They take everything, and ask whether there is more. There is. They ask whether there is more than that."
+      },
+      "1": { "result": "A delegation counts your pigs. It counts them twice, and the second time it counts the farmers as well." }
+    },
     "variants": [
       {
         "id": "war",

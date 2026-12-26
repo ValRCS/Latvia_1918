@@ -16,10 +16,11 @@ import { counterChance, fight, holdChance, juneChance, rigaLost, targets } from 
 import { comeChance, estoniaChance } from './sum.js';
 import { oddsRange, spread, writeReports } from './reports.js';
 import { settleOpening } from './start.js';
+import { reopen } from './peace.js';
 import { berlinChance, refusalChance, thawChance, throughNovember } from './special.js';
 import { buildPaper } from './news.js';
 import { finalReport } from './endings.js';
-import { dress } from '../wording.js';
+import { dress, retold } from '../wording.js';
 import { record } from '../log.js';
 import { BUILD } from '../version.js';
 
@@ -91,7 +92,7 @@ export function beginTurn(s, c) {
   // Once a year a minister who argues does what he was appointed for.
   if (s.way === 'leader' && s.t < T('1939-09') && s.span >= 2 && s.t - (s.flags.lastRefusal ?? T('1934-06')) >= 12) {
     const who = CHAIRS.filter((id) => s.chairs[id].kind === 'argues');
-    if (who.length && rand(s) < 0.8) { const chair = pick(s, who); s.extra.refusal = { chair, name: s.chairs[chair].name, over: pickFresh(s, c.news.refusals.length, 'refusals') }; s.flags.lastRefusal = s.t; queue.push('refusal'); }
+    if (who.length && rand(s) < 0.8) { const chair = pick(s, who); s.extra.refusal = { chair, name: s.chairs[chair].name, over: openRefusal(s, c) }; s.flags.lastRefusal = s.t; queue.push('refusal'); }
   }
   const angry = unhappyPartner(s);
   if (angry && !P.lastSpring(s) && rand(s) < 0.75) { s.extra.ultimatum = { bloc: angry, pretext: pickFresh(s, c.news.pretexts.length, 'pretexts') }; queue.push('ultimatum'); }
@@ -103,6 +104,12 @@ export function beginTurn(s, c) {
   }
   s.queue = queue;
   settle(s, c);
+}
+/** What a minister can refuse. Some of it only occurs to a leader whom nobody may contradict. */
+function openRefusal(s, c) {
+  const list = c.news.refusals;
+  for (let n = 0; n < list.length; n++) { const i = pickFresh(s, list.length, 'refusals'); if (test(s, list[i].if)) return i; }
+  return list.findIndex((x) => test(s, x.if));
 }
 const unhappyPartner = (s) => (s.way !== 'saeima' || s.office !== 'pm' || !s.cabinet ? null : s.cabinet.in.filter((id) => id !== s.bloc && s.blocs[id].mood < 40).sort((a, b) => s.blocs[a].mood - s.blocs[b].mood)[0] ?? null);
 
@@ -338,7 +345,12 @@ function settleAfterFall(s, c) {
 }
 
 const cycle = makeCycle({ lang, clampAll, maxActions, mine: (s, e) => mine(s, e), first, last: (s, c) => last(s, c), fill, subject, lean: cabinetLeaning, lobbyChance, stance, why, odds: oddsOf, cost: costOf, perform, view, dress: dressed, words: WORDS });
-export const { currentEvent, eventOptions, decide, respond, listActions, act, resume } = cycle;
+export const { currentEvent, eventOptions, decide, respond, listActions, act } = cycle;
+/** Picks up a saved campaign. One that signed its peace before version 0.6.1 has its relations with Moscow reopened now. */
+export function resume(s, c) {
+  if (s.flags.peace && !s.flags.reopened && !s.over) reopen(s, c);
+  return cycle.resume(s, c);
+}
 const { settle } = cycle;
 export { quick, KINDS, CHAIRS, holdChance, targets };
 
@@ -389,7 +401,8 @@ export function budget(s, c, lines) {
     if (!p.kept) broken ??= id;
   }
   const key = s.flags.saeima ? 'budgetRestored' : s.way === 'leader' ? 'budgetSigned' : broken ? 'budgetBroken' : 'budgetPassed';
-  s.notes.push({ w: broken ? 58 : 44, kind: 'home', head: text(c, `${key}Head`), body: text(c, `${key}Body`, { bloc: broken ? c.scenario.blocs[broken].name : '' }) });
+  const news = retold({ head: text(c, `${key}Head`), body: text(c, `${key}Body`, { bloc: broken ? c.scenario.blocs[broken].name : '' }), more: c.words.engine.budgetMore[key] }, yearOf(s.t) - 1935);
+  s.notes.push({ w: broken ? 58 : 44, kind: 'home', head: news.head, body: news.body });
   settle(s, c);
 }
 

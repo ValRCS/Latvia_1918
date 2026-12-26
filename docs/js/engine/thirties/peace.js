@@ -44,6 +44,9 @@ export function toCede(s, c, n) {
   return out;
 }
 
+/** A treaty begins a new page: nobody is worse than cold to a country with which he has just signed. From here on relations with Moscow count. */
+export function reopen(s, c) { s.rel.russia = Math.max(s.rel.russia, c.rules.sum.relations.afterTreaty); s.flags.reopened = true; }
+
 /** land: how many regions are given up. lease: do they get Liepāja for thirty years? */
 const DEALS = { old: [0, false], lease: [0, true], east: [1, false], both: [1, true], worse: [2, false], worst: [2, true] };
 export function endWar(s, c, deal) {
@@ -54,6 +57,7 @@ export function endWar(s, c, deal) {
   F.guests = lease ? 1 : 0;
   F.peace = true;
   F.peaceAt = s.t;
+  reopen(s, c);
   F.mainFront = null;
   s.war = null;
   s.lost = Object.keys(s.regions).find((r) => s.regions[r].owner !== 'LV') ?? null;

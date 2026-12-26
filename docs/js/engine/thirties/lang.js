@@ -17,6 +17,7 @@
 //               season       winter, spring, summer or autumn; month.<1-12>: is that month part of this turn?
 //               estonia      free, stood, alone, bases, fighting, peace or gone: see situation.js
 //               terms        what can be had at the table in March 1940, 0 to 4; cancede: is there anything to give?
+//               signed       is this the month in which a peace of one's own was signed?
 //               had.<region> was it Latvian before the war? ceded: how many regions the peace has cost: see peace.js
 //               first.<id>   does the minister of the first morning still hold this ministry?
 
@@ -66,6 +67,7 @@ const lang = makeLanguage({
     if (path === 'war') return !!s.war;
     if (path === 'season') return season(s);
     if (path === 'estonia') return estonia(s);
+    if (path === 'signed') return !!s.flags.peace && s.flags.peaceAt === s.t;
     if (path === 'terms') return terms(s);
     if (path === 'cancede') return canCede(s);
     if (path === 'ceded') return ceded(s).length;

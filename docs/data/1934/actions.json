@@ -8,7 +8,8 @@
     "office": "any",
     "cool": 12,
     "effects": [["people", 1.5], ["candour", 2.5], ["party", 0.6]],
-    "variants": [{ "id": "war", "if": ["war", "==", true] }]
+    "more": [{}, {}, {}, {}, {}, {}, {}, {}, {}, {}],
+    "variants": [{ "id": "war", "if": ["war", "==", true], "more": [{}, {}, {}] }]
   },
   { "id": "dinner", "group": "pillar", "war": true, "office": ["pm", "minister", "opposition"], "special": "dinner", "cool": 6 },
   { "id": "appoint", "group": "chair", "war": true, "office": "pm", "special": "appoint", "show": ["way", "==", "leader"] },
@@ -20,7 +21,8 @@
     "cool": 9,
     "show": ["way", "==", "leader"],
     "effects": [["candour", 7], ["people", 2], ["mood.officials", -2]],
-    "weight": 41
+    "weight": 41,
+    "more": [{}, {}, {}]
   },
   {
     "id": "parade",
@@ -40,6 +42,7 @@
     "show": [["way", "==", "leader"], ["date", "<", "1940-06"]],
     "effects": [["people", 6], ["candour", -5], ["mood.guard", 5], ["mood.farmers", 3]],
     "weight": 45,
+    "more": [{}, {}, {}],
     "variants": [
       { "id": "midsummer", "if": ["month.6", "==", true] },
       {
@@ -47,6 +50,8 @@
         "if": [["month.5", "==", true], ["month.6", "!=", true]],
         "effects": [["people", 4], ["candour", -5], ["mood.guard", 5], ["mood.farmers", 1]]
       },
+      { "id": "restored", "if": ["flag.saeima", "==", true], "more": [{}] },
+      { "id": "firstofmay", "if": [["flag.saeima", "==", true], ["month.5", "==", true], ["month.6", "!=", true]] },
       { "id": "november", "if": [["month.11", "==", true], ["month.9", "!=", true]] }
     ]
   },
@@ -79,7 +84,8 @@
     "office": "pm",
     "cool": 12,
     "show": ["way", "==", "leader"],
-    "effects": [["people", 5], ["candour", -1]]
+    "effects": [["people", 5], ["candour", -1]],
+    "more": [{}, {}, {}]
   },
   {
     "id": "guardmoney",
@@ -117,6 +123,7 @@
     "office": ["pm", "minister"],
     "cool": 9,
     "effects": [["people", 5], ["trust", 2], ["law", 1]],
+    "more": [{}, {}, {}],
     "show": ["way", "==", "saeima"]
   },
   {
@@ -126,6 +133,7 @@
     "office": "any",
     "cool": 6,
     "effects": [["party", 1.1]],
+    "more": [{}],
     "show": ["way", "==", "saeima"]
   },
   {
@@ -135,6 +143,7 @@
     "office": "any",
     "cool": 9,
     "effects": [["trust", 5], ["law", 2], ["people", -1]],
+    "more": [{}],
     "show": ["way", "==", "saeima"]
   },
   {
@@ -144,6 +153,7 @@
     "office": ["pm", "minister"],
     "cool": 9,
     "effects": [["mood.army", 9], ["men", 1.5], ["bloc.left", -2]],
+    "more": [{}],
     "show": ["way", "==", "saeima"],
     "variants": [{ "id": "war", "if": ["war", "==", true] }]
   },
@@ -180,6 +190,7 @@
     "office": ["pm", "minister"],
     "cool": 3,
     "effects": [["men", 6], ["people", -1.3]],
+    "more": [{}, {}],
     "variants": [
       { "id": "winter", "if": ["season", "==", "winter"] },
       { "id": "spring", "if": ["season", "==", "spring"] },
@@ -196,7 +207,8 @@
     "office": ["pm", "minister"],
     "cost": 1,
     "cool": 3,
-    "effects": [["fn", "order", 9, "abroad"], ["people", -0.8]]
+    "effects": [["fn", "order", 9, "abroad"], ["people", -0.8]],
+    "more": [{}, {}]
   },
   {
     "id": "dig",
@@ -205,6 +217,7 @@
     "office": ["pm", "minister"],
     "cool": 3,
     "effects": [["lines", 8], ["rel.russia", -2]],
+    "more": [{}, {}, {}],
     "variants": [{ "id": "winter", "if": ["season", "==", "winter"], "effects": [["lines", 6], ["rel.russia", -2]] }]
   },
   {
@@ -214,7 +227,8 @@
     "office": "pm",
     "cool": 6,
     "show": ["way", "==", "leader"],
-    "effects": [["fn", "inspect"], ["candour", 5], ["mood.army", 2]]
+    "effects": [["fn", "inspect"], ["candour", 5], ["mood.army", 2]],
+    "more": [{}]
   },
   {
     "id": "quiet",
@@ -308,6 +322,7 @@
     "to": "1940-05",
     "if": { "any": [["war", "!=", true], ["estonia", "==", "fighting"]] },
     "effects": [["rel.estonia", 7], ["recog", 1], ["mood.army", 3]],
+    "more": [{}],
     "variants": [{ "id": "war", "if": ["war", "==", true] }]
   },
   {
@@ -317,7 +332,8 @@
     "office": ["pm", "minister"],
     "cool": 24,
     "to": "1940-05",
-    "effects": [["rel.estonia", 10], ["rel.finland", 2], ["people", 2]]
+    "effects": [["rel.estonia", 10], ["rel.finland", 2], ["people", 2]],
+    "more": [{}, {}]
   },
   {
     "id": "fi-officers",
@@ -351,6 +367,7 @@
     "from": "1935-01",
     "effects": [["fn", "order", 13, "sweden"], ["rel.sweden", 5]],
     "weight": 48,
+    "more": [{}, {}],
     "variants": [{ "id": "war", "if": ["war", "==", true] }]
   },
   {
@@ -399,6 +416,7 @@
     "office": ["pm", "minister"],
     "cool": 6,
     "effects": [["stake", 10], ["trade", 3], ["rel.germany", 6], ["rel.britain", -4], ["rel.finland", -1], ["recog", -1.5]],
+    "more": [{}, {}],
     "variants": [
       {
         "id": "war",

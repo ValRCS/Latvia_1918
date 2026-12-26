@@ -1,4 +1,5 @@
 {
+  "warTagline": "One sheet. The rest of the paper is needed for other things",
   "title": "Republikas Diena",
   "tagline": "Formerly independent when possible. Now possible when independent",
   "note": "Republikas Diena is an invented newspaper reporting your campaign. “From abroad” and “What the record shows” are real history.",
@@ -12,7 +13,9 @@
     "6": { "matter": "renaming the months", "reason": "he has already paid for the calendar" },
     "7": { "matter": "a second Castle, next to the first", "reason": "nobody has finished heating the first" },
     "8": { "matter": "a state monopoly on mushrooms", "reason": "he knows his grandmother" },
-    "9": { "matter": "forbidding the word “formerly”", "reason": "the word was formerly allowed" }
+    "9": { "matter": "answering questions in the House in writing only", "reason": "the House can read" },
+    "10": { "matter": "a shorter summer recess", "reason": "he has bought a boat" },
+    "11": { "matter": "forbidding the word “formerly”", "reason": "the word was formerly allowed" }
   },
   "pretexts": {
     "0": { "words": ["the price of paraffin", "cheaper paraffin"] },
@@ -73,62 +76,299 @@
     }
   },
   "battles": {
-    "held": {
-      "0": {
+    "held": [
+      {
+        "id": "b1",
         "head": "{REGION} HOLDS",
         "body": "They came three times, and went three times. There are {dead} names on the list at the parish hall in {town}. It is read out in the evenings."
       },
-      "1": {
+      {
+        "id": "b2",
         "head": "STOPPED BEFORE {TOWN}",
         "body": "The schoolmaster has the bridge, the baker has the crossroads, and the army is where it said that it would be. We have lost {dead} people."
       },
-      "2": {
+      {
+        "id": "b3",
         "head": "THE LINE IS WHERE IT WAS",
         "body": "It is a short sentence about a long week in {region}. It was paid for by {dead} people."
+      },
+      {
+        "id": "b4",
+        "head": "THEY CAME AT DAWN",
+        "body": "By noon they had gone again. The fields of {region} are black, and full of things that somebody will have to collect. {dead} people have been killed."
+      },
+      {
+        "id": "b5",
+        "head": "{REGION}: NO CHANGE",
+        "body": "This is the whole of the official report. {dead} families have been sent a longer one."
+      },
+      {
+        "id": "b6",
+        "head": "THE BRIDGE IS STILL THERE",
+        "body": "It has been crossed four times, twice in each direction. It is in {region}, and forty metres long. {dead} people died for it."
+      },
+      {
+        "id": "b7",
+        "head": "QUIET BEFORE {TOWN}",
+        "body": "It has been quiet since Tuesday. Before that it was not. There are {dead} dead."
+      },
+      {
+        "id": "b8",
+        "head": "ELEVEN DAYS LATE",
+        "body": "They had been told that {town} was a day’s march away. They are still being told so. We have lost {dead} people, and they more."
+      },
+      {
+        "id": "b9",
+        "head": "RĪGA HOLDS",
+        "body": "They got as far as the last tram stop. Number six is running again, and turns round one stop earlier. {dead} people were killed."
+      },
+      {
+        "id": "b10",
+        "head": "THE CITY IS STILL OURS",
+        "body": "From the tower of St Peter’s one can see them without a glass. One can also see that they are not coming nearer. There are {dead} dead."
+      },
+      {
+        "id": "b11",
+        "head": "AT THE JUGLA BRIDGE",
+        "body": "It was held by a paper mill and two regiments. {dead} people were killed. On Monday the mill began work on time. We are printed on it."
       }
-    },
-    "lost": {
-      "0": {
+    ],
+    "lost": [
+      {
+        "id": "b12",
         "head": "{REGION} IS LOST",
         "body": "The last train left {town} at four in the morning with its doors open. {dead} did not come. The clock at the station was stopped by somebody who worked there."
       },
-      "1": {
+      {
+        "id": "b13",
         "head": "{TOWN} HAS FALLEN",
         "body": "It was held for longer than the plan allowed. {dead} are dead. The roads are full of people with cows."
       },
-      "2": { "head": "THE ARMY LEAVES {REGION}", "body": "In good order, says the staff. {dead} have stayed there." }
-    }
+      { "id": "b14", "head": "THE ARMY LEAVES {REGION}", "body": "In good order, says the staff. {dead} have stayed there." },
+      {
+        "id": "b15",
+        "head": "NO MORE LETTERS TO {REGION}",
+        "body": "The post office sends them back with a stamp. The stamp was made in a hurry, and there is a mistake in it. {dead} people were killed."
+      },
+      {
+        "id": "b16",
+        "head": "{TOWN} DOES NOT ANSWER",
+        "body": "The operator said goodbye at twenty past two, and pulled out the plugs one by one. {dead} did not get away."
+      },
+      {
+        "id": "b17",
+        "head": "A NEW LINE",
+        "body": "It runs on this side of {region}. Until Thursday it ran on the other. {dead} people died between the two."
+      },
+      {
+        "id": "b18",
+        "head": "TO WHOEVER READS THIS",
+        "body": "This page was set by candlelight. One can hear them from the composing room. {dead} people were killed today. We do not know whether there will be another number. We wish our readers a good morning."
+      },
+      {
+        "id": "b19",
+        "head": "RĪGA",
+        "body": "The flag was taken down from the Castle tower at twenty to five by somebody who folded it, put it inside his coat, and went home. {dead} people were killed today."
+      }
+    ]
   },
-  "empty": {
-    "0": {
+  "empty": [
+    {
+      "id": "e1",
       "head": "THE RESERVE IS EMPTY",
       "body": "The Finance Minister has been photographed next to it. He is the one with the hat."
     },
-    "1": { "head": "THE TREASURY REGRETS", "body": "It regrets in three copies. There is no money for a fourth." }
-  },
+    { "id": "e2", "head": "THE TREASURY REGRETS", "body": "It regrets in three copies. There is no money for a fourth." },
+    { "id": "e3", "head": "NOTHING LEFT", "body": "The safe of the Treasury has been opened for cleaning. It took four minutes." },
+    {
+      "id": "e4",
+      "head": "A LOAN IS WANTED",
+      "body": "The state offers four per cent and its word. It has asked which of the two is preferred."
+    }
+  ],
   "guns": {
-    "came": {
-      "0": {
+    "came": [
+      {
+        "id": "g1",
         "head": "CRATES UNLOADED AT NIGHT",
         "body": "They are labelled “Agricultural”. Six soldiers were needed to lift each of the ploughs."
       },
-      "1": { "head": "MACHINERY ARRIVES", "body": "It has wheels, a long neck and no visible use in peace." },
-      "2": {
+      { "id": "g2", "head": "MACHINERY ARRIVES", "body": "It has wheels, a long neck and no visible use in peace." },
+      {
+        "id": "g3",
+        "head": "PIANOS FOR THE ARMY",
+        "body": "Eleven of them have been unloaded. The harbour master, who plays, asked whether he might try one. He might not."
+      },
+      {
+        "id": "g4",
+        "head": "A CARGO OF SEWING MACHINES",
+        "body": "They sew, we are told, at six hundred stitches a minute, and are water-cooled."
+      },
+      {
+        "id": "g5",
         "head": "A SHIP HAS COME IN",
         "body": "It was unloaded in four hours by everybody who lives behind the harbour. Nobody had asked them to."
+      },
+      {
+        "id": "g6",
+        "head": "ELEVEN CRATES",
+        "body": "They came without a sender. On one of them somebody had written with a carpenter’s pencil: “Good luck.”"
       }
-    },
-    "lost": {
-      "0": {
+    ],
+    "lost": [
+      {
+        "id": "g7",
         "head": "SHIP TURNS BACK",
         "body": "It was carrying goods that had been paid for. Its captain was shown a gun of the same type, from the front."
       },
-      "1": {
+      {
+        "id": "g8",
         "head": "DELIVERY DELAYED",
         "body": "The manufacturer writes that he is at war, and hopes that this will be understood."
+      },
+      { "id": "g9", "head": "LOST AT SEA", "body": "The crew has been saved. The cargo was insured, as “garden tools”." },
+      {
+        "id": "g10",
+        "head": "THE ORDER HAS GONE ELSEWHERE",
+        "body": "Somebody needed it sooner. We are told that we shall be thought of."
       }
-    }
+    ]
   },
+  "neighbours": [
+    {
+      "id": "n1",
+      "head": "ESTONIA IS IN IT TOO",
+      "body": "It was attacked on the same morning, and is holding the Narva. There is a telephone between the two staffs. We are told that nobody has put it down since."
+    },
+    {
+      "id": "n2",
+      "head": "HELSINKI HAS BEEN BOMBED",
+      "body": "The Finns are in it too. That means three divisions fewer in front of us, says the staff. It adds that one ought not to be glad, and that one is."
+    },
+    {
+      "id": "n3",
+      "head": "NARVA HOLDS",
+      "body": "The Estonians have mined a road, flooded a field, and invited nobody. “It was a swamp before,” says their staff. “Now it is a position.”"
+    },
+    {
+      "id": "n4",
+      "head": "FROM THE NORTH",
+      "body": "Soviet troops have also come out of their bases in Estonia. The government in Tallinn regrets it. It had not been asked."
+    },
+    {
+      "id": "n5",
+      "head": "BREAD AT THE CROSSROADS",
+      "body": "Every night somebody from the Estonian side leaves a cart of bread on the road to Valka. In Tallinn nobody knows anything about it."
+    },
+    {
+      "id": "n6",
+      "head": "A LETTER FROM THE FINNS",
+      "body": "They have sent our army instructions on how to stop a tank with a log. They are four lines long. It has to be birch."
+    },
+    {
+      "id": "n7",
+      "head": "A TRAIN FROM KAUNAS",
+      "body": "Forty wagons of flour have arrived here by mistake. Lithuania is neutral, and asks us to keep the mistake."
+    },
+    {
+      "id": "n8",
+      "head": "THREE SIGNATURES IN ONE NIGHT",
+      "body": "Helsinki signed first, then we, then Tallinn. The Finns have lost a tenth of their country. The Estonians have kept theirs, and let a harbour."
+    },
+    {
+      "id": "n9",
+      "head": "TWO SIGNATURES IN ONE NIGHT",
+      "body": "Helsinki has signed as well. The Finns have lost a tenth of their country. Their telegram to us says: “Still here.” Ours had crossed it, and said the same."
+    },
+    {
+      "id": "n10",
+      "head": "THE FINNS HAD SIGNED ALREADY",
+      "body": "Helsinki stopped on the thirteenth. For some days we were the only ones still at it. The Finns sent bread, and did not say what they thought."
+    },
+    {
+      "id": "n11",
+      "head": "LITHUANIA AND ESTONIA OCCUPIED",
+      "body": "Lithuania on Saturday, Estonia on Monday. The evening trains to Kaunas and Tallinn left as usual, and came back empty."
+    }
+  ],
+  "wartime": [
+    { "id": "w1", "head": "SCHOOL", "body": "Lessons go on in the cellars. Geography has been put off until there are new maps." },
+    {
+      "id": "w2",
+      "head": "WINDOWS",
+      "body": "Strips of paper are to be pasted across them in the form of a cross. Children in Rīga have begun to paste stars."
+    },
+    {
+      "id": "w3",
+      "head": "THE OPERA IS PLAYING",
+      "body": "At noon, because of the bombers. The audience keeps its coats on. So does the tenor."
+    },
+    {
+      "id": "w4",
+      "head": "FIELD POST",
+      "body": "It is free of charge. The shortest letter that passed through Rīga this week said: “Yes.”"
+    },
+    {
+      "id": "w5",
+      "head": "FOUND",
+      "body": "At the station in Rīga, a child’s shoe. The stationmaster has polished it, and put it in the window."
+    },
+    {
+      "id": "w6",
+      "head": "BLOOD",
+      "body": "The Red Cross asked for forty people. By evening the queue went round the Cathedral twice."
+    },
+    {
+      "id": "w7",
+      "head": "THE LISTS",
+      "body": "They hang at the post office from eight in the morning. Those who find nobody on them are asked to leave quietly."
+    },
+    {
+      "id": "w8",
+      "head": "MILK",
+      "body": "It is brought as before. The horse knows the way in the dark. The milkman holds on to the tail."
+    },
+    { "id": "w9", "head": "FIREWOOD", "body": "The benches on the Esplanade have been called up." },
+    { "id": "w10", "head": "WANTED FOR THE FRONT", "body": "Skis, white sheets, and dogs that do not bark." },
+    {
+      "id": "w11",
+      "head": "BOOKS FOR SOLDIERS",
+      "body": "They may be handed in at any library. The army asks for no more histories."
+    },
+    {
+      "id": "w12",
+      "head": "WEDDINGS",
+      "body": "There were eleven in the Cathedral on Saturday, one after the other. Most of the bridegrooms had until six o’clock."
+    },
+    { "id": "w13", "head": "TRAMS", "body": "They run without lights. Passengers are asked to make sure that a seat is empty." },
+    {
+      "id": "w14",
+      "head": "THE BEARS",
+      "body": "At the zoo they are asleep. The keeper sits with them during the raids. He says that it calms him."
+    },
+    {
+      "id": "w15",
+      "head": "CHRISTMAS TREES",
+      "body": "They may be lit, behind curtains. The best ones are at the front already. They are standing in front of the guns."
+    },
+    {
+      "id": "w16",
+      "head": "THE GUNS HAVE STOPPED",
+      "body": "It was on Wednesday, at noon. Afterwards there was a quarter of an hour in which nobody stood up."
+    },
+    { "id": "w17", "head": "THE GUNS HAVE STOPPED", "body": "Nobody had told the birds. They waited until the evening." },
+    {
+      "id": "w18",
+      "head": "THE LAMPS",
+      "body": "They were lit on the first evening, all of them at once. Several people telephoned the power station to ask whether it was a mistake."
+    },
+    {
+      "id": "w19",
+      "head": "THREE STARS",
+      "body": "The sacking has been taken off them. It took a fireman an hour. He asked not to be photographed."
+    },
+    { "id": "w20", "head": "THE BEARS", "body": "At the zoo they have woken up. They have not been told anything." }
+  ],
   "front": [
     {
       "id": "f1",
@@ -155,46 +395,45 @@
       "head": "UNITY",
       "body": "The Chamber of Agriculture, the Chamber of Crafts and the Chamber of Trade have each declared their unity with the others. A Chamber of Unity is being considered."
     },
-    { "id": "f6", "head": "CENSOR ON HOLIDAY", "body": "This number is therefore a little lon" },
     {
-      "id": "f7",
+      "id": "f6",
       "head": "SAEIMA ADJOURNS FOR HAYMAKING",
       "body": "The left will cut, the right will rake, and the centre will hold the horse."
     },
-    { "id": "f8", "head": "FOUR HOURS ABOUT A COMMA", "body": "It has been moved. The coalition is holding." },
-    { "id": "f9", "head": "BUDGET COMMITTEE FINDS A LAT", "body": "It was behind the sofa. There is a debate on whose sofa." },
+    { "id": "f7", "head": "FOUR HOURS ABOUT A COMMA", "body": "It has been moved. Nobody can say who won." },
+    { "id": "f8", "head": "BUDGET COMMITTEE FINDS A LAT", "body": "It was behind the sofa. There is a debate on whose sofa." },
     {
-      "id": "f10",
+      "id": "f9",
       "head": "NOBODY HAS RESIGNED",
       "body": "It is the third week. In the lobby people have begun to greet each other again."
     },
     {
-      "id": "f11",
+      "id": "f10",
       "head": "A QUIET SEASON",
       "body": "The harbour is busy, the storks have gone, and the price of butter is up by two santīmi."
     },
     {
-      "id": "f12",
+      "id": "f11",
       "head": "THE SHOPS ARE FULL",
       "body": "So are the trams. So, we are told, is the reserve. It has been suggested that one should write this down."
     },
-    { "id": "f13", "head": "ANOTHER QUIET MONTH", "body": "We count them now." },
+    { "id": "f12", "head": "ANOTHER QUIET MONTH", "body": "We count them now." },
     {
-      "id": "f14",
+      "id": "f13",
       "head": "THE LAMPS ARE LIT AT FOUR",
       "body": "By order they are not to be seen. By evening everybody knows the way by heart."
     },
     {
-      "id": "f15",
+      "id": "f14",
       "head": "EVERYTHING IS WHERE IT WAS",
       "body": "We went round and looked. It took all day, and it was a pleasure."
     },
     {
-      "id": "f16",
+      "id": "f15",
       "head": "THE BORDER IS QUIET",
       "body": "Our reporter lay in the grass there from morning until evening. He heard a lark."
     },
-    { "id": "f17", "head": "LIGHTS IN THE STAFF BUILDING", "body": "They burn until morning. Moths are complaining." }
+    { "id": "f16", "head": "LIGHTS IN THE STAFF BUILDING", "body": "They burn until morning. Moths are complaining." }
   ],
   "local": [
     {
@@ -395,11 +634,37 @@
       "head": "REPAIRS",
       "body": "A shoemaker in Rīga has soled the same pair eleven times. He says that he is now the owner of the boots, and the customer of the laces."
     },
+    { "id": "l76", "head": "GLAZIERS", "body": "They ask for patience. There are eleven thousand windows, and four glaziers." },
     {
-      "id": "l76",
+      "id": "l77",
+      "head": "A FIELD",
+      "body": "It has been ploughed for the first time since the autumn. The farmer asks who has lost eleven helmets."
+    },
+    {
+      "id": "l78",
+      "head": "RIFLES",
+      "body": "Nine thousand have not been handed in. The police have asked for them, though not twice."
+    },
+    {
+      "id": "l79",
+      "head": "THE TREATY",
+      "body": "It is on sale at the State Printing Works for twenty santīmi. People buy two: one to keep, and one to be angry with."
+    },
+    { "id": "l80", "head": "A NEW MAP", "body": "It has been printed for the schools. The old one need not be handed in." },
+    {
+      "id": "l81",
+      "head": "A DOG",
+      "body": "It was left behind in the east in October, and arrived in Rīga on Monday. It had walked."
+    },
+    { "id": "l82", "head": "ARMY BOOTS", "body": "They may be kept until the New Year. After that they are to be kept." },
+    { "id": "l83", "head": "CHAMBER OF UNITY", "body": "It has been dissolved. Its members could not agree on when." },
+    { "id": "l84", "head": "PORTRAITS", "body": "A shop in Rīga is selling the large size for the price of the frame." },
+    {
+      "id": "l85",
       "head": "ALLOTMENTS",
       "body": "There are potatoes in front of the Opera. The conductor waters them in the interval."
-    }
+    },
+    { "id": "l86", "head": "CENSOR ON HOLIDAY", "body": "This number is therefore a little lon" }
   ],
   "voices": [
     { "id": "v1", "from": "The government press", "text": "“The nation has only one will. It was asked, and did not object.”" },
@@ -489,29 +754,52 @@
       "text": "“Is that the last carriage?” – “There is another train on Thursday.”"
     },
     { "id": "v27", "from": "Heard on the tram", "text": "“What is new?” – “Nothing.” – “Thank God.”" },
+    { "id": "v28", "from": "A newspaper in Kaunas", "text": "“In Rīga they have a parliament again. It can be heard from here.”" },
+    { "id": "v29", "from": "A foreign visitor’s book", "text": "“Very loud. Everybody told me everything. Excellent butter.”" },
+    { "id": "v30", "from": "Heard in a barber’s shop", "text": "“I have an opinion.” – “Not while I am holding the razor.”" },
+    { "id": "v31", "from": "A letter from the front", "text": "“Do not worry. The food is hot when it comes. It has come.”" },
+    { "id": "v32", "from": "Heard in a cellar", "text": "“Is that ours?” – “They all come from above, madam.”" },
+    { "id": "v33", "from": "Heard at a crossroads", "text": "“Is it over?” – “They have stopped.” – “That is not what I asked.”" },
+    { "id": "v34", "from": "A widow in the queue for sugar", "text": "“People tell me that we won. They say it very kindly.”" },
+    { "id": "v35", "from": "Heard in a barber’s shop", "text": "“Where were you?” – “Near a wood.” – “I was near a wood, too.”" },
+    { "id": "v36", "from": "Heard at the harbour", "text": "“Where is that ship going?” – “Out.”" },
+    { "id": "v37", "from": "An advertisement", "text": "“Lessons in Swedish, Finnish and English. Also in silence.”" },
     {
-      "id": "v28",
+      "id": "v38",
+      "from": "A Norwegian sailor",
+      "text": "“We had a neutrality law as well. As far as I know it is still in force.”"
+    },
+    { "id": "v39", "from": "A Finnish newspaper", "text": "“They ask us how it is done. We tell them: slowly.”" },
+    { "id": "v40", "from": "Heard at the market", "text": "“The strawberries are early.” – “Everybody is early this year.”" },
+    { "id": "v41", "from": "A letter from Kaunas", "text": "“We are well. We are very well. Please do not write back.”" },
+    {
+      "id": "v42",
+      "from": "A clockmaker in Rīga",
+      "text": "“People bring me clocks that are quite all right. They want to hear somebody say so.”"
+    },
+    {
+      "id": "v43",
       "from": "A lecture at the University",
       "text": "“Small states have always existed.” – “Which?” somebody asked. There was a long pause, and then a list."
     },
-    { "id": "v29", "from": "A traveller from Denmark", "text": "“With us it took a morning. We had nearly finished breakfast.”" },
+    { "id": "v44", "from": "A traveller from Denmark", "text": "“With us it took a morning. We had nearly finished breakfast.”" },
     {
-      "id": "v30",
+      "id": "v45",
       "from": "A Berlin newspaper",
       "text": "“Latvian butter is excellent.” People are wondering what is meant by it."
     },
     {
-      "id": "v31",
+      "id": "v46",
       "from": "A Swedish newspaper",
       "text": "“On the other side of the Baltic there is one light left. We have counted twice.”"
     },
-    { "id": "v32", "from": "An Estonian, on a bench in Rīga", "text": "“I came for the weekend. It has been a long one.”" },
+    { "id": "v47", "from": "An Estonian, on a bench in Rīga", "text": "“I came for the weekend. It has been a long one.”" },
     {
-      "id": "v33",
+      "id": "v48",
       "from": "A wireless listener",
       "text": "“I can get Helsinki, Stockholm and London. From Tallinn there is only music.”"
     },
-    { "id": "v34", "from": "A calendar for 1941", "text": "“All public holidays are subject to change.”" }
+    { "id": "v49", "from": "A calendar for 1941", "text": "“All public holidays are subject to change.”" }
   ],
   "blank": { "head": "", "body": "This newspaper appears today without a leading article." },
   "politics": {
@@ -589,7 +877,7 @@
     "1940-05": "The Netherlands, Belgium and Luxembourg were attacked on the 10th. Mr Churchill is Prime Minister.",
     "1940-06": "Paris fell on the 14th. France has asked for an armistice.",
     "1940-07": "Washington, 23 July: the United States does not recognise the end of Estonia and Lithuania.",
-    "1940-08": "The Battle of Britain has begun. Leon Trotsky has been murdered in Mexico.",
+    "1940-08": "Moscow has annexed Lithuania and Estonia. The Battle of Britain has begun.",
     "1940-09": "London is bombed every night.",
     "1940-10": "Italy has attacked Greece. The Greeks have not been informed that they are losing.",
     "1940-11": "President Roosevelt has been elected for a third time. Coventry has been burned.",

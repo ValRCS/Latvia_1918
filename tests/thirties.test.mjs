@@ -29,7 +29,7 @@ const BOTS = ['random', 'history', ...Object.keys(PLANS)];
 const read = [];
 const written = new Set(['guests', 'shame', 'terms', 'nerve', 'fought', 'fallen', 'peace', 'june', 'passedJune', 'november', 'client', 'out', 'fate', 'dead', 'honour', 'built', 'debt', 'parity', 'monument', 'oldBases', 'truce', 'party', 'asked_men', 'asked_places', 'asked_gates', 'roll', 'mainFront', 'signals', 'winter']);
 function checkPath(path, where) {
-  if (path in STATS || ['office', 'party.id', 'date', 'held', 'span', 'strength', 'seats', 'lost', 'way', 'unity', 'callup', 'war', 'season', 'estonia', 'terms', 'cancede', 'ceded'].includes(path)) return;
+  if (path in STATS || ['office', 'party.id', 'date', 'held', 'span', 'strength', 'seats', 'lost', 'way', 'unity', 'callup', 'war', 'season', 'estonia', 'terms', 'cancede', 'ceded', 'signed'].includes(path)) return;
   const [head, key] = path.split('.');
   if (head === 'month') { assert.ok(Number(key) >= 1 && Number(key) <= 12, `${where}: ${path}`); return; }
   const known = { rel: c.countries, region: c.regions, works: c.regions, had: c.regions, bloc: S.blocs, seats: S.blocs, in: S.blocs, mood: S.pillars, chair: S.chairs, first: S.chairs, project: S.projects, line: S.lines, done: c.eventById }[head];

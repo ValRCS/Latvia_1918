@@ -53,6 +53,39 @@
     "budgetSignedBody": "It was discussed for eleven minutes. In former years it took nine weeks. It is felt that something has been saved, though not yet known what.",
     "budgetRestoredHead": "BUDGET PASSED",
     "budgetRestoredBody": "The Saeima sent it back twice, and then passed it. The Finance Minister says that he had forgotten what it is like to be read.",
+    "budgetMore": {
+      "budgetSigned": [
+        {
+          "head": "BUDGET SIGNED",
+          "body": "It took nine minutes this time. The Finance Minister has asked what he should do with the other eight weeks."
+        },
+        {
+          "head": "THE BUDGET IS READY",
+          "body": "It was ready before it was discussed. This has saved a room, a bell and a hundred glasses of water."
+        }
+      ],
+      "budgetRestored": [
+        {
+          "head": "BUDGET PASSED",
+          "body": "It took seven weeks. The Finance Minister has lost four kilograms and won by eleven votes."
+        },
+        {
+          "head": "BUDGET PASSED, WITH REMARKS",
+          "body": "There are two hundred and six remarks. The one about the stove in the Ministry of Justice is held to be decisive."
+        }
+      ],
+      "budgetPassed": [
+        {
+          "head": "BUDGET PASSED AT FOUR IN THE MORNING",
+          "body": "Two deputies voted in their sleep. They cancelled each other out."
+        },
+        {
+          "head": "BUDGET PASSED",
+          "body": "The opposition calls it the worst in the history of the republic. It said so last year as well, and has asked for this to be put on record."
+        }
+      ],
+      "budgetBroken": []
+    },
     "budgetPassedHead": "BUDGET PASSED",
     "budgetPassedBody": "Everybody voted for the part that they liked. By chance, it was all of it.",
     "budgetBrokenHead": "BUDGET PASSED, PROMISE NOT",
@@ -182,6 +215,8 @@
       "unfinished": "They began it last winter, and do not like to leave things unfinished",
       "given": "What you have given them since the peace",
       "refused": "What you have refused them since the peace",
+      "cold": "They cannot stand you",
+      "warm": "You are on speaking terms",
       "coast": "They want the coast",
       "moment_october": "The moment: Germany is busy, and has agreed",
       "moment_june": "The moment: Paris has fallen",
@@ -327,19 +362,27 @@
     "abroad": {
       "title": "Abroad",
       "lede": "Eight governments. For the first few years none of them wakes up thinking about Latvia. Later two of them do. You have {n} decisions left.",
+      "ledeWar": "Seven governments. Two of them wake up thinking about Latvia. You have {n} decisions left.",
+      "ledeLate": "There were eight governments here once. Five of them still answer the telephone. You have {n} decisions left.",
       "out": "Out of office you can still travel as a private person, and be given lunch.",
       "all": "All countries",
       "none": "Nothing to do now",
       "one": "1 option now",
       "many": "{n} options now",
-      "stake": "What Germany would lose if Latvia disappeared: {x} of 100. It protects you. Above about 60 it begins to be a leash."
+      "stake": "What Germany would lose if Latvia disappeared: {x} of 100. It protects you. Above about 60 it begins to be a leash.",
+      "use": "What it is good for",
+      "against": "At present it is worth {x} of a point against you.",
+      "against1": "At present it is worth {x} points against you.",
+      "forYou": "At present it is worth {x} points in your favour.",
+      "neither": "At present it is worth nothing in either direction."
     },
     "standing": {
       "war": "At war",
       "fighting": "Fighting too",
       "bases": "Soviet bases",
       "peace": "Made peace",
-      "treaty": "Peace since March 1940"
+      "treaty": "Peace since March 1940",
+      "truce": "Stopped in June 1940"
     },
     "gone": {
       "poland": [
@@ -495,6 +538,17 @@
         ]
       },
       {
+        "to": "1939-11",
+        "leader": [
+          "Before the snow",
+          "Whatever was decided in October, it was not the last time. The next question will come in summer, when the days are long and nobody is looking. What you do until May can still move the sum."
+        ],
+        "saeima": [
+          "Before the snow",
+          "Whatever was decided in October, it was not the last time. The next question will come in summer, when the days are long and nobody is looking. What you do until May can still move the sum."
+        ]
+      },
+      {
         "to": "1940-02",
         "leader": [
           "Winter",
@@ -589,6 +643,11 @@
         "You promised a constitution. I should not press you. It is only that it takes years, and that nobody can be voted into a state that has none.",
         "Go to Projects"
       ],
+      "staffon": [
+        "Chief of staff",
+        "We have begun with the Estonians, and stopped in the middle. Half a common staff is a room in which two people do not know who is to speak first.",
+        "Go to Projects"
+      ],
       "staff": [
         "Chief of staff",
         "We have been allied with Estonia since 1923, and I could not tell you where their left wing would stand. They could not tell me either.",
@@ -677,6 +736,39 @@
         "See the budget"
       ],
       "farms": ["Agriculture Minister", "The farms are going under. It is a slow sort of noise.", "See the budget"],
+      "more": {
+        "sum": [
+          "I have done Moscow’s sum again, with a sharper pencil. It stands at {p}.",
+          "One of my officers dreamt the figure. I made him add it up awake. It stands at {p}.",
+          "If I sat on the other side of that table I should put it at {p}. I was glad when I could get up again."
+        ],
+        "staff": [
+          "If Tallinn were attacked tonight, I should hear of it on the wireless. We are allies.",
+          "The Estonians have changed their code. We know, because we can no longer read it. It would be simpler if they told us."
+        ],
+        "staffon": [
+          "The Estonian colonel asks whether we are still interested. He asked it in Latvian. He had learned the sentence."
+        ],
+        "empty": [
+          "The reserve is empty. I have put a note into it, so that it does not look so bare.",
+          "I am asked every morning what we have left. I say: courage."
+        ],
+        "west": [
+          "I asked what happens if somebody comes from the other side. I was told that there is no file on that.",
+          "Our bunkers are excellent. Several of them have a view of the sea."
+        ],
+        "suitcase": [
+          "The ciphers are in a safe, the gold is in three countries, and the ships are at sea. Nobody has written down who may speak for any of it.",
+          "It is only a bag. One packs it, and hopes that one has wasted an afternoon."
+        ],
+        "men": [
+          "The new guns are standing in a row with their covers on. They look as if they were waiting to be introduced to somebody."
+        ],
+        "arms": ["Every third man has a rifle. The other two have been told whom to stand behind."],
+        "stake": [
+          "If Berlin stopped buying, I should have {x} per cent less to worry about, and nothing to eat. It protects us. So does a leash."
+        ]
+      },
       "calm": [
         "Nothing has happened. I have had it confirmed.",
         "There is a delegation downstairs. It has brought a cheese, and does not know why.",
@@ -739,6 +831,7 @@
           "Three tests",
           [
             "In the **autumn of 1939** Moscow asks for bases. In **June 1940** it asks for everything. In **November 1940** it asks Berlin about you. Under Defence you can read what it adds up.",
+            "If you have fought a war and signed a peace by then, June brings **three notes** instead. What you give, what you refuse, and how you get on with Moscow are counted in November.",
             "No single thing is enough. Guns count for as much as the country behind them. Friends help if they have been asked in good time. A lawful state is harder to replace politely than one man."
           ]
         ],

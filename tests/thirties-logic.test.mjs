@@ -5,8 +5,8 @@ import assert from 'node:assert/strict';
 import { readContent } from '../tools/content-node.mjs';
 import { opening, step, lcg } from '../tools/bots-1934.mjs';
 import * as G from '../docs/js/engine/thirties/turn.js';
-import { monthsOf, season, standing } from '../docs/js/engine/thirties/situation.js';
-import { comeChance, nextTest, parts } from '../docs/js/engine/thirties/sum.js';
+import { isGone, monthsOf, season, standing } from '../docs/js/engine/thirties/situation.js';
+import { balance, comeChance, nextTest, parts, relations } from '../docs/js/engine/thirties/sum.js';
 import { before, ceded, pieces, terms, toCede } from '../docs/js/engine/thirties/peace.js';
 import { targets } from '../docs/js/engine/thirties/front.js';
 import { finalReport } from '../docs/js/engine/thirties/endings.js';
@@ -115,12 +115,12 @@ test('a region that has been lost is not spoken of as if it were at home', () =>
 test('the newspaper prints what is public, and the empty reserve once a year', () => {
   for (const [chapter, content] of [['1934', c], ['1920', readContent('1920')]]) {
     // Whatever is printed is read by everybody, and does not call the reader “you”.
-    const check = (o, where) => { for (const x of o.odds ? [o.win, o.lose] : [o]) if (o.print || (x.headline ?? o.headline)) assert.ok(!/\byou(r|rs|rself)?\b/i.test(x.body ?? o.body ?? x.result ?? o.result), `${chapter} ${where}: ${x.body ?? o.body ?? x.result ?? o.result}`); };
+    const check = (o, where) => { for (const x of o.odds ? [o.win, o.lose] : [o, ...(o.more ?? []).map((m) => ({ ...o, ...m }))]) if (o.print || (x.headline ?? o.headline)) assert.ok(!/\byou(r|rs|rself)?\b/i.test(x.body ?? o.body ?? x.result ?? o.result), `${chapter} ${where}: ${x.body ?? o.body ?? x.result ?? o.result}`); };
     for (const plain of content.events) for (const v of [null, ...(plain.variants ?? [])]) { const e = dress(plain, (x) => x === v); for (const o of e.options) check(o, `${e.id}/${o.id}${v ? ` (${v.id})` : ''}`); }
     for (const a of content.actions) if (!a.special) check(a, a.id);
   }
   const heads = new Set();
-  const add = (e, o) => { for (const x of [o, o.win, o.lose]) if (x?.headline) heads.add(x.headline); };
+  const add = (e, o) => { for (const x of [o, o.win, o.lose, ...(o.more ?? [])]) if (x?.headline) heads.add(x.headline); };
   for (const e of c.events) { for (const o of e.options) add(e, o); for (const v of e.variants ?? []) for (const o of v.options ?? []) if (o.headline) heads.add(o.headline); }
   many((s) => {
     for (const n of s.notes) if (n.kind === 'event') assert.ok(heads.has(n.head) || c.events.some((e) => e.title.toUpperCase() === n.head && e.options.some((o) => o.print && o.result === n.body)) || /\d/.test(n.head + n.body), `printed: ${n.head}: ${n.body}`);
@@ -260,4 +260,100 @@ test('every way in which a war can have ended has its last page, and one sentenc
   // The land decides the score, not the name of the ending.
   assert.equal(cases[0][0].rows[0][1], c.rules.score.independence.guests); assert.equal(cases[1][0].rows[0][1], c.rules.score.independence.smaller); assert.equal(cases[3][0].rows[0][1], c.rules.score.independence.whole); assert.equal(cases[5][0].rows[0][1], 0);
   for (const id of ['held', 'again']) for (const v of [null, ...(c.endings.latvia[id].variants ?? [])]) assert.ok(dress(c.endings.latvia[id], (x) => x === v).text);
+});
+
+test('relations with Moscow count after a war and a peace of one’s own, and only then', () => {
+  const s = table({ held: Object.keys(c.regions) });
+  s.rel.russia = -98;
+  G.decide(s, c, 'lease');
+  assert.equal(s.rel.russia, c.rules.sum.relations.afterTreaty, 'a treaty begins a new page');
+  const at = (x, v, when) => comeChance({ ...x, rel: { ...x.rel, russia: v } }, c, when);
+  const row = (x, v, side, id) => parts({ ...x, rel: { ...x.rel, russia: v } }, c, 'november')[side].find((r) => r[0] === id)?.[1] ?? 0;
+  const sum = (v) => balance({ ...s, rel: { ...s.rel, russia: v } }, c, 'november');
+  assert.ok(sum(-90) > sum(0) && sum(0) > sum(60), 'the colder, the more dangerous');
+  assert.ok(row(s, -90, 'draws', 'cold') === 4 && row(s, 90, 'costs', 'warm') === 4 && !row(s, 90, 'draws', 'cold') && !row(s, -90, 'costs', 'warm'));
+  assert.ok(relations({ ...s, rel: { russia: -30 } }, c) < 0);
+  // Without a peace of one's own it is only talk, whatever the month.
+  const quiet = G.newGame(c, { from: opening(c, 'leader'), way: 'leader', seed: 'x' });
+  for (const when of ['october', 'june', 'november']) assert.equal(at(quiet, -100, when), at(quiet, 100, when), when);
+  // A campaign saved by 0.6.0 after its peace is not punished for a war that is over.
+  const old = structuredClone(s); old.rel.russia = -98; delete old.flags.reopened;
+  assert.equal(G.resume(old, c).rel.russia, c.rules.sum.relations.afterTreaty);
+  old.rel.russia = -60; assert.equal(G.resume(old, c).rel.russia, -60, 'only once');
+});
+
+test('the pages of the countries follow the calendar, and do not speak of what is over', () => {
+  const seen = Object.fromEntries(Object.keys(c.countries).map((id) => [id, new Set()])); let pages = 0; const wrong = new Set();
+  const over = [ // what a page may not say after a month, or before one
+    ['germany', /opinions about sixty thousand/, null, '1939-09'], ['finland', /new eastern border/, '1940-03', null], ['finland', /long eastern border/, null, '1938-07'], ['lithuania', /Vilnius, with twenty thousand/, '1939-10', null], ['britain', /bacon by the shipload/, null, '1938-07'],
+    ['estonia', /cardboard/, null, '1938-04'], ['russia', /offering to protect/, '1939-04', '1939-09'], ['russia', /both your neighbours/, '1940-07', null], ['sweden', /two sides/, '1940-04', null], ['poland', /guarantee/, '1939-04', null], ['germany', /Paris, Brussels/, '1940-07', null],
+  ];
+  many((s) => {
+    if (s.phase !== 'act' || s.flags.fallen) return;
+    for (const [id, plain] of Object.entries(c.countries)) {
+      if (isGone(s, id)) continue;
+      const k = G.dressed(s, plain); pages++;
+      for (const f of ['about', 'offers', 'use', 'envoy', 'envoyWin', 'envoyLose']) assert.ok(k[f], `${id} ${f}`);
+      seen[id].add(k.about);
+      for (const [who, word, from, to] of over) if (who === id && word.test(k.about) && ((from && s.t < T(from)) || (to && s.t >= T(to)))) wrong.add(`${id} ${monthKey(s.t)}: ${k.about}`);
+      const armed = /Soviet soldiers|garrison|lodgers/.test(`${k.about} ${k.offers}`);
+      if (id === 'russia' && armed) assert.ok(s.flags.guests > 0, `lodgers who are not there, ${monthKey(s.t)}`);
+      if (id === 'russia') assert.equal(/Since the peace/.test(k.use), !!s.flags.peace);
+    }
+  });
+  assert.deepEqual([...wrong], []);
+  assert.ok(pages > 5000);
+  for (const [id, set] of Object.entries(seen)) assert.ok(set.size >= 3, `${id} has ${set.size} pages for six and a half years`);
+});
+
+test('in a war the newspaper writes about the war, and never the same thing twice', () => {
+  const home = new Set(c.news.local.map((x) => x.head)); const quiet = new Set(c.news.wartime.map((x) => x.head)); const next = new Set(c.news.neighbours.map((x) => x.head)); let numbers = 0; let last = 0; let beside = 0; let signed = 0;
+  for (const way of ['leader', 'saeima']) for (const bot of ['mixed', 'random', 'guns']) for (let seed = 1; seed <= 14; seed++) {
+    let turn = 0; const before = [];
+    play({ way, bot, seed, party: way === 'leader' ? 'lzs' : 'dem', want: { ...REFUSE, peace: 'east' }, look: (s) => {
+      if (s.phase !== 'paper' || s.turn === turn) return;
+      turn = s.turn;
+      const all = [s.paper.lead, ...s.paper.items]; const heads = all.map((x) => x.head); const h = s.history.at(-1);
+      assert.equal(new Set(heads).size, heads.length, `twice in one number: ${heads}`);
+      const fighting = all.some((x) => x.kind === 'war');
+      if (fighting && s.flags.fallen) { last++; assert.ok(all.every((x) => x.kind === 'war'), `the last number: ${heads}`); return; }
+      if (fighting) {
+        numbers++;
+        assert.ok(all.length >= 4, `${monthKey(h.t)} has ${all.length} stories: ${heads}`);
+        assert.ok(heads.every((x) => !home.has(x) || quiet.has(x)), `cows in a war: ${heads}`);
+        assert.ok(!all.some((x) => /no visible use in peace/.test(x.body)));
+        assert.equal(s.paper.tagline, c.news.warTagline);
+        beside += heads.some((x) => next.has(x));
+        const battles = all.filter((x) => x.kind === 'war').map((x) => x.body.replace(/\d+/g, ''));
+        for (const b of battles) { assert.ok(!before.includes(b), `the same battle again: ${b}`); before.push(b); }
+      } else if (s.flags.peaceAt === h.t) { signed++; assert.ok(heads.some((x) => next.has(x)), `nobody else has signed: ${heads}`); assert.ok(!heads.some((x) => home.has(x) && !quiet.has(x))); assert.ok(!/Thank God/.test(s.paper.voice?.text ?? '')); } else assert.equal(s.paper.tagline, undefined);
+      if (monthKey(h.t) === '1940-06' && !s.flags.fallen) assert.ok(heads.includes('LITHUANIA AND ESTONIA OCCUPIED'));
+    } });
+  }
+  assert.ok(numbers > 100 && last > 5 && signed > 10 && beside > numbers * 0.8, `${numbers} numbers, ${beside} with neighbours, ${last} last ones, ${signed} of peace`);
+});
+
+test('once there is a Saeima again, nothing speaks as if there were none', () => {
+  const closed = /HYMN COMPETITION|SPONTANEOUS JOY|^SILENCE$|CENSOR ON HOLIDAY|LEADER RECEIVES DELEGATION|EVERYTHING IS IN ORDER|^UNITY$/; const voices = /only one will|nothing left to criticise|I have no opinion|Nobody would tell me anything|ask me every week whether/;
+  const months = { closed: 0, open: 0 };
+  for (const bot of ['nobody', 'mixed', 'random']) for (let seed = 1; seed <= 25; seed++) play({ bot, seed, look: (s) => {
+    if (s.phase === 'event' && s.flags.saeima) { const e = G.currentEvent(s, c); assert.ok(!['e_joke', 'e_letterbox'].includes(e.id), e.id); if (e.id === 'refusal') assert.ok(!/birthday|second Castle|triumphal arch/.test(e.text.join(' ')), e.text[0]); }
+    if (s.phase === 'act') months[s.flags.saeima ? 'open' : 'closed']++;
+    if (s.phase === 'act' && s.flags.saeima) for (const { action: a } of offered(s)) if (a.id === 'parade') assert.ok(!/FIFTEENTH OF MAY/.test(a.headline) && !/everybody from themselves/.test(a.desc));
+    if (s.phase !== 'paper' || !s.flags.saeima || s.notes.some((n) => /SAEIMA SITS AGAIN/.test(n.head ?? ''))) return;
+    for (const x of [s.paper.lead, ...s.paper.items]) assert.ok(!closed.test(x.head), x.head);
+    assert.ok(!voices.test(s.paper.voice?.text ?? ''), s.paper.voice?.text);
+  } });
+  assert.ok(months.open > 200 && months.closed > 200);
+});
+
+test('what is done again is told in other words', () => {
+  const often = ['visit', 'plain', 'train', 'dig', 'guns', 'speech', 'wireless', 'ee-week', 'de-trade'];
+  for (const id of often) assert.ok(c.actionById[id].more?.length, id);
+  const s = play({ seed: 4, bot: 'nobody', look: () => {} }); assert.ok(s.over);
+  const x = G.newGame(c, { from: opening(c, 'leader'), way: 'leader', seed: 'again' }); Object.assign(x, { phase: 'act', queue: [], t: T('1935-01'), span: 6 });
+  const said = [];
+  for (let i = 0; i <= c.actionById.visit.more.length; i++) { x.ap = 9; x.apTurn = x.turn; x.cool = {}; said.push(G.act(x, c, 'visit', 'riga').text); }
+  assert.equal(new Set(said).size, said.length); assert.equal(said[0], c.actionById.visit.result);
+  x.ap = 9; x.cool = {}; assert.equal(G.act(x, c, 'visit', 'riga').text, said[0], 'and then from the beginning');
 });

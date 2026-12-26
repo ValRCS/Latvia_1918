@@ -29,7 +29,7 @@ export function advice(s, c) {
   const st = s.stats; const S = c.scenario; const F = s.flags; const out = []; const A = list(c, 'advice');
   const fill = (t, map) => t.replace(/\{(\w+)\}/g, (m, k) => map[k] ?? m);
   /** targets: where the links of this advice lead; null leaves one out. */
-  const add = (w, id, map = {}, ...to) => { const [who, text, ...links] = A[id]; out.push({ w, id, who, text: cap(fill(text, map)), links: links.map((l, i) => [fill(l, map), to[i]]).filter(([, x]) => x) }); };
+  const add = (w, id, map = {}, ...to) => { const [who, first, ...links] = A[id]; const texts = [first, ...(A.more[id] ?? [])]; const text = texts[s.turn % texts.length]; out.push({ w, id, who, text: cap(fill(text, map)), links: links.map((l, i) => [fill(l, map), to[i]]).filter(([, x]) => x) }); };
   const leader = s.way === 'leader'; const pm = s.office === 'pm';
   const low = (k) => report(s, c, k).hi;
 
@@ -56,7 +56,7 @@ export function advice(s, c) {
   }
   if (sumIsOpen(s)) { const [a, b] = spread(s, c, (v) => comeChance(v, c)); add(b > 0.5 ? 70 : 40, 'sum', { p: chanceText(a, b) }, 'defence'); }
   if (s.t >= T('1939-09') && !s.callup && !s.war && !s.flags.peace && s.t < T('1940-06') && (doable(s, c, 'defence', 'quiet') || doable(s, c, 'defence', 'loud'))) add(s.t >= T('1940-04') ? 86 : 52, 'callup', {}, 'defence');
-  if (canStep(s, c, 'staff') && s.t < T('1939-09')) add(s.projects.staff ? 48 : 62, 'staff', {}, 'projects');
+  if (canStep(s, c, 'staff') && s.t < T('1939-09')) add(s.projects.staff ? 48 : 62, s.projects.staff ? 'staffon' : 'staff', {}, 'projects');
   const fix = G.listActions(s, c, 'defence').some((x) => x.enabled) ? 'defence' : null;
   if (st.arms < st.men - 14 && s.t >= T('1936-07')) add(63, 'arms', {}, fix); else if (st.men < st.arms - 14 && s.t >= T('1936-07')) add(63, 'men', {}, fix); else if (doable(s, c, 'defence', 'guns') && s.t >= T('1937-07') && s.t < T('1939-09')) add(56, 'guns', {}, 'defence');
   if (!(s.projects.east ?? 0) && canStep(s, c, 'east') && s.t >= T('1936-01')) add(57, 'west', {}, 'projects'); else if (canStep(s, c, 'east') && st.lines < 25 && s.t >= T('1938-07')) add(50, 'east', {}, 'projects');

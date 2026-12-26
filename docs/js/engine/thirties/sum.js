@@ -28,6 +28,12 @@ export const linesCount = (s, c) => s.stats.lines * ((s.projects.east ?? 0) > 0 
 /** Which of the three tests is the next one. After a war and a peace of one's own there is none in June 1940: see comeChance. */
 export const nextTest = (s) => (s.t < T('1939-11') && s.flags.guests === undefined && !s.war ? 'october' : s.t <= T('1940-06') && !s.flags.passedJune && !s.flags.peace ? 'june' : 'november');
 
+/** After a war and a peace of one's own, and only then, it matters how one gets on with Moscow: points for (+) or against (−) Latvia in autumn 1940. */
+export function relations(s, c) {
+  const R = c.rules.sum.relations;
+  return clamp(s.rel.russia * R.perPoint, -R.most, R.most);
+}
+
 /** { draws, costs }: lists of [id, points, details]. Texts belong to the screen. */
 export function parts(s, c, when = nextTest(s)) {
   const R = c.rules.sum; const u = unity(s);
@@ -40,9 +46,10 @@ export function parts(s, c, when = nextTest(s)) {
   if (s.flags.pretexts) draws.push(['pretexts', s.flags.pretexts * R.perPretext]);
   if (s.flags.peace && when === 'november') {
     // Every answer that was given in the summer after the war is on this page.
-    draws.push(['unfinished', R.unfinished], ['given', Math.max(0, s.flags.given ?? 0)], ['refused', Math.max(0, s.flags.refused ?? 0)]);
+    draws.push(['unfinished', R.unfinished], ['given', Math.max(0, s.flags.given ?? 0)], ['refused', Math.max(0, s.flags.refused ?? 0)], ['cold', Math.max(0, -relations(s, c))]);
   }
   const costs = [['army', armyCounts(s, c) * R.army]];
+  if (s.flags.peace && when === 'november') costs.push(['warm', Math.max(0, relations(s, c))]);
   if (s.flags.estonia === 'stood') costs.push(['estonia', R.estonia[when]]);
   if (s.flags.fought && R.fought[when]) costs.push(['fought', R.fought[when]]);
   costs.push(['north', north(s, c) * R.north[when]]);

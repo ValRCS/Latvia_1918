@@ -106,7 +106,7 @@ The files are in `docs/js/engine/thirties/`, `docs/data/1934/` (rules) and `docs
 
 **The weights** are all in [`rules.json`](../docs/data/1934/rules.json), in this order: Moscow’s sum, the army, the neighbours, the leash, reports, the regime, losing the chair, half a year, the opening, the war, conduct, score.
 
-**War** calls everybody up. An action is open in it only if it says `war: true`. After an own peace the chance of an attack in June 1940 is 0, and Moscow’s sum counts for November, with three more lines: what it left unfinished, what it has been given, and what it has been refused.
+**War** calls everybody up. An action is open in it only if it says `war: true`. After an own peace the chance of an attack in June 1940 is 0, and Moscow’s sum counts for November, with three more lines: what it left unfinished, what it has been given, and what it has been refused. From the treaty on, relations with Moscow count as well, up to 4 points either way.
 
 **Variants** change the wording, and sometimes the effects, in a season or situation: trees are felled across the roads when the ground is frozen, and Berlin buys half as much in a war.
 

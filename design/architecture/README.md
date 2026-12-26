@@ -345,7 +345,7 @@ A finished campaign is reduced to a **result**: facts in a shape that does not d
 
 ## 11. Checks, publishing, map
 
-**Tests.** `npm test` runs 109 tests in about two and a half minutes, without a browser:
+**Tests.** `npm test` runs 114 tests in about three minutes, without a browser:
 
 | File | Checks |
 | --- | --- |
@@ -396,6 +396,7 @@ After any of these: reload the page, then run `npm test`.
 | **One description of the situation** | `engine/thirties/situation.js` | War or peace, the season, what became of the neighbours. Conditions ask for it with the paths `season`, `month.6`, `estonia` and `first.war`, screens with `standing()` |
 | **What can be signed in March 1940** | `engine/thirties/peace.js` | The price depends on the winter (`terms`, 0 to 4), the land that goes on the map. Conditions ask with `terms`, `ceded`, `cancede` and `had.<region>` |
 | **Variants** | `variants` in the data, `dress()` in `engine/wording.js` | An option, action, dispatch, country or ending can be worded, or can work, differently in a certain situation. Every variant whose condition holds is laid over the thing, the later ones on top. The record notes which was worn |
+| **The same thing in other words** | `more` in the data, `retold()` in `engine/wording.js` | A list of other results, headlines and texts for what is done often. The second time the first of them is used, and so on, round and round. No dice are needed: the record of the campaign is counted. A variant with a result of its own has a list of its own |
 | **War closes what it should** | `war` on every action: `true`, `false` or `"only"` | A test fails if an action does not say |
 | **Borders that change** | `ui/thirties/borders.js` | Memel, Poland and Vilnius are pieces of the old outlines, seen through rough windows. The map file stayed as it is |
 

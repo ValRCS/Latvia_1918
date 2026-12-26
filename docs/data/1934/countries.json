@@ -5,7 +5,10 @@
     "label": [212, 486],
     "envoyBonus": [["recog", 3]],
     "variants": [
+      { "id": "rearming", "if": ["date", ">=", "1938-07"] },
       { "id": "munich", "if": [["date", ">=", "1938-07"], ["date", "<=", "1938-10"]] },
+      { "id": "atwar", "if": ["date", ">=", "1939-09"] },
+      { "id": "alone", "if": ["date", ">=", "1940-07"] },
       { "id": "war", "if": ["war", "==", true] }
     ]
   },
@@ -16,6 +19,7 @@
     "until": "1940-05",
     "label": [690, 170],
     "variants": [
+      { "id": "constitution", "if": ["date", ">=", "1938-04"] },
       { "id": "bases", "if": ["estonia", "==", "bases"] },
       { "id": "stood", "if": ["estonia", "==", "stood"] },
       { "id": "alone", "if": ["estonia", "==", "alone"] },
@@ -28,25 +32,75 @@
     "war": true,
     "label": [545, 22],
     "variants": [
-      { "id": "attacked", "if": [["date", ">=", "1939-12"], ["date", "<=", "1940-02"]] },
+      { "id": "nordic", "if": ["date", ">=", "1936-01"] },
+      { "id": "olympic", "if": ["date", ">=", "1938-07"] },
+      { "id": "talks", "if": ["date", ">=", "1939-10"] },
+      { "id": "attacked", "if": ["date", ">=", "1939-12"] },
       { "id": "after", "if": ["date", ">=", "1940-03"] },
-      { "id": "denmark", "if": ["date", ">=", "1940-04"] }
+      { "id": "denmark", "if": ["date", ">=", "1940-04"] },
+      { "id": "asked", "if": ["date", ">=", "1940-07"] },
+      { "id": "trains", "if": ["date", ">=", "1940-10"] }
     ]
   },
-  "sweden": { "code": "se", "war": true, "label": [95, 235] },
+  "sweden": {
+    "code": "se",
+    "war": true,
+    "label": [95, 235],
+    "variants": [
+      { "id": "buying", "if": ["date", ">=", "1938-07"] },
+      { "id": "atwar", "if": ["date", ">=", "1939-09"] },
+      { "id": "norway", "if": ["date", ">=", "1940-04"] },
+      { "id": "war", "if": ["war", "==", true] }
+    ]
+  },
   "lithuania": {
     "code": "lt",
     "war": false,
     "until": "1940-05",
     "label": [560, 690],
-    "variants": [{ "id": "vilnius", "if": ["date", ">=", "1939-10"] }]
+    "variants": [
+      { "id": "before", "if": ["date", "<=", "1934-06"] },
+      { "id": "telephone", "if": ["date", ">=", "1938-04"] },
+      { "id": "memel", "if": ["date", ">=", "1939-04"] },
+      { "id": "vilnius", "if": ["date", ">=", "1939-10"] }
+    ]
   },
-  "poland": { "code": "pl", "war": false, "until": "1939-08", "label": [800, 745] },
-  "germany": { "code": "de", "war": true, "label": [190, 800], "envoyBonus": [["stake", 3], ["rel.britain", -2]] },
+  "poland": {
+    "code": "pl",
+    "war": false,
+    "until": "1939-08",
+    "label": [800, 745],
+    "variants": [{ "id": "teschen", "if": ["date", ">=", "1938-10"] }, { "id": "guaranteed", "if": ["date", ">=", "1939-04"] }]
+  },
+  "germany": {
+    "code": "de",
+    "war": true,
+    "label": [190, 800],
+    "envoyBonus": [["stake", 3], ["rel.britain", -2]],
+    "variants": [
+      { "id": "austria", "if": ["date", ">=", "1938-04"] },
+      { "id": "prague", "if": ["date", ">=", "1939-04"] },
+      { "id": "atwar", "if": ["date", ">=", "1939-09"] },
+      { "id": "repatriated", "if": ["date", ">=", "1939-12"] },
+      { "id": "west", "if": ["date", ">=", "1940-07"] }
+    ]
+  },
   "russia": {
     "code": "ru",
     "war": false,
     "label": [1035, 420],
-    "variants": [{ "id": "war", "if": ["war", "==", true] }, { "id": "peace", "if": ["flag.peace", "==", true] }]
+    "variants": [
+      { "id": "silence", "if": [["date", ">=", "1938-01"], ["date", "<", "1939-04"]] },
+      { "id": "guarantor", "if": [["date", ">=", "1939-04"], ["date", "<", "1939-09"]] },
+      { "id": "poland", "if": ["date", "==", "1939-09"] },
+      { "id": "guests", "if": [["date", ">=", "1939-10"], ["flag.guests", ">", 0]] },
+      { "id": "fewguests", "if": [["date", ">=", "1939-10"], ["flag.guests", "==", 1]] },
+      { "id": "waiting", "if": [["date", ">=", "1939-10"], ["flag.guests", "==", 0]] },
+      { "id": "after", "if": ["date", ">=", "1940-07"] },
+      { "id": "stopped", "if": ["done.june_held", "!=", false] },
+      { "id": "war", "if": ["war", "==", true] },
+      { "id": "peace", "if": ["flag.peace", "==", true] },
+      { "id": "peaceafter", "if": [["flag.peace", "==", true], ["date", ">=", "1940-07"]] }
+    ]
   }
 }
