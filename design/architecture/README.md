@@ -345,7 +345,7 @@ A finished campaign is reduced to a **result**: facts in a shape that does not d
 
 ## 11. Checks, publishing, map
 
-**Tests.** `npm test` runs 105 tests in about two and a half minutes, without a browser:
+**Tests.** `npm test` runs 109 tests in about two and a half minutes, without a browser:
 
 | File | Checks |
 | --- | --- |
@@ -356,7 +356,7 @@ A finished campaign is reduced to a **result**: facts in a shape that does not d
 | `drive.test.mjs` | Saving to and opening from Google Drive, with a stand-in for Google; the settings; the version shown is the version of the project |
 | `interface.test.mjs`, part of `republic.test.mjs` | Advisers only point at things that can be done |
 | `thirties.test.mjs`, `thirties-interface.test.mjs` | Chapter 3: data and wording fit together, every ending can be reached, the chances shown are the chances rolled, the truth is always inside the range, balance, advice |
-| `thirties-logic.test.mjs` | Chapter 3 does not contradict itself. Many campaigns are played, and whatever could be read or done is held against war or peace, the season, and who holds which region. Nothing private is printed |
+| `thirties-logic.test.mjs` | Chapter 3 does not contradict itself. Many campaigns are played, and whatever could be read or done is held against war or peace, the season, and who holds which region. Nothing private is printed. Every possible winter leads to a border that could exist |
 
 There is no automatic test of the screens in the repository. They were played through with a scripted browser before each release.
 
@@ -394,6 +394,7 @@ After any of these: reload the page, then run `npm test`.
 | **Ranges instead of figures** | `engine/thirties/reports.js` | `report()` gives the lowest and highest value a leader is told. `spread()` calculates any chance at both ends, so what depends on a hidden figure is shown as a range too |
 | **Chances that belong to no single option** | `GAUGES` in `engine/thirties/turn.js` | An option says `"shows": "june"`, and the button prints the chance that will be rolled |
 | **One description of the situation** | `engine/thirties/situation.js` | War or peace, the season, what became of the neighbours. Conditions ask for it with the paths `season`, `month.6`, `estonia` and `first.war`, screens with `standing()` |
+| **What can be signed in March 1940** | `engine/thirties/peace.js` | The price depends on the winter (`terms`, 0 to 4), the land that goes on the map. Conditions ask with `terms`, `ceded`, `cancede` and `had.<region>` |
 | **Variants** | `variants` in the data, `dress()` in `engine/wording.js` | An option, action, dispatch, country or ending can be worded, or can work, differently in a certain situation. Every variant whose condition holds is laid over the thing, the later ones on top. The record notes which was worn |
 | **War closes what it should** | `war` on every action: `true`, `false` or `"only"` | A test fails if an action does not say |
 | **Borders that change** | `ui/thirties/borders.js` | Memel, Poland and Vilnius are pieces of the old outlines, seen through rough windows. The map file stayed as it is |

@@ -4,6 +4,7 @@ import { balance, comeChance, estoniaChance, leashChance } from './sum.js';
 import { juneChance } from './front.js';
 import { order } from './economy.js';
 import { appoint } from './regime.js';
+import { before, ceded, endWar, terms } from './peace.js';
 import { rand } from '../rng.js';
 import { parseMonth } from '../calendar.js';
 import { holdElection, lookForCabinet } from '../republic/parliament.js';
@@ -61,6 +62,7 @@ register('refuse', (s, ctx) => {
   if (rand(s) < comeChance(s, ctx.c, 'october')) {
     s.war = { since: s.t, months: 0, spirit: 4 };
     s.flags.fought = true;
+    s.flags.before = before(s);
     s.callup = 2; // a war calls everybody up by itself
     after(s, 'october_war');
   } else { s.flags.guests = 0; after(s, 'october_quiet'); }
@@ -69,27 +71,16 @@ register('refuse', (s, ctx) => {
 // ------------------------------------------------------------ the winter war
 
 register('spirit', (s, ctx, n) => { if (s.war) s.war.spirit = (s.war.spirit ?? 0) + n; });
-/**
- * March 1940. price: 'nothing' (what they hold they keep), 'latgale', 'lease' (Liepāja, if they hold nothing),
- * or 'swap' (Liepāja for the land that they hold).
- */
-function endWar(s, price) {
-  if (price === 'latgale') s.regions.latgale.owner = 'RED';
-  if (price === 'swap') for (const r of Object.values(s.regions)) r.owner = 'LV';
-  s.flags.guests = price === 'lease' || price === 'swap' ? 1 : 0;
-  s.war = null;
-  s.flags.peace = true;
-  s.flags.peaceAt = s.t;
-  s.flags.mainFront = null;
-  s.lost = Object.keys(s.regions).find((r) => s.regions[r].owner !== 'LV') ?? null;
-}
-register('peace', (s, ctx, price) => endWar(s, price));
+/** March 1940: old, lease, east, both, worse or worst. See peace.js. */
+register('peace', (s, ctx, deal) => endWar(s, ctx.c, deal));
 /** One more attack, in the thaw. */
 export const thawChance = (s, c) => clamp(juneChance(s, c) * 1.2, 0.03, 0.7);
 register('fightOn', (s, ctx) => {
+  s.flags.winter = terms(s);
   if (rand(s) < thawChance(s, ctx.c)) { s.flags.stoodAgain = true; losses(s, 1.2); after(s, 'peace_better'); return; }
   const next = ['latgale', 'vidzeme', 'zemgale', 'riga'].find((r) => s.regions[r].owner === 'LV');
   s.regions[next].owner = 'RED';
+  s.flags.brokeAgain = true;
   losses(s, 2.5);
   if (next === 'riga') { s.flags.fallen = 'conquered'; s.war = null; only(s, 'riga_falls', 'monday'); } else after(s, 'peace_worse');
 });
@@ -100,6 +91,8 @@ const parliament = (s) => s.way === 'saeima' || !!s.flags.saeima;
 register('juneDraw', (s, ctx) => {
   s.flags.june = rand(s) < comeChance(s, ctx.c, 'june') ? 'come' : 'stay';
   s.flags.passedJune = true;
+  // After a peace of one's own there are three notes instead of an ultimatum, as Finland had.
+  if (s.flags.peace) { only(s, 'june15_quiet', 'note_trains', 'note_minister', ceded(s).length ? 'note_people' : 'note_prisoners'); return; }
   only(s, ...(s.flags.june === 'come' ? ['june15', parliament(s) ? 'june16_s' : 'june16'] : ['june15_quiet', 'june_note']));
 });
 /** The state is lost. What is left is to decide where to stand. */

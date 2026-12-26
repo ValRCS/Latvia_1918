@@ -1,6 +1,19 @@
 # Chapter 3: improvement plan after the first playthrough
 
-Status: **agreed** on 26 December 2026. Valdis accepted all five recommendations at the end. **0.5.2 is done**, 0.6.0 and 0.6.1 are not. The findings describe version 0.5.1. The playtest itself is recorded [here](playtests/2026-12-26-valdis-chapter-3.md).
+Status: **agreed** on 26 December 2026. Valdis accepted all five recommendations at the end. **0.5.2 and 0.6.0 are done**, 0.6.1 and 0.7 are not. The findings describe version 0.5.1. The playtest itself is recorded [here](playtests/2026-12-26-valdis-chapter-3.md).
+
+## What 0.6.0 changed, and where it differs from the plan
+
+- **Done:** A3–A6, A8, A9, and sections 2 (front), 3, 4, 5 and 9 below.
+- **Ten new dispatches instead of five.** The three notes are three dispatches. A peace that costs no land needs other carts, another commission and another third note than one that does.
+- **“A quiet Sunday” in May** has gone. “Who may go home” in April asks the same question better.
+- **Three regions lost** counts as “Rīga and one other”. The plan named it in two rows.
+- **Fighting on in March** can also go well. The price then comes down by one line.
+- **Lost in March, when the price was already land and harbour:** all three. Otherwise losing would have been cheaper than signing.
+- **Regions lost in 1920 stay lost.** Before, a lease of Liepāja could bring them back.
+- **One way in:** with Estonia at your side only Latgale can be attacked. What was meant for a second place now falls there too, or the war would have become easier. It has not: 489 peaces in 1,450 wars, against 484 before.
+- **Odds:** after an own peace 77% stay independent (planned: 78%, before: 91%). Over all automatic campaigns, with the aimless ones, 18.6% against 19.5%.
+- **Checked:** every Latvia that chapter 2 can hand on, with every way of losing its regions, has something to sign, and every border could exist. 939 campaigns saved by 0.5.2 can be finished.
 
 ## What 0.5.2 changed, and where it differs from the plan
 
@@ -8,8 +21,8 @@ Status: **agreed** on 26 December 2026. Valdis accepted all five recommendations
 - **Festivals:** 15 May was missing from the plan. It was the regime’s own anniversary. Without it, playing alone as leader became 5 points harder, because nothing could lift the mood in spring. A festival in May now lifts it by 4 instead of 6.
 - **The suitcase** (ciphers, gold, ships) can be prepared in a war. That is when it is needed.
 - **The newspaper** got 45 new small items and voices instead of the planned 15, because private results no longer fill it. Four of the voices are for wartime. In chapter 2 it got 14.
-- **Odds:** 27% of all automatic campaigns stay independent, against 25% before. Most of the difference is the missing June attack, which 0.6.0 replaces by a dangerous autumn. After an own peace 92% survive for now.
-- **Still open until 0.6.0:** a border that could not exist (A3–A5), the way home for the army and the refugees (A6), the front that ignores the map (A8), Estonia’s end (A9).
+- **Odds:** 27% of all automatic campaigns stay independent, against 25% before. Most of the difference is the missing June attack, which 0.6.0 replaced by a dangerous autumn. After an own peace 92% survived.
+- **Left for 0.6.0, and done there:** a border that could not exist (A3–A5), the way home for the army and the refugees (A6), the front that ignores the map (A8), Estonia’s end (A9).
 
 ## In short
 

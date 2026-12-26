@@ -4,11 +4,19 @@
     "whole": {},
     "smaller": {},
     "guests": {},
+    "held": {
+      "variants": [
+        { "id": "lease", "if": ["flag.guests", ">", 0] },
+        { "id": "both", "if": [["flag.guests", ">", 0], ["ceded", ">", 0]] },
+        { "id": "whole", "if": [["flag.guests", "==", 0], ["ceded", "==", 0]] }
+      ]
+    },
     "client": {},
     "protest": { "variants": [{ "id": "bases", "if": ["flag.guests", ">", 0] }] },
     "quiet": {},
     "conquered": {},
-    "late": {}
+    "late": {},
+    "again": {}
   },
   "you": { "office": {}, "voted": {}, "door": {}, "post": {}, "powers": {}, "suitcase": {}, "army": {}, "hiding": {}, "desk": {} },
   "pairs": {
@@ -24,6 +32,10 @@
     "protest:powers": {},
     "protest:post": {},
     "late:powers": {},
+    "again:powers": {},
+    "again:army": {},
+    "held:office": { "variants": [{ "id": "land", "if": ["ceded", ">", 0] }] },
+    "held:voted": { "variants": [{ "id": "land", "if": ["ceded", ">", 0] }] },
     "client:office": {},
     "whole:office": {},
     "smaller:office": {}

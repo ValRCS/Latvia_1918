@@ -12,6 +12,24 @@
       "title": "A House With Lodgers",
       "text": "They are still there, on the coast, behind the fence, and every morning they raise their flag, and you raise yours. The government governs. The newspapers print what they like, or what you like. It is independence of the weakest kind, and people who have had it taken away next door look over the fence, and do not think it weak. Most historians doubt that even this was possible. In this campaign it was."
     },
+    "held": {
+      "title": "The Treaty Held",
+      "text": "It is the first of January 1941, and in this country it is still peace. There is a line on the map where there was none, and in every parish on this side of it there are people who come from the other. Nobody thought much of the treaty when it was signed. It was the fourth. It has held for nine months and nineteen days, and there are people who count. Most historians doubt that any of it was possible. In this campaign it was.",
+      "variants": [
+        {
+          "id": "lease",
+          "text": "It is the first of January 1941, and in this country it is still peace. All its fields are there. Behind a fence by the sea a flag goes up every morning that is not yours, and on this side of it one that is. Nobody thought much of the treaty when it was signed. It was the fourth. It has held for nine months and nineteen days, and there are people who count. Most historians doubt that any of it was possible. In this campaign it was."
+        },
+        {
+          "id": "both",
+          "text": "It is the first of January 1941, and in this country it is still peace. It has a line through it in the east and a fence in the west, and between them people from both sides of both. Nobody thought much of the treaty when it was signed. It was the fourth. It has held for nine months and nineteen days, and there are people who count. Most historians doubt that any of it was possible. In this campaign it was."
+        },
+        {
+          "id": "whole",
+          "text": "It is the first of January 1941, and in this country it is still peace. It has all its fields, and no foreign soldiers, and a great many graves that it visits on Sundays. In the staff colleges of several countries somebody is trying to draw what happened in March, with arrows, and it does not come out. The treaty was the fourth. It has held for nine months and nineteen days. Most historians doubt that any of it was possible. In this campaign it was."
+        }
+      ]
+    },
     "client": {
       "title": "Somebody’s Latvia",
       "text": "There is a flag, an anthem and a head of state, and a telephone on which nobody dials out. Moscow has not come. Berlin has, in very good suits. The country is on the map, in the colour of somebody else. When spring comes it will be asked for soldiers, and for people on a list, and it will not be asked."
@@ -37,6 +55,10 @@
     "late": {
       "title": "Six Months More",
       "text": "It survived June, when nobody else did, and it did not survive the winter. For half a year it was the last lighted window on that side of the sea. People were married in it, and born, and some got away who would not have. Then it was put out like the others."
+    },
+    "again": {
+      "title": "The Second Time",
+      "text": "The first time they came with tanks and a wind band, and were given a good deal less than they had wanted. The second time they left the band at home. In between there was, for nine months, a country that had fought, and signed, and sown its fields. People will ask whether it was worth it, the winter and the graves, for nine months. Those who were there do not understand the question."
     }
   },
   "you": {
@@ -125,6 +147,34 @@
     "late:powers": {
       "title": "With the Seal, in Winter",
       "text": "The boat needed two nights, because of the ice. You had had six months more than the others to prepare, and you had used them. There were already an office, a letterhead and a school for thirty children. When people asked what your country had done with its extra half-year, you showed them the list of those who had got out."
+    },
+    "again:powers": {
+      "title": "With the Seal, in Winter",
+      "text": "The boat needed two nights, because of the ice. You had known since March that it might be needed, and it was in better order than the treaty. There were already an office, a letterhead and a school for thirty children. When people ask why your country signed, you show them the line at the bottom of the page. When they ask why it fought, you show them the same line."
+    },
+    "again:army": {
+      "title": "The Same Coat",
+      "text": "You had been given it in the winter, and had meant to give it back. In December it was hanging behind the door. The sergeant asked whether you had come to inspect, and you said no, and he moved up. There are four accounts of what happened after that. In all of them somebody says that he had seen you there before."
+    },
+    "held:office": {
+      "title": "The Treaty Held",
+      "text": "You sign letters to mothers. You have asked that each should be written by hand, and there are evenings when you regret it, and on those evenings you write more. The country has its old border. It has not got its old people. It is standing up, and would like to know what you mean to do about bread.",
+      "variants": [
+        {
+          "id": "land",
+          "text": "You sign letters to mothers. You have asked that each should be written by hand, and there are evenings when you regret it, and on those evenings you write more. The country has stopped at a line that was drawn with somebody else’s pencil. It is behind you all, and it is still standing, and it would like to know what you mean to do about bread."
+        }
+      ]
+    },
+    "held:voted": {
+      "title": "Thank You, and Goodbye",
+      "text": "You saved it, and they voted you out. They were quite right. They wanted somebody who had not been sitting up all night since October. On the tram a man with one arm offers you his seat. You argue about it for three stops, and in the end you both stand.",
+      "variants": [
+        {
+          "id": "land",
+          "text": "You saved it, and they voted you out. They were quite right. They wanted somebody who had not signed that piece of paper. An old woman who can see her own roof from the new border, on the other side of it, tells you that she voted against you, and gives you a jar of honey. You carry it home on the tram, very carefully."
+        }
+      ]
     },
     "client:office": {
       "title": "Head of State",

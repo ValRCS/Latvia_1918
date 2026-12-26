@@ -6,7 +6,11 @@ import { readContent } from '../tools/content-node.mjs';
 import { opening, step, lcg } from '../tools/bots-1934.mjs';
 import * as G from '../docs/js/engine/thirties/turn.js';
 import { monthsOf, season, standing } from '../docs/js/engine/thirties/situation.js';
-import { comeChance, nextTest } from '../docs/js/engine/thirties/sum.js';
+import { comeChance, nextTest, parts } from '../docs/js/engine/thirties/sum.js';
+import { before, ceded, pieces, terms, toCede } from '../docs/js/engine/thirties/peace.js';
+import { targets } from '../docs/js/engine/thirties/front.js';
+import { finalReport } from '../docs/js/engine/thirties/endings.js';
+import { apply } from '../docs/js/engine/thirties/lang.js';
 import { validate } from '../docs/js/engine/thirties/validate.js';
 import { advice, objective } from '../docs/js/ui/thirties/advice.js';
 import { story } from '../docs/js/ui/story.js';
@@ -33,7 +37,7 @@ function play({ way = 'leader', party = 'lzs', bot = 'mixed', seed = 1, want = {
 /** Campaigns of every kind: with and without a war, with and without Latgale, in both ways. */
 const lostLatgale = (way) => ({ ...opening(c, way), regions: { ...c.start.regions, latgale: { owner: 'RED', works: 0 } } });
 function many(look, n = 9) {
-  for (const way of ['leader', 'saeima']) for (const bot of ['mixed', 'sensible', 'random']) for (const want of [{}, REFUSE, { ...REFUSE, peace: 'keep' }]) for (let seed = 1; seed <= n; seed++) {
+  for (const way of ['leader', 'saeima']) for (const bot of ['mixed', 'sensible', 'random']) for (const want of [{}, REFUSE, { ...REFUSE, peace: 'east' }]) for (let seed = 1; seed <= n; seed++) {
     play({ way, bot, want, seed, party: way === 'leader' ? 'lzs' : ['lzs', 'dem', 'lsdsp'][seed % 3], look });
     if (seed <= n / 2) play({ way, bot, want, seed: seed + 100, from: lostLatgale(way), look });
   }
@@ -87,7 +91,8 @@ const PLACES = {
   zemgale: /Zemgale|Jelgava|Bauska|Tukums|Dobele/, kurzeme: /Kurzeme|Liepāja|Ventspils|Kuldīga|Alsunga|Suiti|Kolka/,
 };
 /** Places that may be named although they are lost: people come from there, one can hide there, and the past stays where it was. */
-const MAY = { peace: ['latgale', 'kurzeme'], creditbank: ['latgale'], monday: ['vidzeme', 'kurzeme'], letter: ['vidzeme'], rollcall_no: [], home: ['kurzeme'], signed: ['kurzeme'], kremlin: ['kurzeme'], transit: ['kurzeme'] };
+const EAST = ['latgale', 'vidzeme', 'kurzeme'];
+const MAY = { peace: EAST, peace_better: EAST, peace_worse: EAST, creditbank: ['latgale'], monday: ['vidzeme', 'kurzeme'], letter: ['vidzeme'], rollcall_no: [], home: ['kurzeme'], signed: ['kurzeme'], kremlin: ['kurzeme'], transit: ['kurzeme'] };
 
 test('a region that has been lost is not spoken of as if it were at home', () => {
   let checked = 0; const wrong = new Set();
@@ -130,17 +135,20 @@ test('after a war and a peace of one’s own nobody comes in June, and nobody sa
   let peaces = 0;
   for (const way of ['leader', 'saeima']) for (let seed = 1; seed <= 40; seed++) {
     let desk = null; const dispatches = new Set();
-    const s = play({ way, seed, bot: 'mixed', want: { ...REFUSE, peace: seed % 2 ? 'keep' : 'lease' }, look: (x) => {
+    const s = play({ way, seed, bot: 'mixed', want: { ...REFUSE, peace: seed % 2 ? 'east' : 'lease' }, look: (x) => {
       if (!x.flags.peace) return;
       if (x.phase === 'event') { const e = G.currentEvent(x, c); dispatches.add(e.id); for (const o of G.eventOptions(x, e, c)) assert.notEqual(o.shows?.id, 'come', `${e.id} still speaks of June`); }
+      if (x.phase === 'event' && x.t < T('1940-06')) assert.notEqual(G.currentEvent(x, c).id, 'may');
       if (x.t < T('1940-06') && x.phase === 'act') { desk = x.t; assert.equal(comeChance(x, c, 'june'), 0); assert.equal(nextTest(x), 'november'); assert.equal(objective(x, c)[0], 'After the war'); }
     } });
     if (!s.flags.peace) continue;
     peaces++;
     assert.ok(desk);
     assert.notEqual(s.flags.june, 'come');
-    for (const id of ['thaw', 'june15', 'june16', 'june16_s']) assert.ok(!dispatches.has(id), id);
-    assert.ok(!['quiet', 'protest', 'conquered'].includes(s.over.latvia), s.over.latvia);
+    if (!s.over.out) for (const id of ['demob', ceded(s).length ? 'carts' : 'cartsback', 'note_trains', 'note_minister', ceded(s).length ? 'note_people' : 'note_prisoners', 'tradepact']) assert.ok(dispatches.has(id), `${id} is missing`);
+    assert.ok(['held', 'again', 'client'].includes(s.over.latvia), s.over.latvia);
+    assert.ok(/March 1940/.test(s.over.war), 'the last page speaks of the war');
+    for (const id of ['thaw', 'may', 'question', 'june_note', 'june15', 'june16', 'june16_s']) assert.ok(!dispatches.has(id), id);
   }
   assert.ok(peaces >= 15, `only ${peaces}`);
 });
@@ -148,13 +156,15 @@ test('after a war and a peace of one’s own nobody comes in June, and nobody sa
 test('the campaign that was reported: war in October, a part of the country lost, peace in March, and still there in July', () => {
   let found = 0;
   for (let seed = 1; seed <= 200 && found < 3; seed++) {
-    const trade = []; const training = [];
-    const s = play({ seed, want: { ...REFUSE, peace: 'keep' }, look: (x) => {
+    const trade = []; const training = []; let line = null;
+    const s = play({ seed, want: { ...REFUSE, peace: 'east' }, look: (x) => {
+      if (x.phase === 'event' && x.queue[0] === 'peace') line = Object.keys(x.regions).filter((r) => x.regions[r].owner !== 'LV');
       if (x.phase !== 'act') return;
       for (const { action: a } of offered(x)) { if (x.war && a.id.startsWith('ru-')) trade.push(a.id); if (a.id === 'train') training.push([monthKey(x.t), a.label]); }
     } });
-    if (!s.flags.peace || ['latgale', 'zemgale'].some((r) => s.regions[r].owner === 'LV')) continue;
+    if (!s.flags.peace || line?.length !== 2 || !line.includes('latgale')) continue;
     found++;
+    assert.deepEqual(ceded(s), ['latgale'], 'only the east is lost');
     assert.deepEqual(trade, []);
     for (const [month, label] of training) if (['1939-12', '1940-01', '1940-03', '1939-01', '1938-01'].includes(month)) assert.ok(/winter|behind the front|Keep them/.test(label), `${month}: ${label}`);
     assert.ok(s.history.length > 24, 'July 1940 is reached');
@@ -163,4 +173,91 @@ test('the campaign that was reported: war in October, a part of the country lost
     assert.ok(validate(JSON.parse(JSON.stringify(s))));
   }
   assert.ok(found >= 1);
+});
+
+/** A campaign that stands at the table in March 1940, with a winter of our choosing behind it. */
+function table({ start = Object.keys(c.regions), held = start, flags = {}, way = 'leader', event = 'peace' }) {
+  const s = G.newGame(c, { from: opening(c, way), way, seed: 'table' });
+  Object.assign(s, { t: T('1940-03'), span: 1, turn: 21, phase: 'event', queue: [event], callup: 2, war: { since: T('1939-10'), months: 5, spirit: 0 } });
+  for (const r of Object.keys(c.regions)) s.regions[r].owner = held.includes(r) ? 'LV' : 'RED';
+  Object.assign(s.flags, { fought: true, estonia: 'signed', before: start, ...flags });
+  return s;
+}
+const subsets = (list) => list.reduce((all, x) => [...all, ...all.map((y) => [...y, x])], [[]]);
+
+test('whatever the winter was like, there is something to sign, and the border is one that could exist', () => {
+  const ids = Object.keys(c.regions); let signed = 0; const seen = new Set();
+  // Every Latvia that chapter 2 can hand on (Rīga and two more), and every way in which its regions could have been lost.
+  for (const start of subsets(ids).filter((x) => x.includes('riga') && x.length >= 3)) for (const held of subsets(start).filter((x) => x.includes('riga'))) {
+    for (const [event, flags] of [['peace', {}], ['peace', { signals: 2 }], ...[1, 2, 3].flatMap((winter) => [['peace_better', { winter, stoodAgain: true }], ['peace_worse', { winter, brokeAgain: true }]])]) {
+      const s = table({ start, held, flags, event });
+      const open = G.eventOptions(s, G.currentEvent(s, c), c).filter((o) => o.enabled && o.option.id !== 'on');
+      assert.ok(open.length, `${event} ${terms(s)}: nothing to sign (${start} / ${held})`);
+      for (const { option: { id } } of open) {
+        const x = structuredClone(s);
+        G.decide(x, c, id);
+        const mine = ids.filter((r) => x.regions[r].owner === 'LV'); const gone = ceded(x);
+        const where = `${event}/${id}: ${start} becomes ${mine}`;
+        assert.ok(mine.includes('riga') && mine.length >= 2, where);
+        assert.ok(pieces(c, mine) <= pieces(c, start), `in pieces: ${where}`);
+        for (const r of gone) assert.ok(r === 'latgale' || (r === 'vidzeme' && x.regions.latgale.owner !== 'LV'), `Moscow is given land that does not touch it: ${where}`);
+        for (const r of mine) assert.ok(start.includes(r), `land that was not there before: ${where}`);
+        if (id === 'lease' || id === 'old') assert.deepEqual(gone, [], where);
+        if (id === 'lease' || id === 'both') { assert.equal(x.flags.guests, 1); assert.ok(mine.includes('kurzeme'), where); }
+        if (['old', 'east', 'yes'].includes(id)) assert.equal(x.flags.guests, 0);
+        assert.equal(x.war, null); assert.equal(nextTest(x), 'november');
+        // What the paper promises is what it says.
+        const said = `${G.eventOptions(s, G.currentEvent(s, c), c).find((o) => o.option.id === id).option.label}`;
+        for (const r of ['latgale', 'vidzeme']) if (said.includes(c.regions[r].name)) assert.ok(gone.includes(r), `“${said}” (${where})`);
+        signed++; seen.add(`${event}/${id}`);
+      }
+    }
+  }
+  assert.ok(signed > 600 && seen.size >= 8, `${signed} treaties of ${[...seen]}`);
+  // A better winter is never worth less.
+  const all = Object.keys(c.regions);
+  assert.equal(terms(table({ held: all })), 3); assert.equal(terms(table({ held: all.filter((r) => !['latgale', 'zemgale'].includes(r)) })), 2); assert.equal(terms(table({ held: ['riga', 'kurzeme'] })), 1);
+  assert.deepEqual(toCede(table({}), c, 1), ['latgale']); assert.deepEqual(toCede(table({ start: all.filter((r) => r !== 'latgale') }), c, 1), ['vidzeme']);
+});
+
+test('the front follows the map', () => {
+  const ids = Object.keys(c.regions);
+  const at = (month, held, estonia) => { const s = table({ held, flags: { estonia } }); s.t = T(month); return targets(s, c); };
+  assert.deepEqual(at('1939-11', ids, 'stood'), ['latgale'], 'with Estonia at your side there is one way in');
+  assert.deepEqual(at('1939-11', ids, 'signed'), ['latgale', 'vidzeme'], 'with bases in Estonia there are two');
+  assert.deepEqual(at('1939-11', ids.filter((r) => r !== 'latgale'), 'stood'), ['vidzeme', 'zemgale']);
+  let turns = 0;
+  many((s) => { if (!s.war) return; turns++; const lost = ids.filter((r) => s.regions[r].owner !== 'LV'); for (const r of targets(s, c)) assert.ok(r === 'latgale' || (r === 'vidzeme' && s.flags.estonia === 'signed') || c.regions[r].adjacent.some((x) => lost.includes(x)), `${r} is attacked out of nowhere`); }, 4);
+  assert.ok(turns > 50);
+});
+
+test('what is given and refused in the summer after the war is on Moscow’s page in autumn', () => {
+  const s = table({ held: Object.keys(c.regions) });
+  G.decide(s, c, 'lease');
+  const row = (x, id) => parts(x, c, 'november').draws.find((d) => d[0] === id)?.[1] ?? 0;
+  assert.ok(row(s, 'unfinished') > 0 && !row(s, 'given') && !row(s, 'refused'));
+  for (const id of ['note_trains', 'note_minister', 'note_people', 'note_prisoners']) {
+    const at = (o) => { const x = structuredClone(s); Object.assign(x, { t: T('1940-06'), queue: [id, 'nextdoor'], phase: 'event' }); G.decide(x, c, o); return x; };
+    assert.ok(row(at('give'), 'given') > 0, id); assert.ok(row(at('refuse'), 'refused') > 0, id);
+    assert.ok(G.eventOptions(at('give'), c.eventById[id], c).filter((o) => ['give', 'refuse'].includes(o.option.id)).every((o) => o.shows.id === 'november'), id);
+  }
+  // Without a war of one's own none of this is there.
+  const quiet = play({ seed: 3, bot: 'sensible' });
+  for (const id of ['unfinished', 'given', 'refused']) assert.equal(row(quiet, id), 0);
+});
+
+test('every way in which a war can have ended has its last page, and one sentence that says so', () => {
+  const end = (flags, change = () => {}) => { const s = table({}); s.war = null; Object.assign(s, { t: T('1940-12') }); s.history.push({ t: T('1940-12'), span: 1, stats: {} }); Object.assign(s.flags, { passedJune: true, fate: 'office', ...flags }); change(s); return finalReport(s, c); };
+  const east = (s) => { s.regions.latgale.owner = 'RED'; };
+  const cases = [
+    [end({ peace: true, guests: 1 }), 'held', 'The Treaty Held', /harbour/], [end({ peace: true, guests: 0 }, east), 'held', 'The Treaty Held', /It cost Latgale\.$/], [end({ peace: true, guests: 1 }, east), 'held', 'The Treaty Held', /Latgale, and a harbour/], [end({ peace: true, guests: 0 }), 'held', 'The Treaty Held', /no land/],
+    [end({ peace: true, guests: 0, fate: 'voted' }, east), 'held', 'Thank You, and Goodbye', /Latgale/], [end({ peace: true, guests: 0, fallen: 'late', fate: 'hiding' }, east), 'again', 'The Second Time', /Latgale/],
+    [end({ fallen: 'conquered', fate: 'hiding' }), 'conquered', 'They Fought', /lost in Rīga/], [end({ fallen: 'conquered', june: 'come', fate: 'hiding' }), 'conquered', 'They Fought', /four days/],
+    [end({ june: 'come', guests: 0 }, (s) => { east(s); s.done.june_held = 'sign'; }), 'smaller', 'After the War, During the War', /seven days/],
+  ];
+  for (const [o, latvia, title, war] of cases) { assert.equal(o.latvia, latvia); assert.equal(o.title, title); assert.match(o.war, war); assert.ok(o.texts.every(Boolean)); }
+  assert.equal(end({ fought: false, guests: 0 }).war, null);
+  // The land decides the score, not the name of the ending.
+  assert.equal(cases[0][0].rows[0][1], c.rules.score.independence.guests); assert.equal(cases[1][0].rows[0][1], c.rules.score.independence.smaller); assert.equal(cases[3][0].rows[0][1], c.rules.score.independence.whole); assert.equal(cases[5][0].rows[0][1], 0);
+  for (const id of ['held', 'again']) for (const v of [null, ...(c.endings.latvia[id].variants ?? [])]) assert.ok(dress(c.endings.latvia[id], (x) => x === v).text);
 });

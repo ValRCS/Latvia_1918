@@ -2231,62 +2231,139 @@
     "date": "12 March 1940",
     "text": [
       "It is over, if you say so. The Finns are signing tonight. Moscow has a great many divisions, one spring, and other things to think about, and would like to stop being laughed at in the newspapers.",
-      "It will not go home empty-handed. And it would like something with which to explain to its own people what it was all for."
+      "It has sent a map. The line on it is not where the soldiers are standing. What they hold they would give back, says the courier. They want either the east, or a harbour that does not freeze. And they would like something with which to explain to their own people what it was all for."
     ],
     "voices": [
       ["Commander of the army", "We have shells until Thursday."],
-      ["A deputation from Latgale", "We heard that there is a map. We would like to ask which side of the pencil we are on."]
+      ["A deputation from the east", "We heard that there is a map. We would like to ask which side of the pencil we are on."]
     ],
-    "archive": "This did not happen. Finland signed in Moscow on 12 March 1940. It lost a tenth of its territory, had to find new homes for over 400,000 people, and was still there.",
+    "archive": "This did not happen. Finland signed in Moscow on 12 March 1940. It gave up land that its army still held, about a tenth of the country, and leased the port of Hanko for thirty years. It was given back Petsamo, which the Soviet army had taken. It was still there.",
     "options": [
       {
-        "id": "keep",
-        "label": "Sign: what they hold, they keep",
-        "hint": "And nothing more.",
+        "id": "lease",
+        "label": "Lease them Liepāja, and keep all the land",
+        "hint": "Thirty years. A few thousand men, behind a fence, and everybody goes home.",
+        "needs": "After such a winter they want land. Something else would have to have been talked about in Stockholm, in good time.",
+        "result": "They take the port. They could have had more, and perhaps they know it. On the first morning a sentry on their side of the fence salutes a sentry on yours, by mistake.",
+        "headline": "PEACE, AND A WAY HOME",
+        "body": "A fence is being put up at Liepāja. In the east flags are being ironed."
+      },
+      {
+        "id": "east",
+        "label": "Give up Latgale, and keep the harbour",
+        "hint": "Everything else comes back. Hundreds of thousands of people will have to choose, in ten days.",
+        "needs": "That was the price in December. Now they want Latgale and the harbour.",
         "result": "You sign. For ten days carts come over the ice, with stoves on them, and icons, and hens. In Rīga every family takes one in, and some take three.",
         "headline": "PEACE",
         "body": "All flags are at half mast. There are, however, flags."
       },
       {
-        "id": "swap",
-        "label": "Offer Liepāja on a lease, for the land",
-        "hint": "They get a harbour that does not freeze. Everybody else goes home.",
-        "result": "It has been talked about in Stockholm since Christmas, in a room above a glove shop. They take the port. On the first of April people walk home over the lakes, behind their own cows.",
-        "headline": "PEACE, AND A WAY HOME",
-        "body": "A fence is being put up at Liepāja. In the east flags are being ironed."
-      },
-      {
-        "id": "latgale",
-        "label": "Give up the east, and keep the rest",
-        "hint": "Hundreds of thousands of people will have to choose, in ten days.",
-        "result": "You sign. For ten days carts come over the ice, with stoves on them, and icons, and hens. They had held it all winter. Nobody says so.",
-        "headline": "PEACE",
-        "body": "All flags are at half mast. There are, however, flags."
-      },
-      {
-        "id": "lease",
-        "label": "Offer them Liepāja on a lease, and keep the land",
-        "hint": "Thirty years. A few thousand men, behind a fence, and everybody stays at home.",
-        "result": "They take the port. They could have had more, and perhaps they know it. On the first morning a sentry on their side of the fence salutes a sentry on yours, by mistake.",
+        "id": "both",
+        "label": "Sign: Latgale, and the harbour",
+        "hint": "It is the price for an army that is standing outside Rīga. The rest of the country comes back.",
+        "needs": "There is nothing in the east left to give.",
+        "result": "You sign it twice, once for the land and once for the harbour. In the next room somebody is already packing up the government’s files again. They had been packed for the last train.",
         "headline": "PEACE",
         "body": "All flags are at half mast. There are, however, flags."
       },
       {
         "id": "on",
         "label": "Fight on",
-        "hint": "You have not lost yet. Without the snow, and without the Finns.",
+        "hint": "You have not lost yet. Without the snow, and without the Finns. If it goes well, the price comes down. If it does not, you will be shown another map.",
         "result": "You send the pencil back. In the night the wind changes, and it begins to drip from the roofs."
       }
     ],
     "variants": [
       {
-        "id": "latgale",
+        "id": "nothing",
+        "text": [
+          "It is over, if you say so. The Finns are signing tonight. Moscow has a great many divisions, one spring, and other things to think about, and would like to stop being laughed at in the newspapers.",
+          "It has sent a map. After five months they hold nothing on it, says the courier, and that is the difficulty. They cannot go home like that. They want either the east, or a harbour that does not freeze, and something with which to explain to their own people what it was all for."
+        ]
+      },
+      {
+        "id": "middle",
+        "text": [
+          "It is over, if you say so. The Finns are signing tonight. Moscow has a great many divisions, one spring, and other things to think about, and would like to stop being laughed at in the newspapers.",
+          "It has sent a map. The line on it is not where the soldiers are standing. Most of what they hold they would give back, says the courier: it is expensive to sit in, and no road in it leads to Russia. But they will not go home without Latgale. They would like something with which to explain to their own people what it was all for."
+        ],
+        "options": [
+          {
+            "id": "lease",
+            "label": "Offer Liepāja on a lease, for the land",
+            "hint": "They get a harbour that does not freeze. Everybody else goes home.",
+            "result": "It has been talked about in Stockholm since the winter, in a room above a glove shop. They take the port. On the first of April people walk home over the lakes, behind their own cows."
+          }
+        ]
+      },
+      {
+        "id": "bad",
+        "text": [
+          "It is over, if you say so. The Finns are signing tonight. Moscow has a great many divisions, one spring, and other things to think about. One can hear some of the divisions from this window.",
+          "It has sent a map. They would give back most of what they hold, says the courier: it is expensive to sit in, and no road in it leads to Russia. For that they want Latgale, and they want the harbour. They have not brought an eraser."
+        ]
+      },
+      {
+        "id": "held",
+        "options": [
+          {
+            "id": "east",
+            "result": "You sign. For ten days carts come over the ice, with stoves on them, and icons, and hens. The army had held it all winter. Nobody says so."
+          }
+        ]
+      },
+      {
+        "id": "estonia",
         "voices": [
           ["Commander of the army", "We have shells until Thursday."],
+          ["A deputation from the east", "We heard that there is a map. We would like to ask which side of the pencil we are on."],
           [
-            "A deputation from Latgale",
-            "We have been in Rīga since the autumn. We heard that there is a map. We would like to ask whether we should unpack."
+            "Estonian envoy",
+            "We sign an hour after you. We keep our land. They have asked for a harbour at Paldiski. I said that this was rather near Tallinn. They said that they knew."
           ]
+        ]
+      },
+      {
+        "id": "vidzeme",
+        "options": [
+          {
+            "id": "east",
+            "label": "Give up Vidzeme, and keep the harbour",
+            "needs": "That was the price in December. Now they want Vidzeme and the harbour."
+          },
+          { "id": "both", "label": "Sign: Vidzeme, and the harbour" }
+        ]
+      },
+      {
+        "id": "vidzememiddle",
+        "text": [
+          "It is over, if you say so. The Finns are signing tonight. Moscow has a great many divisions, one spring, and other things to think about, and would like to stop being laughed at in the newspapers.",
+          "It has sent a map. The line on it is not where the soldiers are standing. Some of what they hold they would give back, says the courier: it is expensive to sit in. But they have had Latgale for twenty years, and now they will not go home without Vidzeme."
+        ]
+      },
+      {
+        "id": "vidzemebad",
+        "text": [
+          "It is over, if you say so. The Finns are signing tonight. Moscow has a great many divisions, one spring, and other things to think about. One can hear some of the divisions from this window.",
+          "It has sent a map. They have had Latgale for twenty years. Now they want Vidzeme, and they want the harbour. The rest they would give back, says the courier, because it is expensive to sit in. They have not brought an eraser."
+        ]
+      },
+      {
+        "id": "small",
+        "text": [
+          "It is over, if you say so. The Finns are signing tonight. Moscow has a great many divisions, one spring, and other things to think about, and would like to stop being laughed at in the newspapers.",
+          "It has sent a map. It has had the east of your country for twenty years, says the courier, and what it has taken this winter it would give back. It is expensive to sit in. It wants a harbour that does not freeze."
+        ],
+        "voices": [
+          ["Commander of the army", "We have shells until Thursday."],
+          ["An engineer at the harbour", "Thirty years. I should be ninety-one when they leave. I shall come and look."]
+        ],
+        "options": [
+          {
+            "id": "lease",
+            "label": "Lease them Liepāja",
+            "hint": "Thirty years. A few thousand men, behind a fence, and everybody goes home."
+          }
         ]
       }
     ]
@@ -2297,7 +2374,7 @@
     "place": "Moscow, by way of Stockholm",
     "date": "March 1940",
     "text": [
-      "One more attack, in the thaw, up to the axles in it. It was stopped by cooks, clerks and the fire brigade of Torņakalns. There is a silence on the whole front. Then the courier comes again, and this time he has been told to sit down and wait for an answer."
+      "One more attack, in the thaw, up to the axles in it. It was stopped by cooks, clerks and the fire brigade of Torņakalns. There is a silence on the whole front. Then the courier comes again. This time he has been told to sit down and wait for an answer, and somebody has used an eraser on the map."
     ],
     "voices": [
       ["Commander of the army", "Say yes. I do not know how we did that, and I should not like to be asked to do it twice."]
@@ -2305,14 +2382,31 @@
     "archive": "This did not happen.",
     "options": [
       {
-        "id": "yes",
-        "label": "Say yes",
-        "hint": "What they have they keep. They ask for nothing more.",
+        "id": "old",
+        "label": "Say yes: the old border, and no harbour",
+        "hint": "They ask for nothing except that you do not laugh.",
         "result": "You sign with a hand that you have to hold with the other. Outside they are ringing the bells, and somebody has taken the sacking off the stars.",
         "headline": "PEACE",
         "body": "The fire brigade of Torņakalns has gone home. There was a chimney on fire."
+      },
+      {
+        "id": "lease",
+        "label": "Lease them Liepāja, and keep all the land",
+        "hint": "Thirty years, behind a fence, and everybody goes home.",
+        "result": "They take the port. Outside they are ringing the bells, and somebody has taken the sacking off the stars.",
+        "headline": "PEACE, AND A WAY HOME",
+        "body": "The fire brigade of Torņakalns has gone home. There was a chimney on fire."
+      },
+      {
+        "id": "east",
+        "label": "Give up Latgale, and keep the harbour",
+        "hint": "Everything else comes back.",
+        "result": "You sign. For ten days carts come through the mud, with stoves on them, and icons, and hens. In Rīga they are ringing the bells all the same.",
+        "headline": "PEACE",
+        "body": "The fire brigade of Torņakalns has gone home. There was a chimney on fire."
       }
-    ]
+    ],
+    "variants": [{ "id": "vidzeme", "options": [{ "id": "east", "label": "Give up Vidzeme, and keep the harbour" }] }]
   },
   {
     "id": "peace_worse",
@@ -2327,11 +2421,49 @@
     "options": [
       {
         "id": "yes",
-        "label": "Sign",
+        "label": "Sign: Latgale, and Vidzeme",
         "hint": "There is still a country to sign for.",
-        "result": "You sign. Nobody in the room says anything about yesterday.",
+        "result": "You sign. Nobody in the room says anything about yesterday. The carts come from two directions now, and meet at the bridges.",
         "headline": "PEACE",
         "body": "All flags are at half mast. There are, however, flags."
+      },
+      {
+        "id": "all",
+        "label": "Sign: Latgale, Vidzeme, and the harbour",
+        "hint": "There is still a country to sign for. It is not a large one.",
+        "result": "You sign. Nobody in the room says anything about yesterday. The courier folds up the map. It has become quite small.",
+        "headline": "PEACE",
+        "body": "All flags are at half mast. There are, however, flags."
+      }
+    ],
+    "variants": [
+      {
+        "id": "vidzeme",
+        "options": [
+          {
+            "id": "yes",
+            "label": "Sign: all of Vidzeme",
+            "result": "You sign. Nobody in the room says anything about yesterday. For ten days carts come through the mud, and nobody counts them."
+          },
+          { "id": "all", "label": "Sign: Vidzeme, and the harbour" }
+        ]
+      },
+      {
+        "id": "novidzeme",
+        "options": [
+          { "id": "yes", "label": "Sign: Latgale, with nobody asked" },
+          { "id": "all", "label": "Sign: Latgale, and the harbour" }
+        ]
+      },
+      {
+        "id": "small",
+        "options": [
+          {
+            "id": "all",
+            "label": "Sign: the harbour, and whatever they ask for next",
+            "hint": "There is still a country to sign for."
+          }
+        ]
       }
     ]
   },
@@ -2449,6 +2581,19 @@
         "needs": "That has been arranged already.",
         "result": "There is a ship, and a list. Everybody looks to see whether he is on it, and then pretends to have been looking for somebody else."
       }
+    ],
+    "variants": [
+      {
+        "id": "peace",
+        "text": [
+          "Denmark was neutral. It had a non-aggression pact, a very good neutrality law, and a king who rode through the streets without a guard. The Germans came before dawn. By breakfast it was over. Some people read about it in the tram, on the way to work.",
+          "Your general staff has been at war for five months, and would like to sleep. It has written a paper about it all the same. It is one page long. At the bottom is written: “In October we heard them coming. Would we hear them next time?”"
+        ],
+        "voices": [
+          ["Chief of staff", "How to hold out, we know by now. What I do not know is who would wake you."],
+          ["Your secretary", "I would. I have timed it. Four minutes, if you sleep in your boots."]
+        ]
+      }
     ]
   },
   {
@@ -2552,28 +2697,6 @@
         "label": "Take the fourteen days",
         "hint": "They will need them, to find it.",
         "result": "On the thirteenth day the answer is ready. In the meantime they have also written the plan."
-      }
-    ],
-    "variants": [
-      {
-        "id": "peace",
-        "text": [
-          "A deputy from the east has put down a question to the Minister of War. It is five words long: “When do they come home?” By custom a minister has fourteen days to answer.",
-          "The gallery is full of mothers. There is a man in the front row who comes every day, writes everything down, and leaves in the direction of the Soviet legation."
-        ],
-        "voices": [["Minister of War", "If I answer, he will hear. If I do not, they will."]],
-        "options": [
-          {
-            "id": "answer",
-            "hint": "“For the sowing. Not all of them. I am glad that everybody has heard me.”",
-            "headline": "“NOT ALL OF THEM”"
-          },
-          {
-            "id": "later",
-            "hint": "He will need them, to count.",
-            "result": "On the thirteenth day the answer is ready. In the meantime most of them have written home to say when they are coming."
-          }
-        ]
       }
     ]
   },
@@ -2681,18 +2804,6 @@
             "body": "Farmers are asked to excuse the cows, which have been excused already."
           }
         ]
-      },
-      {
-        "id": "peace",
-        "title": "A quiet Sunday",
-        "text": [
-          "The lilac is out. In France the British are walking backwards into the sea. On the other side of the border the divisions that left in March have begun to come back. They are looking at Lithuania.",
-          "The treaty is ten weeks old. Your staff does not believe that they will try it again this summer. It believes that they will count again in autumn, and that whatever they can see now they will write down."
-        ],
-        "options": [
-          { "id": "trust", "hint": "It was dearer than the others. That may be a good sign." },
-          { "id": "bells", "label": "Call them back", "hint": "They have only just unpacked." }
-        ]
       }
     ]
   },
@@ -2721,6 +2832,456 @@
         "label": "Pay for it",
         "hint": "A coin, and volunteers.",
         "result": "More come than are needed. In the evenings there is dancing beside the stacks, and by June several engagements."
+      }
+    ]
+  },
+  {
+    "id": "demob",
+    "title": "Who may go home",
+    "place": "Headquarters",
+    "date": "2 April 1940",
+    "text": [
+      "They have been lying there since October. The snow has gone, and one can see what was under it. On this side of the line nobody has sown anything yet. Every third letter that reaches headquarters is from somebody’s wife, and asks for a man or a horse.",
+      "The treaty does not say how many you may keep. Moscow has asked, in passing, how many there are."
+    ],
+    "voices": [
+      [
+        "Commander of the army",
+        "I need them in autumn. I do not need them in May. But I cannot promise you that they will come twice."
+      ],
+      ["A corporal", "I would only like to see whether the roof is on. Then I can come back."]
+    ],
+    "archive": "This did not happen in Latvia. The Finnish army also went home in the spring of 1940, but not all of it: Finland kept far more men under arms than before the war.",
+    "options": [
+      {
+        "id": "all",
+        "label": "All of them, before the sowing",
+        "hint": "They have earned it. Somebody on the other side will count the trains.",
+        "result": "They hand in their rifles and are given a receipt. The trains stop at every halt, and at some places where there is no halt. By the end of the week one can hear the ploughs.",
+        "headline": "THEY ARE COMING HOME",
+        "body": "Relatives are asked not to stand on the rails."
+      },
+      {
+        "id": "half",
+        "label": "The older ones, and whoever has a field",
+        "hint": "The rest stay, quietly. It will be felt in every village, and seen in Moscow.",
+        "result": "The lists are read out company by company. Two brothers have one field between them. They draw a match for it, and the one who wins gives it to the other.",
+        "headline": "“NOT ALL OF THEM”",
+        "body": "Those who have a field go first. The others have been promised leave for the hay."
+      },
+      {
+        "id": "none",
+        "label": "Nobody. It is only paper",
+        "hint": "They will do as they are told. They will also remember it.",
+        "result": "They stay, and dig. At night some of them walk home, plough until it is light, and are back for the roll-call. The sergeants count very slowly."
+      }
+    ]
+  },
+  {
+    "id": "carts",
+    "title": "Carts",
+    "place": "The road from the east",
+    "date": "April 1940",
+    "text": [
+      "The treaty gave everybody ten days to choose, and nearly everybody chose. They came with what fits on a cart: a stove, a cow, a grandmother, a church bell wrapped in a quilt. They are living in schools, barns and railway carriages. It is almost time to sow.",
+      "They do not complain. They ask where they may put the cow."
+    ],
+    "voices": [
+      ["A woman from the other side of the line", "I locked the door. I do not know why. I have the key here."],
+      ["Minister of Agriculture", "There is room, if nobody asks the people who are standing in it."]
+    ],
+    "archive": "This did not happen in Latvia. In the spring of 1940 Finland had to find homes for over 400,000 people. A law of 28 June 1940 settled those who had been farmers on land taken from others.",
+    "options": [
+      {
+        "id": "farms",
+        "label": "Land for them, cut from the large farms",
+        "hint": "They are farmers. Give them something to plough. The neighbours will count the hectares.",
+        "result": "In May there are new names on a great many gates. In one parish the quarrel about a well goes on until the third Sunday. On the Monday both sides are seen digging a second one.",
+        "headline": "A PLACE FOR EVERYBODY",
+        "body": "The owners of large farms were asked for some of their land. They had already guessed how much."
+      },
+      {
+        "id": "huts",
+        "label": "Wooden huts near the towns, for the summer",
+        "hint": "It is quick, and it annoys nobody who votes or grumbles.",
+        "result": "The huts are numbered. The children learn the number first, and then the name of the street. In June somebody plants beans along the wall, and then everybody does.",
+        "headline": "HUTS READY IN THREE WEEKS",
+        "body": "They are for the summer."
+      },
+      {
+        "id": "sweden",
+        "label": "Ask Sweden to take the children until autumn",
+        "hint": "They would be safe there, whatever comes. They would not be here.",
+        "result": "They go by ship, each with a label. The Swedes are kind, and exact. On the quay the mothers wave until they can no longer see which child it is, and then a little longer.",
+        "headline": "THE CHILDREN HAVE ARRIVED",
+        "body": "They were counted twice. Everybody has a bed."
+      }
+    ]
+  },
+  {
+    "id": "cartsback",
+    "title": "Carts going the other way",
+    "place": "The road to the east",
+    "date": "April 1940",
+    "text": [
+      "In October they came away with whatever would fit on a cart. Now they are going home, through the mud, with rather less. In some villages there is a chimney at every farm, and nothing round it.",
+      "It is almost time to sow. The seed corn was eaten in February."
+    ],
+    "voices": [
+      ["A farmer", "The stove is all right. It is only that it is standing outside."],
+      ["Minister of Agriculture", "They need timber, seed and horses. I have a form for each."]
+    ],
+    "archive": "This did not happen in Latvia. In Finland, too, people went home in the spring of 1940 to villages that had been fought over.",
+    "options": [
+      {
+        "id": "timber",
+        "label": "Timber from the state forests, for every chimney",
+        "hint": "A coin, and no forms.",
+        "result": "The foresters mark the trees and do not write them down. By June there is a yellow new house at every chimney, and all of them smell of resin.",
+        "headline": "A HOUSE FOR EVERY CHIMNEY",
+        "body": "The Forestry Department has mislaid its forms."
+      },
+      {
+        "id": "army",
+        "label": "Let the army build",
+        "hint": "They are there already, and most of them can hold an axe.",
+        "result": "A company builds a house in nine days. It has very thick walls, and all its windows face east. Nobody had told them to.",
+        "headline": "SAPPERS BUILD A VILLAGE",
+        "body": "The houses are said to be rather solid."
+      },
+      {
+        "id": "forms",
+        "label": "By the proper way, on application",
+        "hint": "There are three forms. The treasury is grateful.",
+        "result": "The first form asks for the number of the house. A man from the border writes: “None. That is why I am writing.”"
+      }
+    ]
+  },
+  {
+    "id": "commission",
+    "title": "The commission walks the border",
+    "place": "A farm in the east",
+    "date": "May 1940",
+    "text": [
+      "The treaty drew the line on a small map with a thick pencil. Somebody now has to find it in the grass. The commission has three Latvians, three Russians, a theodolite, and a dog that has been following them since Tuesday.",
+      "Today it has reached a farmhouse. The line goes through the kitchen. The stove would be in the Soviet Union and the table in Latvia."
+    ],
+    "voices": [
+      ["The farmer", "I cook there and I eat here. Will there be a customs officer?"],
+      ["The Soviet surveyor", "The pencil is the pencil."]
+    ],
+    "archive": "This did not happen in Latvia. When the new Finnish border was marked out in 1940, Moscow also claimed the factory town of Enso, which by the treaty lay on the Finnish side, and was given it.",
+    "options": [
+      {
+        "id": "exact",
+        "label": "By the treaty, to the centimetre",
+        "hint": "What is written can be appealed to.",
+        "result": "Every stone is measured three times. In one night the farmer moves his stove to the other wall. In the morning the Soviet surveyor looks at it for a long time, and then he moves the post.",
+        "headline": "BORDER STONES SET",
+        "body": "All kitchens are now in one country."
+      },
+      {
+        "id": "generous",
+        "label": "Let them have the farm, and the hill behind it",
+        "hint": "It is one hill. It is also the only one from which one can see anything.",
+        "result": "The farmer takes the table with him. By the evening there is a wooden tower on the hill, with somebody in it who can see as far as the railway.",
+        "headline": "COMMISSION AGREES",
+        "body": "There was only one hill."
+      },
+      {
+        "id": "camera",
+        "label": "Lend the commission a photographer",
+        "hint": "He has a very small camera, and is interested in birds. If they notice, they will quote it.",
+        "result": "He takes four hundred pictures of larks. Behind each lark there is a road, a bridge or a barracks."
+      }
+    ]
+  },
+  {
+    "id": "fence",
+    "title": "The commission walks round the harbour",
+    "place": "Liepāja",
+    "date": "May 1940",
+    "text": [
+      "The treaty gives them the harbour and “what belongs to it”. Somebody now has to say where that ends. The commission has three Latvians, three Russians, a theodolite, and a dog that has been following them since Tuesday.",
+      "Today it has reached a smokehouse. The fence would go through the middle. The fire would be in the Soviet garrison and the flounder in Latvia."
+    ],
+    "voices": [
+      ["The owner of the smokehouse", "One can do it. It has to be a long pole."],
+      ["The Soviet surveyor", "The pencil is the pencil."]
+    ],
+    "archive": "This did not happen in Latvia. In 1940 Finland leased the port of Hanko to the Soviet Union for thirty years. About eight thousand people had to leave it within days.",
+    "options": [
+      {
+        "id": "exact",
+        "label": "By the treaty, to the centimetre",
+        "hint": "What is written can be appealed to.",
+        "result": "Every post is measured three times. The fence goes round the smokehouse in a small, exact bulge. On both sides of it one can smell the same thing.",
+        "headline": "HARBOUR FENCE COMPLETED",
+        "body": "It is straight, except in one place."
+      },
+      {
+        "id": "generous",
+        "label": "Let them have the street behind it, too",
+        "hint": "It is one street. The railway runs along it.",
+        "result": "Sixty families move on a Sunday. By the evening there is a sentry at each end of the street, and nothing in between.",
+        "headline": "COMMISSION AGREES",
+        "body": "It was only one street."
+      },
+      {
+        "id": "camera",
+        "label": "Lend the commission a photographer",
+        "hint": "He has a very small camera, and is interested in gulls. If they notice, they will quote it.",
+        "result": "He takes four hundred pictures of gulls. Behind each gull there is a crane, a gun or a stack of crates with a number on it."
+      }
+    ]
+  },
+  {
+    "id": "note_trains",
+    "title": "The first note",
+    "place": "The Foreign Ministry",
+    "date": "18 June 1940",
+    "text": [
+      "Lithuania went on Saturday, and Estonia yesterday. To you there has come a note. It does not say “by eleven”. It says “at your convenience”. Your generals say that this is what it looks like when somebody has done a sum, and remembers how it came out last time.",
+      "Moscow would like to run its own trains to the harbour, with its own guards on them. It is not in the treaty. It is mentioned as something that must have been forgotten."
+    ],
+    "voices": [
+      ["Foreign Minister", "They are asking. In October they did not ask twice."],
+      ["A railway engineer", "A train needs a line. A line needs somebody to look after it. In a year it is their line."]
+    ],
+    "archive": "This did not happen in Latvia, which was occupied on 17 June 1940. Finland was asked in July for the right to send trains to the Soviet base at Hanko. In September it agreed, on condition that the soldiers travelled without their weapons.",
+    "options": [
+      {
+        "id": "give",
+        "label": "Let them run",
+        "hint": "It keeps them friendly. In autumn they would already be sitting in the carriages.",
+        "result": "They run twice a day. The guards look out of the windows. One of them always waves. Another one always writes.",
+        "headline": "TRAINS TO THE HARBOUR",
+        "body": "The timetable has been changed. Passengers are asked not to get on."
+      },
+      {
+        "id": "bargain",
+        "label": "Trains, yes. Rifles in a wagon of their own",
+        "hint": "With a seal, and a Latvian engine driver. If it fails, they come as they like.",
+        "win": {
+          "result": "It takes nine meetings. The rifles travel separately, under a seal, and arrive an hour after the guards. There is a good deal of standing about on the platform.",
+          "headline": "AGREEMENT ON TRAINS",
+          "body": "Rifles are to be handed in as luggage."
+        },
+        "lose": {
+          "result": "They listen to you to the end. Then they tell you when the first train arrives. It has left already.",
+          "headline": "THE FIRST TRAIN HAS ARRIVED",
+          "body": "The agreement on it is expected next week."
+        }
+      },
+      {
+        "id": "refuse",
+        "label": "Answer that it is not in the treaty",
+        "hint": "It is true. They will write down that you said so.",
+        "result": "You send them a copy of the treaty, open at the page on which there is nothing about trains. The answer takes a fortnight. It says that the page has been noted.",
+        "headline": "LATVIA KEEPS TO THE TREATY",
+        "body": "It has read it again, and found no trains."
+      }
+    ],
+    "variants": [
+      {
+        "id": "lodgers",
+        "text": [
+          "Lithuania went on Saturday, and Estonia yesterday. To you there has come a note. It does not say “by eleven”. It says “at your convenience”. Your generals say that this is what it looks like when somebody has done a sum, and remembers how it came out last time.",
+          "Moscow has no harbour in your country. It would like to visit one. It would like to run its own goods trains to the sea, with its own guards on them. It is not in the treaty. It is mentioned as something that must have been forgotten."
+        ]
+      },
+      {
+        "id": "estonia",
+        "voices": [
+          ["Foreign Minister", "They are asking. In October they did not ask twice."],
+          [
+            "Estonian envoy",
+            "They have had Paldiski since March, with room for an army. On Sunday the army came. Yesterday it walked to Tallinn. It took a morning. We had kept every village, and given them one harbour."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "note_minister",
+    "title": "The second note",
+    "place": "Your office",
+    "date": "22 June 1940",
+    "text": [
+      "The second note is shorter. Moscow has nothing against the government. It has something against one man in it. All winter he spoke on the wireless, and it is felt that his voice stands in the way of friendship.",
+      "He is sitting opposite you. He has read it already. He has brought his hat."
+    ],
+    "voices": [
+      ["The minister in question", "I can be ill, if it helps. I have been wanting to be ill since October."],
+      ["Your secretary", "If he goes because they asked, they will also choose the next one."]
+    ],
+    "archive": "This did not happen in Latvia. In the summer of 1940 Moscow demanded that Väinö Tanner, who had been Finland’s foreign minister during the Winter War, should leave the government. He resigned in August.",
+    "options": [
+      {
+        "id": "give",
+        "label": "Let him be ill",
+        "hint": "It costs one man and one principle.",
+        "result": "His doctor finds something with a long name. He goes to Ķemeri to take the waters, and takes his papers with him. In the corridor people have begun to speak more softly.",
+        "headline": "MINISTER TAKES THE WATERS",
+        "body": "He is expected to be ill until further notice."
+      },
+      {
+        "id": "bargain",
+        "label": "Give him the Ministry of Fisheries",
+        "hint": "It does not speak on the wireless. They may think that this is a joke.",
+        "win": {
+          "result": "In his first week he gives a speech about the herring: how small it is, and how hard to swallow if it swims across. Everybody in the country understands him.",
+          "headline": "NEW MINISTER OF FISHERIES",
+          "body": "He has already spoken about the herring."
+        },
+        "lose": {
+          "result": "A second copy of the note arrives. In this one his name is underlined. He puts on his hat himself.",
+          "headline": "MINISTER RESIGNS",
+          "body": "It was the second time that he had been asked."
+        }
+      },
+      {
+        "id": "refuse",
+        "label": "Answer that ministers are appointed in Rīga",
+        "hint": "He will be able to look at you. So will the others.",
+        "result": "He hangs his hat up again. In the evening he speaks on the wireless, about the weather, for twenty minutes. The whole country listens to every word.",
+        "headline": "NO CHANGES IN THE GOVERNMENT",
+        "body": "None are planned."
+      }
+    ]
+  },
+  {
+    "id": "note_people",
+    "title": "The third note",
+    "place": "The Foreign Ministry",
+    "date": "28 June 1940",
+    "text": [
+      "The third note is about the people who came over with the carts. Moscow says that they were misled. It would like them back, and is ready to send trains.",
+      "Nobody in the ministry reads it aloud. The woman who washes the stairs came over in March with two children. She is standing in the doorway with a bucket."
+    ],
+    "voices": [
+      ["Foreign Minister", "It is a test. Unfortunately it is also people."],
+      ["The woman with the bucket", "We can be packed by the evening. Or I can go on with the stairs."]
+    ],
+    "archive": "This did not happen. In reality, on the night of 14 June 1941, more than 15,000 people were deported from Latvia to Siberia, in trains.",
+    "options": [
+      {
+        "id": "give",
+        "label": "Send back everybody who has no papers",
+        "hint": "They had ten days, and no office was open.",
+        "result": "At the border they are counted on both sides. The figures agree. For a long time nobody washes the stairs.",
+        "headline": "RETURN TRAFFIC AT THE BORDER",
+        "body": "The figures agree."
+      },
+      {
+        "id": "bargain",
+        "label": "Let each of them be asked, in private",
+        "hint": "With a Red Cross nurse in the room, and nobody else. It would take until winter.",
+        "win": {
+          "result": "The nurse is Swedish, and in no hurry. By autumn she has asked eleven thousand people. Nineteen of them would like to go back. One has left his violin there.",
+          "headline": "EVERYBODY IS TO BE ASKED",
+          "body": "It will take some time. There are a great many of them, and one nurse."
+        },
+        "lose": {
+          "result": "Moscow does not recognise the nurse. It writes down that you have refused.",
+          "headline": "NO AGREEMENT ON THE REFUGEES",
+          "body": "They are staying where they are."
+        }
+      },
+      {
+        "id": "refuse",
+        "label": "Answer that they are at home",
+        "hint": "In three words.",
+        "result": "The note goes back with three words on it. When you leave in the evening the stairs are still wet.",
+        "headline": "“THEY ARE AT HOME”",
+        "body": "This is the whole of the answer."
+      }
+    ]
+  },
+  {
+    "id": "note_prisoners",
+    "title": "The third note",
+    "place": "The Foreign Ministry",
+    "date": "28 June 1940",
+    "text": [
+      "The third note is about prisoners. The treaty says that they are to be sent back, all of them. Most have gone. Four hundred have not. They are cutting peat, and have asked whether they might go on cutting it.",
+      "They know what happens at home to a soldier who has let himself be taken prisoner."
+    ],
+    "voices": [
+      ["The commander of the camp", "One of them has learned the anthem. He sings it better than I do."],
+      ["Foreign Minister", "The treaty says all. It is our treaty, too."]
+    ],
+    "archive": "This did not happen in Latvia. After the Winter War Finland sent back more than five thousand Soviet prisoners. Most of them were arrested on their return.",
+    "options": [
+      {
+        "id": "give",
+        "label": "By the treaty, all of them",
+        "hint": "It is what was signed.",
+        "result": "They fold their blankets and leave the huts swept. On the way to the train the one who has learned the anthem does not sing.",
+        "headline": "THE LAST PRISONERS HAVE LEFT",
+        "body": "The huts were found clean."
+      },
+      {
+        "id": "bargain",
+        "label": "Report that they have escaped",
+        "hint": "From a camp that has never had a fence. They may ask to see it.",
+        "win": {
+          "result": "Four hundred men have escaped, all in one night, taking their spades with them. The peat goes on being cut, by cousins from the country, who speak very little.",
+          "headline": "PRISONERS ESCAPE",
+          "body": "The police are looking for them. They are not looking very hard."
+        },
+        "lose": {
+          "result": "Moscow asks for a list of the holes in the fence. There is no fence. That is written down as well.",
+          "headline": "ENQUIRY INTO A CAMP",
+          "body": "It has been established that there was no fence."
+        }
+      },
+      {
+        "id": "refuse",
+        "label": "Answer that whoever wishes to stay may stay",
+        "hint": "It breaks a sentence of the treaty. It keeps another, much older one.",
+        "result": "It is read out to them in the evening, in Russian. Nobody says anything. In the morning somebody has carved a small wooden bird and put it on the commander’s table.",
+        "headline": "WHOEVER WISHES TO STAY MAY STAY",
+        "body": "Four hundred have wished it."
+      }
+    ]
+  },
+  {
+    "id": "tradepact",
+    "title": "A man with samples",
+    "place": "The Ministry of Finance",
+    "date": "August 1940",
+    "text": [
+      "After the notes comes a man with samples. Moscow will sell grain, oil and salt, and buy pigs, railway wagons and wireless sets. The prices are good. They are so good that the Finance Minister has added them up twice.",
+      "Countries that trade with each other do not quarrel, says the man. Berlin says the same, about Berlin."
+    ],
+    "voices": [
+      ["Finance Minister", "We have salt until October."],
+      ["Commander of the army", "And who will turn the tap off, when we have got used to it?"]
+    ],
+    "archive": "This did not happen in Latvia. Finland signed a trade agreement with the Soviet Union on 28 June 1940. In January 1941 Moscow stopped the deliveries.",
+    "options": [
+      {
+        "id": "sign",
+        "label": "Sign for everything",
+        "hint": "It warms the house and calms them. The stove is theirs.",
+        "result": "The first train brings salt, oil, and a brass band. The band stays for a week and is very good. When it has gone somebody counts the musicians on the photograph, and then on the platform.",
+        "headline": "SALT",
+        "body": "It has come from the east. So has a brass band."
+      },
+      {
+        "id": "part",
+        "label": "For one winter, salt and oil",
+        "hint": "And nothing that has wheels or valves.",
+        "result": "He shows you the other samples all the same: a doll, a tractor and a tin of crab. You keep the tin.",
+        "headline": "AGREEMENT ON SALT AND OIL",
+        "body": "It is for one winter. We shall see which."
+      },
+      {
+        "id": "no",
+        "label": "Thank him, and buy the salt in Sweden",
+        "hint": "Dearer, and nobody can turn it off. He will report that you preferred to pay more.",
+        "result": "It is good salt, and tastes of principle. The man packs up his samples one by one, and leaves you the doll."
       }
     ]
   },
@@ -3058,19 +3619,6 @@
           "body": "The government has protested."
         }
       }
-    ],
-    "variants": [
-      {
-        "id": "peace",
-        "text": [
-          "Lithuania has gone, and Estonia with it. To you there has come a note. It is three paragraphs long and almost friendly. Moscow is concerned about your attitude. It could be reassured.",
-          "It would like one more harbour, or one fewer minister. The treaty of March is not mentioned. Your generals say that this is what it looks like when somebody has done a sum, and remembers how it came out last time."
-        ],
-        "voices": [
-          ["Foreign Minister", "They are asking. In October they did not ask twice."],
-          ["The minister in question", "I can be ill, if it helps. I have been wanting to be ill since October."]
-        ]
-      }
     ]
   },
   {
@@ -3343,6 +3891,15 @@
         "hint": "So as not to be on the next one.",
         "result": "They are handed over at the border, forty-one of them, in the rain. The judge in the tennis shoes turns round once, not reproachfully, just to look."
       }
+    ],
+    "variants": [
+      {
+        "id": "estonia",
+        "text": [
+          "Your neighbours have had elections. There was one list, and almost everybody is said to have been for it: 92.8 per cent in one country and 99.2 in the other. In August both will ask to be let into the Soviet Union, and will be.",
+          "Every night boats come over from the Estonian islands, and people through the woods from Lithuania. Some of the Estonians are wearing the same coats as in February, when they held the north with you. They had fought as you did. They had signed as you did. They had only given away the wrong harbour."
+        ]
+      }
     ]
   },
   {
@@ -3459,6 +4016,22 @@
         "result": "They put up a fence on both sides of it. A farmer whose field it crosses now needs a passport to milk his cow.",
         "headline": "RAILWAY AGREEMENT"
       }
+    ],
+    "variants": [
+      {
+        "id": "running",
+        "text": [
+          "It is a new ambassador, and he has brought cakes. The trains to the harbour are running very well, he says. What is missing is something beside them. The Soviet Union would like a strip of land two hundred metres wide, so that they do not get lonely. He draws it for you on a napkin. It goes from one side of the napkin to the other."
+        ],
+        "options": [
+          {
+            "id": "trains",
+            "label": "The trains, as agreed. The strip, no",
+            "hint": "What has been signed has been signed. It ends at the rails.",
+            "result": "He eats one of the cakes himself. The trains go on running, on the rails, and nowhere else."
+          }
+        ]
+      }
     ]
   },
   {
@@ -3562,6 +4135,15 @@
         "label": "Tell Washington and Stockholm what is on the table",
         "hint": "So that at least it is not decided in the dark.",
         "result": "It is on the front page in New York for one day, beside a picture of a dog that has crossed America. For one day it is there."
+      }
+    ],
+    "variants": [
+      {
+        "id": "peace",
+        "text": [
+          "The Soviet foreign minister has arrived in Berlin with a large delegation. He has been speaking with the Reich for two days, latterly in a cellar, because the British had also come. It is about the division of the world. Somewhere on the second day he will say that there are two countries which were begun last winter and not finished: Finland, and Latvia.",
+          "What will be answered depends on what has been said and sold and sent during six years, and on what has been given and refused since March. There is time for one telegram."
+        ]
       }
     ]
   },
@@ -3685,6 +4267,22 @@
         "headline": "SHOTS AT THE RAILWAY BRIDGE",
         "body": "They can still be heard. We do not know for how long."
       }
+    ],
+    "variants": [
+      {
+        "id": "peace",
+        "text": [
+          "In Berlin the question of Finland was asked, and then yours. There was a pause. About Finland the host said that he needed the nickel. About you he said nothing, and it was written down as such.",
+          "They came last night, on the same roads as last time. The treaty has not been mentioned. It is October again, only darker, and this time there is nobody else on their list. You had nine months of peace. People had children in them, and exams."
+        ],
+        "voices": [
+          [
+            "Commander of the army",
+            "It is the same divisions. One of them has sent back our prisoners’ mail. What are your orders?"
+          ]
+        ],
+        "options": [{ "id": "fight", "hint": "They have waited since March with their boots on." }]
+      }
     ]
   },
   {
@@ -3722,6 +4320,12 @@
         "result": "You read until twenty past twelve. In Tallinn somebody is listening with a blanket over the set. He hears his own country’s name, said by a foreigner, with the vowels right.",
         "headline": "THEIR NAMES",
         "body": "It ran over midnight. Nobody switched off."
+      }
+    ],
+    "variants": [
+      {
+        "id": "peace",
+        "archive": "On 31 December 1940 in reality Latvia had been a Soviet republic for five months. Finland, which had fought and signed, was still a state. Six months later it was at war again."
       }
     ]
   },

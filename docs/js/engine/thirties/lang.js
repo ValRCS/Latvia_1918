@@ -16,11 +16,14 @@
 //               war          is there fighting in Latvia?
 //               season       winter, spring, summer or autumn; month.<1-12>: is that month part of this turn?
 //               estonia      free, stood, alone, bases, fighting, peace or gone: see situation.js
+//               terms        what can be had at the table in March 1940, 0 to 4; cancede: is there anything to give?
+//               had.<region> was it Latvian before the war? ceded: how many regions the peace has cost: see peace.js
 //               first.<id>   does the minister of the first morning still hold this ministry?
 
 import { makeLanguage, clamp, heldBy } from '../dsl.js';
 import { parseMonth } from '../calendar.js';
 import { estonia, monthsOf, season } from './situation.js';
+import { before, canCede, ceded, terms } from './peace.js';
 
 const P = [0, 100];
 export const STATS = {
@@ -63,11 +66,15 @@ const lang = makeLanguage({
     if (path === 'war') return !!s.war;
     if (path === 'season') return season(s);
     if (path === 'estonia') return estonia(s);
+    if (path === 'terms') return terms(s);
+    if (path === 'cancede') return canCede(s);
+    if (path === 'ceded') return ceded(s).length;
     if (path === 'strength') return s.cabinet?.strength ?? 0;
     if (path === 'seats') return s.chamber ? cabinetShare(s) : 0;
     if (path === 'lost') return s.lost ?? '';
     const [head, key] = path.split('.');
     if (head === 'month') return monthsOf(s).includes(Number(key));
+    if (head === 'had') return before(s).includes(key);
     if (head === 'first') return s.chairs?.[key]?.since === parseMonth('1934-05');
     if (head === 'mood') return pillarMood(s, key);
     if (head === 'bloc') return s.blocs[key]?.mood ?? 0;

@@ -38,6 +38,10 @@ export function parts(s, c, when = nextTest(s)) {
   const sulk = Object.values(s.pillars).reduce((a, p) => a + Math.max(0, R.sulk.below - p.mood), 0) * R.sulk.each;
   if (sulk >= 0.05) draws.push(['sulk', sulk]);
   if (s.flags.pretexts) draws.push(['pretexts', s.flags.pretexts * R.perPretext]);
+  if (s.flags.peace && when === 'november') {
+    // Every answer that was given in the summer after the war is on this page.
+    draws.push(['unfinished', R.unfinished], ['given', Math.max(0, s.flags.given ?? 0)], ['refused', Math.max(0, s.flags.refused ?? 0)]);
+  }
   const costs = [['army', armyCounts(s, c) * R.army]];
   if (s.flags.estonia === 'stood') costs.push(['estonia', R.estonia[when]]);
   if (s.flags.fought && R.fought[when]) costs.push(['fought', R.fought[when]]);
@@ -47,7 +51,7 @@ export function parts(s, c, when = nextTest(s)) {
   if (when === 'june' && u > 50) costs.push(['unity', (u - 50) * R.perUnity]);
   costs.push(['lines', linesCount(s, c) * R.lines], ['witnesses', s.stats.recog * R.witnesses]);
   if (s.flags.powers && when !== 'october') costs.push(['powers', R.powers]);
-  return { draws, costs: costs.filter(([, x]) => x >= 0.05) };
+  return { draws: draws.filter(([, x]) => x >= 0.05), costs: costs.filter(([, x]) => x >= 0.05) };
 }
 const total = (rows) => rows.reduce((a, r) => a + r[1], 0);
 /** What draws Moscow minus what it would cost. Above zero it probably comes. */

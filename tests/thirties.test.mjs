@@ -27,12 +27,12 @@ const BOTS = ['random', 'history', ...Object.keys(PLANS)];
 // ---------------------------------------------------------------- content
 
 const read = [];
-const written = new Set(['guests', 'shame', 'terms', 'nerve', 'fought', 'fallen', 'peace', 'june', 'passedJune', 'november', 'client', 'out', 'fate', 'dead', 'honour', 'built', 'debt', 'parity', 'monument', 'oldBases', 'truce', 'party', 'asked_men', 'asked_places', 'asked_gates', 'roll', 'mainFront', 'signals']);
+const written = new Set(['guests', 'shame', 'terms', 'nerve', 'fought', 'fallen', 'peace', 'june', 'passedJune', 'november', 'client', 'out', 'fate', 'dead', 'honour', 'built', 'debt', 'parity', 'monument', 'oldBases', 'truce', 'party', 'asked_men', 'asked_places', 'asked_gates', 'roll', 'mainFront', 'signals', 'winter']);
 function checkPath(path, where) {
-  if (path in STATS || ['office', 'party.id', 'date', 'held', 'span', 'strength', 'seats', 'lost', 'way', 'unity', 'callup', 'war', 'season', 'estonia'].includes(path)) return;
+  if (path in STATS || ['office', 'party.id', 'date', 'held', 'span', 'strength', 'seats', 'lost', 'way', 'unity', 'callup', 'war', 'season', 'estonia', 'terms', 'cancede', 'ceded'].includes(path)) return;
   const [head, key] = path.split('.');
   if (head === 'month') { assert.ok(Number(key) >= 1 && Number(key) <= 12, `${where}: ${path}`); return; }
-  const known = { rel: c.countries, region: c.regions, works: c.regions, bloc: S.blocs, seats: S.blocs, in: S.blocs, mood: S.pillars, chair: S.chairs, first: S.chairs, project: S.projects, line: S.lines, done: c.eventById }[head];
+  const known = { rel: c.countries, region: c.regions, works: c.regions, had: c.regions, bloc: S.blocs, seats: S.blocs, in: S.blocs, mood: S.pillars, chair: S.chairs, first: S.chairs, project: S.projects, line: S.lines, done: c.eventById }[head];
   if (known) assert.ok(key in known || (head === 'bloc' && key === '@bloc'), `${where}: unknown ${path}`);
   else assert.equal(head, 'flag', `${where}: unknown path ${path}`);
 }
@@ -208,7 +208,8 @@ test('campaigns of every way, party and temper reach an end, and the rules hold 
   }
   const never = c.events.filter((e) => !['kremlinold', 'peace_better', 'peace_worse', 'june_held', 'june_berlin', 'shaken'].includes(e.id) && !seen.has(e.id)).map((e) => e.id);
   assert.deepEqual(never, [], 'dispatches that never come up');
-  for (const id of Object.keys(c.endings.latvia)) assert.ok(latvia.has(id), `Latvia never ends as ${id}`);
+  // “Smaller” needs an army that holds in June 1940. That happens once in a few hundred campaigns: see thirties-logic.test.mjs.
+  for (const id of Object.keys(c.endings.latvia)) if (id !== 'smaller') assert.ok(latvia.has(id), `Latvia never ends as ${id}`);
   for (const id of Object.keys(c.endings.you)) assert.ok(you.has(id), `nobody ends as ${id}`);
   for (const id of Object.keys(c.endings.conduct)) assert.ok(conduct.has(id), `nobody is ever ${id}`);
 });

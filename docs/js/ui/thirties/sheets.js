@@ -45,7 +45,7 @@ export function endingSheet(s, c, on) {
   const built = [...Object.entries(S.projects).filter(([id, p]) => (s.projects[id] ?? 0) >= p.steps).map(([, p]) => p.name), ...Object.entries(c.regions).filter(([id]) => s.regions[id].works >= 3).map(([, r]) => r.work.name)];
   return h('article', { class: `ending ${o.free ? '' : 'fallen'}` },
     h('p', { class: 'folio' }, h('span', {}, label(last.t, last.span)), h('span', {}, s.way === 'leader' ? s.leader : `${s.leader}, ${S.parties[s.party].name}`)),
-    h('h1', { id: 'sheet-title' }, o.title), o.texts.map((x) => h('p', { class: 'end-text' }, x)), o.out && h('p', { class: 'end-text' }, t('ending.out')),
+    h('h1', { id: 'sheet-title' }, o.title), o.texts.map((x) => h('p', { class: 'end-text' }, x)), o.war && h('p', { class: 'end-text' }, o.war), o.out && h('p', { class: 'end-text' }, t('ending.out')),
     belt(s, 0, list(c, 'belt')),
     h('dl', { class: 'fates' }, h('div', {}, h('dt', {}, t('ending.latvia')), h('dd', {}, E.latvia[o.latvia].title)), h('div', {}, h('dt', {}, t('ending.you')), h('dd', {}, o.fate)), h('div', {}, h('dt', {}, t('ending.conduct')), h('dd', {}, o.how.title), h('dd', { class: 'why' }, o.how.text))),
     h('div', { class: 'verdict' }, h('div', { class: 'score' }, h('strong', {}, String(o.score)), h('span', {}, t('ending.of')), h('span', {}, t('ending.history', { n: o.history }))), h('div', {}, h('h2', {}, o.rank.title), h('p', {}, o.rank.text))),

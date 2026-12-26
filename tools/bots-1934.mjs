@@ -44,6 +44,8 @@ function worth(s, c, effects, w) {
     else if (path === 'flag.pretexts') k = -1.2;
     else if (path === 'flag.dead') k = -3;
     else if (path === 'flag.signals') k = 2;
+    else if (path === 'flag.given') k = -1.4;
+    else if (path === 'flag.refused') k = -1.2;
     if (path === 'candour' && s.way !== 'leader') k = 0;
     if (path === 'trust' && s.way !== 'saeima') k = 0;
     const x = Number(get(s, path)) || 0;
@@ -72,8 +74,9 @@ function crisis(s, c, bot, id, open, r) {
       return p < 0.2 ? has('refuse') : has('bargain');
     }
     case 'haggle': return open.filter((o) => o.odds !== null).sort((a, b) => b.odds - a.odds)[0]?.option ?? has('enough');
-    case 'peace': return first('swap', 'lease', 'keep');
+    case 'peace': return first('lease', 'east', 'both');
     case 'may': return bot === 'history' ? has('trust') : fighter || bot === 'nobody' ? first('bells', 'horses') : bot === 'sensible' ? first(r() < 0.5 ? 'horses' : 'trust') : has('horses');
+    case 'demob': return bot === 'random' ? null : bot === 'sensible' ? first(r() < 0.5 ? 'all' : 'half') : bot === 'history' ? has('all') : has('half');
     case 'june14': return has(fighter ? 'stand' : 'speak');
     case 'june16': case 'june16_s': return (fighter || s.flags.peace) && juneChance(s, c) > 0.12 ? has('resist') : ['buyers', 'leashed'].includes(bot) && s.stats.stake >= 45 ? has('berlin') : first('speakno', 'protest');
     case 'monday': return bot === 'history' ? has('post') : s.flags.powers ? has('powers') : first('hiding');

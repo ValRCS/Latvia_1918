@@ -14,7 +14,6 @@
     "work": { "from": "1935-07", "each": [["towns", 3]], "finish": [["towns", 5], ["people", 2], ["mood.officials", 5]] }
   },
   "vidzeme": {
-    "bordersRussia": true,
     "adjacent": ["riga", "latgale", "zemgale"],
     "work": { "from": "1935-01", "each": [["trade", 2.5], ["towns", 1]], "finish": [["trade", 4], ["farms", 2], ["lines", 3]] }
   },

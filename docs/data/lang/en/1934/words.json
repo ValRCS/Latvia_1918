@@ -2,6 +2,17 @@
   "engine": {
     "thereIsAWar": "There is a war on. That will have to wait.",
     "warWithThem": "There is a war on. With them.",
+    "war": {
+      "and": "and",
+      "peace": "Latvia fought from October 1939 to March 1940, and signed a peace of its own.",
+      "land": "It cost {region}.",
+      "lease": "It cost a harbour, for thirty years.",
+      "both": "It cost {region}, and a harbour for thirty years.",
+      "nothing": "It cost no land.",
+      "lost": "The war that began in October 1939 was lost in Rīga. The last page of this campaign is that of {when}.",
+      "broken": "In June 1940 the army was ordered to resist. It did, for four days.",
+      "stood": "In June 1940 the army was ordered to resist, and after seven days there was a peace. It cost Latgale."
+    },
     "noWar": "There is no war on.",
     "peaceSigned": "There is a border there now. You have signed it.",
     "finished": "Finished.",
@@ -167,7 +178,10 @@
         "november": "The third test: autumn 1940",
         "peace": "What comes next: autumn 1940"
       },
-      "peace": "You have fought them, and there is a treaty. Your staff does not expect an attack this summer. It expects notes, and in autumn it expects them to count again.",
+      "peace": "You have fought them, and there is a treaty. Your staff does not expect an attack this summer. It expects notes. Whatever you give in answer, and whatever you refuse, will be on this page, and in autumn they will count again.",
+      "unfinished": "They began it last winter, and do not like to leave things unfinished",
+      "given": "What you have given them since the peace",
+      "refused": "What you have refused them since the peace",
       "coast": "They want the coast",
       "moment_october": "The moment: Germany is busy, and has agreed",
       "moment_june": "The moment: Paris has fallen",
@@ -292,7 +306,7 @@
       "later": "due in two turns",
       "sea": "Since September 1939 most of what was ordered abroad does not arrive.",
       "front": "The front",
-      "frontText": "Where will they attack this turn, and will it hold? Make one region the main front: it is free, and can be changed. You must still have Rīga in March.",
+      "frontText": "Where will they attack this turn, and will it hold? The front follows the map: only Latgale touches the Soviet Union, and what lies behind it opens when it falls. If they have bases in Estonia, they can also come from the north. Where there is only one way in, everything comes that way. Make one region the main front: it is free, and can be changed. You must still have Rīga in March. How much you hold by then decides what can be signed.",
       "hold": "Attack expected. Holds: {p}",
       "calm": "No attack expected",
       "lost": "Lost",
@@ -473,11 +487,11 @@
         "to": "1940-05",
         "leader": [
           "After the war",
-          "There is a treaty, and it has been paid for. Your staff does not expect another attack this summer. The next question comes in autumn, and what they will count then is under Defence. You can still move it."
+          "There is a treaty, and it has been paid for. Your staff does not expect another attack this summer. It expects notes. The next question comes in autumn, and what they will count then is under Defence: also what you give them until then, and what you refuse."
         ],
         "saeima": [
           "After the war",
-          "There is a treaty, and it has been paid for. Your staff does not expect another attack this summer. The next question comes in autumn, and what they will count then is under Defence. You can still move it."
+          "There is a treaty, and it has been paid for. Your staff does not expect another attack this summer. It expects notes. The next question comes in autumn, and what they will count then is under Defence: also what you give them until then, and what you refuse."
         ]
       },
       {

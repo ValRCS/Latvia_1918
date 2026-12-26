@@ -2,6 +2,7 @@
 // The five regions of chapter 1 again, for at most four turns. There is one question: is Rīga held until March?
 import { clamp, heldBy } from './lang.js';
 import { armyCounts, linesCount, north, sigmoid } from './sum.js';
+import { estonia } from './situation.js';
 import { monthKey } from '../calendar.js';
 import { noise, rand } from '../rng.js';
 
@@ -15,15 +16,21 @@ export function defence(s, c) {
 /** The chance of holding a region against one attack. */
 export function holdChance(s, c, region) {
   const R = c.rules.war;
-  const place = (R.terrain[region] ?? 0) + (s.flags.mainFront ? (s.flags.mainFront === region ? R.mainFront : -R.elsewhere) : 0);
+  const place = (R.terrain[region] ?? 0) + (s.flags.mainFront ? (s.flags.mainFront === region ? R.mainFront : -R.elsewhere) : 0) - (s.war ? spare(s, c, region) * R.concentrated : 0);
   return clamp(sigmoid((defence(s, c) + place - R.attack) / R.steepness), 0.03, 0.95);
 }
-/** Where they will attack this turn. */
+const attacks = (s, c) => c.rules.war.attacks[monthKey(s.t)] ?? 0;
+/**
+ * Where they will attack this turn. The front follows the map: only Latgale has a border with the Soviet Union, so what
+ * lies behind it opens when it has fallen. From the north they can come if they have bases in Estonia.
+ */
 export function targets(s, c) {
-  const n = c.rules.war.attacks[monthKey(s.t)] ?? 0;
-  const near = (r) => c.regions[r].bordersRussia || c.regions[r].adjacent.some((x) => s.regions[x].owner === 'RED');
+  const n = attacks(s, c);
+  const near = (r) => c.regions[r].bordersRussia || (r === 'vidzeme' && estonia(s) === 'bases') || c.regions[r].adjacent.some((x) => s.regions[x].owner === 'RED');
   return ORDER.filter((r) => s.regions[r].owner === 'LV' && near(r)).slice(0, n);
 }
+/** What was meant for a second place, and has nowhere else to go, falls on the first. */
+function spare(s, c, region) { const at = targets(s, c); return at[0] === region ? Math.max(0, attacks(s, c) - at.length) : 0; }
 /** Taking ground back, once, with everything that can be spared. */
 export const counterChance = (s, c, region) => clamp(holdChance(s, c, region) * c.rules.war.counter, 0.03, 0.8);
 
