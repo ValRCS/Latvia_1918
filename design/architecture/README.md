@@ -8,6 +8,7 @@ An analysis of version 0.3 (commit `4101376`), 25 December 2026. It describes th
 | [state.md](state.md) | Every field of the saved state, and what is kept where |
 | [tuning.md](tuning.md) | Where each weight lives, how to change it, and which ones matter most |
 | [evolution.md](evolution.md) | What Latvian, chapter 3, a new look or a desktop version would need, what is weak today, and in which order to proceed |
+| [headless-and-saves.md](headless-and-saves.md) | Version 0.6.1: how completely a save can be replayed, playing without a screen, and how far regions, countries and histories can be bent |
 
 ## 1. The short answer
 
