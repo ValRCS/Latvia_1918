@@ -189,7 +189,8 @@ function find(when, { party = 'lzs', bot = 'sensible', tries = 60 } = {}) {
 }
 
 test('a cabinet needs willing partners who can bear each other, and enough seats', () => {
-  const s = find((x) => x.phase === 'talks' && x.talks.kind === 'lead' && x.chamber.no >= 1);
+  // The first cabinet: nobody is in it already, so nobody comes along without a price.
+  const s = find((x) => x.phase === 'talks' && x.talks.kind === 'lead' && P.floorSeats(x) === 40 && !['left', 'centre'].some((id) => x.cabinet?.in.includes(id)));
   assert.match(P.whyNot(s, c, {}), /at least 40 seats/);
   assert.match(P.whyNot(s, c, { left: [0, 1], right: [0, 1] }), /same room/);
   assert.ok(P.whyNot(s, c, { red: [0] }));

@@ -66,7 +66,7 @@ These need no knowledge of the code.
 | File | Weights |
 | --- | --- |
 | `events.json` | `window`, `priority`, `chance`, `weight` (place in the newspaper). In each option: `effects`, `odds` (`base`, `mods`, `min`, `max`), `cost` (chapter 2), `lean` (how much a rival cabinet likes it) |
-| `actions.json` | `ap` (decisions), `cost`, `cool` (months before it can be repeated), `from`, `to`, `once`, `effects`, `odds` |
+| `actions.json` | `ap` (decisions), `cost`, `cool` (months before it can be repeated), `from`, `to`, `once`, `effects`, `odds`. In chapter 3 also `war` (may it be done in a war?) and `variants` |
 | `endings.json` | The score each rank needs, and `history` |
 
 **Chapter 1**, `docs/data/1918/`

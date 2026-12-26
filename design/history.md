@@ -48,6 +48,7 @@ Sources are listed in [chapter-2-1920-1934.md](chapter-2-1920-1934.md#sources), 
 Sources, and where they disagree, are in [chapter-3-1934-1940.md](chapter-3-1934-1940.md#sources), and in the game under “Sources”.
 
 - **That Latvia survives 1940** is counterfactual. Nearly all historians consider it impossible, or nearly so. The game says this on its first page and on every last page where it happens.
+- **No attack in June 1940 after a war and a peace** is a guess from one case. Finland, which had fought and signed, was pressed that summer and not invaded.
 - **The outside world** keeps its real dates. Estonia’s refusal in September 1939, a war in the winter, a smaller note in June and everything after it are invented, and marked as such.
 - **Kārlis Ulmanis** appears only in “What the record shows”. In “The chair” the player has his place. In “The hundred” the coup of 15 May failed, which it did not.
 - **Ministers, envoys and officers with something to say** are invented, and so are their names. Real people are named only for what they did.

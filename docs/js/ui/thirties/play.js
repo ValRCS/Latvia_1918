@@ -70,7 +70,7 @@ export function play(app) {
   function header() {
     const { s, c } = app; const st = s.stats; const S = c.scenario; const N = list(c, 'names'); const leader = s.way === 'leader';
     const end = s.phase === 'over' ? s.history.at(-1) : s;
-    const when = s.war ? 'war' : s.t < T('1938-01') ? 'quiet' : s.t < T('1939-07') ? 'map' : s.t >= T('1940-07') && !s.flags.fallen ? 'after' : 'demand';
+    const when = s.war ? 'war' : s.flags.peace && s.t < T('1940-07') ? 'peace' : s.t < T('1938-01') ? 'quiet' : s.t < T('1939-07') ? 'map' : s.t >= T('1940-07') && !s.flags.fallen ? 'after' : 'demand';
     const line = (k) => { const d = effect(s, c, k, s.budget.lines[k]); return gauge(N[k], Math.round(st[k]), st[k] / 100, S.lines[k].name, st[k] < 30 ? 'low' : '', Math.abs(d) >= 0.5 ? signed(d, 1) : null); };
     const seen = (k, title) => { const r = report(s, c, k); return ranged(N[k], figure(s, c, k), r.lo, r.hi, r.exact ? title : `${title} ${t('gauges.range')}`, r.hi < 32 ? 'low' : ''); };
     const role = leader ? t(s.flags.saeima ? 'role.restored' : s.done.castle === 'both' ? 'role.both' : 'role.leader') : !s.cabinet ? 'Between cabinets' : s.office === 'pm' ? `Head of government, ${s.cabinet.in.length === 1 ? 'alone' : `${s.cabinet.in.length} parties`}` : s.office === 'minister' ? S.ministries[s.cabinet.ministry].title : 'Leader of the opposition';

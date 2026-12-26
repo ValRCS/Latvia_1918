@@ -1,6 +1,15 @@
 {
   "history": 35,
-  "latvia": { "whole": {}, "smaller": {}, "guests": {}, "client": {}, "protest": {}, "quiet": {}, "conquered": {}, "late": {} },
+  "latvia": {
+    "whole": {},
+    "smaller": {},
+    "guests": {},
+    "client": {},
+    "protest": { "variants": [{ "id": "bases", "if": ["flag.guests", ">", 0] }] },
+    "quiet": {},
+    "conquered": {},
+    "late": {}
+  },
   "you": { "office": {}, "voted": {}, "door": {}, "post": {}, "powers": {}, "suitcase": {}, "army": {}, "hiding": {}, "desk": {} },
   "pairs": {
     "whole:voted": {},

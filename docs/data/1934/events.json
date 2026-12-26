@@ -84,7 +84,7 @@
         "effects": [["candour", -8], ["mood.officials", 9], ["mood.guard", 3], ["law", -3], ["people", -1]],
         "weight": 62
       },
-      { "id": "worst", "effects": [["candour", -1], ["mood.officials", -3], ["law", 2], ["mood.farmers", 4]] },
+      { "id": "worst", "print": true, "effects": [["candour", -1], ["mood.officials", -3], ["law", 2], ["mood.farmers", 4]] },
       {
         "id": "leave",
         "effects": [["candour", 7], ["law", 5], ["mood.officials", -7], ["mood.guard", -4], ["mood.farmers", 6]],
@@ -104,7 +104,7 @@
         "effects": [["fair", -12], ["mood.minor", -14], ["mood.officials", 5], ["people", 2], ["recog", -4]],
         "weight": 64
       },
-      { "id": "soft", "effects": [["fair", -2], ["mood.minor", 1], ["mood.officials", -2], ["schools", 2]] },
+      { "id": "soft", "print": true, "effects": [["fair", -2], ["mood.minor", 1], ["mood.officials", -2], ["schools", 2]] },
       {
         "id": "keep",
         "effects": [["fair", 5], ["mood.minor", 9], ["recog", 4], ["mood.guard", -5], ["people", -2]],
@@ -183,8 +183,8 @@
         ],
         "weight": 66
       },
-      { "id": "banks", "effects": [["trade", 4], ["mood.officials", -2], ["towns", 1]] },
-      { "id": "none", "effects": [["trade", -3], ["recog", 2], ["mood.minor", 3], ["money", 1]] }
+      { "id": "banks", "print": true, "effects": [["trade", 4], ["mood.officials", -2], ["towns", 1]] },
+      { "id": "none", "print": true, "effects": [["trade", -3], ["recog", 2], ["mood.minor", 3], ["money", 1]] }
     ]
   },
   {
@@ -235,7 +235,7 @@
         "effects": [["people", 3], ["fair", -7], ["mood.minor", -8], ["rel.germany", -10], ["stake", -3], ["mood.officials", 4]],
         "weight": 58
       },
-      { "id": "share", "effects": [["fair", 4], ["mood.minor", 6], ["rel.germany", 2], ["mood.guard", -3]] }
+      { "id": "share", "print": true, "effects": [["fair", 4], ["mood.minor", 6], ["rel.germany", 2], ["mood.guard", -3]] }
     ]
   },
   {
@@ -299,7 +299,7 @@
         "effects": [["towns", 5], ["people", 1], ["fair", -4], ["recog", -1], ["mood.workers", 3]],
         "weight": 46
       },
-      { "id": "mend", "effects": [["towns", 3], ["fair", 3], ["recog", 2]] }
+      { "id": "mend", "print": true, "effects": [["towns", 3], ["fair", 3], ["recog", 2]] }
     ]
   },
   {
@@ -327,7 +327,7 @@
         ],
         "weight": 80
       },
-      { "id": "proud", "effects": [["trade", -6], ["farms", -5], ["people", 2], ["mood.farmers", -7]] }
+      { "id": "proud", "print": true, "effects": [["trade", -6], ["farms", -5], ["people", 2], ["mood.farmers", -7]] }
     ]
   },
   {
@@ -483,6 +483,7 @@
     "options": [
       {
         "id": "declare",
+        "print": true,
         "historical": true,
         "effects": [["rel.germany", 4], ["rel.russia", -3], ["recog", -4], ["stake", 2], ["rel.estonia", 3]]
       },
@@ -654,7 +655,7 @@
     "window": ["1939-09", "1939-09"],
     "priority": 90,
     "options": [
-      { "id": "ration", "historical": true, "effects": [["people", -3], ["trade", 2], ["money", 1], ["farms", 1]] },
+      { "id": "ration", "print": true, "historical": true, "effects": [["people", -3], ["trade", 2], ["money", 1], ["farms", 1]] },
       { "id": "ships", "effects": [["arms", 6], ["money", 1], ["trade", -2], ["recog", 1]], "weight": 58 },
       { "id": "sellall", "effects": [["stake", 9], ["rel.russia", 5], ["trade", 5], ["rel.britain", -7], ["recog", -2]] }
     ]
@@ -732,7 +733,8 @@
         ],
         "weight": 96
       }
-    ]
+    ],
+    "variants": [{ "id": "latgale", "if": ["region.latgale", "!=", "LV"] }]
   },
   {
     "id": "tallinncalls",
@@ -848,7 +850,8 @@
         ]
       },
       { "id": "refuse", "shows": "october", "effects": [["rel.russia", -20], ["fn", "honour", 2], ["fn", "refuse"]] }
-    ]
+    ],
+    "variants": [{ "id": "called", "if": ["callup", ">=", 1], "options": [{ "id": "consult" }] }]
   },
   {
     "id": "kremlinold",
@@ -894,7 +897,8 @@
         ]
       },
       { "id": "refuse", "shows": "october", "effects": [["rel.russia", -22], ["fn", "honour", 2], ["fn", "refuse"]] }
-    ]
+    ],
+    "variants": [{ "id": "called", "if": ["callup", ">=", 1], "options": [{ "id": "consult" }] }]
   },
   {
     "id": "haggle",
@@ -962,6 +966,19 @@
       },
       { "id": "river", "effects": [["flag.mainFront", "riga"], ["lines", 6], ["people", -3], ["fn", "spirit", 1]], "weight": 100 },
       { "id": "forest", "effects": [["flag.mainFront", "vidzeme"], ["fn", "spirit", 1], ["men", 2], ["arms", 1]], "weight": 100 }
+    ],
+    "variants": [
+      {
+        "id": "latgale",
+        "if": ["region.latgale", "!=", "LV"],
+        "options": [
+          {
+            "id": "border",
+            "effects": [["flag.mainFront", "vidzeme"], ["fn", "spirit", 2], ["people", 4], ["men", -2], ["fn", "honour", 1]]
+          },
+          { "id": "river" }
+        ]
+      }
     ]
   },
   {
@@ -1032,13 +1049,14 @@
         "win": { "effects": [["arms", 8], ["money", -1], ["rel.sweden", 4]], "weight": 60 },
         "lose": { "effects": [["rel.sweden", 1]] }
       }
-    ]
+    ],
+    "variants": [{ "id": "war", "if": ["war", "==", true], "options": [{ "id": "wait" }] }]
   },
   {
     "id": "turbine",
     "window": ["1939-10", "1939-10"],
     "priority": 40,
-    "if": ["project.dam", ">=", 4],
+    "if": [["project.dam", ">=", 4], ["war", "!=", true]],
     "options": [
       { "id": "you", "historical": true, "effects": [["people", 3], ["trade", 2]], "weight": 66 },
       { "id": "mixer", "effects": [["people", 5], ["mood.workers", 5], ["candour", 2], ["trade", 2]], "weight": 70 }
@@ -1077,8 +1095,9 @@
         ],
         "weight": 80
       },
-      { "id": "price", "effects": [["stake", 7], ["money", 2], ["trade", 1], ["mood.minor", -3], ["fair", -2]] }
-    ]
+      { "id": "price", "print": true, "effects": [["stake", 7], ["money", 2], ["trade", 1], ["mood.minor", -3], ["fair", -2]] }
+    ],
+    "variants": [{ "id": "war", "if": ["war", "==", true] }]
   },
   {
     "id": "tenants",
@@ -1087,7 +1106,11 @@
     "if": ["flag.guests", ">", 0],
     "options": [
       { "id": "polite", "historical": true, "effects": [["rel.russia", 5], ["people", -3], ["candour", -2]] },
-      { "id": "fence", "effects": [["law", 3], ["people", 2], ["rel.russia", -4], ["recog", 1], ["mood.officials", 3]] },
+      {
+        "id": "fence",
+        "print": true,
+        "effects": [["law", 3], ["people", 2], ["rel.russia", -4], ["recog", 1], ["mood.officials", 3]]
+      },
       { "id": "count", "effects": [["men", 3], ["mood.army", 5], ["lines", 3], ["candour", 3], ["rel.russia", -2]] }
     ]
   },
@@ -1108,7 +1131,8 @@
         "effects": [["law", 5], ["trust", 4], ["bloc.left", 5], ["bloc.right", -5], ["people", 1], ["fn", "honour", 1]],
         "weight": 74
       }
-    ]
+    ],
+    "variants": [{ "id": "war", "if": ["war", "==", true], "options": [{ "id": "no" }] }]
   },
   {
     "id": "winterwar",
@@ -1155,7 +1179,11 @@
         "effects": [["stake", 11], ["trade", 5], ["rel.germany", 6], ["rel.britain", -8], ["rel.finland", -3], ["recog", -3]]
       },
       { "id": "both", "effects": [["stake", 5], ["trade", 4], ["rel.russia", 6], ["rel.germany", 1], ["recog", -1]] },
-      { "id": "home", "effects": [["trade", -4], ["farms", 1], ["people", -2], ["recog", 3], ["law", 1], ["stake", -2]] }
+      {
+        "id": "home",
+        "print": true,
+        "effects": [["trade", -4], ["farms", 1], ["people", -2], ["recog", 3], ["law", 1], ["stake", -2]]
+      }
     ]
   },
   {
@@ -1187,6 +1215,14 @@
         "effects": [["rel.finland", 18], ["fn", "spirit", 2], ["recog", 5], ["fn", "honour", 1], ["flag.signals", 1]],
         "weight": 86
       }
+    ],
+    "variants": [
+      {
+        "id": "aiviekste",
+        "if": [["region.latgale", "!=", "LV"], ["region.vidzeme", "==", "LV"]],
+        "options": [{ "id": "attack" }]
+      },
+      { "id": "riga", "if": ["region.vidzeme", "!=", "LV"], "options": [{ "id": "attack" }] }
     ]
   },
   {
@@ -1232,7 +1268,8 @@
         "weight": 100
       },
       { "id": "on", "shows": "thaw", "effects": [["fn", "honour", 1], ["fn", "fightOn"]] }
-    ]
+    ],
+    "variants": [{ "id": "latgale", "if": ["region.latgale", "!=", "LV"] }]
   },
   {
     "id": "peace_better",
@@ -1286,7 +1323,7 @@
     "window": ["1940-03", "1940-03"],
     "priority": 80,
     "personal": true,
-    "if": ["war", "!=", true],
+    "if": [["war", "!=", true], ["flag.peace", "!=", true]],
     "options": [
       {
         "id": "proof",
@@ -1354,17 +1391,24 @@
         "effects": [["mood.army", 5], ["law", 6], ["candour", 5], ["mood.guard", -5], ["people", 2]],
         "weight": 76
       }
+    ],
+    "variants": [
+      { "id": "restored", "if": ["project.constitution", ">=", 4] },
+      { "id": "newman", "if": ["first.war", "!=", true], "options": [{ "id": "constitution" }] },
+      { "id": "newrestored", "if": [["first.war", "!=", true], ["project.constitution", ">=", 4]] },
+      { "id": "peace", "if": ["flag.peace", "==", true], "options": [{ "id": "constitution" }] }
     ]
   },
   {
     "id": "question",
     "window": ["1940-04", "1940-04"],
     "priority": 48,
-    "if": ["way", "==", "saeima"],
+    "if": [["way", "==", "saeima"], { "any": [["flag.peace", "!=", true], ["callup", ">", 0]] }],
     "options": [
       { "id": "answer", "effects": [["trust", 5], ["law", 2], ["men", 3], ["rel.russia", -6], ["people", 3]], "weight": 72 },
-      { "id": "later", "effects": [["trust", -3], ["men", 3], ["lines", 3]] }
-    ]
+      { "id": "later", "print": true, "effects": [["trust", -3], ["men", 3], ["lines", 3]] }
+    ],
+    "variants": [{ "id": "peace", "if": ["flag.peace", "==", true], "options": [{ "id": "answer" }, { "id": "later" }] }]
   },
   {
     "id": "fullpowers",
@@ -1396,6 +1440,7 @@
       },
       {
         "id": "bells",
+        "show": ["callup", "<", 2],
         "shows": "come",
         "effects": [
           ["=", "callup", 2],
@@ -1410,6 +1455,18 @@
         ],
         "weight": 96
       }
+    ],
+    "variants": [
+      { "id": "called", "if": ["callup", "==", 2], "options": [{ "id": "horses" }] },
+      {
+        "id": "peace",
+        "if": ["flag.peace", "==", true],
+        "options": [
+          { "id": "trust", "shows": "november" },
+          { "id": "horses", "shows": "november" },
+          { "id": "bells", "shows": "november" }
+        ]
+      }
     ]
   },
   {
@@ -1422,7 +1479,7 @@
         "historical": true,
         "effects": [["farms", 3], ["trade", 1], ["people", -3], ["mood.workers", -8], ["mood.farmers", 3]]
       },
-      { "id": "pay", "cost": 1, "effects": [["farms", 3], ["trade", 1], ["mood.workers", 5], ["people", 1]] }
+      { "id": "pay", "print": true, "cost": 1, "effects": [["farms", 3], ["trade", 1], ["mood.workers", 5], ["people", 1]] }
     ]
   },
   {
@@ -1444,6 +1501,18 @@
         "effects": [["men", 4], ["lines", 5], ["mood.army", 5], ["people", -1], ["rel.russia", -8], ["fn", "juneDraw"]],
         "weight": 88
       }
+    ],
+    "variants": [
+      { "id": "latgale", "if": ["region.latgale", "!=", "LV"] },
+      {
+        "id": "peace",
+        "if": ["flag.peace", "==", true],
+        "options": [
+          { "id": "wait", "shows": "november" },
+          { "id": "speak", "shows": "november" },
+          { "id": "stand", "shows": "november" }
+        ]
+      }
     ]
   },
   {
@@ -1458,7 +1527,8 @@
         "effects": [["recog", 5], ["law", 2], ["people", 3], ["fn", "honour", 2], ["flag.told", true]],
         "weight": 99
       }
-    ]
+    ],
+    "variants": [{ "id": "latgale", "if": ["region.latgale", "!=", "LV"], "options": [{ "id": "names" }] }]
   },
   {
     "id": "june16",
@@ -1524,7 +1594,11 @@
     "called": true,
     "window": ["1940-06", "1940-06"],
     "personal": true,
-    "options": [{ "id": "breathe", "effects": [["people", 5], ["mood.army", 7]], "weight": 99 }]
+    "options": [{ "id": "breathe", "effects": [["people", 5], ["mood.army", 7]], "weight": 99 }],
+    "variants": [
+      { "id": "peace", "if": ["flag.peace", "==", true] },
+      { "id": "latgale", "if": ["region.latgale", "!=", "LV"], "options": [{ "id": "breathe" }] }
+    ]
   },
   {
     "id": "june_note",
@@ -1548,7 +1622,8 @@
         "win": { "effects": [["people", 5], ["recog", 5], ["mood.army", 4], ["fn", "honour", 1]], "weight": 88 },
         "lose": { "effects": [["=", "flag.guests", 2], ["rel.russia", -6], ["people", -5], ["recog", 2]], "weight": 92 }
       }
-    ]
+    ],
+    "variants": [{ "id": "peace", "if": ["flag.peace", "==", true] }]
   },
   {
     "id": "june_held",
@@ -1569,7 +1644,8 @@
         ],
         "weight": 100
       }
-    ]
+    ],
+    "variants": [{ "id": "latgale", "if": ["region.latgale", "!=", "LV"], "options": [{ "id": "sign" }] }]
   },
   {
     "id": "june_broken",
@@ -1720,7 +1796,8 @@
           ["fn", "honour", 1]
         ]
       }
-    ]
+    ],
+    "variants": [{ "id": "guests", "if": ["flag.guests", ">", 0] }]
   },
   {
     "id": "askagain",
@@ -1728,7 +1805,7 @@
     "priority": 76,
     "options": [
       { "id": "trains", "effects": [["rel.russia", 4], ["trade", 1], ["people", -2], ["law", 1]] },
-      { "id": "commission", "effects": [["rel.russia", -2], ["mood.officials", 4], ["law", 2], ["recog", 1]] },
+      { "id": "commission", "print": true, "effects": [["rel.russia", -2], ["mood.officials", 4], ["law", 2], ["recog", 1]] },
       {
         "id": "strip",
         "effects": [["rel.russia", 10], ["=", "flag.guests", 2], ["people", -7], ["law", -5], ["recog", -4], ["lines", -6]],
@@ -1880,7 +1957,7 @@
     "options": [
       { "id": "thank", "effects": [["mood.farmers", 5], ["candour", -3], ["mood.officials", 2]] },
       { "id": "truth", "effects": [["candour", 5], ["mood.farmers", -1], ["people", 1]], "weight": 44 },
-      { "id": "cows", "effects": [["schools", 2], ["mood.farmers", 2]] }
+      { "id": "cows", "print": true, "effects": [["schools", 2], ["mood.farmers", 2]] }
     ]
   },
   {
@@ -1889,7 +1966,7 @@
     "filler": true,
     "if": ["way", "==", "leader"],
     "options": [
-      { "id": "praise", "effects": [["mood.officials", 5], ["candour", -6]] },
+      { "id": "praise", "print": true, "effects": [["mood.officials", 5], ["candour", -6]] },
       { "id": "visit", "effects": [["candour", 6], ["people", 2], ["mood.officials", -3]] },
       { "id": "formula", "effects": [["candour", 2], ["mood.officials", 1]] }
     ]
@@ -1900,9 +1977,9 @@
     "filler": true,
     "if": ["way", "==", "leader"],
     "options": [
-      { "id": "wall", "effects": [["towns", 1], ["candour", -3], ["people", -1]] },
+      { "id": "wall", "print": true, "effects": [["towns", 1], ["candour", -3], ["people", -1]] },
       { "id": "keep", "effects": [["people", 3], ["candour", 3]] },
-      { "id": "other", "effects": [["people", 2], ["mood.workers", 4], ["mood.officials", -2]] }
+      { "id": "other", "print": true, "effects": [["people", 2], ["mood.workers", 4], ["mood.officials", -2]] }
     ]
   },
   {
@@ -1923,14 +2000,14 @@
     "if": [["way", "==", "leader"], ["chair.finance", "!=", "argues"]],
     "options": [
       { "id": "lower", "effects": [["candour", 4], ["trade", 1]] },
-      { "id": "keep", "effects": [["mood.officials", 3], ["candour", -3]] }
+      { "id": "keep", "print": true, "effects": [["mood.officials", 3], ["candour", -3]] }
     ]
   },
   {
     "id": "e_echo",
     "window": ["1935-01", "1939-12"],
     "filler": true,
-    "if": [["way", "==", "leader"], ["candour", "<", 45]],
+    "if": [["way", "==", "leader"], ["candour", "<", 45], ["region.zemgale", "==", "LV"]],
     "options": [
       { "id": "back", "effects": [["candour", 8], ["farms", 1], ["mood.officials", -4], ["mood.farmers", 2]] },
       { "id": "brown", "effects": [["people", 2], ["mood.farmers", 2], ["candour", 1]], "weight": 43 }
@@ -1940,7 +2017,7 @@
     "id": "e_letterbox",
     "window": ["1936-01", "1939-06"],
     "filler": true,
-    "if": ["way", "==", "leader"],
+    "if": [["way", "==", "leader"], ["region.kurzeme", "==", "LV"]],
     "options": [
       { "id": "answer", "effects": [["candour", 7], ["people", 1], ["schools", 1]] },
       { "id": "burn", "effects": [["candour", -5], ["mood.officials", 1]] },
@@ -1969,8 +2046,8 @@
     "if": ["way", "==", "saeima"],
     "options": [
       { "id": "soup", "effects": [["trust", 2], ["people", 2]] },
-      { "id": "sit", "effects": [["trust", 3], ["trade", 2]] },
-      { "id": "rule", "effects": [["trust", -1], ["law", 1], ["strength", 2]] }
+      { "id": "sit", "print": true, "effects": [["trust", 3], ["trade", 2]] },
+      { "id": "rule", "print": true, "effects": [["trust", -1], ["law", 1], ["strength", 2]] }
     ]
   },
   {
@@ -1979,8 +2056,8 @@
     "filler": true,
     "if": ["way", "==", "saeima"],
     "options": [
-      { "id": "pass", "effects": [["recog", 2], ["trust", 2], ["rel.estonia", 2], ["rel.lithuania", 2]] },
-      { "id": "better", "effects": [["trust", -1], ["bloc.centre", 2]] }
+      { "id": "pass", "print": true, "effects": [["recog", 2], ["trust", 2], ["rel.estonia", 2], ["rel.lithuania", 2]] },
+      { "id": "better", "print": true, "effects": [["trust", -1], ["bloc.centre", 2]] }
     ]
   },
   {
@@ -1989,9 +2066,9 @@
     "filler": true,
     "if": ["way", "==", "saeima"],
     "options": [
-      { "id": "again", "effects": [["trust", 3], ["law", 2]] },
-      { "id": "stands", "effects": [["trust", -2], ["strength", 2]] },
-      { "id": "door", "effects": [["trust", 1], ["towns", 1]] }
+      { "id": "again", "print": true, "effects": [["trust", 3], ["law", 2]] },
+      { "id": "stands", "print": true, "effects": [["trust", -2], ["strength", 2]] },
+      { "id": "door", "print": true, "effects": [["trust", 1], ["towns", 1]] }
     ]
   },
   {
@@ -2038,8 +2115,8 @@
     "window": ["1935-01", "1939-08"],
     "filler": true,
     "options": [
-      { "id": "back", "cost": 1, "effects": [["farms", 4], ["people", 2], ["mood.farmers", 4]] },
-      { "id": "cinema", "effects": [["people", 3], ["towns", 1], ["mood.farmers", -2]] },
+      { "id": "back", "print": true, "cost": 1, "effects": [["farms", 4], ["people", 2], ["mood.farmers", 4]] },
+      { "id": "cinema", "print": true, "effects": [["people", 3], ["towns", 1], ["mood.farmers", -2]] },
       { "id": "quiet", "effects": [["candour", -3], ["trust", -1], ["farms", 1]] }
     ]
   },
@@ -2049,17 +2126,18 @@
     "filler": true,
     "options": [
       { "id": "asylum", "effects": [["people", 3], ["rel.russia", -3], ["recog", 1]], "weight": 48 },
-      { "id": "return", "effects": [["rel.russia", 4]] },
-      { "id": "commission", "effects": [["rel.russia", 3], ["law", 1], ["mood.officials", 2]] }
+      { "id": "return", "print": true, "effects": [["rel.russia", 4]] },
+      { "id": "commission", "print": true, "effects": [["rel.russia", 3], ["law", 1], ["mood.officials", 2]] }
     ]
   },
   {
     "id": "e_festival",
     "window": ["1935-07", "1938-12"],
     "filler": true,
+    "if": [["month.9", "==", true], ["region.zemgale", "==", "LV"]],
     "options": [
       { "id": "on", "effects": [["people", 2], ["candour", -2], ["mood.farmers", 2]], "weight": 50 },
-      { "id": "barn", "effects": [["people", 5], ["mood.farmers", 4]] }
+      { "id": "barn", "print": true, "effects": [["people", 5], ["mood.farmers", 4]] }
     ]
   },
   {
@@ -2067,7 +2145,7 @@
     "window": ["1936-07", "1939-06"],
     "filler": true,
     "options": [
-      { "id": "meat", "effects": [["people", 2], ["towns", 1]] },
+      { "id": "meat", "print": true, "effects": [["people", 2], ["towns", 1]] },
       { "id": "children", "effects": [["people", 3], ["schools", 1]], "weight": 45 }
     ]
   },
@@ -2076,8 +2154,8 @@
     "window": ["1938-01", "1939-08"],
     "filler": true,
     "options": [
-      { "id": "print", "effects": [["recog", 2], ["trade", 2], ["people", 1]] },
-      { "id": "page", "effects": [["men", 2], ["candour", 1], ["recog", 1]] }
+      { "id": "print", "print": true, "effects": [["recog", 2], ["trade", 2], ["people", 1]] },
+      { "id": "page", "print": true, "effects": [["men", 2], ["candour", 1], ["recog", 1]] }
     ]
   },
   {

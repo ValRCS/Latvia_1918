@@ -5,7 +5,7 @@ import { holdChance, targets } from '../../engine/thirties/front.js';
 import { spread } from '../../engine/thirties/reports.js';
 import { parseMonth as T } from '../../engine/calendar.js';
 import { chanceText, list } from './words.js';
-import { isGone } from './gone.js';
+import { isGone, standing } from '../../engine/thirties/situation.js';
 
 // Pieces of a country that change hands: the outline of the old owner, seen through a rough window. Approximate, like all outer borders here.
 const PIECES = [
@@ -38,7 +38,8 @@ export function drawThirties(s, c, selected) {
   const occupied = isGone(s, 'estonia');
   for (const id of ['estonia', 'lithuania']) layer(`.land.${id}:not(.piece)`)?.classList.toggle('occupied', occupied);
   layer('.land.piece.lithuania')?.classList.toggle('occupied', occupied);
-  const say = (id, text) => { const x = layer(`[data-rel="${id}"]`); if (x) { x.textContent = text; x.setAttribute('class', 'country-rel bad'); } };
+  const say = (id, text, bad = true) => { const x = layer(`[data-rel="${id}"]`); if (x) { x.textContent = text; if (bad) x.setAttribute('class', 'country-rel bad'); } };
+  for (const id of Object.keys(c.countries)) { const x = standing(s, id); if (x) say(id, list(c, 'standing')[x], x === 'war'); }
   if (isGone(s, 'poland')) say('poland', gone.poland[0]);
   if (occupied) { say('estonia', gone.estonia[0]); say('lithuania', gone.lithuania[0]); }
   layer('.map')?.classList.toggle('dark', !!s.war || !!s.flags.fallen);

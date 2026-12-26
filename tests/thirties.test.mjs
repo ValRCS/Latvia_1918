@@ -27,11 +27,12 @@ const BOTS = ['random', 'history', ...Object.keys(PLANS)];
 // ---------------------------------------------------------------- content
 
 const read = [];
-const written = new Set(['guests', 'shame', 'terms', 'nerve', 'fought', 'fallen', 'peace', 'june', 'passedJune', 'november', 'client', 'out', 'fate', 'dead', 'honour', 'built', 'debt', 'parity', 'monument', 'oldBases', 'truce', 'party', 'asked_men', 'asked_places', 'asked_gates', 'roll', 'mainFront', 'signals', 'warOn']);
+const written = new Set(['guests', 'shame', 'terms', 'nerve', 'fought', 'fallen', 'peace', 'june', 'passedJune', 'november', 'client', 'out', 'fate', 'dead', 'honour', 'built', 'debt', 'parity', 'monument', 'oldBases', 'truce', 'party', 'asked_men', 'asked_places', 'asked_gates', 'roll', 'mainFront', 'signals']);
 function checkPath(path, where) {
-  if (path in STATS || ['office', 'party.id', 'date', 'held', 'span', 'strength', 'seats', 'lost', 'way', 'unity', 'callup', 'war'].includes(path)) return;
+  if (path in STATS || ['office', 'party.id', 'date', 'held', 'span', 'strength', 'seats', 'lost', 'way', 'unity', 'callup', 'war', 'season', 'estonia'].includes(path)) return;
   const [head, key] = path.split('.');
-  const known = { rel: c.countries, region: c.regions, works: c.regions, bloc: S.blocs, seats: S.blocs, in: S.blocs, mood: S.pillars, chair: S.chairs, project: S.projects, line: S.lines, done: c.eventById }[head];
+  if (head === 'month') { assert.ok(Number(key) >= 1 && Number(key) <= 12, `${where}: ${path}`); return; }
+  const known = { rel: c.countries, region: c.regions, works: c.regions, bloc: S.blocs, seats: S.blocs, in: S.blocs, mood: S.pillars, chair: S.chairs, first: S.chairs, project: S.projects, line: S.lines, done: c.eventById }[head];
   if (known) assert.ok(key in known || (head === 'bloc' && key === '@bloc'), `${where}: unknown ${path}`);
   else assert.equal(head, 'flag', `${where}: unknown path ${path}`);
 }
@@ -63,6 +64,20 @@ function checkItem(x, where) {
   } else if (!x.special) assert.ok(x.result, `${where}: no result text`);
 }
 
+/** Variants: each has a condition and a name, and only words options that are there. */
+function checkVariants(x, where) {
+  assert.equal(new Set((x.variants ?? []).map((v) => v.id)).size, (x.variants ?? []).length, `${where}: duplicate variants`);
+  for (const v of x.variants ?? []) {
+    assert.ok(v.id && v.if, `${where}: a variant needs a name and a condition`);
+    checkCond(v.if, `${where}/${v.id}`); checkEffects(v.effects, `${where}/${v.id}`);
+    for (const o of v.options ?? []) {
+      assert.ok(x.options.some((k) => k.id === o.id), `${where}/${v.id}: no option ${o.id}`);
+      checkEffects(o.effects, `${where}/${v.id}/${o.id}`);
+      if (o.shows) assert.ok(G.GAUGE_IDS.includes(o.shows), `${where}/${v.id}: shows ${o.shows}`);
+    }
+  }
+}
+
 test('dispatches, decisions and projects only refer to things that exist', () => {
   assert.equal(new Set(c.events.map((e) => e.id)).size, c.events.length, 'duplicate event ids');
   for (const e of c.events) {
@@ -74,11 +89,13 @@ test('dispatches, decisions and projects only refer to things that exist', () =>
     assert.equal(new Set(e.options.map((o) => o.id)).size, e.options.length, `${e.id}: duplicate options`);
     assert.ok(e.options.some((o) => !o.if && !o.cost && !o.show) || e.options.filter((o) => o.show).length >= 2, `${e.id}: needs an option that is always open`);
     assert.ok(e.options.filter((o) => o.historical).length <= 1, `${e.id}: one history at most`);
-    checkCond(e.if, e.id);
+    checkCond(e.if, e.id); checkVariants(e, e.id);
     for (const o of e.options) { assert.ok(o.label && o.hint, `${e.id}/${o.id}: label or hint`); checkItem(o, `${e.id}/${o.id}`); }
   }
   assert.equal(new Set(c.actions.map((a) => a.id)).size, c.actions.length, 'duplicate action ids');
-  for (const a of c.actions) { assert.ok(a.label, a.id); if (a.group.startsWith('country:')) assert.ok(c.countries[a.group.slice(8)], a.id); checkItem(a, a.id); }
+  for (const [id, k] of Object.entries(c.countries)) { checkVariants(k, id); checkCond(k.envoyIf, id); }
+  for (const [id, x] of [...Object.entries(c.endings.latvia), ...Object.entries(c.endings.you), ...Object.entries(c.endings.pairs)]) checkVariants(x, id);
+  for (const a of c.actions) { checkVariants(a, a.id); assert.ok(a.label, a.id); if (a.group.startsWith('country:')) assert.ok(c.countries[a.group.slice(8)], a.id); checkItem(a, a.id); }
   for (const [id, p] of Object.entries(S.projects)) {
     assert.equal(p.texts.length, p.steps, id);
     for (const x of [p.each, p.finish, ...Object.values(p.step ?? {})]) checkEffects(x, id);
@@ -189,7 +206,7 @@ test('campaigns of every way, party and temper reach an end, and the rules hold 
     if (s.over.free && !s.over.out) assert.equal(s.history.length, G.TURNS, 'a Latvia that is there plays until New Year’s Eve');
     all.push({ way, bot, free: s.over.free, latvia: s.over.latvia });
   }
-  const never = c.events.filter((e) => !['kremlinold', 'peace_better', 'peace_worse', 'june_held', 'june_berlin'].includes(e.id) && !seen.has(e.id)).map((e) => e.id);
+  const never = c.events.filter((e) => !['kremlinold', 'peace_better', 'peace_worse', 'june_held', 'june_berlin', 'shaken'].includes(e.id) && !seen.has(e.id)).map((e) => e.id);
   assert.deepEqual(never, [], 'dispatches that never come up');
   for (const id of Object.keys(c.endings.latvia)) assert.ok(latvia.has(id), `Latvia never ends as ${id}`);
   for (const id of Object.keys(c.endings.you)) assert.ok(you.has(id), `nobody ends as ${id}`);
@@ -247,7 +264,7 @@ test('the chances that decide the chapter are rolled as they are shown', () => {
   const tallinn = find((s) => s.queue[0] === 'tallinncalls', { bot: 'together' });
   const come = G.eventOptions(tallinn, G.currentEvent(tallinn, c), c).find((o) => o.option.id === 'come');
   near(often(n, (i) => { const x = reseed(tallinn, i); G.decide(x, c, 'come'); return x.flags.estonia === 'stood'; }), exact(tallinn, come.option), n, 'Estonia');
-  const june = find((s) => s.queue[0] === 'june14', { bot: 'mixed' });
+  const june = find((s) => s.queue[0] === 'june14' && !s.flags.peace, { bot: 'mixed' });
   const wait = G.eventOptions(june, G.currentEvent(june, c), c).find((o) => o.option.id === 'speak');
   near(often(n, (i) => { const x = reseed(june, i); G.decide(x, c, 'speak'); return x.flags.june === 'come'; }), exact(june, wait.option), n, 'June 1940');
   const nov = find((s) => s.queue[0] === 'berlin12', { bot: 'buyers' });
@@ -282,7 +299,7 @@ test('Moscow’s sum is the sum of the lines on the page', () => {
 });
 
 test('what protects can be seen to protect', () => {
-  const s = find((x) => x.phase === 'act' && x.t === T('1940-05'), { bot: 'mixed' });
+  const s = find((x) => x.phase === 'act' && x.t === T('1940-05') && !x.flags.peace, { bot: 'mixed' });
   const p = (f) => { const x = structuredClone(s); f(x); return comeChance(x, c, 'june'); };
   const now = p(() => {});
   assert.ok(p((x) => { x.stats.men -= 15; x.stats.arms -= 15; x.stats.army -= 15; }) > now, 'a weaker army');

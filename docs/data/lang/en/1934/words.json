@@ -1,6 +1,9 @@
 {
   "engine": {
     "thereIsAWar": "There is a war on. That will have to wait.",
+    "warWithThem": "There is a war on. With them.",
+    "noWar": "There is no war on.",
+    "peaceSigned": "There is a border there now. You have signed it.",
     "finished": "Finished.",
     "enoughNow": "Enough for this turn.",
     "twoBills": "Two bills are all that this house can digest in a turn.",
@@ -37,6 +40,8 @@
     "joinsBody": "The new {post} has been shown the office, and what is wrong with the chair.",
     "budgetSignedHead": "BUDGET SIGNED",
     "budgetSignedBody": "It was discussed for eleven minutes. In former years it took nine weeks. It is felt that something has been saved, though not yet known what.",
+    "budgetRestoredHead": "BUDGET PASSED",
+    "budgetRestoredBody": "The Saeima sent it back twice, and then passed it. The Finance Minister says that he had forgotten what it is like to be read.",
     "budgetPassedHead": "BUDGET PASSED",
     "budgetPassedBody": "Everybody voted for the part that they liked. By chance, it was all of it.",
     "budgetBrokenHead": "BUDGET PASSED, PROMISE NOT",
@@ -110,6 +115,7 @@
       "map": "The map is changing: quarterly turns",
       "demand": "Monthly turns",
       "war": "War",
+      "peace": "After the war",
       "after": "Still here"
     },
     "end": {
@@ -158,8 +164,10 @@
       "test": {
         "october": "The first test: autumn 1939",
         "june": "The second test: summer 1940",
-        "november": "The third test: autumn 1940"
+        "november": "The third test: autumn 1940",
+        "peace": "What comes next: autumn 1940"
       },
+      "peace": "You have fought them, and there is a treaty. Your staff does not expect an attack this summer. It expects notes, and in autumn it expects them to count again.",
       "coast": "They want the coast",
       "moment_october": "The moment: Germany is busy, and has agreed",
       "moment_june": "The moment: Paris has fallen",
@@ -312,6 +320,13 @@
       "many": "{n} options now",
       "stake": "What Germany would lose if Latvia disappeared: {x} of 100. It protects you. Above about 60 it begins to be a leash."
     },
+    "standing": {
+      "war": "At war",
+      "fighting": "Fighting too",
+      "bases": "Soviet bases",
+      "peace": "Made peace",
+      "treaty": "Peace since March 1940"
+    },
     "gone": {
       "poland": [
         "Partitioned",
@@ -438,6 +453,11 @@
         ]
       },
       {
+        "fallen": true,
+        "leader": ["It is over", "There is nothing left to decide at this desk."],
+        "saeima": ["It is over", "There is nothing left to decide at this desk."]
+      },
+      {
         "war": true,
         "leader": [
           "Hold Rīga until March",
@@ -449,7 +469,19 @@
         ]
       },
       {
+        "peace": true,
         "to": "1940-05",
+        "leader": [
+          "After the war",
+          "There is a treaty, and it has been paid for. Your staff does not expect another attack this summer. The next question comes in autumn, and what they will count then is under Defence. You can still move it."
+        ],
+        "saeima": [
+          "After the war",
+          "There is a treaty, and it has been paid for. Your staff does not expect another attack this summer. The next question comes in autumn, and what they will count then is under Defence. You can still move it."
+        ]
+      },
+      {
+        "to": "1940-02",
         "leader": [
           "Winter",
           "Whatever was decided in October, it was not the last time. The next question will come in summer, when the days are long and nobody is looking. What you do until May can still move the sum."
@@ -457,6 +489,28 @@
         "saeima": [
           "Winter",
           "Whatever was decided in October, it was not the last time. The next question will come in summer, when the days are long and nobody is looking. What you do until May can still move the sum."
+        ]
+      },
+      {
+        "to": "1940-04",
+        "leader": [
+          "The thaw",
+          "The snow is going, and with it the only general whom everybody trusted. The next question will come in summer, when the days are long and nobody is looking. What you do until May can still move the sum."
+        ],
+        "saeima": [
+          "The thaw",
+          "The snow is going, and with it the only general whom everybody trusted. The next question will come in summer, when the days are long and nobody is looking. What you do until May can still move the sum."
+        ]
+      },
+      {
+        "to": "1940-05",
+        "leader": [
+          "The long days",
+          "It hardly gets dark any more. Whatever was decided in October, it was not the last time. This is the last month in which you can still move the sum."
+        ],
+        "saeima": [
+          "The long days",
+          "It hardly gets dark any more. Whatever was decided in October, it was not the last time. This is the last month in which you can still move the sum."
         ]
       },
       {
@@ -546,7 +600,7 @@
         "All our plans face west. I turned the map round by mistake. I think you should look at it.",
         "Go to Projects"
       ],
-      "east": ["A young captain", "There is nothing in the ground in Latgale except potatoes.", "Go to Projects"],
+      "east": ["A young captain", "There is nothing in the ground along the eastern border except potatoes.", "Go to Projects"],
       "unity": [
         "Foreign Minister",
         "A country in which nobody cares can be taken by telephone. I should do something for the people in it.",
@@ -612,11 +666,12 @@
       "calm": [
         "Nothing has happened. I have had it confirmed.",
         "There is a delegation downstairs. It has brought a cheese, and does not know why.",
-        "The stork is back on the Ministry of Finance. It is looking at us in a certain way.",
-        "It is a fine morning. I have opened the window, so that somebody can come in.",
+        "There is a cat on the roof of the Ministry of Finance. It is looking at us in a certain way.",
+        "It is very quiet this morning. I have left the door open, so that somebody can come in.",
         "Somebody has sent you a poem. It rhymes “leader” with “cedar”. I thought you should be warned.",
         "The clock in the hall is seven minutes fast. Everybody is used to it, and history will be too."
       ],
+      "quiet": "Nobody has rung for an hour. I do not know yet what that means.",
       "secretary": "Your secretary"
     },
     "paper": { "told": "As reported to you", "army": "Army", "people": "Public mood", "caption": "The state of the state" },
@@ -682,7 +737,7 @@
         [
           "If it comes to war",
           [
-            "Choose a main front, dig, take back what you can, and hold Rīga until March 1940. Then there will be a peace, and it will cost something."
+            "Choose a main front, dig, take back what you can, and hold Rīga until March 1940. Everybody is called up without your order, and most other business has to wait. In March there will be a peace, and it will cost something. After it they do not attack in June. They count again in autumn."
           ]
         ],
         [

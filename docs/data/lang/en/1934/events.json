@@ -103,7 +103,8 @@
         "label": "Remove them all, and appoint",
         "hint": "Tidy. You will hear less, and it will all be good news.",
         "result": "Within a month every report from the countryside begins with the word “gratefully”. A bridge at Gulbene has been down since Tuesday. You read about it in an Estonian newspaper.",
-        "headline": "PARISHES IN GOOD HANDS"
+        "headline": "PARISHES IN GOOD HANDS",
+        "body": "Everybody reports gratefully. A bridge is down. That was reported from Estonia."
       },
       {
         "id": "worst",
@@ -116,7 +117,8 @@
         "label": "Leave them where they are",
         "hint": "Elected people, in your state. They will write to you.",
         "result": "They write to you. Nobody has written to you like that since May. You read all of it, and sleep badly, and know what the country is like.",
-        "headline": "PARISH COUNCILS TO CONTINUE"
+        "headline": "PARISH COUNCILS TO CONTINUE",
+        "body": "They have been asked to go on writing. They have gone on."
       }
     ]
   },
@@ -156,7 +158,8 @@
         "label": "Leave the law of 1919 alone",
         "hint": "It costs little and is copied abroad.",
         "result": "You are thanked in five languages. In a sixth, which is Latvian and comes from the Home Guard, you are asked what May was for.",
-        "headline": "MINORITY SCHOOLS KEEP THEIR BOARDS"
+        "headline": "MINORITY SCHOOLS KEEP THEIR BOARDS",
+        "body": "Thanks have been received in five languages, and a question in a sixth."
       }
     ]
   },
@@ -283,7 +286,8 @@
         "label": "Say it, and send the first parcel yourself",
         "hint": "To a schoolhouse with two windows.",
         "result": "Within a year there are more than a million books on the move. Your own school writes to thank you, and points out a spelling mistake.",
-        "headline": "EVERY SCHOOL HAS ITS PARCEL"
+        "headline": "EVERY SCHOOL HAS ITS PARCEL",
+        "body": "There are said to be a million books on the move. They have been asked to keep to the right."
       },
       {
         "id": "list",
@@ -496,7 +500,8 @@
         "hint": "A Castle for five minutes, and a party for ever. It will not come off.",
         "win": {
           "result": "You win by one vote, look at the Castle, look at your desk, and give it to the professor. It is remembered for a generation.",
-          "headline": "ELECTED, AND DECLINES"
+          "headline": "ELECTED, AND DECLINES",
+          "body": "It was by one vote. The professor has been sent for."
         },
         "lose": {
           "result": "You come third, behind the general. The professor shakes your hand and calls you by somebody else’s name."
@@ -561,7 +566,8 @@
         "label": "Do it, and tell people the evening before why",
         "hint": "Honest, and there will be a queue.",
         "result": "The queue goes twice round the Bank. You walk along it and explain. It costs the reserve a coin, and is talked about for years.",
-        "headline": "THE LATS FALLS, AFTER A SPEECH"
+        "headline": "THE LATS FALLS, AFTER A SPEECH",
+        "body": "It was held in the street, to the queue. Several people asked to hear the second half again."
       },
       {
         "id": "proud",
@@ -587,14 +593,16 @@
         "label": "Be modest, visible and polite",
         "hint": "Everybody should know where Latvia is.",
         "result": "Your minister is photographed between two empires. They are leaning away from each other. He looks as though he were holding them up.",
-        "headline": "LATVIA AT THE HIGH TABLE"
+        "headline": "LATVIA AT THE HIGH TABLE",
+        "body": "Our minister sits between two empires. They are leaning away from each other."
       },
       {
         "id": "small",
         "label": "Speak for the small states, and name names",
         "hint": "It will be a very good speech.",
         "result": "For nine minutes the Council listens to somebody saying what everybody knows. Then there is lunch. The Finnish delegate moves his chair next to yours.",
-        "headline": "SMALL STATE SPEAKS LOUDLY"
+        "headline": "SMALL STATE SPEAKS LOUDLY",
+        "body": "It took nine minutes. Several large states looked at their watches, and then at each other."
       },
       {
         "id": "deals",
@@ -711,7 +719,7 @@
         "id": "out",
         "label": "Get out whom you can",
         "hint": "Passports, a sealed carriage, and money for a man at the border.",
-        "result": "Sixty-one people come over at Zilupe in February. The youngest is four and speaks only when nobody is looking. They tell you things that your envoy did not dare to write."
+        "result": "Sixty-one people come over the border in February. The youngest is four and speaks only when nobody is looking. They tell you things that your envoy did not dare to write."
       }
     ]
   },
@@ -810,7 +818,8 @@
         "label": "Say in public that this is not how it is done",
         "hint": "A small voice. Everybody will hear who was silent.",
         "result": "It changes nothing, and Kaunas opens the embassy. But at midnight somebody plays the Latvian anthem under your envoy’s window, on a tuba.",
-        "headline": "RĪGA: “THIS IS NOT HOW IT IS DONE”"
+        "headline": "RĪGA: “THIS IS NOT HOW IT IS DONE”",
+        "body": "Kaunas has opened the embassy. At midnight a tuba was heard in front of ours."
       },
       {
         "id": "think",
@@ -836,7 +845,8 @@
         "label": "Speak",
         "hint": "A hundred thousand people. When will you have them again?",
         "result": "You speak for thirty-five minutes. The altos go flat.",
-        "headline": "SONG FESTIVAL HEARS SPEECH"
+        "headline": "SONG FESTIVAL HEARS SPEECH",
+        "body": "It was a long speech. The altos are recovering."
       },
       {
         "id": "sing",
@@ -869,7 +879,8 @@
         "label": "“From today nobody asks what the guns are for”",
         "hint": "A coin, and all the attention there is.",
         "result": "The orders go out that evening. In every arms factory in Europe there is already a queue, and you know most of the people in it.",
-        "headline": "DEFENCE COMES FIRST"
+        "headline": "DEFENCE COMES FIRST",
+        "body": "The orders have gone out. So have everybody else’s."
       },
       {
         "id": "calm",
@@ -882,7 +893,8 @@
         "label": "Find out why they were alone",
         "hint": "They had friends. Ring yours.",
         "result": "You ring Tallinn, Helsinki and Kaunas in one evening. All three pick up at once. They had been sitting beside the telephone.",
-        "headline": "FOUR CAPITALS SPEAK"
+        "headline": "FOUR CAPITALS SPEAK",
+        "body": "All of them were at home, and all of them picked up at once."
       }
     ]
   },
@@ -911,7 +923,8 @@
         "label": "Stand by the article",
         "hint": "Nearly alone, and in the right.",
         "result": "A journalist asks whether you believe that anybody would come. You say that you believe in asking.",
-        "headline": "LATVIA KEEPS ITS SIGNATURE"
+        "headline": "LATVIA KEEPS ITS SIGNATURE",
+        "body": "It has been asked who would come. The answer was that one ought at least to ask."
       }
     ]
   },
@@ -1077,7 +1090,8 @@
         "hint": "They feel guilty. It is a good moment.",
         "win": {
           "result": "You are given the wording, and a credit. The wording is dreadful. The credit is quite good.",
-          "headline": "BRITAIN GRANTS A CREDIT"
+          "headline": "BRITAIN GRANTS A CREDIT",
+          "body": "The wording of the guarantee has also been received. The credit is preferred."
         },
         "lose": { "result": "You are told that the matter is receiving attention. So, it appears, is everything." }
       },
@@ -1156,7 +1170,8 @@
         "label": "Assume the worst about the second page",
         "hint": "And use the last week in which guns can still be loaded on a ship.",
         "result": "You telephone Stockholm, and pay in gold, and one more ship is loaded by lamplight. It passes Gotland on the thirty-first of August.",
-        "headline": "STATE EXERCISES TO BE EXTENDED"
+        "headline": "STATE EXERCISES TO BE EXTENDED",
+        "body": "They will be as long as necessary. It is hoped that they will not be longer."
       },
       {
         "id": "askboth",
@@ -1277,7 +1292,7 @@
   {
     "id": "redarmy",
     "title": "New neighbours",
-    "place": "The border south of Daugavpils",
+    "place": "The southern border",
     "date": "18 September 1939",
     "text": [
       "Yesterday at dawn the Red Army entered Poland from the east, to protect it. Poland had not finished being attacked from the west. All day its soldiers have been coming over your border, in lorries, on foot, in aeroplanes that land in turnip fields. They hand over their rifles and ask for water.",
@@ -1294,7 +1309,8 @@
         "label": "Do nothing, and say so",
         "hint": "“There is no reason for alarm.”",
         "result": "You say that there is no reason for alarm. A great many people had not known until then that it was being considered.",
-        "headline": "NO REASON FOR ALARM"
+        "headline": "NO REASON FOR ALARM",
+        "body": "Readers who had not been alarmed are asked to go on."
       },
       {
         "id": "quiet",
@@ -1308,9 +1324,19 @@
         "id": "full",
         "label": "Mobilise",
         "hint": "Every bell in the country. Tallinn will hear it, and so will Moscow.",
-        "result": "The bells begin in Zilupe and reach Liepāja by supper. All night there are carts on the roads, and nobody is singing, and nobody has stayed at home.",
+        "result": "The bells begin on the eastern border and reach the sea by supper. All night there are carts on the roads, and nobody is singing, and nobody has stayed at home.",
         "headline": "MOBILISATION",
         "body": "All men on the list are to report by Wednesday. It is a longer list than anybody had thought."
+      }
+    ],
+    "variants": [
+      {
+        "id": "latgale",
+        "place": "A turnip field in the south",
+        "text": [
+          "Yesterday at dawn the Red Army entered Poland from the east, to protect it. Poland had not finished being attacked from the west. All day its soldiers have been arriving here, by way of Lithuania, and in aeroplanes that land among the turnips. They hand over their rifles and ask for water.",
+          "You used to have Poland for a neighbour, just round the corner. Since this morning there is somebody else round the corner. He is the same one as in the east."
+        ]
       }
     ]
   },
@@ -1493,6 +1519,17 @@
         "hint": "Either they come, or they find that it can wait.",
         "result": "Your minister stands up. He says that Latvia has a treaty with the Soviet Union already, from 1920, and is satisfied with it. Then he looks for his hat. Nobody helps him."
       }
+    ],
+    "variants": [
+      {
+        "id": "called",
+        "options": [
+          {
+            "id": "consult",
+            "result": "He says that he has no powers to sign, and must take the train. They are amused. They ask how long the train takes. While it is on its way, the men who have been called up dig as if they were paid by the metre."
+          }
+        ]
+      }
     ]
   },
   {
@@ -1543,6 +1580,17 @@
         "label": "Say no, and ask them to leave Liepāja",
         "hint": "Either they come, or they find that it can wait.",
         "result": "Your minister puts the old agreement on the table, and tears it across. It is good paper, and takes him two attempts."
+      }
+    ],
+    "variants": [
+      {
+        "id": "called",
+        "options": [
+          {
+            "id": "consult",
+            "result": "He says that he must take the train. They ask how long the train takes. While it is on its way, the men who have been called up dig as if they were paid by the metre."
+          }
+        ]
       }
     ]
   },
@@ -1695,6 +1743,26 @@
         "headline": "WAR",
         "body": "A great many tanks have come in. We are told that they are now looking for the way out."
       }
+    ],
+    "variants": [
+      {
+        "id": "latgale",
+        "place": "The eastern border",
+        "voices": [
+          ["Commander of the army", "Tell me where you want us to stand, and I will tell you how long."],
+          [
+            "A telephone operator, five kilometres from the border",
+            "They are in the station. I am staying on the line. What would you like to know?"
+          ]
+        ],
+        "options": [
+          { "id": "border", "result": "They stand along the Aiviekste. On the first day the band goes home on foot." },
+          {
+            "id": "river",
+            "result": "Bridge after bridge goes up. At Pļaviņas an old engineer asks to be allowed to do it himself. He had built it."
+          }
+        ]
+      }
     ]
   },
   {
@@ -1789,13 +1857,29 @@
       {
         "id": "swedes",
         "label": "Try the Swedes",
-        "hint": "They have the guns, the ships, and a bad conscience about Finland.",
+        "hint": "They have the guns, the ships, and a bad conscience.",
         "win": {
           "result": "They come at night in a timber ship, under planks. The planks are also very good.",
           "headline": "TIMBER ARRIVES FROM SWEDEN",
           "body": "Latvia, readers may recall, has timber."
         },
         "lose": { "result": "Stockholm says that it needs every gun itself, and has never hoped so much to be wrong." }
+      }
+    ],
+    "variants": [
+      {
+        "id": "war",
+        "text": [
+          "Your envoy has asked the War Office for nine field guns and 250 machine-guns, if possible today. The War Office is deeply moved. It is having a war too. It suggests that he should pay now, and hope."
+        ],
+        "options": [
+          {
+            "id": "wait",
+            "label": "Ask again next week",
+            "hint": "And the week after that.",
+            "result": "The request is placed in a tray marked “Urgent”. It is a deep tray."
+          }
+        ]
       }
     ]
   },
@@ -1864,6 +1948,15 @@
         "hint": "Houses, factories, lawyers. It becomes a very long negotiation, and Berlin will need you for it.",
         "result": "There is a commission, a sub-commission, and a list of every spoon. Berlin will be busy with it until 1941."
       }
+    ],
+    "variants": [
+      {
+        "id": "war",
+        "text": [
+          "Berlin is calling its people “home”. They have lived here for seven hundred years, and most of them have never seen it. They have a few weeks. Moscow has agreed not to bomb their ships. All over the old town there are pianos standing in the rain with prices on them.",
+          "Some are going because they believe in it, and most because one can hear the guns when the wind is in the east. An old doctor has left the keys of his house with his Latvian housemaid and told her to water the lemon tree."
+        ]
+      }
     ]
   },
   {
@@ -1929,6 +2022,21 @@
         "hint": "Slow and loud. It is what you are defending.",
         "result": "The Saeima decides to go on shouting. Sugar is rationed after two readings and a committee, nine days late.",
         "headline": "SAEIMA WILL GO ON SITTING"
+      }
+    ],
+    "variants": [
+      {
+        "id": "war",
+        "voices": [
+          ["The Finance Minister", "I cannot buy shells with two readings and a committee."],
+          ["A Social Democrat", "The last people who wanted to spare us the shouting came in lorries."]
+        ],
+        "options": [
+          {
+            "id": "no",
+            "result": "The Saeima decides to go on shouting. The shells are voted after two readings and a committee, the same night, by people with their coats on."
+          }
+        ]
       }
     ]
   },
@@ -2041,10 +2149,10 @@
   {
     "id": "war_december",
     "title": "Christmas in the line",
-    "place": "On the Aiviekste",
+    "place": "The eastern border",
     "date": "24 December 1939",
     "text": [
-      "It is minus twenty-six. The Finns are in it too now, and on your front there are three divisions fewer than there were. In the night the Russians on the other bank lit a fire, which one does not do, and then somebody over there began to sing, in Ukrainian.",
+      "It is minus twenty-six. The Finns are in it too now, and on your front there are three divisions fewer than there were. In the night the Russians on the other side lit a fire, which one does not do, and then somebody over there began to sing, in Ukrainian.",
       "A courier has come through Stockholm. Moscow would like to know, without any obligation, what you would say if it were to say something."
     ],
     "voices": [
@@ -2064,7 +2172,8 @@
         "label": "Attack at midnight",
         "hint": "While they are singing. It would work. It would be remembered, too.",
         "result": "You take six guns and four hundred prisoners. One of them, who had been singing, asks for his mittens.",
-        "headline": "SUCCESS ON THE AIVIEKSTE"
+        "headline": "SUCCESS IN THE EAST",
+        "body": "Six guns and four hundred prisoners were taken. One of them has asked for his mittens."
       },
       {
         "id": "finns",
@@ -2074,6 +2183,10 @@
         "result": "It is agreed in four lines. In Helsinki somebody adds a fifth by hand: “It is colder here.”",
         "headline": "HELSINKI AND RĪGA: NEITHER ALONE"
       }
+    ],
+    "variants": [
+      { "id": "aiviekste", "place": "On the Aiviekste", "options": [{ "id": "attack", "headline": "SUCCESS ON THE AIVIEKSTE" }] },
+      { "id": "riga", "place": "Forty kilometres from Rīga", "options": [{ "id": "attack", "headline": "SUCCESS BEFORE RĪGA" }] }
     ]
   },
   {
@@ -2140,7 +2253,7 @@
         "hint": "They get a harbour that does not freeze. Everybody else goes home.",
         "result": "It has been talked about in Stockholm since Christmas, in a room above a glove shop. They take the port. On the first of April people walk home over the lakes, behind their own cows.",
         "headline": "PEACE, AND A WAY HOME",
-        "body": "A fence is being put up at Liepāja. The flags in Latgale are being ironed."
+        "body": "A fence is being put up at Liepāja. In the east flags are being ironed."
       },
       {
         "id": "latgale",
@@ -2164,6 +2277,18 @@
         "hint": "You have not lost yet. Without the snow, and without the Finns.",
         "result": "You send the pencil back. In the night the wind changes, and it begins to drip from the roofs."
       }
+    ],
+    "variants": [
+      {
+        "id": "latgale",
+        "voices": [
+          ["Commander of the army", "We have shells until Thursday."],
+          [
+            "A deputation from Latgale",
+            "We have been in Rīga since the autumn. We heard that there is a map. We would like to ask whether we should unpack."
+          ]
+        ]
+      }
     ]
   },
   {
@@ -2172,7 +2297,7 @@
     "place": "Moscow, by way of Stockholm",
     "date": "March 1940",
     "text": [
-      "One more attack, in the thaw, up to the axles in it. It was stopped by cooks, clerks and the fire brigade of Ogre. There is a silence on the whole front. Then the courier comes again, and this time he has been told to sit down and wait for an answer."
+      "One more attack, in the thaw, up to the axles in it. It was stopped by cooks, clerks and the fire brigade of Torņakalns. There is a silence on the whole front. Then the courier comes again, and this time he has been told to sit down and wait for an answer."
     ],
     "voices": [
       ["Commander of the army", "Say yes. I do not know how we did that, and I should not like to be asked to do it twice."]
@@ -2185,7 +2310,7 @@
         "hint": "What they have they keep. They ask for nothing more.",
         "result": "You sign with a hand that you have to hold with the other. Outside they are ringing the bells, and somebody has taken the sacking off the stars.",
         "headline": "PEACE",
-        "body": "The fire brigade of Ogre has gone home. There was a chimney on fire."
+        "body": "The fire brigade of Torņakalns has gone home. There was a chimney on fire."
       }
     ]
   },
@@ -2365,6 +2490,42 @@
         "headline": "COMMISSION TO FINISH BY SUMMER",
         "body": "It is said that this time there is a pencil mark beside the date."
       }
+    ],
+    "variants": [
+      {
+        "id": "restored",
+        "text": [
+          "The Minister of War was with you in May 1934, in the second lorry. For a year now he has been saying, at first in private, that this cannot go on: no plan, no shells, and a government that only asks him how things are when somebody from a newspaper is listening.",
+          "Yesterday he said it at supper, in front of the wives."
+        ]
+      },
+      {
+        "id": "newman",
+        "text": [
+          "The Minister of War has not been with you for very long. For some months he has been saying, at first in private, that this cannot go on: no constitution, no plan, and nobody left who may contradict you, except that he is about to.",
+          "Yesterday he said it at supper, in front of the wives."
+        ],
+        "options": [
+          { "id": "constitution", "hint": "He has asked for it ever since he came. Let him see what is in the drawer." }
+        ]
+      },
+      {
+        "id": "newrestored",
+        "text": [
+          "The Minister of War has not been with you for very long. For some months he has been saying, at first in private, that this cannot go on: no plan, no shells, and a government that only asks him how things are when somebody from a newspaper is listening.",
+          "Yesterday he said it at supper, in front of the wives."
+        ]
+      },
+      {
+        "id": "peace",
+        "text": [
+          "The Minister of War has brought the army through the winter. Since the peace he has been saying, at first in private, that it must not happen like this again: no plan before September, no shells in October, and nobody who dared to tell you so.",
+          "Yesterday he said it at supper, in front of the wives."
+        ],
+        "options": [
+          { "id": "constitution", "hint": "He says that people have fought for a state, and would like to see it in writing." }
+        ]
+      }
     ]
   },
   {
@@ -2373,7 +2534,7 @@
     "place": "The Saeima",
     "date": "April 1940",
     "text": [
-      "A deputy from Latgale has put down a question to the Minister of War. It is four words long: “What is the plan?” By custom a minister has fourteen days to answer.",
+      "A deputy from the east has put down a question to the Minister of War. It is four words long: “What is the plan?” By custom a minister has fourteen days to answer.",
       "The gallery is full. There is a man in the front row who comes every day, writes everything down, and leaves in the direction of the Soviet legation."
     ],
     "voices": [["Minister of War", "If I answer, he will hear. If I do not, they will."]],
@@ -2391,6 +2552,28 @@
         "label": "Take the fourteen days",
         "hint": "They will need them, to find it.",
         "result": "On the thirteenth day the answer is ready. In the meantime they have also written the plan."
+      }
+    ],
+    "variants": [
+      {
+        "id": "peace",
+        "text": [
+          "A deputy from the east has put down a question to the Minister of War. It is five words long: “When do they come home?” By custom a minister has fourteen days to answer.",
+          "The gallery is full of mothers. There is a man in the front row who comes every day, writes everything down, and leaves in the direction of the Soviet legation."
+        ],
+        "voices": [["Minister of War", "If I answer, he will hear. If I do not, they will."]],
+        "options": [
+          {
+            "id": "answer",
+            "hint": "“For the sowing. Not all of them. I am glad that everybody has heard me.”",
+            "headline": "“NOT ALL OF THEM”"
+          },
+          {
+            "id": "later",
+            "hint": "He will need them, to count.",
+            "result": "On the thirteenth day the answer is ready. In the meantime most of them have written home to say when they are coming."
+          }
+        ]
       }
     ]
   },
@@ -2468,9 +2651,48 @@
         "id": "bells",
         "label": "Ring the bells",
         "hint": "Everybody. Let them count.",
-        "result": "It is haymaking, and they come with the smell of it on them. By the end of the week a hundred and thirty thousand people are standing in the east of the country, and it is very hard to pretend that nobody is at home.",
+        "result": "They come from the fields, with earth on their boots. By the end of the week a hundred and thirty thousand people are standing in the east of the country, and it is very hard to pretend that nobody is at home.",
         "headline": "MOBILISATION",
         "body": "The bells were rung at noon. They were heard, we understand, at some distance."
+      }
+    ],
+    "variants": [
+      {
+        "id": "called",
+        "text": [
+          "The lilac is out. In France the British are walking backwards into the sea. On the other side of your border there were some divisions in March, and there are now more than anybody will say aloud.",
+          "Everybody whom you can call is standing there already. There is one thing that you can still do which can be seen from Moscow. It cannot be done on the day."
+        ],
+        "voices": [
+          [
+            "Commander of the army",
+            "They have been lying still for so long that somebody might think they were asleep. I should like to wake them up, and I should like it to be heard."
+          ],
+          ["Foreign Minister", "If we make a noise, they will say that we are preparing something."],
+          ["Commander of the army", "I should hope so."]
+        ],
+        "options": [
+          {
+            "id": "horses",
+            "label": "Hold manoeuvres that can be heard",
+            "hint": "They are there. Now let them be loud.",
+            "result": "For three days guns are fired at nothing in particular, in alphabetical order. On the other side of the border somebody is seen counting on his fingers.",
+            "headline": "SPRING MANOEUVRES IN THE EAST",
+            "body": "Farmers are asked to excuse the cows, which have been excused already."
+          }
+        ]
+      },
+      {
+        "id": "peace",
+        "title": "A quiet Sunday",
+        "text": [
+          "The lilac is out. In France the British are walking backwards into the sea. On the other side of the border the divisions that left in March have begun to come back. They are looking at Lithuania.",
+          "The treaty is ten weeks old. Your staff does not believe that they will try it again this summer. It believes that they will count again in autumn, and that whatever they can see now they will write down."
+        ],
+        "options": [
+          { "id": "trust", "hint": "It was dearer than the others. That may be a good sign." },
+          { "id": "bells", "label": "Call them back", "hint": "They have only just unpacked." }
+        ]
       }
     ]
   },
@@ -2484,7 +2706,7 @@
     ],
     "voices": [
       ["A second violin", "I have never held a spade."],
-      ["A farmer in Zemgale", "I have never held a violin. We shall both be careful."]
+      ["A farmer", "I have never held a violin. We shall both be careful."]
     ],
     "archive": "A law of 28 May 1940 allowed town workers to be sent to farms and peat bogs.",
     "options": [
@@ -2535,8 +2757,32 @@
         "id": "stand",
         "label": "Every man to his place, before it is light",
         "hint": "As if they were already coming. If they are not, it may help them to decide.",
-        "result": "They lie in the wet grass. A man from Balvi has brought his alarm clock, and has put it under his cap so that it will not disturb anybody.",
+        "result": "They lie in the wet grass. A schoolmaster has brought his alarm clock, and has put it under his cap so that it will not disturb anybody.",
         "headline": "THE LINE IS MANNED"
+      }
+    ],
+    "variants": [
+      {
+        "id": "latgale",
+        "text": [
+          "The Germans marched into Paris this morning. The whole world is looking there. Ten minutes ago Lithuania was given an ultimatum: a new government, and as many troops as Moscow likes. It has until ten in the morning.",
+          "Tomorrow is a Saturday. Half of Rīga has gone to the beach already, and the other half has packed."
+        ]
+      },
+      {
+        "id": "peace",
+        "text": [
+          "The Germans marched into Paris this morning. The whole world is looking there. Ten minutes ago Lithuania was given an ultimatum: a new government, and as many troops as Moscow likes. It has until ten in the morning.",
+          "You have a treaty with Moscow. It is three months old, and it has been paid for. Nobody in this room can say tonight what that is worth. Everybody is trying to look as if it were a great deal."
+        ],
+        "voices": [
+          ["Envoy in Kaunas, by telephone", "The President wants to fight. The others want to go to bed."],
+          [
+            "Commander of the army",
+            "On our side they are not moving. They know the way, and they know what it costs. They are looking at the others."
+          ]
+        ],
+        "options": [{ "id": "stand", "hint": "As in October. If they are looking, it may help them to look elsewhere." }]
       }
     ]
   },
@@ -2570,6 +2816,12 @@
         "result": "They are read out on the wireless at seven. In Daugavpils eight thousand singers stand up.",
         "headline": "THEIR NAMES",
         "body": "We print them on the first page, one under the other. There is nothing else on it."
+      }
+    ],
+    "variants": [
+      {
+        "id": "latgale",
+        "options": [{ "id": "names", "result": "They are read out on the wireless at seven. In the trams people stand up." }]
       }
     ]
   },
@@ -2727,7 +2979,7 @@
       "It went on for fifty minutes. Then, one after the other, they were switched off."
     ],
     "voices": [
-      ["A listening post at Zilupe", "I can hear somebody swearing. In Russian. He sounds disappointed."],
+      ["A listening post in the east", "I can hear somebody swearing. In Russian. He sounds disappointed."],
       ["Commander of the army", "Say nothing. Nobody is to cheer. Nobody is to do anything."]
     ],
     "archive": "This did not happen. On that night in reality NKVD troops attacked the border post at Masļenki, and two days later the Red Army crossed the border without a shot.",
@@ -2739,6 +2991,26 @@
         "result": "In Daugavpils eight thousand people begin to sing at noon, as printed in the programme. Nobody in the audience can say afterwards why everybody was crying. It was not a sad song.",
         "headline": "LATGALE SONG FESTIVAL OPENS IN FINE WEATHER",
         "body": "It was a quiet night on the border."
+      }
+    ],
+    "variants": [
+      {
+        "id": "peace",
+        "text": [
+          "At half past two the engines started, all of them, along the whole border. The birds stopped. Everybody who heard it knew the sound. They had listened to it all winter.",
+          "It went on for fifty minutes. Then, one after the other, they were switched off."
+        ]
+      },
+      {
+        "id": "latgale",
+        "options": [
+          {
+            "id": "breathe",
+            "result": "In the morning the bakers open as usual. Nobody can say afterwards why there was such a queue, or why everybody in it was talking to everybody else.",
+            "headline": "A FINE SATURDAY",
+            "body": "It was a quiet night on the border."
+          }
+        ]
       }
     ]
   },
@@ -2786,6 +3058,19 @@
           "body": "The government has protested."
         }
       }
+    ],
+    "variants": [
+      {
+        "id": "peace",
+        "text": [
+          "Lithuania has gone, and Estonia with it. To you there has come a note. It is three paragraphs long and almost friendly. Moscow is concerned about your attitude. It could be reassured.",
+          "It would like one more harbour, or one fewer minister. The treaty of March is not mentioned. Your generals say that this is what it looks like when somebody has done a sum, and remembers how it came out last time."
+        ],
+        "voices": [
+          ["Foreign Minister", "They are asking. In October they did not ask twice."],
+          ["The minister in question", "I can be ill, if it helps. I have been wanting to be ill since October."]
+        ]
+      }
     ]
   },
   {
@@ -2810,6 +3095,12 @@
         "result": "You sign it on a drum, because there is no table. Then you go and look for the general. He is asleep on the ground, with his cap over his eyes, and somebody has put a wreath of oak leaves beside him.",
         "headline": "STILL HERE",
         "body": "We do not yet know what it has cost. We print the names as they come in. There will be many pages."
+      }
+    ],
+    "variants": [
+      {
+        "id": "latgale",
+        "options": [{ "id": "sign", "hint": "They keep what they had. From now on it will be called a border." }]
       }
     ]
   },
@@ -3044,13 +3335,13 @@
         "id": "through",
         "label": "Let them through to Sweden",
         "hint": "At night. Officially there is nobody.",
-        "result": "The fishermen of Kurzeme have never caught so little fish, and have never been out so often."
+        "result": "The fishermen have never caught so little fish, and have never been out so often."
       },
       {
         "id": "list",
         "label": "Hand over those on the list",
         "hint": "So as not to be on the next one.",
-        "result": "They are handed over at Valka, forty-one of them, in the rain. The judge in the tennis shoes turns round once, not reproachfully, just to look."
+        "result": "They are handed over at the border, forty-one of them, in the rain. The judge in the tennis shoes turns round once, not reproachfully, just to look."
       }
     ]
   },
@@ -3125,6 +3416,15 @@
         "hint": "Neutral. It is getting lonely there.",
         "result": "Berlin says that it quite understands. It says it in a voice that you have heard before, from the other side."
       }
+    ],
+    "variants": [
+      {
+        "id": "guests",
+        "text": [
+          "Berlin has soldiers in northern Norway who would like to go home on leave. It has asked the Finns whether they might travel through Finland, and the Finns have said yes. It now asks whether some supplies might also travel through Liepāja. There would be a few railwaymen. In uniform.",
+          "There are Soviet sentries at the harbour of Liepāja already. Berlin has noticed. It suggests the other end of the quay, and that Moscow need not be told before it sees them."
+        ]
+      }
     ]
   },
   {
@@ -3156,7 +3456,7 @@
         "id": "strip",
         "label": "Give them the strip",
         "hint": "And be left in peace.",
-        "result": "They put up a fence on both sides of it. A farmer near Krustpils now needs a passport to milk his cow.",
+        "result": "They put up a fence on both sides of it. A farmer whose field it crosses now needs a passport to milk his cow.",
         "headline": "RAILWAY AGREEMENT"
       }
     ]
@@ -3225,7 +3525,8 @@
         "label": "Postpone it, in view of the situation",
         "hint": "You have done it before.",
         "result": "It is announced in a small box on page three. Your secretary hands in her notice, on very good paper.",
-        "headline": "ELECTION POSTPONED"
+        "headline": "ELECTION POSTPONED",
+        "body": "We had to look for the announcement ourselves. It was on page three."
       }
     ]
   },
@@ -3292,7 +3593,8 @@
         "label": "Go back to work",
         "hint": "It is only winter that has been promised.",
         "result": "You ask for the file on ammunition. It has got thicker. That is the best thing that anybody has said to you all year.",
-        "headline": "WINTER EXERCISES TO CONTINUE"
+        "headline": "WINTER EXERCISES TO CONTINUE",
+        "body": "There is snow for them."
       }
     ]
   },
@@ -3380,7 +3682,8 @@
         "label": "Let whoever wants to fight, fight",
         "hint": "They have waited since June with their boots on.",
         "result": "Some do, for two days, at the railway bridge, and for years, in the forest. They did not ask you what for. They had assumed that you knew.",
-        "headline": "SHOTS AT THE RAILWAY BRIDGE"
+        "headline": "SHOTS AT THE RAILWAY BRIDGE",
+        "body": "They can still be heard. We do not know for how long."
       }
     ]
   },
@@ -3904,7 +4207,7 @@
     "id": "e_schoolgirl",
     "archive": null,
     "title": "A schoolgirl has a question",
-    "place": "A school in Vidzeme",
+    "place": "A school in the country",
     "date": "",
     "text": [
       "The class has recited. The choir has sung. The headmistress asks whether anybody has a question, in the voice in which one asks that sort of thing, and a girl of nine in the last row puts up her hand.",
@@ -3971,7 +4274,7 @@
     "id": "e_bear",
     "archive": null,
     "title": "An illegal immigrant",
-    "place": "The border near Zilupe",
+    "place": "The eastern border",
     "date": "",
     "text": [
       "A bear has crossed the border from the Soviet Union. She was seen by two guards, who called on her to halt. Moscow has sent a note: the bear is Soviet property, and is to be returned, with the honey.",

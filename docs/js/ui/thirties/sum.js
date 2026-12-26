@@ -34,7 +34,9 @@ export function sumPage(s, c, link) {
     h('div', { class: 'sum-bar' }, h('i', { style: { width: `${(((a + b) / 2) / most) * 100}%` } })));
   const [x1, x2] = spread(s, c, (v) => (v.stats.army ? armyCounts(v, c) / v.stats.army : 0));
   const share = `${span(x1 * 100, x2 * 100)}%`;
-  return h('section', { class: 'sum' }, h('h2', {}, t('sum.title')), h('p', { class: 'sum-test' }, t(`sum.test.${when}`)), h('p', { class: 'lede' }, t('sum.lede')),
+  const after = s.flags.peace && s.t < parseMonth('1940-06'); // a war has been fought, and the summer is still to come
+  return h('section', { class: 'sum' }, h('h2', {}, t('sum.title')), h('p', { class: 'sum-test' }, t(`sum.test.${after ? 'peace' : when}`)), h('p', { class: 'lede' }, t('sum.lede')),
+    after && h('p', {}, t('sum.peace')),
     h('p', { class: `sum-chance ${hi < 0.35 ? 'good' : lo > 0.65 ? 'bad' : 'warn'}` }, t(`sum.${when}`, { p: chanceText(lo, hi) })),
     h('div', { class: 'sum-columns' }, column(t('sum.draws'), draws, 'draws', dl, dh), column(t('sum.costs'), costs, 'costs', cl, ch)),
     h('p', { class: 'small' }, t('sum.tip', { multiple: x2 < 0.5 ? t('sum.half') : x1 >= 1 ? t('sum.full') : t('sum.less', { x: share }) })),

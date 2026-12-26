@@ -58,7 +58,12 @@ register('gained', (s, ctx, what) => { s.flags.terms += 1; onward(s, what); });
 register('rebuffed', (s, ctx, what) => { s.flags.nerve -= 1; onward(s, what); });
 /** “No.” Either they come, or they find that it can wait. */
 register('refuse', (s, ctx) => {
-  if (rand(s) < comeChance(s, ctx.c, 'october')) { s.war = { since: s.t, months: 0, spirit: 4 }; s.flags.fought = true; after(s, 'october_war'); } else { s.flags.guests = 0; after(s, 'october_quiet'); }
+  if (rand(s) < comeChance(s, ctx.c, 'october')) {
+    s.war = { since: s.t, months: 0, spirit: 4 };
+    s.flags.fought = true;
+    s.callup = 2; // a war calls everybody up by itself
+    after(s, 'october_war');
+  } else { s.flags.guests = 0; after(s, 'october_quiet'); }
 });
 
 // ------------------------------------------------------------ the winter war
@@ -74,6 +79,7 @@ function endWar(s, price) {
   s.flags.guests = price === 'lease' || price === 'swap' ? 1 : 0;
   s.war = null;
   s.flags.peace = true;
+  s.flags.peaceAt = s.t;
   s.flags.mainFront = null;
   s.lost = Object.keys(s.regions).find((r) => s.regions[r].owner !== 'LV') ?? null;
 }

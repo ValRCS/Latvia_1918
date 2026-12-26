@@ -73,7 +73,7 @@ function crisis(s, c, bot, id, open, r) {
     }
     case 'haggle': return open.filter((o) => o.odds !== null).sort((a, b) => b.odds - a.odds)[0]?.option ?? has('enough');
     case 'peace': return first('swap', 'lease', 'keep');
-    case 'may': return bot === 'history' ? has('trust') : fighter || bot === 'nobody' ? has('bells') : bot === 'sensible' ? first(r() < 0.5 ? 'horses' : 'trust') : has('horses');
+    case 'may': return bot === 'history' ? has('trust') : fighter || bot === 'nobody' ? first('bells', 'horses') : bot === 'sensible' ? first(r() < 0.5 ? 'horses' : 'trust') : has('horses');
     case 'june14': return has(fighter ? 'stand' : 'speak');
     case 'june16': case 'june16_s': return (fighter || s.flags.peace) && juneChance(s, c) > 0.12 ? has('resist') : ['buyers', 'leashed'].includes(bot) && s.stats.stake >= 45 ? has('berlin') : first('speakno', 'protest');
     case 'monday': return bot === 'history' ? has('post') : s.flags.powers ? has('powers') : first('hiding');

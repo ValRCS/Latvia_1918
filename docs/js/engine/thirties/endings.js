@@ -1,5 +1,6 @@
 // Two results, told separately: what became of Latvia, and what became of you. And how you behaved, which is a third thing.
-import { clamp, unity } from './lang.js';
+import { clamp, test, unity } from './lang.js';
+import { dress } from '../wording.js';
 
 const part = (x, most, lo = 25, hi = 85) => Math.round(clamp((x - lo) / (hi - lo), 0, 1) * most);
 
@@ -40,14 +41,15 @@ export function tally(s, c) {
 }
 
 export function finalReport(s, c) {
+  const worded = (x) => dress(x, (v) => test(s, v.if));
   const E = c.endings;
   const latvia = latviaFate(s); const you = yourFate(s); const how = conduct(s, c);
   const { rows, total } = tally(s, c);
-  const pair = E.pairs[`${latvia}:${you}`];
+  const pair = worded(E.pairs[`${latvia}:${you}`]);
   const rank = [...E.ranks].reverse().find((r) => total >= r.min) ?? E.ranks[0];
   return {
     id: `${latvia}:${you}`, latvia, you, conduct: how, free: FREE.includes(latvia), lost: !FREE.includes(latvia), out: ['voted', 'door'].includes(s.flags.out),
-    title: pair?.title ?? E.latvia[latvia].title, texts: [E.latvia[latvia].text, pair?.text ?? E.you[you].text], fate: E.you[you].title, how: E.conduct[how],
+    title: pair?.title ?? E.latvia[latvia].title, texts: [worded(E.latvia[latvia]).text, pair?.text ?? worded(E.you[you]).text], fate: E.you[you].title, how: E.conduct[how],
     score: total, rows, history: E.history, rank: { title: rank.title, text: rank.text }, unity: Math.round(unity(s)), dead: s.flags.dead ?? 0,
   };
 }

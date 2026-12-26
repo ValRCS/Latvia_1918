@@ -16,7 +16,8 @@ export function objective(s, c) {
   const all = list(c, 'objective');
   // In a month of decision the aim changes only when the decision has fallen.
   const t = s.phase === 'event' && [T('1939-10'), T('1940-06')].includes(s.t) ? s.t - 1 : s.t;
-  const x = s.war ? all.find((o) => o.war) : all.find((o) => o.to && t <= T(o.to)) ?? all.at(-1);
+  const x = s.flags.fallen ? all.find((o) => o.fallen) : s.war ? all.find((o) => o.war)
+    : all.find((o) => o.to && t <= T(o.to) && (!o.peace || (s.flags.peace && t >= T('1940-03')))) ?? all.at(-1);
   return x[s.way];
 }
 const cap = (t) => t[0].toUpperCase() + t.slice(1);
@@ -54,7 +55,7 @@ export function advice(s, c) {
     if (st.trust < 34 && doable(s, c, 'parliament', 'defend')) add(64, 'trust', {}, 'parliament');
   }
   if (sumIsOpen(s)) { const [a, b] = spread(s, c, (v) => comeChance(v, c)); add(b > 0.5 ? 70 : 40, 'sum', { p: chanceText(a, b) }, 'defence'); }
-  if (s.t >= T('1939-09') && !s.callup && !s.war && s.t < T('1940-06') && (doable(s, c, 'defence', 'quiet') || doable(s, c, 'defence', 'loud'))) add(s.t >= T('1940-04') ? 86 : 52, 'callup', {}, 'defence');
+  if (s.t >= T('1939-09') && !s.callup && !s.war && !s.flags.peace && s.t < T('1940-06') && (doable(s, c, 'defence', 'quiet') || doable(s, c, 'defence', 'loud'))) add(s.t >= T('1940-04') ? 86 : 52, 'callup', {}, 'defence');
   if (canStep(s, c, 'staff') && s.t < T('1939-09')) add(s.projects.staff ? 48 : 62, 'staff', {}, 'projects');
   const fix = G.listActions(s, c, 'defence').some((x) => x.enabled) ? 'defence' : null;
   if (st.arms < st.men - 14 && s.t >= T('1936-07')) add(63, 'arms', {}, fix); else if (st.men < st.arms - 14 && s.t >= T('1936-07')) add(63, 'men', {}, fix); else if (doable(s, c, 'defence', 'guns') && s.t >= T('1937-07') && s.t < T('1939-09')) add(56, 'guns', {}, 'defence');
@@ -66,6 +67,6 @@ export function advice(s, c) {
   if (st.money >= 4 && next && s.t < T('1939-09')) add(46, 'reserve', { n: Math.floor(st.money), region: c.regions[next].name }, next, 'defence');
   if (st.money < 1 && !s.war) add(47, 'empty', {}, 'budget');
   if (st.towns < 32) add(59, 'towns', {}, 'budget'); else if (st.farms < 32) add(59, 'farms', {}, 'budget');
-  if (!out.length) out.push({ w: 1, id: 'calm', who: A.secretary, text: A.calm[s.turn % A.calm.length], links: [] });
+  if (!out.length) out.push({ w: 1, id: 'calm', who: A.secretary, text: s.war ? A.quiet : A.calm[s.turn % A.calm.length], links: [] });
   return out.sort((a, b) => b.w - a.w).slice(0, 3);
 }

@@ -18,7 +18,13 @@
     },
     "protest": {
       "title": "Taken, Not Given",
-      "text": "They came in, and nobody could prevent it. But nobody opened the door, and it is written down in five languages that nobody did. There is an envoy in London and another in Washington who still answer the telephone with the name of a country. It will take fifty-one years. The sentence will hold."
+      "text": "They came in, and nobody could prevent it. But nobody opened the door, and it is written down in five languages that nobody did. There is an envoy in London and another in Washington who still answer the telephone with the name of a country. It will take fifty-one years. The sentence will hold.",
+      "variants": [
+        {
+          "id": "bases",
+          "text": "They came in, and nobody could prevent it. Some of them had been here since the autumn before, behind a fence, and in June the fence was in the wrong place. But nobody agreed to it, and it is written down in five languages that nobody did. There is an envoy in London and another in Washington who still answer the telephone with the name of a country. It will take fifty-one years. The sentence will hold."
+        }
+      ]
     },
     "quiet": {
       "title": "It Happened Quietly",
@@ -78,7 +84,7 @@
     },
     "smaller:voted": {
       "title": "Thank You, and Goodbye",
-      "text": "You saved it, and they voted you out. They were quite right. They wanted somebody who had not signed that piece of paper. An old woman from Latgale, who can see her own roof from the new border, tells you that she voted against you, and gives you a jar of honey. You carry it home on the tram, very carefully."
+      "text": "You saved it, and they voted you out. They were quite right. They wanted somebody who had not signed that piece of paper. An old woman who can see her own roof from the new border, on the other side of it, tells you that she voted against you, and gives you a jar of honey. You carry it home on the tram, very carefully."
     },
     "guests:voted": {
       "title": "Somebody Else’s Lodgers",

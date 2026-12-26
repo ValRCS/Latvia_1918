@@ -25,8 +25,8 @@ export function armyCounts(s, c) {
 /** Fortifications help fully only when they face the right way. */
 export const linesCount = (s, c) => s.stats.lines * ((s.projects.east ?? 0) > 0 ? 1 : c.rules.army.linesFacingWest);
 
-/** Which of the three tests is the next one. */
-export const nextTest = (s) => (s.t < T('1939-11') && s.flags.guests === undefined && !s.war ? 'october' : s.t <= T('1940-06') && !s.flags.passedJune ? 'june' : 'november');
+/** Which of the three tests is the next one. After a war and a peace of one's own there is none in June 1940: see comeChance. */
+export const nextTest = (s) => (s.t < T('1939-11') && s.flags.guests === undefined && !s.war ? 'october' : s.t <= T('1940-06') && !s.flags.passedJune && !s.flags.peace ? 'june' : 'november');
 
 /** { draws, costs }: lists of [id, points, details]. Texts belong to the screen. */
 export function parts(s, c, when = nextTest(s)) {
@@ -56,6 +56,8 @@ export const totals = (s, c, when) => { const p = parts(s, c, when); return [tot
 /** The chance that it goes through with it, if it comes to that. */
 export function comeChance(s, c, when = nextTest(s)) {
   const R = c.rules.sum;
+  // Finland, the only country that had fought and signed, was pressed in the summer of 1940 but not invaded. Its question came in November.
+  if (when === 'june' && s.flags.peace) return 0;
   return clamp(sigmoid(balance(s, c, when) / R.steepness), R.never, R.always);
 }
 

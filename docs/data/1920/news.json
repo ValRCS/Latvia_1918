@@ -226,7 +226,21 @@
       "head": "THUNDER",
       "body": "Young men in grey shirts sang outside a shop in Marijas Street. The shopkeeper, who had been a rifleman in 1916, corrected the words.",
       "if": ["date", ">", "1932-12"]
-    }
+    },
+    { "head": "NARROW GAUGE", "body": "The train to Ainaži has been overtaken by a dog. The dog waited at the next station." },
+    { "head": "FOUND", "body": "In the Saeima’s cloakroom, one glove. Its owner is asked to come with the other hand." },
+    { "head": "MARKET DAY", "body": "Somebody in Bauska has sold the same horse twice. It came home both times." },
+    { "head": "WEDDING", "body": "In Kuldīga the bells rang for the wrong couple. They have decided to keep the date." },
+    { "head": "NEW SIGN", "body": "The shop at the corner is now called “The New Shop”. The old one opposite is now called “The Old Shop”, and is full." },
+    { "head": "FIRE BRIGADE", "body": "It arrived within four minutes. The fire is expected on Thursday." },
+    { "head": "SCHOOL PLAY", "body": "The part of the wolf was taken by the inspector. He had not been asked." },
+    { "head": "COMPETITION", "body": "There were two hundred entries for the best recipe for grey peas. They were all the same." },
+    { "head": "CLOCK REPAIRED", "body": "The clock on the town hall of Cēsis is going again. People had got used to its being twenty past four." },
+    { "head": "LETTER FROM AMERICA", "body": "It took five weeks, and says that everything there is larger. It was opened by the whole street." },
+    { "head": "A NEW TENOR", "body": "He has been heard at the Opera, in the street outside, and, when the wind is right, in Pārdaugava." },
+    { "head": "BICYCLE RACE", "body": "It was won by a baker’s boy who had not entered. He had rolls to deliver." },
+    { "head": "CONCERT", "body": "The quartet stopped after the second movement, because somebody was snoring in tune." },
+    { "head": "MISSING", "body": "A goose, grey, answers to “Minister”. The owner asks readers not to draw conclusions." }
   ],
   "voices": [
     {

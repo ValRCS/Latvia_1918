@@ -13,24 +13,26 @@ export function buildPaper(s, c, { before, season, battles }) {
     const put = (x) => x.replaceAll('{REGION}', r.name.toUpperCase()).replaceAll('{region}', r.name).replaceAll('{TOWN}', r.town.toUpperCase()).replaceAll('{town}', r.town).replaceAll('{dead}', String(Math.round(b.dead * 10) * 100));
     items.push({ kind: 'war', w: (b.held ? 86 : 90) + (b.region === 'riga' ? 8 : 0), head: put(t.head), body: put(t.body) });
   }
-  if (season.empty && !F.fallen) items.push({ kind: 'home', w: 50, ...pick(s, N.empty) });
-  if (season.came > 0.5) items.push({ kind: 'home', w: 46, ...pick(s, N.guns.came) });
+  // An empty reserve is news once a year. The Finance Minister mentions it more often.
+  if (season.empty && !F.fallen && s.t - (F.emptyAt ?? -99) >= 12) { F.emptyAt = s.t; items.push({ kind: 'home', w: 50, ...pick(s, N.empty) }); }
+  if (season.came > 0.5) items.push({ kind: 'home', w: 46, ...pick(s, N.guns.came.filter((x) => test(s, x.if))) });
   if (season.lost > 0.5) items.push({ kind: 'home', w: 56, ...pick(s, N.guns.lost) });
 
-  const used = new Set(F.usedNews ?? []);
-  const fresh = (list) => list.filter((x) => !used.has(x.id) && test(s, x.if));
-  const take = (list) => { const x = pick(s, list); used.add(x.id); return x; };
+  // Nothing is printed twice within two years. If there is nothing new, the newspaper is shorter.
+  const printed = F.printed ??= Object.fromEntries((F.usedNews ?? []).map((id) => [id, s.t]));
+  delete F.usedNews; // as versions before 0.5.2 kept it
+  const fresh = (list) => list.filter((x) => s.t - (printed[x.id] ?? -99) >= 24 && test(s, x.if));
+  const take = (list) => { const x = pick(s, list); printed[x.id] = s.t; return x; };
   if (!F.fallen && !items.some((n) => n.w >= 40)) {
     const open = fresh(N.front);
     if (open.length) { const x = take(open); items.push({ kind: 'home', w: 40, head: x.head, body: x.body }); }
   }
-  // In war, and at the end, nobody writes about cows.
-  let local = F.fallen || s.war ? [] : fresh(N.local);
-  if (!F.fallen && !s.war && local.length < 4) { for (const x of N.local) used.delete(x.id); local = fresh(N.local); }
-  let need = Math.max(1, 5 - items.length);
+  // In war, in the month of a peace, and at the end, nobody writes about cows.
+  const local = F.fallen || s.war || F.peaceAt === s.t ? [] : fresh(N.local);
+  let need = Math.max(1, (s.span >= 3 ? 5 : 4) - items.length);
   while (need-- > 0 && local.length) {
     const [x] = local.splice(Math.floor(rand(s) * local.length), 1);
-    used.add(x.id);
+    printed[x.id] = s.t;
     items.push({ kind: 'local', w: 12 + rand(s) * 6, head: x.head, body: x.body });
   }
   if (!items.length) items.push({ kind: 'home', w: 1, ...N.blank });
@@ -39,7 +41,6 @@ export function buildPaper(s, c, { before, season, battles }) {
   let voice = null;
   const voices = F.fallen ? [] : fresh(N.voices);
   if (voices.length) { const v = take(voices); voice = { from: v.from, text: v.text }; }
-  F.usedNews = [...used];
 
   const months = Array.from({ length: s.span }, (_, i) => monthKey(s.t + i));
   const lead = items.shift();

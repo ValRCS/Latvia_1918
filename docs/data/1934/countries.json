@@ -1,10 +1,52 @@
 {
-  "britain": { "code": "gb", "label": [212, 486], "envoyBonus": [["recog", 3]] },
-  "estonia": { "code": "ee", "until": "1940-05", "label": [690, 170] },
-  "finland": { "code": "fi", "label": [545, 22] },
-  "sweden": { "code": "se", "label": [95, 235] },
-  "lithuania": { "code": "lt", "until": "1940-05", "label": [560, 690] },
-  "poland": { "code": "pl", "until": "1939-08", "label": [800, 745] },
-  "germany": { "code": "de", "label": [190, 800], "envoyBonus": [["stake", 3], ["rel.britain", -2]] },
-  "russia": { "code": "ru", "label": [1035, 420] }
+  "britain": {
+    "code": "gb",
+    "war": true,
+    "label": [212, 486],
+    "envoyBonus": [["recog", 3]],
+    "variants": [
+      { "id": "munich", "if": [["date", ">=", "1938-07"], ["date", "<=", "1938-10"]] },
+      { "id": "war", "if": ["war", "==", true] }
+    ]
+  },
+  "estonia": {
+    "code": "ee",
+    "war": true,
+    "envoyIf": { "any": [["war", "!=", true], ["estonia", "==", "fighting"]] },
+    "until": "1940-05",
+    "label": [690, 170],
+    "variants": [
+      { "id": "bases", "if": ["estonia", "==", "bases"] },
+      { "id": "stood", "if": ["estonia", "==", "stood"] },
+      { "id": "alone", "if": ["estonia", "==", "alone"] },
+      { "id": "fighting", "if": ["estonia", "==", "fighting"] },
+      { "id": "peace", "if": ["estonia", "==", "peace"] }
+    ]
+  },
+  "finland": {
+    "code": "fi",
+    "war": true,
+    "label": [545, 22],
+    "variants": [
+      { "id": "attacked", "if": [["date", ">=", "1939-12"], ["date", "<=", "1940-02"]] },
+      { "id": "after", "if": ["date", ">=", "1940-03"] },
+      { "id": "denmark", "if": ["date", ">=", "1940-04"] }
+    ]
+  },
+  "sweden": { "code": "se", "war": true, "label": [95, 235] },
+  "lithuania": {
+    "code": "lt",
+    "war": false,
+    "until": "1940-05",
+    "label": [560, 690],
+    "variants": [{ "id": "vilnius", "if": ["date", ">=", "1939-10"] }]
+  },
+  "poland": { "code": "pl", "war": false, "until": "1939-08", "label": [800, 745] },
+  "germany": { "code": "de", "war": true, "label": [190, 800], "envoyBonus": [["stake", 3], ["rel.britain", -2]] },
+  "russia": {
+    "code": "ru",
+    "war": false,
+    "label": [1035, 420],
+    "variants": [{ "id": "war", "if": ["war", "==", true] }, { "id": "peace", "if": ["flag.peace", "==", true] }]
+  }
 }

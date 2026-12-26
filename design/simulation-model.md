@@ -101,10 +101,14 @@ The files are in `docs/js/engine/thirties/`, `docs/data/1934/` (rules) and `docs
 | --- | --- |
 | Figures (0–100) | `farms`, `schools`, `towns`, `trade`, `people`, `recog`, `fair` as before. New: `men`, `arms`, `lines`, `law`, `stake` (Berlin’s), `candour` (what a leader is told). `trust` and `party` only with a parliament |
 | Worked out | `army` = √(men × arms). `unity` = 0.45 × mood + 0.3 × law + 0.25 × fairness |
-| Extra paths | `way` (`leader` or `saeima`), `mood.<pillar>`, `chair.<ministry>`, `callup` (0, 1, 2), `war`, `unity`, and those of chapter 2 |
+| Extra paths | `way` (`leader` or `saeima`), `mood.<pillar>`, `chair.<ministry>`, `callup` (0, 1, 2), `war`, `unity`, `season`, `month.<1–12>` (is it part of this turn?), `estonia` (`free`, `stood`, `alone`, `bases`, `fighting`, `peace`, `gone`), `first.<ministry>`, and those of chapter 2 |
 | Options | `shows` names a chance that depends on more than the option, such as `october` or `june`. It is printed on the button, and it is the one that is rolled |
 
 **The weights** are all in [`rules.json`](../docs/data/1934/rules.json), in this order: Moscow’s sum, the army, the neighbours, the leash, reports, the regime, losing the chair, half a year, the opening, the war, conduct, score.
+
+**War** calls everybody up. An action is open in it only if it says `war: true`. After an own peace the chance of an attack in June 1940 is 0, and Moscow’s sum counts for November.
+
+**Variants** change the wording, and sometimes the effects, in a season or situation: trees are felled across the roads when the ground is frozen, and Berlin buys half as much in a war.
 
 **Gains wear off** more steeply than in chapter 2: a gain counts `((100 − x) / 70)^1.5`, so the last third of every scale is expensive.
 

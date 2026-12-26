@@ -38,6 +38,7 @@ export function pickFresh(s, n, key) {
  * odds        (s, c, action, target) => odds of an action, or null
  * cost        (s, c, action, target) => coins it takes
  * perform     (s, c, action, target) => outcome of a special action
+ * dress       (s, item) => the action as it is worded, and works, in the present situation
  * view        (s, c, item) => more to show beside an option or action, such as a range of odds
  * words       wording for reasons and defaults: see WORDS
  */
@@ -45,6 +46,9 @@ export function makeCycle(H) {
   const { test, apply, chance, resolve } = H.lang;
   const W = H.words;
   const T = parseMonth;
+  const dress = H.dress ?? ((s, item) => item);
+  /** Which wording was on the table, if it was not the usual one. */
+  const worn = (x) => (x.worn ? { worn: x.worn } : {});
 
   const eventNow = (s, c, id) => { const e = c.eventById[id]; return e ? H.fill?.(s, c, e) ?? (H.fill && (e.dynamic || e.regional) ? null : e) : null; };
   const affordable = (s, o) => !(o.cost && s.stats.money < o.cost);
@@ -88,7 +92,8 @@ export function makeCycle(H) {
     if (o.cost) out.deltas.unshift({ path: 'money', from: s.stats.money + o.cost, to: s.stats.money });
     if (!e.dynamic) s.done[e.id] = o.id;
     if (out.headline) s.notes.push({ w: out.weight ?? e.weight ?? 60, kind: 'event', head: out.headline, body: out.body ?? out.text });
-    else s.notes.push({ w: e.filler ? 47 : e.dynamic ? 30 : 54, kind: 'event', head: e.title.toUpperCase(), body: out.text });
+    else if (o.print) s.notes.push({ w: e.filler ? 47 : e.dynamic ? 30 : 54, kind: 'event', head: e.title.toUpperCase(), body: out.text });
+    // What has neither a headline nor leave to be printed is between you and whoever was in the room.
     H.clampAll(s);
     return { ...out, option: o };
   }
@@ -104,7 +109,7 @@ export function makeCycle(H) {
     if (!H.mine(s, e)) throw new Error('The cabinet decides this one');
     const about = H.subject?.(s, e) ?? {};
     const out = takeOption(s, c, e, optionId, {});
-    record(s, 'decide', { event: e.id, option: optionId, ...about, ...outcome(out) });
+    record(s, 'decide', { event: e.id, option: optionId, ...worn(e), ...about, ...outcome(out) });
     next(s, c, e);
     return { ...out, event: e };
   }
@@ -119,7 +124,7 @@ export function makeCycle(H) {
     const about = H.subject?.(s, e) ?? {};
     const out = takeOption(s, c, e, choice, { skip: ['party', 'mood.', 'bloc.'] });
     merge(out.deltas, apply(s, H.stance(s, { stance, bad: out.risky && !out.won, swayed }), { c }));
-    record(s, 'respond', { event: e.id, stance, ...(stance === 'lobby' ? { wanted: optionId, swayed } : {}), option: choice, ...about, ...outcome(out) });
+    record(s, 'respond', { event: e.id, stance, ...(stance === 'lobby' ? { wanted: optionId, swayed } : {}), option: choice, ...worn(e), ...about, ...outcome(out) });
     next(s, c, e);
     return { ...out, event: e, stance, swayed };
   }
@@ -152,14 +157,15 @@ export function makeCycle(H) {
 
   /** Actions of a group, such as 'project', 'region' or 'country:estonia', with reasons when blocked. */
   function listActions(s, c, group, target = null) {
-    return c.actions.filter((a) => a.group === group && visibleNow(s, a)).map((a) => {
+    return c.actions.filter((a) => a.group === group && visibleNow(s, a)).map((plain) => {
+      const a = dress(s, plain);
       const reason = s.phase === 'act' ? why(s, c, a, target) : W.first;
       return { action: a, target, enabled: !reason, reason, odds: oddsOf(s, c, a, target), cost: H.cost?.(s, c, a, target) ?? a.cost ?? 0, ...(H.view ? H.view(s, c, a) : {}) };
     });
   }
 
   function act(s, c, actionId, target = null) {
-    const a = c.actionById[actionId];
+    const a = dress(s, c.actionById[actionId]);
     const reason = s.phase === 'act' ? why(s, c, a, target) : 'Not now.';
     if (reason) throw new Error(`${actionId}: ${reason}`);
     s.ap -= a.ap ?? 1;
@@ -171,7 +177,7 @@ export function makeCycle(H) {
     if (a.cost && out.deltas) out.deltas.unshift({ path: 'money', from: s.stats.money + a.cost, to: s.stats.money });
     H.clampAll(s);
     if (out.headline) s.notes.push({ w: out.weight ?? 35, kind: 'action', head: out.headline, body: out.body ?? out.text });
-    record(s, 'act', { id: a.id, ...(target ? { target } : {}), ...outcome(out) });
+    record(s, 'act', { id: a.id, ...(target ? { target } : {}), ...worn(a), ...outcome(out) });
     return { ...out, action: a, target };
   }
 

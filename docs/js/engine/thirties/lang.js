@@ -14,8 +14,13 @@
 //               unity        worked out from the mood, the law and fairness
 //               callup       0 nobody, 1 quietly, 2 everybody
 //               war          is there fighting in Latvia?
+//               season       winter, spring, summer or autumn; month.<1-12>: is that month part of this turn?
+//               estonia      free, stood, alone, bases, fighting, peace or gone: see situation.js
+//               first.<id>   does the minister of the first morning still hold this ministry?
 
 import { makeLanguage, clamp, heldBy } from '../dsl.js';
+import { parseMonth } from '../calendar.js';
+import { estonia, monthsOf, season } from './situation.js';
 
 const P = [0, 100];
 export const STATS = {
@@ -56,10 +61,14 @@ const lang = makeLanguage({
     if (path === 'unity') return unity(s);
     if (path === 'callup') return s.callup;
     if (path === 'war') return !!s.war;
+    if (path === 'season') return season(s);
+    if (path === 'estonia') return estonia(s);
     if (path === 'strength') return s.cabinet?.strength ?? 0;
     if (path === 'seats') return s.chamber ? cabinetShare(s) : 0;
     if (path === 'lost') return s.lost ?? '';
     const [head, key] = path.split('.');
+    if (head === 'month') return monthsOf(s).includes(Number(key));
+    if (head === 'first') return s.chairs?.[key]?.since === parseMonth('1934-05');
     if (head === 'mood') return pillarMood(s, key);
     if (head === 'bloc') return s.blocs[key]?.mood ?? 0;
     if (head === 'seats') return s.blocs[key]?.seats ?? 0;
@@ -86,7 +95,7 @@ const lang = makeLanguage({
     return true;
   },
   shown: (path) => path.startsWith('mood.') || path.startsWith('bloc.') || path === 'strength' || path === 'callup',
-  watch: (s) => [...Object.keys(s.pillars).map((p) => `mood.${p}`), ...Object.keys(s.blocs).map((b) => `bloc.${b}`)],
+  watch: (s) => ['callup', ...Object.keys(s.pillars).map((p) => `mood.${p}`), ...Object.keys(s.blocs).map((b) => `bloc.${b}`)],
 });
 
 export const { get, test, apply, chance, resolve, register, isRegistered } = lang;

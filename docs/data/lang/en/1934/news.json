@@ -22,7 +22,7 @@
     "4": { "words": ["a drainage ditch that runs uphill", "the ditch"] },
     "5": { "words": ["a wireless talk about bees", "a second talk, by the bees’ own man"] },
     "6": { "words": ["the seating at the state funeral of a bishop", "the third row"] },
-    "7": { "words": ["a school stove in Balvi", "the stove"] },
+    "7": { "words": ["a school stove that smokes", "the stove"] },
     "8": { "words": ["who may shoot at the wolves", "a licence and a wolf"] },
     "9": { "words": ["the letter ŗ", "the letter"] },
     "10": { "words": ["the fourth class of the railway", "a bench"] },
@@ -112,7 +112,11 @@
         "head": "CRATES UNLOADED AT NIGHT",
         "body": "They are labelled “Agricultural”. Six soldiers were needed to lift each of the ploughs."
       },
-      "1": { "head": "MACHINERY ARRIVES", "body": "It has wheels, a long neck and no visible use in peace." }
+      "1": { "head": "MACHINERY ARRIVES", "body": "It has wheels, a long neck and no visible use in peace." },
+      "2": {
+        "head": "A SHIP HAS COME IN",
+        "body": "It was unloaded in four hours by everybody who lives behind the harbour. Nobody had asked them to."
+      }
     },
     "lost": {
       "0": {
@@ -175,117 +179,227 @@
       "body": "So are the trams. So, we are told, is the reserve. It has been suggested that one should write this down."
     },
     { "id": "f13", "head": "ANOTHER QUIET MONTH", "body": "We count them now." },
-    { "id": "f14", "head": "LIGHTS IN THE STAFF BUILDING", "body": "They burn until morning. Moths are complaining." }
+    {
+      "id": "f14",
+      "head": "THE LAMPS ARE LIT AT FOUR",
+      "body": "By order they are not to be seen. By evening everybody knows the way by heart."
+    },
+    {
+      "id": "f15",
+      "head": "EVERYTHING IS WHERE IT WAS",
+      "body": "We went round and looked. It took all day, and it was a pleasure."
+    },
+    {
+      "id": "f16",
+      "head": "THE BORDER IS QUIET",
+      "body": "Our reporter lay in the grass there from morning until evening. He heard a lark."
+    },
+    { "id": "f17", "head": "LIGHTS IN THE STAFF BUILDING", "body": "They burn until morning. Moths are complaining." }
   ],
   "local": [
     {
-      "id": "l15",
+      "id": "l18",
       "head": "LOST",
       "body": "In the third-class waiting room, a set of teeth. In the first-class waiting room, a smile. The finder is asked to bring them together."
     },
-    { "id": "l16", "head": "COOKING", "body": "What to do with bacon that England has sent back: eat it." },
-    { "id": "l17", "head": "TOWN CRIER OF VENTSPILS RETIRES", "body": "He says that nobody listens. He said it twice." },
+    { "id": "l19", "head": "COOKING", "body": "What to do with bacon that England has sent back: eat it." },
+    { "id": "l20", "head": "TOWN CRIER OF VENTSPILS RETIRES", "body": "He says that nobody listens. He said it twice." },
     {
-      "id": "l18",
+      "id": "l21",
       "head": "A STONE WITH A FACE",
       "body": "It was ploughed up near Sigulda. The Historical Museum says that it is a god. The farmer says that it is his uncle."
     },
     {
-      "id": "l19",
+      "id": "l22",
       "head": "WIRELESS SETS",
       "body": "There are now a hundred thousand in Latvia. It is difficult to find a quiet kitchen."
     },
-    { "id": "l20", "head": "TRAFFIC", "body": "Two motor cars met in Madona. Neither had expected it." },
+    { "id": "l23", "head": "TRAFFIC", "body": "Two motor cars met in Madona. Neither had expected it." },
     {
-      "id": "l21",
+      "id": "l24",
       "head": "THE PIGEONS OF ST PETER’S",
       "body": "They have been counted, for the census. They had themselves been counting on something else."
     },
     {
-      "id": "l22",
+      "id": "l25",
       "head": "NEW DEPARTMENT STORE",
       "body": "It has a moving staircase. A gentleman from Rūjiena rode on it for an afternoon, and asked where one gets off."
     },
-    { "id": "l23", "head": "CHESS", "body": "Black resigned. White has asked for it in writing." },
+    { "id": "l26", "head": "CHESS", "body": "Black resigned. White has asked for it in writing." },
     {
-      "id": "l24",
+      "id": "l27",
       "head": "MARRIED",
       "body": "The lighthouse keeper of Kolka and the lighthouse keeper of Akmeņrags. They had been signalling for nine years."
     },
     {
-      "id": "l25",
+      "id": "l28",
       "head": "MUSHROOMS",
       "body": "It is a good year. The Ministry of Defence has forbidden baskets of more than eight kilograms near the border."
     },
-    { "id": "l26", "head": "A HORSE CALLED “LATS”", "body": "It has fallen at the second fence, and is said to be recovering." },
+    { "id": "l29", "head": "A HORSE CALLED “LATS”", "body": "It has fallen at the second fence, and is said to be recovering." },
     {
-      "id": "l27",
+      "id": "l30",
       "head": "OPERA",
       "body": "In the third act the swan came in too early. It was applauded, and could not be persuaded to leave."
     },
-    { "id": "l28", "head": "HEATED DEBATE AT BEEKEEPERS’ CONGRESS", "body": "Somebody had brought samples." },
+    { "id": "l31", "head": "HEATED DEBATE AT BEEKEEPERS’ CONGRESS", "body": "Somebody had brought samples." },
     {
-      "id": "l29",
+      "id": "l32",
       "head": "PORTRAITS",
       "body": "A shop in Rīga has sold out of the large size. The small size is to be had, for the bedroom."
     },
     {
-      "id": "l30",
+      "id": "l33",
       "head": "HYMN COMPETITION",
       "body": "There were four hundred entries. In three hundred and ninety of them something rhymes with wheat."
     },
-    { "id": "l31", "head": "SPONTANEOUS JOY", "body": "It will take place on Sunday from two to four. Bring a torch." },
+    { "id": "l34", "head": "SPONTANEOUS JOY", "body": "It will take place on Sunday from two to four. Bring a torch." },
     {
-      "id": "l32",
+      "id": "l35",
       "head": "SILENCE",
       "body": "A minute of it was held at the Chamber of Labour. It was so successful that it has not yet ended."
     },
     {
-      "id": "l33",
+      "id": "l36",
       "head": "HEARD IN THE GALLERY",
       "body": "“Which one is the government?” – “The ones who are listening.” – “I do not see anybody.”"
     },
-    { "id": "l34", "head": "A DEPUTY PLANTS A TREE", "body": "Another has asked by what right." },
-    { "id": "l35", "head": "ALL TWENTY-FOUR PARTIES GO SKATING", "body": "The ice held. It is the only thing that has." },
+    { "id": "l37", "head": "A DEPUTY PLANTS A TREE", "body": "Another has asked by what right." },
+    { "id": "l38", "head": "ALL TWENTY-FOUR PARTIES GO SKATING", "body": "The ice held. It is the only thing that has." },
     {
-      "id": "l36",
+      "id": "l39",
       "head": "TURNIPS",
       "body": "A turnip weighing nine kilograms has been shown in Tukums. It resembles nobody in the government, says the grower, and he will not be drawn."
     },
     {
-      "id": "l37",
+      "id": "l40",
       "head": "STORK LATE",
       "body": "It arrived at the Ministry of Finance on the third of May. It says that it came by way of Vienna."
     },
     {
-      "id": "l38",
+      "id": "l41",
       "head": "A HUNDRED AND SEVEN",
       "body": "A lady in Suiti has remembered Napoleon. It has been explained to her that this was somebody else."
     },
     {
-      "id": "l39",
+      "id": "l42",
       "head": "BLACKOUT PRACTICE",
       "body": "It was a complete success. Two bicycles, one policeman and an engagement."
     },
-    { "id": "l40", "head": "WANTED", "body": "Teacher of Finnish. Evenings. Quickly." },
-    { "id": "l41", "head": "COFFEE", "body": "It is now made of acorns. Pigs have been seen standing outside cafés, looking in." },
+    { "id": "l43", "head": "WANTED", "body": "Teacher of Finnish. Evenings. Quickly." },
+    { "id": "l44", "head": "COFFEE", "body": "It is now made of acorns. Pigs have been seen standing outside cafés, looking in." },
     {
-      "id": "l42",
+      "id": "l45",
       "head": "THE LAST TAXI",
       "body": "It has been bought by a farmer, who keeps hens in it. They are taken out on Sundays."
     },
-    { "id": "l43", "head": "CANDLES", "body": "One per household. Large families may cut theirs." },
+    { "id": "l46", "head": "CANDLES", "body": "One per household. Large families may cut theirs." },
     {
-      "id": "l44",
+      "id": "l47",
       "head": "WARM",
       "body": "The reading room of the State Library is full from morning until night. Nobody is turning any pages."
     },
     {
-      "id": "l45",
+      "id": "l48",
       "head": "KNITTING",
       "body": "A factory in Rīga reports that one can knit a sock in forty minutes. It does not say for whom."
     },
-    { "id": "l46", "head": "LILAC", "body": "It is early this year." }
+    { "id": "l49", "head": "LILAC", "body": "It is early this year." },
+    {
+      "id": "l50",
+      "head": "FIRST SNOW",
+      "body": "It fell on the Ministry of Agriculture first. The Ministry had forecast it for the Thursday."
+    },
+    { "id": "l51", "head": "ICE ON THE DAUGAVA", "body": "The ferryman has taken up skating. He charges the same." },
+    { "id": "l52", "head": "ADVICE TO SKIERS", "body": "There are no mountains in Latvia. Skiers are asked to make do." },
+    { "id": "l53", "head": "EASTER", "body": "Eggs were dearer this year. The hens have made no statement." },
+    {
+      "id": "l54",
+      "head": "SWALLOWS",
+      "body": "They are back under the roof of the railway station, and have delayed nothing yet."
+    },
+    {
+      "id": "l55",
+      "head": "STRAWBERRIES",
+      "body": "The first have been sold in Rīga. The price was asked by forty people, and paid by one."
+    },
+    {
+      "id": "l56",
+      "head": "HAY",
+      "body": "It is in. It was brought in between two showers, by people who do not want to talk about it."
+    },
+    {
+      "id": "l57",
+      "head": "BATHING",
+      "body": "The sea at Jūrmala is open. It is as cold as last year. People are going in to make sure."
+    },
+    { "id": "l58", "head": "SCHOOL HAS BEGUN", "body": "Nine hundred children cried on the first morning, and eleven teachers." },
+    {
+      "id": "l59",
+      "head": "A CABBAGE",
+      "body": "It weighs nineteen kilograms, and has been shown at three fairs. It is beginning to look tired."
+    },
+    {
+      "id": "l60",
+      "head": "CHRISTMAS TREES",
+      "body": "They are to be had in front of the Cathedral. The tall ones go to the ministries, and the straight ones to people who come early."
+    },
+    { "id": "l61", "head": "ON THE RAILWAY", "body": "The seven o’clock train left at seven. Eleven passengers have complained." },
+    {
+      "id": "l62",
+      "head": "FOUND",
+      "body": "On the last tram, an umbrella, a viola and a speech. The first two have been collected."
+    },
+    {
+      "id": "l63",
+      "head": "THE LAMPLIGHTER",
+      "body": "He has lit his last gas lamp. The new ones come on by themselves. He goes round in the evenings all the same, to see."
+    },
+    { "id": "l64", "head": "DOG SHOW", "body": "First prize went to a dog that had only come in out of the rain." },
+    {
+      "id": "l65",
+      "head": "CROSSWORD",
+      "body": "We regret that eleven across cannot be solved. The author has been spoken to. He cannot solve it either."
+    },
+    {
+      "id": "l66",
+      "head": "THE LIBRARY",
+      "body": "A book borrowed in 1911 has been brought back. The reader says that it ended badly."
+    },
+    { "id": "l67", "head": "BEEHIVES STOLEN", "body": "The thief has given himself up." },
+    {
+      "id": "l68",
+      "head": "A PIKE",
+      "body": "It was caught in Ķīšezers with a spoon inside. The spoon belongs to a hotel. The pike had not paid."
+    },
+    {
+      "id": "l69",
+      "head": "DRIVING LESSONS",
+      "body": "A teacher advertises that he has never had an accident. His pupils would like to know how he can tell."
+    },
+    { "id": "l70", "head": "THE TALLEST MAN IN LATVIA", "body": "He has married. He bent down." },
+    { "id": "l71", "head": "FOR SALE", "body": "Eleven pianos, in good voice. The lids are locked, and nobody has the keys." },
+    {
+      "id": "l72",
+      "head": "MOTOR CAR FOR SALE",
+      "body": "It is in excellent condition, and has been standing since September. A horse would be taken in exchange."
+    },
+    { "id": "l73", "head": "STARS", "body": "They could be seen very well this week, because nobody had a lamp on." },
+    {
+      "id": "l74",
+      "head": "SUGAR",
+      "body": "It is to be had on coupons. People who take none in their tea have found out how many friends they have."
+    },
+    {
+      "id": "l75",
+      "head": "REPAIRS",
+      "body": "A shoemaker in Rīga has soled the same pair eleven times. He says that he is now the owner of the boots, and the customer of the laces."
+    },
+    {
+      "id": "l76",
+      "head": "ALLOTMENTS",
+      "body": "There are potatoes in front of the Opera. The conductor waters them in the interval."
+    }
   ],
   "voices": [
     { "id": "v1", "from": "The government press", "text": "“The nation has only one will. It was asked, and did not object.”" },
@@ -351,7 +465,53 @@
       "id": "v20",
       "from": "A schoolbook",
       "text": "“Latvia is bounded in the north by Estonia, in the east by the Soviet Union, in the south by Poland and Lithuania, and in the west by the sea.” Schoolchildren are asked to correct this in pencil."
-    }
+    },
+    {
+      "id": "v21",
+      "from": "A Swedish newspaper",
+      "text": "“They are still there.” That was the headline, and the whole of the article."
+    },
+    {
+      "id": "v22",
+      "from": "A child’s letter from the country",
+      "text": "“There is a pig here, and it is called Rīga. When can I come home?”"
+    },
+    { "id": "v23", "from": "Chalked on a railway carriage", "text": "“To the front. Do not lean out.”" },
+    { "id": "v24", "from": "A London newspaper", "text": "“Latvia (see under Finland).”" },
+    {
+      "id": "v25",
+      "from": "A Finnish newspaper",
+      "text": "“We are told that we have lost. We have looked out of the window. We are still here, and so are they.”"
+    },
+    {
+      "id": "v26",
+      "from": "Heard at a railway station",
+      "text": "“Is that the last carriage?” – “There is another train on Thursday.”"
+    },
+    { "id": "v27", "from": "Heard on the tram", "text": "“What is new?” – “Nothing.” – “Thank God.”" },
+    {
+      "id": "v28",
+      "from": "A lecture at the University",
+      "text": "“Small states have always existed.” – “Which?” somebody asked. There was a long pause, and then a list."
+    },
+    { "id": "v29", "from": "A traveller from Denmark", "text": "“With us it took a morning. We had nearly finished breakfast.”" },
+    {
+      "id": "v30",
+      "from": "A Berlin newspaper",
+      "text": "“Latvian butter is excellent.” People are wondering what is meant by it."
+    },
+    {
+      "id": "v31",
+      "from": "A Swedish newspaper",
+      "text": "“On the other side of the Baltic there is one light left. We have counted twice.”"
+    },
+    { "id": "v32", "from": "An Estonian, on a bench in Rīga", "text": "“I came for the weekend. It has been a long one.”" },
+    {
+      "id": "v33",
+      "from": "A wireless listener",
+      "text": "“I can get Helsinki, Stockholm and London. From Tallinn there is only music.”"
+    },
+    { "id": "v34", "from": "A calendar for 1941", "text": "“All public holidays are subject to change.”" }
   ],
   "blank": { "head": "", "body": "This newspaper appears today without a leading article." },
   "politics": {
@@ -428,7 +588,7 @@
     "1940-04": "Denmark fell in a morning. Norway is fighting.",
     "1940-05": "The Netherlands, Belgium and Luxembourg were attacked on the 10th. Mr Churchill is Prime Minister.",
     "1940-06": "Paris fell on the 14th. France has asked for an armistice.",
-    "1940-07": "Washington, 23 July: the United States does not recognise the end of the Baltic states.",
+    "1940-07": "Washington, 23 July: the United States does not recognise the end of Estonia and Lithuania.",
     "1940-08": "The Battle of Britain has begun. Leon Trotsky has been murdered in Mexico.",
     "1940-09": "London is bombed every night.",
     "1940-10": "Italy has attacked Greece. The Greeks have not been informed that they are losing.",

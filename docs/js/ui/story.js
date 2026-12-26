@@ -1,5 +1,6 @@
 // The record of a campaign in words, turn by turn, for the saved file.
 import { label, parseMonth } from '../engine/calendar.js';
+import { dress } from '../engine/wording.js';
 
 const listing = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`);
 const OFFICE = { pm: 'Head of government', minister: 'Minister', opposition: 'In opposition' };
@@ -11,11 +12,13 @@ function fill(text, x, c) {
   const map = { pretext, gift, bloc: c.scenario.blocs?.[x.bloc]?.name, region: c.regions[x.region]?.name, name: x.name && c.name?.(x.name), chair: c.scenario.chairs?.[x.chair]?.name, round: x.round && c.say?.(`engine.round${x.round}`), ...c.news.refusals?.[x.over] };
   return text.replace(/\{(\w+)\}/g, (m, k) => map[k] ?? m);
 }
+/** The wording that was on the table when it was decided. */
+const asItWas = (item, x) => dress(item, (v) => !!x.worn?.includes(v.id));
 const came = (x) => (x.won === undefined ? '' : x.won ? ' (it worked)' : ' (it did not work)');
 
-function action(id, target, c) {
+function action(id, target, c, x = {}) {
   const S = c.scenario;
-  const a = c.actionById[id];
+  const a = asItWas(c.actionById[id], x);
   if (id === 'project' && S.projects?.[target]) return `Project: ${S.projects[target].name}`;
   if (id === 'work' && c.regions[target]?.work) return `Built in ${c.regions[target].name}: ${c.regions[target].work.name}`;
   if (id === 'dinner' && S.pillars?.[target]) return `Received ${S.pillars[target].name}`;
@@ -27,7 +30,7 @@ function action(id, target, c) {
 }
 
 function dispatch(x, c) {
-  const e = c.eventById[x.event];
+  const e = asItWas(c.eventById[x.event], x);
   const option = (id) => { const o = e?.options.find((k) => k.id === id); return fill(o?.label ?? id, x, c); };
   const title = fill(e?.title ?? x.event, x, c);
   if (x.do === 'decide') return `${title} → ${option(x.option)}${came(x)}`;
@@ -41,7 +44,7 @@ export function sentence(x, c) {
   const S = c.scenario;
   if (Array.isArray(x)) return action(x[1], x.at(-1), c);
   switch (x.do) {
-    case 'act': return action(x.id, x.target, c) + came(x);
+    case 'act': return action(x.id, x.target, c, x) + came(x);
     case 'decide': case 'respond': return dispatch(x, c);
     case 'focus': return x.on ? `Main front: ${c.regions[x.target].name}` : 'No main front';
     case 'cancel': return 'Called off the offensive';

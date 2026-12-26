@@ -23,6 +23,16 @@ export function overlay(rules, words) {
   return out;
 }
 
+/**
+ * Something that is worded, or works, differently according to the situation. Every variant whose condition
+ * holds is laid over it, the later ones on top. `worn` lists their ids, for the record of the campaign.
+ */
+export function dress(item, holds) {
+  const on = (item?.variants ?? []).filter((v) => holds(v));
+  if (!on.length) return item;
+  return on.reduce((x, { id, if: when, ...v }) => overlay(x, v), { ...item, worn: on.map((v) => v.id) });
+}
+
 /** A sentence of the interface or the engine by its name, with its blanks filled in. */
 export function speaker(words) {
   return (key, map = {}) => {

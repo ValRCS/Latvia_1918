@@ -19,6 +19,7 @@ import { settleOpening } from './start.js';
 import { berlinChance, refusalChance, thawChance, throughNovember } from './special.js';
 import { buildPaper } from './news.js';
 import { finalReport } from './endings.js';
+import { dress } from '../wording.js';
 import { record } from '../log.js';
 import { BUILD } from '../version.js';
 
@@ -29,6 +30,8 @@ export const BILLS = 2;
 const T = parseMonth;
 const apply = (s, c, effects, more = {}) => applyEffects(s, effects, { c, ...more });
 const text = (c, key, map = {}) => c.say(`engine.${key}`, map);
+/** Anything with variants, as it is worded in the present situation. */
+export const dressed = (s, item) => dress(item, (v) => test(s, v.if));
 
 /** from: a finished chapter 2, or history in the same shape. way: 'leader' or 'saeima'. */
 export function newGame(c, { from, way, seed = String(Date.now()) }) {
@@ -86,7 +89,7 @@ export function beginTurn(s, c) {
   const queue = due.filter((e) => e.chance === undefined || rand(s) < e.chance)
     .sort((a, b) => (b.priority ?? 50) - (a.priority ?? 50)).map((e) => e.id);
   // Once a year a minister who argues does what he was appointed for.
-  if (s.way === 'leader' && s.t < T('1940-05') && s.span >= 2 && s.t - (s.flags.lastRefusal ?? T('1934-06')) >= 12) {
+  if (s.way === 'leader' && s.t < T('1939-09') && s.span >= 2 && s.t - (s.flags.lastRefusal ?? T('1934-06')) >= 12) {
     const who = CHAIRS.filter((id) => s.chairs[id].kind === 'argues');
     if (who.length && rand(s) < 0.8) { const chair = pick(s, who); s.extra.refusal = { chair, name: s.chairs[chair].name, over: pickFresh(s, c.news.refusals.length, 'refusals') }; s.flags.lastRefusal = s.t; queue.push('refusal'); }
   }
@@ -133,7 +136,8 @@ const subject = (s, e) => (e.dynamic ? { ...s.extra[e.id] } : {});
 /** Who decides? In the hours that matter the leaders of all parties sit in one room, and yours is the voice that breaks the tie. */
 export const mine = (s, e) => s.office === 'pm' || !!e.personal || (s.office === 'minister' && !!e.ministry && e.ministry === s.cabinet.ministry);
 
-function fill(s, c, e) {
+function fill(s, c, plain) {
+  const e = dressed(s, plain);
   if (!e.dynamic) return e;
   const x = s.extra[e.id];
   if (!x) return null;
@@ -180,8 +184,15 @@ function view(s, c, item) {
 }
 
 const isDone = (s, c, id) => (s.projects[id] ?? 0) >= c.scenario.projects[id].steps;
+/** Every decision says for itself whether it can be taken in a war: true, false, or 'only'. tests/thirties-logic.test.mjs sees to it. */
+function closedByWar(s, c, a, target) {
+  if (!s.war) return a.war !== 'only' ? null : text(c, s.flags.peace ? 'peaceSigned' : 'noWar');
+  if (a.war || (a.special === 'project' && c.scenario.projects[target].war)) return null;
+  return text(c, a.group === 'country:russia' ? 'warWithThem' : 'thereIsAWar');
+}
 function why(s, c, a, target) {
-  if (s.war && !a.inWar && !['front', 'defence'].includes(a.group) && a.special !== 'dinner' && a.group !== 'regime' && !a.group.startsWith('country:') && a.group !== 'parliament') return text(c, 'thereIsAWar');
+  const war = closedByWar(s, c, a, target);
+  if (war) return war;
   if (a.special === 'project') {
     if (isDone(s, c, target)) return text(c, 'finished');
     const p = c.scenario.projects[target];
@@ -326,7 +337,7 @@ function settleAfterFall(s, c) {
   if (s.phase !== 'act') settle(s, c);
 }
 
-const cycle = makeCycle({ lang, clampAll, maxActions, mine: (s, e) => mine(s, e), first, last: (s, c) => last(s, c), fill, subject, lean: cabinetLeaning, lobbyChance, stance, why, odds: oddsOf, cost: costOf, perform, view, words: WORDS });
+const cycle = makeCycle({ lang, clampAll, maxActions, mine: (s, e) => mine(s, e), first, last: (s, c) => last(s, c), fill, subject, lean: cabinetLeaning, lobbyChance, stance, why, odds: oddsOf, cost: costOf, perform, view, dress: dressed, words: WORDS });
 export const { currentEvent, eventOptions, decide, respond, listActions, act, resume } = cycle;
 const { settle } = cycle;
 export { quick, KINDS, CHAIRS, holdChance, targets };
@@ -377,7 +388,7 @@ export function budget(s, c, lines) {
     apply(s, c, p.kept ? [[`bloc.${id}`, 11]] : [[`bloc.${id}`, -17], ['trust', -1.5]]);
     if (!p.kept) broken ??= id;
   }
-  const key = s.way === 'leader' ? 'budgetSigned' : broken ? 'budgetBroken' : 'budgetPassed';
+  const key = s.flags.saeima ? 'budgetRestored' : s.way === 'leader' ? 'budgetSigned' : broken ? 'budgetBroken' : 'budgetPassed';
   s.notes.push({ w: broken ? 58 : 44, kind: 'home', head: text(c, `${key}Head`), body: text(c, `${key}Body`, { bloc: broken ? c.scenario.blocs[broken].name : '' }) });
   settle(s, c);
 }
@@ -402,7 +413,7 @@ function rivalWorks(s, c) {
     const what = chooseWork(s, c, rand(s));
     if (!what) break;
     if (what.region) { stepWork(s, c, what.region); done.push(c.regions[what.region].work.name); } else if (what.project) { stepProject(s, c, what.project, { skip: ['party', 'mood.', 'bloc.'] }); done.push(c.scenario.projects[what.project].name); } else {
-      const a = c.actionById[what.action];
+      const a = dressed(s, c.actionById[what.action]);
       if (a.cost) s.stats.money -= a.cost;
       apply(s, c, a.effects, { skip: ['party', 'mood.', 'bloc.'] });
       done.push(a.label);

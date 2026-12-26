@@ -95,6 +95,7 @@
       },
       {
         "id": "charge",
+        "print": true,
         "label": "Charge them for everything",
         "hint": "The treasury is empty, and they are not leaving.",
         "effects": [["money", 2], ["recog", -3], ["people", 2]],
@@ -251,6 +252,7 @@
       },
       {
         "id": "court",
+        "print": true,
         "label": "Let the courts look at each case",
         "hint": "Slow, correct, and slow.",
         "effects": [["trust", 4], ["rel.germany", 2], ["money", -1]],
@@ -258,6 +260,7 @@
       },
       {
         "id": "settle",
+        "print": true,
         "label": "Pay a small sum and be done with it",
         "hint": "Cheaper than a newspaper campaign.",
         "effects": [["money", -1], ["rel.germany", 7], ["people", -5], ["recog", 3]],
@@ -342,6 +345,7 @@
       },
       {
         "id": "sift",
+        "print": true,
         "label": "Question everyone first",
         "hint": "Safer. Slower. Colder.",
         "effects": [["army", 3], ["towns", -1], ["fair", -5], ["people", -2], ["mood.left", -6]],
@@ -349,6 +353,7 @@
       },
       {
         "id": "land",
+        "print": true,
         "label": "Send them straight to the new farms",
         "hint": "They need ground, and the ground needs people.",
         "effects": [["farms", 6], ["towns", -2], ["mood.small", 5], ["schools", -2]],
@@ -528,6 +533,7 @@
       },
       {
         "id": "own",
+        "print": true,
         "label": "Put up a candidate of your own",
         "hint": "For the look of it.",
         "effects": [["party", 1.2], ["trust", -2], ["mood.centre", -6]],
@@ -562,6 +568,7 @@
     "options": [
       {
         "id": "new",
+        "print": true,
         "label": "New spelling in schools, freedom elsewhere",
         "hint": "Two alphabets, one language, no blood.",
         "effects": [["schools", 5], ["mood.centre", 4], ["people", -1]],
@@ -570,6 +577,7 @@
       },
       {
         "id": "force",
+        "print": true,
         "label": "New spelling everywhere, from Monday",
         "hint": "One country, one alphabet.",
         "effects": [["schools", 6], ["people", -5], ["trust", -2], ["mood.farmers", -5]],
@@ -577,6 +585,7 @@
       },
       {
         "id": "old",
+        "print": true,
         "label": "Leave the language to those who speak it",
         "hint": "They have managed so far.",
         "effects": [["people", 3], ["schools", -3], ["mood.farmers", 4], ["mood.centre", -5]],
@@ -814,6 +823,7 @@
       },
       {
         "id": "build",
+        "print": true,
         "label": "Offer to build him a new one",
         "hint": "Peace, at a price per brick.",
         "effects": [["mood.latgale", 4], ["mood.right", 3], ["people", 3]],
@@ -960,6 +970,7 @@
       },
       {
         "id": "law",
+        "print": true,
         "label": "Trust the police and the courts",
         "hint": "Dull, lawful, and probably enough.",
         "effects": [["trust", 5], ["army", 2], ["mood.left", 4], ["mood.right", -4]],
@@ -1064,6 +1075,7 @@
       },
       {
         "id": "farm",
+        "print": true,
         "label": "Give the evenings to farming lessons",
         "hint": "Butter first, Butterfly later.",
         "effects": [["farms", 5], ["people", 1], ["mood.small", 3]],
@@ -1211,6 +1223,7 @@
       },
       {
         "id": "modest",
+        "print": true,
         "label": "Propose to leave the Castle and live in a flat",
         "hint": "It is what he would have liked.",
         "effects": [["people", 6], ["trust", 3], ["money", 1], ["mood.right", -5]],
@@ -1262,6 +1275,7 @@
       },
       {
         "id": "no",
+        "print": true,
         "label": "Decline with thanks",
         "hint": "You have seen how they close an account.",
         "effects": [["mood.right", 9], ["mood.left", -10], ["rel.russia", -10], ["rel.britain", 5], ["trade", -2]],
@@ -1340,6 +1354,7 @@
       },
       {
         "id": "some",
+        "print": true,
         "label": "Pass half of it",
         "hint": "For those who served, taught or can recite the anthem.",
         "effects": [["fair", 4], ["mood.minor", 3], ["mood.right", -4], ["trust", 1]],
@@ -1347,6 +1362,7 @@
       },
       {
         "id": "no",
+        "print": true,
         "label": "Withdraw it",
         "hint": "Quiet at home, letters from Geneva.",
         "effects": [["fair", -8], ["mood.minor", -13], ["mood.right", 8], ["people", 2], ["recog", -4]],
@@ -1475,6 +1491,7 @@
     "options": [
       {
         "id": "soldiers",
+        "print": true,
         "label": "Give the day to the veterans",
         "hint": "And the land that they were promised.",
         "effects": [["people", 5], ["army", 4], ["mood.small", 4], ["party", 0.5]],
@@ -1493,6 +1510,7 @@
       },
       {
         "id": "truth",
+        "print": true,
         "label": "Read out what has not been done",
         "hint": "A short list, honestly kept.",
         "effects": [["trust", 6], ["party", -0.6], ["mood.centre", 5]],
@@ -1537,6 +1555,7 @@
       },
       {
         "id": "other",
+        "print": true,
         "label": "Look for somebody else",
         "hint": "Eleven ballots, at least.",
         "effects": [["trust", -4], ["mood.farmers", -9], ["mood.left", 5], ["party", 0.5]],
@@ -1575,6 +1594,7 @@
       },
       {
         "id": "towns",
+        "print": true,
         "label": "Let butter be cheap, and feed the towns",
         "hint": "Somebody ought to benefit.",
         "effects": [["towns", 7], ["farms", -7], ["mood.left", 8], ["mood.farmers", -9], ["mood.small", -8]],
@@ -1619,6 +1639,7 @@
       },
       {
         "id": "share",
+        "print": true,
         "label": "Make them share it, hour by hour",
         "hint": "Three congregations, one organ, one stove.",
         "effects": [["fair", 5], ["trust", 3], ["people", -2], ["mood.minor", 4], ["mood.right", -6]],
@@ -1733,6 +1754,7 @@
       },
       {
         "id": "barter",
+        "print": true,
         "label": "Barter: butter for coal, bacon for ball-bearings",
         "hint": "Undignified. It feeds people.",
         "effects": [["trade", 2], ["farms", 3], ["recog", -3], ["rel.germany", 4], ["people", 1]],
@@ -1767,6 +1789,7 @@
       },
       {
         "id": "wait",
+        "print": true,
         "label": "Put it off until better times",
         "hint": "Sensible. Nobody ever built a monument out of sense.",
         "effects": [["people", -4], ["money", 1], ["mood.left", 4], ["mood.right", -6]],
@@ -1805,6 +1828,7 @@
       },
       {
         "id": "farms",
+        "print": true,
         "label": "Send them to the farms for board and lodging",
         "hint": "The farms have beds. They do not all have manners.",
         "effects": [["farms", 4], ["towns", 3], ["people", -4], ["mood.left", -9], ["mood.farmers", 5]],
@@ -1949,6 +1973,7 @@
       },
       {
         "id": "stop",
+        "print": true,
         "label": "Stop paying until somebody explains",
         "hint": "One coin a year saved. A little less credit.",
         "effects": [["flag.debt", -1], ["recog", -7], ["people", 3], ["rel.sweden", -9]],
@@ -2045,6 +2070,7 @@
       },
       {
         "id": "eat",
+        "print": true,
         "label": "Buy it up and give it to the schools",
         "hint": "Bread and butter, literally.",
         "effects": [["towns", 5], ["schools", 3], ["people", 7], ["rel.germany", -4]],
@@ -2093,6 +2119,7 @@
       },
       {
         "id": "none",
+        "print": true,
         "label": "Throw it out",
         "hint": "The Saeima as it is, warts and all.",
         "effects": [["trust", -1], ["mood.left", 11], ["mood.farmers", -12], ["mood.right", -9], ["people", -4]],
@@ -2848,6 +2875,7 @@
     "options": [
       {
         "id": "vote",
+        "print": true,
         "label": "Let it stay for the vote",
         "hint": "The numbers are very close.",
         "effects": [["people", 3], ["trust", -2], ["party", 0.4]],
@@ -2855,6 +2883,7 @@
       },
       {
         "id": "out",
+        "print": true,
         "label": "Have it led out, with respect",
         "hint": "Forester, rope, apples.",
         "effects": [["trust", 2], ["people", 1]],
@@ -2877,6 +2906,7 @@
     "options": [
       {
         "id": "road",
+        "print": true,
         "label": "Build the road",
         "hint": "Now that you have the bridge.",
         "effects": [["farms", 5], ["trade", 3], ["trust", 1]],
@@ -2951,6 +2981,7 @@
     "options": [
       {
         "id": "chase",
+        "print": true,
         "label": "Buy faster boats",
         "hint": "The Finns would be grateful.",
         "effects": [["rel.finland", 10], ["rel.estonia", 3], ["army", 3], ["people", -2]],
@@ -2959,6 +2990,7 @@
       },
       {
         "id": "tax",
+        "print": true,
         "label": "Tax the harbour at night",
         "hint": "Whatever it is, it pays.",
         "effects": [["money", 1], ["rel.finland", -8], ["trust", -3]],
@@ -2988,6 +3020,7 @@
     "options": [
       {
         "id": "buy",
+        "print": true,
         "label": "Invite him to Rīga",
         "hint": "You could do with something that never stops.",
         "effects": [["schools", 3], ["people", 2]],
@@ -2995,6 +3028,7 @@
       },
       {
         "id": "school",
+        "print": true,
         "label": "Give him a laboratory and forty children",
         "hint": "He is plainly good with both.",
         "effects": [["schools", 6], ["trust", 1]],
@@ -3024,6 +3058,7 @@
       },
       {
         "id": "rule",
+        "print": true,
         "label": "Move that sleeping deputies be counted with the majority",
         "hint": "There is a precedent, says the clerk. There is always a precedent.",
         "effects": [["trust", -3], ["people", 2]],
@@ -3046,6 +3081,7 @@
     "options": [
       {
         "id": "buy",
+        "print": true,
         "label": "Buy him, and store him",
         "hint": "One does not melt history. One puts it in a shed.",
         "effects": [["recog", 3], ["rel.estonia", 4], ["fair", 2]],
@@ -3074,6 +3110,7 @@
     "options": [
       {
         "id": "dane",
+        "print": true,
         "label": "Bring in Danish boars",
         "hint": "Progress, on four legs.",
         "effects": [["farms", 6], ["trade", 3], ["rel.britain", 3]],
@@ -3082,6 +3119,7 @@
       },
       {
         "id": "home",
+        "print": true,
         "label": "Defend the native pig",
         "hint": "He has suffered enough under foreigners.",
         "effects": [["people", 4], ["farms", -1], ["mood.right", 4]],
@@ -3102,6 +3140,7 @@
     "options": [
       {
         "id": "ban",
+        "print": true,
         "label": "Forbid it after ten o’clock",
         "hint": "A compromise. Everybody loses.",
         "effects": [["people", -4], ["mood.right", 5], ["mood.latgale", 4], ["trust", -1]],
@@ -3109,6 +3148,7 @@
       },
       {
         "id": "dance",
+        "print": true,
         "label": "Go and dance",
         "hint": "The Charleston. You have been practising.",
         "effects": [["people", 5], ["party", 0.6], ["mood.right", -5]],
@@ -3131,6 +3171,7 @@
     "options": [
       {
         "id": "tax",
+        "print": true,
         "label": "Send the tax inspector",
         "hint": "Every year of it, with interest.",
         "effects": [["money", 1], ["people", -3]],
@@ -3138,6 +3179,7 @@
       },
       {
         "id": "school",
+        "print": true,
         "label": "Send a teacher and a road",
         "hint": "They seem to have managed the rest.",
         "effects": [["schools", 3], ["farms", 3], ["people", 3]],
@@ -3167,6 +3209,7 @@
       },
       {
         "id": "build",
+        "print": true,
         "label": "Build another one",
         "hint": "It would solve this, and begin something else.",
         "effects": [["trust", 3], ["towns", 3]],
@@ -3190,6 +3233,7 @@
     "options": [
       {
         "id": "win",
+        "print": true,
         "label": "Promise every player a watch if they win",
         "hint": "A sporting gesture.",
         "odds": { "base": 0.45 },
@@ -3236,6 +3280,7 @@
       },
       {
         "id": "half",
+        "print": true,
         "label": "Give each of them every other day",
         "hint": "Solomon would have thought of it.",
         "effects": [["people", 2], ["trust", 1]],
@@ -3258,6 +3303,7 @@
     "options": [
       {
         "id": "cape",
+        "print": true,
         "label": "Approve it, cape and all",
         "hint": "An army also marches on its tailor.",
         "effects": [["army", 6], ["people", 2], ["flag.loyal", 4]],
@@ -3266,6 +3312,7 @@
       },
       {
         "id": "dye",
+        "print": true,
         "label": "Dye the old ones green",
         "hint": "It has been done to better men.",
         "effects": [["army", 2], ["trust", 2]],
@@ -3296,6 +3343,7 @@
       },
       {
         "id": "own",
+        "print": true,
         "label": "Send your collected speeches",
         "hint": "They are in stock.",
         "effects": [["schools", 1], ["party", 0.4], ["people", -1]],
@@ -3318,6 +3366,7 @@
     "options": [
       {
         "id": "yes",
+        "print": true,
         "label": "Put her on every coin that you can",
         "hint": "The best advertisement the republic has ever had.",
         "effects": [["people", 6], ["trust", 2], ["flag.milda", true]],
@@ -3347,6 +3396,7 @@
     "options": [
       {
         "id": "hunt",
+        "print": true,
         "label": "Send a platoon",
         "hint": "Forty men, one wolf.",
         "effects": [["army", 2], ["farms", 2], ["people", 1]],
@@ -3354,6 +3404,7 @@
       },
       {
         "id": "pay",
+        "print": true,
         "label": "Pay for the sheep",
         "hint": "And let the wolf have the register.",
         "effects": [["farms", 3], ["trust", 1]],
@@ -3377,6 +3428,7 @@
     "options": [
       {
         "id": "give",
+        "print": true,
         "label": "Eight hours, stoves, and the apology",
         "hint": "The apology is the expensive part.",
         "effects": [["towns", 6], ["mood.left", 8], ["trade", -2], ["mood.farmers", -4]],
@@ -3395,6 +3447,7 @@
       },
       {
         "id": "army",
+        "print": true,
         "label": "Put soldiers in the cabs",
         "hint": "They have never driven a tram. How hard can it be?",
         "effects": [["people", -5], ["mood.left", -12], ["mood.right", 6], ["trade", -1]],
@@ -3427,6 +3480,7 @@
       },
       {
         "id": "medal",
+        "print": true,
         "label": "Send a medal",
         "hint": "They are cheaper than teachers.",
         "effects": [["schools", -2], ["people", 1], ["mood.latgale", -3]],
@@ -3456,6 +3510,7 @@
       },
       {
         "id": "chess",
+        "print": true,
         "label": "Order them to settle it at chess",
         "hint": "With the gallery open to the public.",
         "effects": [["people", 5], ["trust", 1]],
@@ -3483,6 +3538,7 @@
       },
       {
         "id": "leave",
+        "print": true,
         "label": "Let them look",
         "hint": "It is August.",
         "effects": [["people", 5], ["farms", -1]],
@@ -3517,6 +3573,7 @@
       },
       {
         "id": "honest",
+        "print": true,
         "label": "Tell them what has happened",
         "hint": "They may laugh. That would be a first for them.",
         "effects": [["trust", 2], ["people", 3]],

@@ -15,7 +15,7 @@ import { coins } from '../republic/words.js';
 import { advice, objective } from './advice.js';
 import { band, chanceText, chanceWord, chips, figure, list, moodOfPillar, moodWord, span, speaker } from './words.js';
 import { sumIsOpen, sumPage } from './sum.js';
-import { isGone } from './gone.js';
+import { isGone, standing } from '../../engine/thirties/situation.js';
 
 export const tabsOf = (s) => ['situation', s.way === 'leader' ? 'regime' : 'parliament', 'projects', 'abroad', 'defence', 'budget'];
 const cap = (t) => t[0].toUpperCase() + t.slice(1);
@@ -40,6 +40,8 @@ function kit(s, c, on) {
   const actions = (group, target = null, keep = () => true) => { const l = G.listActions(s, c, group, target).filter(keep); return l.length ? h('div', { class: 'actions' }, l.map((x) => button(x))) : null; };
   return { t, link, button, actions, words: (k) => list(c, k) };
 }
+/** “Cordial, +12”, or “At war, −60” when there is more to say than how well one gets on. */
+const relation = (s, id, t) => { const v = Math.round(s.rel[id]); const x = standing(s, id); return `${x ? t(`standing.${x}`) : relWord(v)}, ${signed(v)}`; };
 function bars(rows) { return h('ul', { class: 'bars' }, rows.map(([name, title, lo, hi = lo, text = span(lo, hi)]) => h('li', { title }, h('span', {}, name), band(lo, hi), h('b', {}, text)))); }
 
 // ------------------------------------------------------------ situation
@@ -143,7 +145,7 @@ function defence(s, c, on, K) {
         return h('li', {}, h('div', {}, h('div', { class: 'bloc-top' }, link(r.name, id), h('span', { class: !lv ? 'bad' : at.includes(id) ? 'warn' : '' }, !lv ? t('defence.lost') : at.includes(id) ? t('defence.hold', { p: chanceText(a, b) }) : t('defence.calm'))),
           lv && s.phase === 'act' && h('button', { type: 'button', class: `dine ${s.flags.mainFront === id ? 'on' : ''}`, 'data-action': `focus:${id}`, 'aria-pressed': String(s.flags.mainFront === id), onclick: () => on.focus(id) }, t(s.flags.mainFront === id ? 'defence.main' : 'defence.make')),
           back && K.button(back))); }))),
-    !isGone(s, 'estonia') && s.flags.estonia !== 'signed' && !s.war && h('section', {}, h('h3', {}, t('defence.staff')), h('p', { class: 'small' }, D.staffText[steps], ' ', steps < 4 && link(c.scenario.projects.staff.name, 'projects'))),
+    s.t < T('1939-10') && s.flags.estonia !== 'signed' && h('section', {}, h('h3', {}, t('defence.staff')), h('p', { class: 'small' }, D.staffText[steps], ' ', steps < 4 && link(c.scenario.projects.staff.name, 'projects'))),
     K.actions('defence'),
     sumIsOpen(s) && sumPage(s, c, link),
   ];
@@ -174,20 +176,21 @@ function abroad(s, c, on, K) {
   const { t, words } = K;
   return [
     h('section', {}, h('h2', {}, t('abroad.title')), h('p', { class: 'lede' }, s.office === 'opposition' ? t('abroad.out') : t('abroad.lede', { n: s.ap }))),
-    h('ul', { class: 'countries' }, Object.entries(c.countries).map(([id, k]) => {
+    h('ul', { class: 'countries' }, Object.entries(c.countries).map(([id, plain]) => {
+      const k = G.dressed(s, plain);
       const gone = isGone(s, id); const v = Math.round(s.rel[id]); const n = G.listActions(s, c, `country:${id}`).filter((x) => x.enabled).length;
-      return h('li', {}, h('button', { type: 'button', 'data-open': id, onclick: () => on.country(id) }, h('span', { class: 'action-top' }, h('strong', {}, k.name), h('span', { class: `rel ${gone ? 'bad' : v >= 10 ? 'good' : v <= -10 ? 'bad' : ''}` }, gone ? words('gone')[id][0] : `${relWord(v)}, ${signed(v)}`)),
+      return h('li', {}, h('button', { type: 'button', 'data-open': id, onclick: () => on.country(id) }, h('span', { class: 'action-top' }, h('strong', {}, k.name), h('span', { class: `rel ${gone || standing(s, id) === 'war' ? 'bad' : v >= 10 ? 'good' : v <= -10 ? 'bad' : ''}` }, gone ? words('gone')[id][0] : relation(s, id, t))),
         !gone && h('span', { class: 'action-desc' }, k.offers), h('span', { class: 'open' }, n === 0 ? t('abroad.none') : n === 1 ? t('abroad.one') : t('abroad.many', { n }))));
     })),
   ];
 }
 function country(s, c, id, on, K) {
-  const { t, words, link } = K; const k = c.countries[id]; const v = Math.round(s.rel[id]); const gone = isGone(s, id); const P2 = c.scenario.projects;
+  const { t, words, link } = K; const k = G.dressed(s, c.countries[id]); const v = Math.round(s.rel[id]); const gone = isGone(s, id); const P2 = c.scenario.projects;
   const near = { estonia: 'staff', finland: 'north', sweden: 'north' }[id];
   return [
     h('section', {}, h('button', { type: 'button', class: 'link back', onclick: () => on.tab('abroad') }, t('abroad.all')), h('h2', {}, k.name),
       gone ? [h('p', { class: 'holder RED' }, words('gone')[id][0]), h('p', {}, words('gone')[id][1])]
-        : [h('div', { class: 'relation' }, h('div', { class: 'rel-track', role: 'img', 'aria-label': `Relations ${v} on a scale from −100 to 100` }, h('i', { class: v >= 0 ? 'pos' : 'neg', style: v >= 0 ? { left: '50%', width: `${v / 2}%` } : { left: `${50 + v / 2}%`, width: `${-v / 2}%` } })), h('span', {}, `${relWord(v)}, ${signed(v)}`)), h('p', {}, k.about)],
+        : [h('div', { class: 'relation' }, h('div', { class: 'rel-track', role: 'img', 'aria-label': `Relations ${v} on a scale from −100 to 100` }, h('i', { class: v >= 0 ? 'pos' : 'neg', style: v >= 0 ? { left: '50%', width: `${v / 2}%` } : { left: `${50 + v / 2}%`, width: `${-v / 2}%` } })), h('span', {}, relation(s, id, t))), h('p', {}, k.about)],
       id === 'germany' && h('p', { class: 'small' }, t('abroad.stake', { x: Math.round(s.stats.stake) })),
       near && !gone && (s.projects[near] ?? 0) < P2[near].steps && h('p', { class: 'small' }, 'See also ', link(P2[near].name, 'projects'), ' under Projects.')),
     !gone && K.actions(`country:${id}`),

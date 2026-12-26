@@ -22,7 +22,7 @@ export function buildPaper(s, c, { before, season }) {
     for (const k of [...used]) if (k.startsWith('l')) used.delete(k);
     local = N.local.filter((x) => test(s, x.if));
   }
-  let need = Math.max(1, 5 - items.length);
+  let need = Math.max(1, 4 - items.length);
   while (need-- > 0 && local.length) {
     const [x] = local.splice(Math.floor(rand(s) * local.length), 1);
     used.add(`l${N.local.indexOf(x)}`);

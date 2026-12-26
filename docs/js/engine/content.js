@@ -31,11 +31,13 @@ export function assemble(raw, chapter) {
   const { chapters, scenario, regions, countries, actions, events, news, archive, endings, map } = parts;
   const envoys = Object.entries(countries).map(([id, k]) => ({
     id: `${k.code}-envoy`, group: `country:${id}`, office: 'any', cool: scenario.envoyRest ?? 2, ...(k.until ? { to: k.until } : {}),
+    ...(k.war === undefined ? {} : { war: k.war }), ...(k.envoyIf ? { if: k.envoyIf, needs: k.envoyNeeds } : {}),
     label: k.envoyLabel ?? `Send an envoy to ${k.capital}`,
     desc: k.envoy,
     odds: { base: scenario.envoyBase ?? 0.6, mods: [['recog', 0.005, 20], [`rel.${id}`, 0.003, 0]] },
     win: { effects: [[`rel.${id}`, 10], ...(k.envoyBonus ?? [])], result: k.envoyWin },
     lose: { effects: [[`rel.${id}`, 2]], result: k.envoyLose },
+    ...(k.variants ? { variants: k.variants.map((v) => ({ id: v.id, if: v.if, label: v.envoyLabel, desc: v.envoy, win: { result: v.envoyWin }, lose: { result: v.envoyLose } })) } : {}),
   }));
   const all = [...envoys, ...actions].map((a) => ({ office: 'pm', ap: 1, ...a }));
   const c = {

@@ -7,7 +7,7 @@ import * as G from '../docs/js/engine/thirties/turn.js';
 import { HIDDEN, PILLARS } from '../docs/js/engine/thirties/lang.js';
 import { advice, objective } from '../docs/js/ui/thirties/advice.js';
 import { tabsOf } from '../docs/js/ui/thirties/panels.js';
-import { isGone } from '../docs/js/ui/thirties/gone.js';
+import { isGone } from '../docs/js/engine/thirties/situation.js';
 import { describe, hiddenFigure } from '../docs/js/ui/thirties/words.js';
 import { bothSides, sumIsOpen } from '../docs/js/ui/thirties/sum.js';
 
