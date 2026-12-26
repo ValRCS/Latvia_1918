@@ -73,7 +73,9 @@ function page(p, N, during, plain) {
     h('div', { class: 'columns' }, p.items.map((i) => h('section', { class: `k-${i.kind}` }, h('h3', {}, i.head), h('p', {}, i.body))),
       p.cabinet.length ? h('section', {}, h('h3', {}, 'FROM THE CABINET OFFICE'), h('p', {}, `Ministers were busy ${during} with the following: ${p.cabinet.map((x) => (plain ? x : x[0].toLowerCase() + x.slice(1))).join('; ')}.`)) : null,
       p.world.length ? h('section', { class: 'world' }, h('h3', {}, 'FROM ABROAD'), p.world.map((w) => h('p', {}, w))) : null,
-      p.voice && h('section', { class: 'voice' }, h('h3', {}, 'OTHERS WRITE'), h('p', {}, p.voice.text), h('p', { class: 'by' }, p.voice.from)))];
+      p.voice && h('section', { class: 'voice' }, h('h3', {}, 'OTHERS WRITE'), h('p', {}, p.voice.text), h('p', { class: 'by' }, p.voice.from)),
+      p.serial && h('section', { class: 'novel' }, h('h3', {}, p.serial.head), h('p', { class: 'part' }, p.serial.part === 1 ? 'Our new novel' : `Our novel, part ${p.serial.part}`), h('p', {}, p.serial.body), p.serial.more && h('p', { class: 'by' }, 'To be continued')),
+      p.ad && h('section', { class: 'ad' }, h('h3', {}, h('span', { class: 'unseen' }, 'Advertisement: '), p.ad.head), h('p', {}, p.ad.body)))];
 }
 const record = (p) => h('aside', { class: 'record' }, h('h3', {}, 'What the record shows'), p.archive.map((a) => h('p', {}, h('strong', {}, `${monthName(a.month)}. `), a.text)), p.archive.length === 0 && h('p', {}, 'No entry.'));
 
@@ -156,7 +158,9 @@ export function sourcesSheet(on) {
       h('li', {}, link('https://lvportals.lv/skaidrojumi/340065-ka-veleja-satversmes-sapulci-2022', 'LV portāls: How the Constitutional Assembly was elected')),
       h('li', {}, link('https://en.wikipedia.org/wiki/1920_Latvian_Constitutional_Assembly_election', '1920 election results')),
       h('li', {}, link('https://documentsdedroitinternational.fr/?p=69921', 'Text of the peace treaty of 11 August 1920')),
-      h('li', {}, link('https://history.state.gov/historicaldocuments/frus1919Russia/d817', 'US State Department papers: Baltic peace talks, September 1919'))),
+      h('li', {}, link('https://history.state.gov/historicaldocuments/frus1919Russia/d817', 'US State Department papers: Baltic peace talks, September 1919')),
+      h('li', {}, link('https://www.lsm.lv/raksts/dzive--stils/vesture/28.02.2025-troickas-bataljons-un-imantas-pulks-pirms-105-gadiem-sarkanbaltsarkanie-strelnieki-devas-majup.a349970/', 'LSM: the Imanta regiment comes home from Vladivostok')),
+      h('li', {}, link('https://en.wikipedia.org/wiki/Danish-Baltic_Auxiliary_Corps', 'The Danish volunteers'), ', ', link('https://www2.mfa.gov.lv/en/stockholm/bilateral-relations-of-latvia-and-sweden/history-of-diplomatic-relations-1776-2005', 'relations with Sweden'))),
     h('h2', {}, 'The map'), h('p', {}, 'Coastlines come from Natural Earth (public domain). Latvia is slightly enlarged. Outer borders are approximate, because in these years they moved every few months; Vilnius, Memel and the lands to the east were all disputed.'),
     h('h2', {}, 'Type'), h('p', {}, 'League Gothic, Old Standard and Libre Franklin, under the SIL Open Font License.'),
     h('div', { class: 'sheet-actions' }, h('button', { type: 'button', class: 'primary', onclick: on.closeModal }, 'Back')));

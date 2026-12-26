@@ -193,6 +193,8 @@ dialog .link { color: var(--carmine); } dialog h3 { color: inherit; } dialog :fo
 .lead { padding: 16px 0 14px; border-bottom: 1px solid; text-align: center; } .lead h2 { font-size: clamp(38px, 8.4vw, 82px); line-height: .96; } .lead p { font: 19px/1.45 var(--print); max-width: 60ch; margin: 10px auto 0; }
 .columns { columns: 3 210px; column-gap: 28px; column-rule: 1px solid #8d8b84; padding: 16px 0; border-bottom: 1px solid; }
 .columns section { break-inside: avoid; padding-bottom: 16px; } .columns h3 { font: 400 23px/1.05 var(--head); margin-bottom: 4px; letter-spacing: .01em; } .columns p { font: 15.5px/1.42 var(--print); } .columns .by { font-style: italic; text-align: right; }
+.columns .part { font-size: 13px; letter-spacing: .02em; margin-bottom: 4px; }
+.columns .ad { border: 1.5px solid; outline: 1px solid; outline-offset: 3px; margin: 4px 4px 16px; padding: 12px 14px 13px; text-align: center; } .columns .ad h3 { font-size: 25px; letter-spacing: .04em; } .columns .ad p { font-size: 14.5px; text-wrap: balance; }
 .below { display: grid; grid-template-columns: 1.55fr 1fr; gap: 30px; padding-top: 4px; } .below .record { border: 0; margin: 0; } .below h3, .below caption { font-weight: 600; }
 .change { border-collapse: collapse; font-size: 14px; margin-top: 12px; width: 100%; font-variant-numeric: tabular-nums; align-self: start; } .change caption { text-align: left; font-size: 13px; margin-bottom: 6px; }
 .change th { text-align: left; font-weight: 400; } .change td, .change thead th:not(:first-child) { text-align: right; } .change td, .change th { border-bottom: 1px solid #bdbbb2; padding: 4px 0; } .change .up { color: #1f5a2d; font-weight: 600; } .change .down { color: #8a2313; font-weight: 600; }

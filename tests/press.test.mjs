@@ -16,14 +16,14 @@ const words = (t) => t.toLowerCase().replace(/[^\p{L}\p{N} ]/gu, ' ').split(/\s+
 
 test('public versions: enough of them, and only where there is no open news', () => {
   assert.ok(versions(c2).length >= 20 && versions(c3).length >= 55, `${versions(c2).length} and ${versions(c3).length}`);
-  for (const { where, o, texts: all } of [...versions(c2), ...versions(c3)]) {
+  for (const { where, o, texts: all } of [...versions(c1), ...versions(c2), ...versions(c3)]) {
     assert.ok(!o.headline && !o.print, `${where} is news already`);
     for (const x of all) assert.ok(x.head && x.body && x.head === x.head.toUpperCase() && x.body.length < 330, `${where}: ${x.head}`);
   }
 });
 
 test('the paper never says “you”, and does not repeat what was said in the room', () => {
-  for (const { where, o, texts: all } of [...versions(c2), ...versions(c3)]) {
+  for (const { where, o, texts: all } of [...versions(c1), ...versions(c2), ...versions(c3)]) {
     const secret = [o.result, o.win?.result, o.lose?.result, o.label, ...(o.more ?? []).map((m) => m.result)].filter(Boolean).map((t) => ` ${words(t).join(' ')} `);
     for (const x of all) {
       assert.doesNotMatch(x.body.replace(/“[^”]*”/g, ''), /\byou(r|rs)?\b/i, `${where}: ${x.body}`);
@@ -84,7 +84,6 @@ test('chapters 1 and 2 bind their newspapers too', () => {
       one.look(s, c1);
       if (s.phase === 'event') War.playEvent(s, c1, 'sensible', rnd); else if (s.phase === 'act') { War.playActions(s, c1, 'sensible', rnd); G1.endTurn(s, c1); } else G1.closePaper(s, c1);
     }
-    assert.equal(one.seen.public, 0);
     const two = reader(); const r2 = Last.lcg(seed); const p = G2.newGame(c2, { from: Peace.history(c2, ['lzs', 'dem', 'lsdsp'][seed % 3]), seed: `v-${seed}` });
     while (p.phase !== 'over') { two.look(p, c2); Peace.step(p, c2, 'sensible', r2); }
     assert.ok(two.seen.numbers > 20);

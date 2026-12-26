@@ -17,7 +17,7 @@ function checkPath(path, where) {
   if (head === 'rel') assert.ok(c.countries[key], `${where}: unknown country ${key}`);
   else if (head === 'region' || head === 'fort') assert.ok(c.regions[key] || path === 'fort', `${where}: unknown region ${key}`);
   else if (head === 'force') assert.ok(FORCES.includes(key), `${where}: unknown force ${key}`);
-  else if (head === 'done') assert.ok(c.eventById[key], `${where}: unknown event ${key}`);
+  else if (head === 'done' || head === 'since') assert.ok(c.eventById[key], `${where}: unknown event ${key}`);
   else assert.equal(head, 'flag', `${where}: unknown path ${path}`);
 }
 function checkCond(cond, where) {
@@ -59,7 +59,7 @@ test('events are well formed', () => {
     const [from, to] = e.window.map(parseMonth);
     assert.ok(from <= to && from >= parseMonth(c.scenario.start) && to <= parseMonth('1920-09'), `${e.id}: window`);
     assert.ok(e.title && e.text.length && e.options.length >= 2, `${e.id}: incomplete`);
-    assert.ok(e.filler || e.archive, `${e.id}: documented events need an archive note`);
+    assert.ok(e.filler || e.archive || e.archive === null, `${e.id}: say what happened, or that the episode is invented`);
     assert.ok(e.options.some((o) => !o.if), `${e.id}: needs an option that is always open`);
     assert.equal(new Set(e.options.map((o) => o.id)).size, e.options.length, `${e.id}: duplicate options`);
     assert.ok(e.options.filter((o) => o.historical).length <= 1, `${e.id}: one history at most`);

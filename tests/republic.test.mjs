@@ -25,7 +25,7 @@ const read = []; const written = new Set(['did', 'used', 'movedAt', 'workedThisT
 function checkPath(path, where) {
   if (path in STATS || ['office', 'party.id', 'date', 'held', 'span', 'strength', 'seats', 'lost', 'turns.out'].includes(path)) return;
   const [head, key] = path.split('.');
-  const known = { rel: c.countries, region: c.regions, works: c.regions, mood: S.blocs, seats: S.blocs, in: S.blocs, project: S.projects, line: S.lines, done: c.eventById }[head];
+  const known = { rel: c.countries, region: c.regions, works: c.regions, mood: S.blocs, seats: S.blocs, in: S.blocs, project: S.projects, line: S.lines, done: c.eventById, since: c.eventById }[head];
   if (known) assert.ok(key in known || (head === 'mood' && key === '@bloc'), `${where}: unknown ${path}`);
   else assert.equal(head, 'flag', `${where}: unknown path ${path}`);
 }

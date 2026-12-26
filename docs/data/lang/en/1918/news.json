@@ -286,7 +286,109 @@
       "id": "l21",
       "head": "CORRECTION",
       "body": "Yesterday we reported that the minister was in good health and high spirits. He was in Jelgava."
-    }
+    },
+    {
+      "id": "l22",
+      "head": "FIREWOOD",
+      "body": "A gentleman burned his library, beginning with the law books. He says that they gave the least warmth."
+    },
+    { "id": "l23", "head": "EXCHANGE", "body": "A Bechstein piano for a pig. The pig need not be a good one." },
+    { "id": "l24", "head": "WANTED", "body": "A wall map of the country. It may be out of date by the afternoon." },
+    {
+      "id": "l25",
+      "head": "POST",
+      "body": "The first letter since 1915 has reached a lady in Tukums. It says: “Do not worry, it will be over by Christmas.”"
+    },
+    {
+      "id": "l26",
+      "head": "WEDDING IN THE TRENCHES",
+      "body": "The bride came on a supply cart. She was signed for, as one item, various."
+    },
+    {
+      "id": "l27",
+      "head": "BOOTS",
+      "body": "A battalion was issued with eight hundred left boots. The enemy is thought to have the others."
+    },
+    { "id": "l28", "head": "BLACK MARKET", "body": "It has moved to the other side of the street, where there is sun." },
+    {
+      "id": "l29",
+      "head": "LANGUAGE LESSONS",
+      "body": "English in thirty hours. Those who learned German last year, and Russian the year before, pay half."
+    },
+    { "id": "l30", "head": "OUR SERIAL NOVEL", "body": "It is suspended until the author has been released." },
+    {
+      "id": "l31",
+      "head": "CLOCKS",
+      "body": "They have been put forward by the Germans, back by the Bolsheviks, and forward again. We print the time as we find it."
+    },
+    { "id": "l32", "head": "THE FLAG", "body": "A seamstress has sewn forty in a week. She asks whether anybody would like curtains." },
+    { "id": "l33", "head": "A SHIP’S CAT", "body": "It came ashore from the Saratov, looked at Liepāja, and went back on board." },
+    {
+      "id": "l34",
+      "head": "BRITISH SAILORS",
+      "body": "They have taught the boys of Liepāja a game in which one may not use one’s hands. The windows have noticed."
+    },
+    {
+      "id": "l35",
+      "head": "POTATO PEEL",
+      "body": "A professor has shown that it can be made into coffee. His family are staying with relations."
+    },
+    {
+      "id": "l36",
+      "head": "WHITE BREAD",
+      "body": "A baker put one loaf in his window. By evening three hundred people had been to look at it."
+    },
+    {
+      "id": "l37",
+      "head": "PASSPORTS",
+      "body": "They are ready. The photographs will be stuck in when there is glue, and the glue will be made when there are horses."
+    },
+    {
+      "id": "l38",
+      "head": "A HERO",
+      "body": "He captured a machine gun with an umbrella. He says that he had been on his way to his aunt."
+    },
+    { "id": "l39", "head": "CONCERT", "body": "The violinist played in gloves. It was the slow movement." },
+    {
+      "id": "l40",
+      "head": "THEFT",
+      "body": "Somebody has stolen the sign from the Ministry of Justice. An inquiry is to be made as soon as it can be found."
+    },
+    {
+      "id": "l41",
+      "head": "THE SCHOOLS ARE OPEN",
+      "body": "Pupils who are over twenty, and have been at the front, may smoke in the last row."
+    },
+    {
+      "id": "l42",
+      "head": "A DEAD LANGUAGE",
+      "body": "A pupil in Rīga has been excused from Greek. He has been asked to learn how to take apart a Lewis gun instead."
+    },
+    {
+      "id": "l43",
+      "head": "LOST PROPERTY",
+      "body": "One staff officer’s cane, one sabre, one wooden leg. They were in three different trams."
+    },
+    {
+      "id": "l44",
+      "head": "A DUCK",
+      "body": "It has laid an egg in the mouth of a howitzer near Cēsis. The battery has asked for the war to wait."
+    },
+    { "id": "l45", "head": "STAMPS", "body": "The new ones are printed on the backs of banknotes. The banknotes were worth less." },
+    { "id": "l46", "head": "A PEACEFUL SUNDAY", "body": "Four people in Rīga complained that they could not sleep, because of the quiet." },
+    {
+      "id": "l47",
+      "head": "THE BATH-HOUSE",
+      "body": "It is open again. A soldier who had been asked to leave his weapons outside came out to find that they had been cleaned."
+    },
+    { "id": "l48", "head": "NOTICE", "body": "The notice forbidding people to read notices has been taken down." },
+    {
+      "id": "l49",
+      "head": "HARVEST",
+      "body": "A field near Bauska was sown by one army, weeded by another, and has been mown by its owner."
+    },
+    { "id": "l50", "head": "MARRIAGE", "body": "“Gentleman, thirty, all limbs, seeks lady with stove.”" },
+    { "id": "l51", "head": "NAMES", "body": "Six boys were christened Kārlis on Sunday, and one Wilson." }
   ],
   "voices": [
     {
@@ -366,7 +468,36 @@
       "from": "A Kaunas newspaper",
       "text": "“Our Latvian brothers have chosen Polish company. We wish them warm gloves and a good lawyer.”"
     },
-    { "id": "v17", "from": "A Stockholm trade journal", "text": "“Rouble (Latvian): quoted. Buyers: none. Forecast: interesting.”" }
+    { "id": "v17", "from": "A Stockholm trade journal", "text": "“Rouble (Latvian): quoted. Buyers: none. Forecast: interesting.”" },
+    {
+      "id": "v18",
+      "from": "A letter from the front",
+      "text": "“Dear mother, we have been given a flag, a song and one blanket. We take turns with the blanket.”"
+    },
+    {
+      "id": "v19",
+      "from": "A Helsinki newspaper",
+      "text": "“In Latvia there are at present five armies. The smallest is the only one that intends to stay.”"
+    },
+    { "id": "v20", "from": "A British naval officer’s log", "text": "“Liepāja. Fog. Government came aboard for tea. Lent them a map.”" },
+    {
+      "id": "v21",
+      "from": "A farmer near Dobele",
+      "text": "“First they took the horse for the Tsar, then for the Kaiser, then for the people. I have told the cow to look ill.”"
+    },
+    {
+      "id": "v22",
+      "from": "An American relief worker",
+      "text": "“The children stood in line without a sound. When they had eaten they began to push. We were very glad.”"
+    },
+    { "id": "v23", "from": "A Rīga doorman", "text": "“I have learned to ask who is there in four languages, and to open in none.”" },
+    { "id": "v24", "from": "A Copenhagen daily", "text": "“One asks oneself where Latvia is. One is told: at the moment, on a ship.”" },
+    {
+      "id": "v25",
+      "from": "A soldier’s notebook",
+      "text": "“Monday: marched. Tuesday: marched back. Wednesday: was told that Monday had been a success.”"
+    },
+    { "id": "v26", "from": "A Rīga landlady", "text": "“The new lodger is no trouble. He is a government.”" }
   ],
   "world": {
     "1918-11": "The Armistice in the west was signed on 11 November. The Kaiser has gone to Holland.",
@@ -391,5 +522,17 @@
     "1920-06": "Hungary signed the Treaty of Trianon on 4 June.",
     "1920-07": "Lithuania signed peace with Soviet Russia in Moscow on 12 July.",
     "1920-08": "The Red Army was thrown back from Warsaw in the middle of August."
-  }
+  },
+  "ads": [
+    { "id": "a0", "head": "STOVES", "body": "Small, iron, burn anything. The one in the window has burned a wardrobe." },
+    { "id": "a1", "head": "COATS TURNED", "body": "Russian into German, German into Latvian. Buttons extra." },
+    { "id": "a2", "head": "SACKS BOUGHT", "body": "Also full ones." },
+    { "id": "a3", "head": "PORTRAITS IN UNIFORM", "body": "Ready in ten minutes. Uniform provided." },
+    { "id": "a4", "head": "MAPS OF LATVIA", "body": "In colour. With eraser." },
+    { "id": "a5", "head": "ROOMS TO LET", "body": "Two have windows. The others have fresh air." },
+    { "id": "a6", "head": "SOAP", "body": "Genuine. One piece to a customer. May be smelled free of charge." },
+    { "id": "a7", "head": "SHORTHAND", "body": "Lessons in Latvian shorthand for those who expect a parliament." },
+    { "id": "a8", "head": "SLEDGE", "body": "With horse or without. Price for “with”: in person, armed." },
+    { "id": "a9", "head": "FLAGS FROM STOCK", "body": "Red, white and red: by tomorrow. Plain red: sold out." }
+  ]
 }

@@ -5104,6 +5104,51 @@
     ]
   },
   {
+    "id": "e_vienna",
+    "title": "Two to one in Vienna",
+    "place": "Vienna",
+    "date": "5 October 1937",
+    "text": [
+      "Latvia has played football against Austria for a place at the World Championship in Paris. The Austrians invented most of it.",
+      "It ended two to one, for them. All three goals fell before the interval. The team has spent the train journey going through the first half again, with matchboxes."
+    ],
+    "voices": [
+      [
+        "The goalkeeper",
+        "The second one I saw very clearly. I could describe it to you."
+      ],
+      [
+        "A café owner in Vienna",
+        "Such polite people. We shall miss them in Paris."
+      ]
+    ],
+    "archive": "Austria beat Latvia 2:1 in Vienna on 5 October 1937, after Latvia had put out Lithuania. In March 1938 Austria was annexed by Germany and withdrew from the World Cup. Its place was given to nobody. Sweden, who should have played Austria, went through without a match.",
+    "options": [
+      {
+        "id": "meet",
+        "label": "Meet them at the station",
+        "hint": "They lost. There will be room on the platform.",
+        "result": "There is no room on the platform. It is the best defeat that anybody can remember.",
+        "headline": "ONLY TWO TO ONE",
+        "body": "In the cafés the matchboxes are out of stock."
+      },
+      {
+        "id": "pitch",
+        "label": "Order a proper pitch, with grass",
+        "hint": "They have been training on a parade ground.",
+        "result": "It is sown in October, and guarded by a policeman, who is not allowed to walk on it.",
+        "headline": "GRASS FOR THE ELEVEN",
+        "body": "It will be ready for the next championship. That is in 1942."
+      },
+      {
+        "id": "paris",
+        "label": "Ask Paris to keep a place, in case somebody drops out",
+        "hint": "Who would drop out?",
+        "result": "Paris replies that the draw is final and that countries do not simply drop out."
+      }
+    ]
+  },
+  {
     "id": "e_basket",
     "archive": "The first European basketball championship was held in Geneva in May 1935. Latvia won it, beating Spain 24:18 in the final.",
     "title": "They have won at something with a ball",

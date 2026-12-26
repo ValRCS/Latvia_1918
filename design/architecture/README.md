@@ -375,7 +375,7 @@ There is no automatic test of the screens in the repository. They were played th
 | Correct a text, a date or an odds figure | The entry in `docs/data/<chapter>/` | No |
 | Add an event | A new entry in `events.json`. It appears by itself when its window comes | No |
 | Add something the player can do in a country | A new entry in `actions.json` with `"group": "country:sweden"` | No. In chapter 1, add a score in `ai.js` if rival cabinets should use it |
-| Add small news or a voice | A new entry at the **end** of its list in `news.json` | No |
+| Add small news, a voice or an advertisement | A new entry at the **end** of its list in `news.json`: the rule and an id in `data/<chapter>/`, the wording under the same id in `data/lang/en/<chapter>/` | No |
 | Add a national project | `projects` in `scenario.json` of chapter 2 | No |
 | Give an event an effect that must be calculated | A named function in `special.js`, called with `["fn", …]` | A few lines |
 | Add an adviser’s remark or change a label | `advice()` or the label in the `panels.js` of the chapter | Yes, text only |

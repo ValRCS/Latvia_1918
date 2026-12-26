@@ -2,7 +2,7 @@
 import { ownDice, pick, rand } from '../rng.js';
 import { label, monthKey, parseMonth } from '../calendar.js';
 import { test } from './lang.js';
-import { among, isOpen, onePublic } from '../press.js';
+import { among, backPage, isOpen, onePublic } from '../press.js';
 
 export function buildPaper(s, c, { before, season }) {
   const N = c.news;
@@ -45,7 +45,7 @@ export function buildPaper(s, c, { before, season }) {
     items: among(items, 5, onePublic(s)),
     cabinet: s.notes.filter((n) => n.kind === 'cabinet').map((n) => n.body),
     world: months.map((m) => N.world[m]).filter(Boolean).slice(0, 2),
-    voice,
+    voice, ...backPage(s, N, test),
     archive: months.map((m) => ({ month: m, text: c.archive[m] })).filter((x) => x.text),
     before, after: { ...s.stats },
   };

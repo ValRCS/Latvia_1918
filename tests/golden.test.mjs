@@ -58,7 +58,7 @@ test('a campaign keeps its rules when the game changes, or takes up the new ones
   // Tomorrow’s game: one dispatch more, one gone, and cheaper bread.
   const r = plain(old.ruleset);
   r.events = r.events.filter((e) => e.id !== 'songs');
-  r.events.find((e) => e.id === 'butter').options[0].effects = [['people', 9]];
+  r.events.find((e) => e.id === 'banks').options[0].effects = [['people', 9]];
   const next = readContent('1920', r);
   assert.notEqual(next.print, old.print);
   const contentFor = (p) => (p === old.print ? old : next);
@@ -71,7 +71,7 @@ test('a campaign keeps its rules when the game changes, or takes up the new ones
     }
     assert.deepEqual(plain(replay(plain(s), contentFor)), plain(s));
     assert.deepEqual(rulesUsed(s), change ? [old.print, next.print] : [old.print]);
-    assert.equal(!!s.done.butter && s.rules, change ? next.print : old.print);
+    assert.equal(!!s.done.banks && s.rules, change ? next.print : old.print);
     assert.ok(story(s, change ? next : old).flatMap((x) => x.decisions).every(Boolean));
   }
 });

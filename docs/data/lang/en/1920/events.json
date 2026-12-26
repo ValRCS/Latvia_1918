@@ -231,6 +231,15 @@
         "headline": "LATVIA RECOGNISED",
         "body": "The parties are already discussing by whose efforts."
       }
+    ],
+    "variants": [
+      {
+        "id": "bench",
+        "voices": [
+          ["Foreign Minister", "We exist. I have it in writing, in French."],
+          ["Your party whip", "They will say that it was their doing. Go out and sing before they do."]
+        ]
+      }
     ]
   },
   {
@@ -385,6 +394,22 @@
           "body": "The chapter on rights did not find a majority."
         }
       }
+    ],
+    "variants": [
+      {
+        "id": "lost",
+        "text": [
+          "The constitution is ready. It is short, clear and suspicious of anyone who might enjoy power. Article three names the four lands of which the state consists. One of them is on the other side of a frontier. Nobody has proposed to leave the article out.",
+          "The last argument is about the President: chosen by the Saeima, or by the whole people?"
+        ]
+      },
+      {
+        "id": "left",
+        "voices": [
+          ["A comrade", "Elect him directly and we get a king with a waistcoat. It is in our programme, without the waistcoat."],
+          ["A Farmers’ Union elder", "Elect him in there and you elect whoever offends nobody."]
+        ]
+      }
     ]
   },
   {
@@ -416,6 +441,25 @@
         "label": "Sell your votes for a favour",
         "hint": "There is a railway junction you have always wanted.",
         "result": "The junction is promised. The story is in one newspaper by evening, and in the others by morning."
+      }
+    ],
+    "variants": [
+      {
+        "id": "people",
+        "text": [
+          "The country is to choose its head of state itself, as you wished. There are posters on the trees. Jānis Čakste has presided over every assembly that there has been, and is respected by people who agree on nothing else. He is also the only candidate whose name everybody can spell."
+        ],
+        "options": [
+          {
+            "id": "cakste",
+            "label": "Stand behind Čakste",
+            "result": "He has more votes than all the parties together have members. For a whole afternoon the country is of one mind, and slightly embarrassed.",
+            "headline": "ČAKSTE IS THE PEOPLE’S PRESIDENT",
+            "body": "They queued for him from six in the morning, in the rain."
+          },
+          { "id": "own", "result": "He loses, beautifully, in every polling station." },
+          { "id": "trade", "label": "Lend him your posters in return for a favour" }
+        ]
       }
     ]
   },
@@ -531,6 +575,22 @@
         "headline": "TWENTY-FIVE PARTIES ENTER THE SAEIMA",
         "body": "The cloakroom has been enlarged."
       }
+    ],
+    "variants": [
+      {
+        "id": "promised",
+        "text": [
+          "Three years ago you promised something to everybody. Everybody has come to collect. They have brought the leaflet.",
+          "There is still room for more on the back of it."
+        ]
+      },
+      {
+        "id": "clean",
+        "text": [
+          "Three years ago you promised nothing that you could not keep. It was a short speech, and you have kept it. People remember this with some surprise.",
+          "The other parties have larger posters."
+        ]
+      }
     ]
   },
   {
@@ -574,6 +634,22 @@
         "headline": "A WET ELECTION",
         "body": "Twenty-seven parties have waded into the Saeima."
       }
+    ],
+    "variants": [
+      {
+        "id": "promised",
+        "text": [
+          "It has rained since May. The candidates stand on platforms in the mud. At the back somebody is holding up your leaflet from 1925. It has run, but one can still read the part about the roads.",
+          "The Communists are banned as a party, and have discovered trade unions."
+        ]
+      },
+      {
+        "id": "clean",
+        "text": [
+          "It has rained since May. The candidates stand on platforms in the mud and promise sunlight. You are the one who last time did not promise anything about the weather, and it is being held to your credit.",
+          "The Communists are banned as a party, and have discovered trade unions."
+        ]
+      }
     ]
   },
   {
@@ -612,6 +688,10 @@
         "headline": "THE FOURTH SAEIMA",
         "body": "Elected in a bad month, by people with long memories and short purses."
       }
+    ],
+    "variants": [
+      { "id": "bench", "voices": [["Party whip", "We are not to blame for any of it. I have never known that help so little."]] },
+      { "id": "chair", "voices": [["Party whip", "They do not heckle any more. They look at your coat."]] }
     ]
   },
   {
@@ -761,6 +841,25 @@
         "result": "The list includes two postmen, a choir and a man who died in 1922. He is not found.",
         "headline": "HUNDREDS HELD",
         "body": "The Interior Ministry says that the innocent have nothing to fear except the food."
+      }
+    ],
+    "variants": [
+      {
+        "id": "east",
+        "text": [
+          "At a quarter past five this morning some three hundred armed Communists tried to take over Estonia. By nine it was finished. They had the station, the post office and a plan. They did not have anybody else.",
+          "On the far side of the line, in Latgale, the flags were out before the news was. By noon they had been taken in again."
+        ]
+      },
+      {
+        "id": "left",
+        "voices": [
+          ["Interior Minister", "They had friends in Moscow and overalls from our own shops."],
+          [
+            "A comrade",
+            "By this evening they will be asking us what we knew. We knew that they call us worse names than they call the barons."
+          ]
+        ]
       }
     ]
   },
@@ -917,6 +1016,22 @@
         "headline": "A LESSON FROM THE NEIGHBOURS?",
         "body": "The remark was brief. The replies were not."
       }
+    ],
+    "variants": [
+      {
+        "id": "shaky",
+        "voices": [
+          ["A retired colonel", "One night, three hundred men, no shooting. I speak in general terms."],
+          ["A waiter", "They have stopped whispering when I bring the coffee. I liked it better when they whispered."]
+        ]
+      },
+      {
+        "id": "firm",
+        "voices": [
+          ["A retired colonel", "One night, three hundred men, no shooting. I speak in general terms."],
+          ["A woman at the market", "Let them try. Who would they shout at on Monday?"]
+        ]
+      }
     ]
   },
   {
@@ -959,6 +1074,38 @@
         "label": "Propose to leave the Castle and live in a flat",
         "hint": "It is what he would have liked.",
         "result": "The Castle’s cat is given a pension."
+      }
+    ],
+    "variants": [
+      {
+        "id": "rival",
+        "text": [
+          "President Čakste is dead. He proclaimed nothing, commanded nothing and offended no one, and the country has only now noticed that he was holding it together. In 1922 you put up somebody against him. Nobody mentions it today, which is how you know that they remember.",
+          "The Saeima must find a successor. It needs fifty-one votes, and it has twenty-five parties."
+        ]
+      },
+      {
+        "id": "people",
+        "text": [
+          "President Čakste is dead. He proclaimed nothing, commanded nothing and offended no one, and the country has only now noticed that he was holding it together.",
+          "It has to find a successor, and it does so by itself, at the ballot box. It has a few weeks, and twenty-five parties to help it."
+        ],
+        "options": [
+          {
+            "id": "own",
+            "hint": "Three weeks of platforms.",
+            "win": {
+              "result": "It is so close that they count twice. The second time they find a box in Limbaži that somebody had been sitting on, and your man is in.",
+              "headline": "A BOX IN LIMBAŽI DECIDES",
+              "body": "The new President owes his office to several parties, and to a lamplighter who wanted to sit down."
+            },
+            "lose": {
+              "result": "He speaks in ninety parishes and wins four. Zemgals has spoken in nine.",
+              "headline": "THE COUNTRY PREFERS ZEMGALS",
+              "body": "He has thanked his rival, who took it as well as could be expected."
+            }
+          }
+        ]
       }
     ]
   },
@@ -1220,6 +1367,26 @@
         "hint": "Eleven ballots, at least.",
         "result": "In the end it is Kviesis, by a smaller margin, with a longer memory."
       }
+    ],
+    "variants": [
+      {
+        "id": "people",
+        "text": [
+          "Gustavs Zemgals will not stand for a second term. In the corridors they say that once is a duty and twice is a habit. The Farmers’ Union proposes Alberts Kviesis, a judge, correct in all things. The country will vote in April. Whoever it chooses will be sitting in the Castle in four years’ time, when it may matter."
+        ],
+        "options": [
+          {
+            "id": "kviesis",
+            "label": "Stand behind Kviesis",
+            "result": "He wins on the first Sunday. In his speech he thanks the voters, the clerks and the statute."
+          },
+          {
+            "id": "other",
+            "hint": "There are eleven names on the paper already.",
+            "result": "In the end it is Kviesis, by a smaller margin, with a longer memory."
+          }
+        ]
+      }
     ]
   },
   {
@@ -1339,6 +1506,15 @@
         },
         "lose": { "result": "You are let through to the front. The queue draws its own conclusions." }
       }
+    ],
+    "variants": [
+      {
+        "id": "bench",
+        "voices": [
+          ["Bank of Latvia", "The banks are sound. That has never yet helped a bank."],
+          ["Your party whip", "If we tell people to be calm, they will ask what we know."]
+        ]
+      }
     ]
   },
   {
@@ -1445,6 +1621,15 @@
         "headline": "SPRING IS EXPECTED",
         "body": "The government has no other announcement."
       }
+    ],
+    "variants": [
+      {
+        "id": "dam",
+        "text": [
+          "That is how many have registered in the towns. Those who have stopped registering are not on the list. In the forests they are paying men in soup.",
+          "The dam has taken twelve hundred of them. There is a queue there as well. It begins at the river and ends in Jelgava."
+        ]
+      }
     ]
   },
   {
@@ -1480,6 +1665,14 @@
         "label": "Decline. You already have one",
         "hint": "From 1920. It says “for ever”.",
         "result": "The ambassador remarks that “for ever” is a long time, and looks at the map."
+      }
+    ],
+    "variants": [
+      {
+        "id": "lost",
+        "text": [
+          "The Soviet Union offers a treaty of non-aggression. It is already holding one of your four lands. It is prepared to promise that it will not take another."
+        ]
       }
     ]
   },
@@ -1590,6 +1783,15 @@
         "headline": "INCIDENTS IN THE MOSCOW SUBURB",
         "body": "The Interior Ministry urges calm on those who were hit."
       }
+    ],
+    "variants": [
+      {
+        "id": "names",
+        "text": [
+          "They call themselves the Fiery Cross, and their slogan is “Latvia for the Latvians”. They have a salute, a newspaper and a list. This winter it was printed. It has the names of the people who became citizens under your law of 1927, and their streets.",
+          "In Berlin something similar has just been given the keys."
+        ]
+      }
     ]
   },
   {
@@ -1666,6 +1868,24 @@
         "hint": "The Saeima as it is, warts and all.",
         "result": "The Saeima votes to go on as before. In the gallery there is some laughter, of the kind that is not amused."
       }
+    ],
+    "variants": [
+      {
+        "id": "people",
+        "text": [
+          "The Farmers’ Union has brought in a new constitution: fewer deputies, more years for the President, and for him the power to send the Saeima home. Its supporters say that it will save parliament. Its opponents have read the last part."
+        ]
+      },
+      {
+        "id": "lesson",
+        "voices": [
+          ["A Farmers’ Union elder", "Fifteen cabinets in fourteen years. Even my horse has noticed."],
+          [
+            "Speaker of the Saeima",
+            "You once remarked that this house might draw a lesson from its neighbours. Here it is, with paragraphs."
+          ]
+        ]
+      }
     ]
   },
   {
@@ -1734,6 +1954,806 @@
         "label": "Read it twice, and order gas masks",
         "hint": "A quiet winter is a good time for counting.",
         "result": "There are now enough for the General Staff, two regiments and one brass band. The band has asked to exchange them."
+      }
+    ]
+  },
+  {
+    "id": "simpson",
+    "title": "A professor with a ruler",
+    "place": "The Lithuanian border",
+    "date": "20 March 1921",
+    "text": [
+      "You and Lithuania cannot agree where one of you begins. So both of you asked a professor of natural science from Edinburgh. He has walked the border, listened to everybody and drawn a line.",
+      "Lithuania gets Palanga and with it a strip of sea. You get Aknīste and with it a great many opinions about Palanga."
+    ],
+    "voices": [
+      ["A fisherman from Palanga", "I went to bed in Latvia. Nobody has told the herring."],
+      ["A farmer near Aknīste", "I only ask which side the tax office is on."]
+    ],
+    "archive": "In 1920 the two states asked Professor James Young Simpson of Edinburgh to decide. His commission gave its award on 20 March 1921. Palanga and a piece of coast went to Lithuania, Aknīste to Latvia. Both sides accepted it, and it is still the border.",
+    "options": [
+      {
+        "id": "accept",
+        "label": "Accept it, and thank him",
+        "hint": "A border without a war. They exist.",
+        "result": "The posts are in by summer. A dog that lives on both sides has been declared exempt.",
+        "headline": "THE BORDER WITH LITHUANIA IS DRAWN",
+        "body": "A professor has done with a pencil what is done elsewhere with artillery."
+      },
+      {
+        "id": "grumble",
+        "label": "Accept it, and complain loudly",
+        "hint": "It changes nothing except the speech.",
+        "result": "You are applauded for forty minutes over a beach that nobody in the room has ever swum from.",
+        "headline": "“WE SHALL REMEMBER PALANGA”",
+        "body": "So will Lithuania, which now has it."
+      },
+      {
+        "id": "graze",
+        "label": "Accept it, and ask that farmers may cross it freely",
+        "hint": "Cows cannot read a border post.",
+        "result": "It is agreed. By autumn the border is the busiest road in Zemgale."
+      }
+    ]
+  },
+  {
+    "id": "ara",
+    "title": "Dinner for the enemy",
+    "place": "Rīga",
+    "date": "20 August 1921",
+    "text": [
+      "On the Volga people are eating grass. For two weeks an American and a Soviet commissar have been bargaining in Rīga about who may feed them. This morning they signed. The flour is to come through your harbours and over your rails.",
+      "It is eighteen months since the men who will drive these trains were shooting at them."
+    ],
+    "voices": [
+      ["Stationmaster, Rēzekne", "They want four hundred wagons. I have a hundred and eighty, and people are living in some of them."],
+      ["A woman on the platform", "They took our cow. Their children did not take it."]
+    ],
+    "archive": "The American Relief Administration and Soviet Russia signed their agreement in Rīga on 20 August 1921. Rīga and Liepāja were among the ports named for the flour. A year later the Americans were feeding some ten million people a day.",
+    "options": [
+      {
+        "id": "free",
+        "label": "Open the rails, and charge nothing for the flour",
+        "hint": "Some of these children have fathers who burned your stations.",
+        "result": "The first train leaves with a band. The band goes home hungry and says nothing about it.",
+        "headline": "FLOUR FOR THE VOLGA GOES FREE",
+        "body": "The railwaymen painted a loaf on the engine. It was the driver’s idea. He lost a brother in 1919."
+      },
+      {
+        "id": "rates",
+        "label": "Let it through at the usual rates",
+        "hint": "The harbour has not been so busy since 1914.",
+        "result": "The accounts are in perfect order. They say exactly what was earned on whose hunger.",
+        "headline": "FOUR SHIPS A DAY",
+        "body": "American flour goes east. The dockers are paid on Fridays, for the first time in years."
+      },
+      {
+        "id": "latgale",
+        "label": "The first wagons to Latgale, the rest to the Volga",
+        "hint": "There is hunger on this side of the border as well.",
+        "result": "The Americans count their wagons at the border and find a dozen missing. They have met this before, and write it down.",
+        "public": {
+          "head": "A DOZEN WAGONS",
+          "body": "They were seen in Rēzekne, going the wrong way. The stationmaster says that they looked at home there."
+        }
+      }
+    ]
+  },
+  {
+    "id": "warsaw",
+    "title": "Four signatures in Warsaw",
+    "place": "Warsaw",
+    "date": "17 March 1922",
+    "text": [
+      "Poland has invited Finland, Estonia and you to promise in writing that nobody will help an attacker, and that everybody will sit down together if one of you is attacked. It would be the beginning of a wall from the Arctic to the Carpathians.",
+      "Lithuania has not been invited. Poland is sitting in Vilnius, and does not wish to discuss the chair."
+    ],
+    "voices": [
+      ["A clerk at the Foreign Ministry", "It is a good wall. I should like to see whether the Finns bring their bricks."],
+      ["Commander of the army", "Count the bricks before you lean on it."]
+    ],
+    "archive": "The accord was signed in Warsaw on 17 March 1922. That summer the Finnish parliament refused to approve it, and the Finnish foreign minister lost his post. The alliance of four never came about.",
+    "options": [
+      {
+        "id": "sign",
+        "label": "Sign it",
+        "hint": "It still has to get through four parliaments.",
+        "result": "In Helsinki the parliament reads it, and asks where Warsaw is. By summer the wall is a fence with three posts.",
+        "headline": "FOUR STATES SIGN IN WARSAW",
+        "body": "It now goes to four parliaments, which is where such things get cold."
+      },
+      {
+        "id": "chair",
+        "label": "Sign only if there is a chair for Lithuania",
+        "hint": "Right in principle. Principles are what the table is short of.",
+        "result": "Warsaw replies that there is a chair. It is in Vilnius.",
+        "headline": "NO CHAIR FOR KAUNAS",
+        "body": "Our delegate has come home early, with everybody’s respect and nobody’s signature."
+      },
+      {
+        "id": "dinner",
+        "label": "Stay at home, and invite Tallinn to dinner",
+        "hint": "Two who come are worth more than four who sign.",
+        "result": "It is a good dinner. Two countries are not a wall. They are at least a door that shuts."
+      }
+    ]
+  },
+  {
+    "id": "memel",
+    "title": "Rebels in good boots",
+    "place": "Klaipėda, until last week Memel",
+    "date": "10–15 January 1923",
+    "text": [
+      "The harbour of Memel, down the coast from Liepāja, has been looked after by a French battalion while the great powers thought about whose it is. Now it has risen against them. The rebels speak Lithuanian, came by train, and all wear the same boots.",
+      "Paris is furious. Warsaw says that it had always known. Kaunas sends its congratulations to the rebels, and receives them."
+    ],
+    "voices": [
+      ["Harbour master, Liepāja", "They will have a port of their own. I liked them better without."],
+      ["An officer", "Fifteen dead, and a harbour. I hope that nobody here is taking notes."]
+    ],
+    "archive": "Lithuania staged the rising of 10–15 January 1923. Twelve Lithuanians, two Frenchmen and a German policeman were killed. The Allies gave way, and in February the territory went to Lithuania. Germany took it back in March 1939.",
+    "options": [
+      {
+        "id": "cheer",
+        "label": "Congratulate Kaunas",
+        "hint": "It is not done. That is why they will remember it.",
+        "result": "Kaunas promises never to forget it, and is meanwhile building a crane.",
+        "headline": "A TELEGRAM TO KAUNAS",
+        "body": "It was warm. The French envoy has asked whether it was also sent."
+      },
+      {
+        "id": "powers",
+        "label": "Say that it is a matter for the great powers",
+        "hint": "The great powers are saying the same.",
+        "result": "Everybody agrees that somebody ought to do something. In February they give it to Lithuania, so that nobody has to.",
+        "headline": "RĪGA IS WATCHING THE EVENTS",
+        "body": "They can be seen quite well from Liepāja."
+      },
+      {
+        "id": "rates",
+        "label": "Offer Lithuania’s merchants better rates through Liepāja",
+        "hint": "They have a flag on a harbour. You have a harbour that works.",
+        "result": "Klaipėda has the flag. Liepāja keeps the flax, for the time being.",
+        "headline": "LIEPĀJA LOWERS ITS RATES",
+        "body": "It had nothing to do with recent events, says the harbour office, in Lithuanian."
+      }
+    ]
+  },
+  {
+    "id": "matisons",
+    "title": "Champion of the world, amateur",
+    "place": "Paris",
+    "date": "July 1924",
+    "text": [
+      "A chess player from Rīga, Hermanis Matisons, has won the amateur championship of the world in Paris. Second place went to another chess player from Rīga. Nobody at the Ministry of Education knew that they had gone.",
+      "They arrive on Thursday, third class."
+    ],
+    "voices": [
+      ["A café owner in Rīga", "Of course they won. One cup of my coffee lasts them six hours."],
+      ["An official", "Is there a form for this?"]
+    ],
+    "archive": "Hermanis Matisons won the tournament that was held beside the Paris Olympic Games in July 1924, ahead of Fricis Apšenieks, also of Latvia. In 1931 he beat the real world champion, Alexander Alekhine. He died the year after, at 37.",
+    "options": [
+      {
+        "id": "band",
+        "label": "Meet the train with a band",
+        "hint": "The band knows one march and one polka.",
+        "result": "The band plays the anthem and then, from excitement, the polka. By noon a boy with a board under his arm has drawn four ministers into a game, and beaten three.",
+        "headline": "WE HAVE A CHAMPION",
+        "body": "We have two, to be exact. They beat everybody, and then each other."
+      },
+      {
+        "id": "boards",
+        "label": "A chessboard for every school",
+        "hint": "Dearer than a band. It lasts longer.",
+        "result": "Within a year the inspectors are losing to nine-year-olds, and ask whether their visits could be shorter.",
+        "headline": "SIXTY-FOUR SQUARES FOR EVERY SCHOOL",
+        "body": "The Finance Minister asked whether forty-eight would do."
+      },
+      {
+        "id": "lesson",
+        "label": "Ask the club for somebody to teach the Cabinet",
+        "hint": "It might help to think two moves ahead.",
+        "result": "The club sends a schoolboy. After three lessons the Cabinet can say exactly what it should have done last week.",
+        "public": {
+          "head": "A YOUNG VISITOR",
+          "body": "A schoolboy with a wooden box is let into the Cabinet Office every Tuesday. He comes out looking tired."
+        }
+      }
+    ]
+  },
+  {
+    "id": "helsinki",
+    "title": "A treaty against shouting",
+    "place": "Helsinki",
+    "date": "17 January 1925",
+    "text": [
+      "Finland, Estonia, Poland and you have met again. After years of trying to sign an alliance you have found something that all four parliaments may read to the end: whoever has a quarrel with one of the others will first explain it to a commission.",
+      "Everybody agrees that this is very little. Everybody has brought a fountain pen."
+    ],
+    "voices": [
+      ["The Estonian delegate", "We have no quarrel with you. We should like that in writing, in case."],
+      ["Your envoy", "It is an umbrella with holes, but we are all under it."]
+    ],
+    "archive": "The convention on conciliation and arbitration was signed in Helsinki on 17 January 1925 by Estonia, Finland, Latvia and Poland. It took the place of the alliance that the Finnish parliament had refused in 1922.",
+    "options": [
+      {
+        "id": "sign",
+        "label": "Sign it",
+        "hint": "Small, and it will hold.",
+        "result": "It is approved at home without a speech. A commission is appointed that has four members and no work, and is envied by all the others.",
+        "headline": "FOUR STATES PROMISE TO TALK FIRST",
+        "body": "Shouting is still allowed at home."
+      },
+      {
+        "id": "valka",
+        "label": "Sign it, and send it the border with Estonia to try it out",
+        "hint": "Valka has been waiting for a commission of this size.",
+        "result": "The commission studies Valka for a week and asks whether you have a larger quarrel.",
+        "headline": "VALKA BEFORE THE COMMISSION",
+        "body": "It has been measured once more. It is still in two halves."
+      },
+      {
+        "id": "soldiers",
+        "label": "Sign nothing that has no soldiers in it",
+        "hint": "Promises to talk are kept by people who were going to talk anyway.",
+        "result": "The others sign. There is one pen in the hall that goes home full, and it is ours."
+      }
+    ]
+  },
+  {
+    "id": "usdebt",
+    "title": "A bill from America",
+    "place": "Washington",
+    "date": "24 September 1925",
+    "text": [
+      "In 1919 American flour kept half the country alive. The bill has come. It is for 5,775,000 dollars, to be paid over sixty-two years, and it is very politely worded."
+    ],
+    "voices": [
+      [
+        "Finance Minister",
+        "The last instalment falls to my grandson. I have not told him yet. I have not told my son that there will be a grandson."
+      ],
+      ["An old woman in Liepāja", "It was good flour."]
+    ],
+    "archive": "Latvia signed on 24 September 1925: 5,775,000 dollars for relief and army stores, spread over sixty-two years. It paid until the crisis, and after December 1932 only token sums. From 1934 it paid nothing.",
+    "options": [
+      {
+        "id": "sign",
+        "label": "Sign it",
+        "hint": "A country that pays is a country.",
+        "result": "It is among the smallest debts on Washington’s list, and the neatest signature.",
+        "headline": "WE SHALL PAY FOR THE FLOUR",
+        "body": "In sixty-two years. The bread was eaten in rather less."
+      },
+      {
+        "id": "haggle",
+        "label": "Ask for a smaller sum",
+        "hint": "Everybody does. Not everybody was as hungry.",
+        "win": {
+          "result": "Washington forgives the interest of the first two years, and asks you not to tell the French.",
+          "headline": "WASHINGTON GIVES WAY A LITTLE",
+          "body": "By how much is a matter between friends."
+        },
+        "lose": {
+          "result": "Washington replies that flour does not become cheaper by being eaten.",
+          "headline": "WASHINGTON DOES NOT BARGAIN",
+          "body": "The bill came back with the comma in the same place."
+        }
+      },
+      {
+        "id": "wait",
+        "label": "Sign when the French have signed",
+        "hint": "Then it may take a while.",
+        "result": "We are in the company of France. France has not noticed."
+      }
+    ]
+  },
+  {
+    "id": "nette",
+    "title": "The night train from Moscow",
+    "place": "Between Ikšķile and Salaspils",
+    "date": "5 February 1926",
+    "text": [
+      "Two men with revolvers went into the compartment of the Soviet couriers early in the morning. When the train stopped, one courier was dead and another wounded. The two men were dead as well. The seals on the diplomatic bags were whole.",
+      "The dead courier was a Latvian, a shoemaker’s son. Moscow says that you knew."
+    ],
+    "voices": [
+      ["Chief of police", "Two dead men who cannot tell us who paid them. Somebody has been careful, or lucky."],
+      ["Soviet envoy", "We shall name a ship after him. What will you do?"]
+    ],
+    "archive": "Teodors Nete, a Latvian in Soviet service, was shot on 5 February 1926 in the train from Moscow to Rīga. His attackers died too, and who had sent them was never settled. Moscow accused the Latvian government of not wanting to know. A steamer was named after him, and Mayakovsky wrote a poem to it.",
+    "options": [
+      {
+        "id": "observer",
+        "label": "Let Moscow send an observer to the inquiry",
+        "hint": "He will also observe other things.",
+        "result": "He observes for five weeks. Most of what he observes is not the train.",
+        "headline": "A SOVIET OBSERVER IN RĪGA",
+        "body": "He has a room at the front of the hotel, with a view of the station, the post office and the barracks."
+      },
+      {
+        "id": "publish",
+        "label": "Investigate it yourselves, and publish everything",
+        "hint": "Everything may not be much.",
+        "result": "Everything is published. It is four pages long, and the last one is a list of what is not known.",
+        "headline": "THE INQUIRY INTO THE NIGHT TRAIN",
+        "body": "We print it in full on page two. It does not reach page three."
+      },
+      {
+        "id": "close",
+        "label": "Close the case. The culprits are dead",
+        "hint": "That is true. It is also convenient.",
+        "result": "The file goes into a cupboard. In Odessa a steamer is given a new name.",
+        "public": {
+          "head": "NO FURTHER QUESTIONS",
+          "body": "The inquiry into the night train has ended. The railway asks passengers for Moscow to be on the platform in good time."
+        }
+      }
+    ]
+  },
+  {
+    "id": "submarines",
+    "title": "The Seal and the Witch",
+    "place": "Liepāja",
+    "date": "1927",
+    "text": [
+      "Two submarines have come from France. One is called the Seal. The other is called Spīdola, after the witch in the national epic who changes sides. The whole coast has turned out to see them, which is not what a submarine is for."
+    ],
+    "voices": [
+      ["A naval officer", "With two of them we can defend the coast on alternate days."],
+      ["A Social Democrat", "May I ask how many schools there are in a submarine?"]
+    ],
+    "archive": "The submarines Ronis and Spīdola were launched in Nantes and Le Havre in 1926 and joined the fleet in 1927. The Soviet navy took them over in 1940. They were scuttled at Liepāja in June 1941, when the Germans came.",
+    "options": [
+      {
+        "id": "sea",
+        "label": "Keep both of them at sea",
+        "hint": "Coal, oil and forty wages.",
+        "result": "They vanish off Kolka for three days. The Admiral says that this is what is supposed to happen, and is seen to count the hours.",
+        "headline": "THE FLEET CANNOT BE SEEN",
+        "body": "This is said to be good news."
+      },
+      {
+        "id": "sundays",
+        "label": "Open them to the public on Sundays",
+        "hint": "People paid for them. Let them look.",
+        "result": "Nine thousand people go through the Seal in a month. One of them has taken home the cap of the periscope.",
+        "headline": "NINE THOUSAND UNDER WATER",
+        "body": "Visitors were asked not to touch anything. The Seal is now back at the surface."
+      },
+      {
+        "id": "herring",
+        "label": "Use one against the smugglers",
+        "hint": "Finland would be grateful. The fishermen would be interested.",
+        "result": "It rises in the middle of six fast boats at three in the morning. The boats applaud, and scatter."
+      }
+    ]
+  },
+  {
+    "id": "correspondents",
+    "title": "Our Rīga correspondent",
+    "place": "A café opposite the Opera",
+    "date": "",
+    "text": [
+      "Foreign newspapers are not welcome in Moscow, so they report on it from Rīga. This month, without leaving their tables, they have overthrown the Soviet government twice, shot a marshal, and let it snow in the Crimea in June.",
+      "Moscow holds you responsible for all of it, and most of all for the snow."
+    ],
+    "voices": [
+      ["A foreign correspondent", "I have never invented anything. I buy from people who do."],
+      ["The waiter", "Table four is for revolutions. The famine is by the window."]
+    ],
+    "archive": "All through the 1920s Western papers wrote about the Soviet Union from Rīga, and “our Rīga correspondent” became a byword for rumour. In March 1927 a member of the British House of Commons asked the government to read Russian newspapers instead.",
+    "options": [
+      {
+        "id": "leave",
+        "label": "Leave them alone. It is a free country",
+        "hint": "They pay for their coffee in pounds.",
+        "result": "They stay. On Friday the Kremlin burns down.",
+        "headline": "THE KREMLIN IS STILL THERE",
+        "body": "A traveller who arrived this morning saw it. He was asked by fourteen newspapers whether he was sure."
+      },
+      {
+        "id": "one",
+        "label": "Ask them to check one story in three",
+        "hint": "As a courtesy.",
+        "result": "They agree. It turns out to be the weather."
+      },
+      {
+        "id": "expel",
+        "label": "Put the worst one on a train",
+        "hint": "There is a little list. Moscow has sent it.",
+        "result": "He writes the best article of his life in the sleeping car. It is about you.",
+        "headline": "A CORRESPONDENT LEAVES US",
+        "body": "He was seen off by all his colleagues. Each of them reported a different reason."
+      }
+    ]
+  },
+  {
+    "id": "ice",
+    "title": "The sea is closed",
+    "place": "The Gulf of Rīga",
+    "date": "February 1929",
+    "text": [
+      "The Baltic has frozen from shore to shore. Steamers are standing in it like houses, and aeroplanes are dropping bread to them. You own one large icebreaker and, since January, a printed tariff of what it costs to be rescued by it."
+    ],
+    "voices": [
+      ["Captain of the icebreaker", "I can reach six of them before the coal runs out. I would rather that somebody else chose."],
+      ["A grocer", "There is bread in the shops until Thursday week. After that there is a view of the ships that have it."]
+    ],
+    "archive": "In February 1929 the Baltic froze as it had not for decades. Steamers caught in the ice were fed from the air. The state icebreaker Krišjānis Valdemārs, built in Glasgow in 1925, was the pride of Rīga’s harbour. The government had approved its tariff that January.",
+    "options": [
+      {
+        "id": "grain",
+        "label": "Grain and coal first",
+        "hint": "The country eats. The rest of the world waits.",
+        "result": "Four ships come in with their masts white. The dockers unload at twenty-eight degrees of frost, and keep the coal dust on, because it is warmer.",
+        "headline": "BREAD COMES IN ON THE ICE",
+        "body": "It arrived behind the icebreaker, in single file, like ducklings."
+      },
+      {
+        "id": "tariff",
+        "label": "Whoever pays the tariff",
+        "hint": "It was printed for this.",
+        "result": "The tariff is respected. So is the captain of a small ship from Estonia, who cannot pay it, and plays cards with his crew until April.",
+        "headline": "RESCUE, FIRST AND SECOND CLASS",
+        "body": "The tariff is displayed at the harbour office. It has been photographed by a Swedish newspaper."
+      },
+      {
+        "id": "all",
+        "label": "All of them, and forget the tariff",
+        "hint": "Coal costs money. So does a reputation.",
+        "result": "The captains of nine nations sign a letter of thanks. It is the only paper that all nine have ever signed.",
+        "headline": "NINE FLAGS IN THE HARBOUR",
+        "body": "The icebreaker came in last, without coal, and was towed the last mile by those it had rescued."
+      }
+    ]
+  },
+  {
+    "id": "gustav",
+    "title": "A king comes to look",
+    "place": "The quay at Rīga",
+    "date": "June 1929",
+    "text": [
+      "The King of Sweden is coming by sea. Rīga belonged to his crown once, and people still speak of “the good Swedish times”, although at the time they did not call them that.",
+      "The Castle has nineteen matching plates."
+    ],
+    "voices": [
+      ["Chief of protocol", "We are borrowing the other forty from the French, who are asking why."],
+      ["A deputy of the left", "I shall not bow. I have a bad back."]
+    ],
+    "archive": "Gustav V visited Rīga in June 1929, after President Zemgals had been in Stockholm. “The good Swedish times” is what Latvians call the seventeenth century, when Rīga was the largest city in the Swedish realm.",
+    "options": [
+      {
+        "id": "china",
+        "label": "A parade, a gala and the best china",
+        "hint": "He has seen better. He has not been asked so nicely.",
+        "result": "It does not rain, nothing is dropped, and the French count their plates on Monday and find forty-one.",
+        "headline": "THE KING OF SWEDEN IN RĪGA",
+        "body": "The good Swedish times came back for three days, and this time paid their own fare."
+      },
+      {
+        "id": "school",
+        "label": "Show him a school, a farm and a building site",
+        "hint": "What there is to be proud of has mud on it.",
+        "result": "The children sing in Swedish. They have learned it by ear, and nobody finds out what they actually sang.",
+        "headline": "A KING IN RUBBER BOOTS",
+        "body": "They were lent by a farmer near Sigulda, who has asked for them back and will not have them cleaned."
+      },
+      {
+        "id": "timber",
+        "label": "Seat his party among the timber merchants",
+        "hint": "A royal visit comes once. Orders can come every year.",
+        "result": "By the dessert there is a price list in every Swedish pocket."
+      }
+    ]
+  },
+  {
+    "id": "rainis",
+    "title": "The poet",
+    "place": "Majori",
+    "date": "12 September 1929",
+    "variants": [
+      {
+        "id": "own",
+        "text": [
+          "Rainis has died at the seaside. He wrote the plays that people know by heart, went to prison and into exile for his opinions, came home to a state that he had dreamed of aloud, and served it as a minister. He had hoped to be its President. It did not occur to enough people.",
+          "He sat with your party in the house. The whole country would like to walk behind him."
+        ],
+        "options": [{ "id": "party", "label": "Let it be the party’s funeral. He was ours" }]
+      }
+    ],
+    "text": [
+      "Rainis has died at the seaside. He wrote the plays that people know by heart, went to prison and into exile for his opinions, came home to a state that he had dreamed of aloud, and served it as a minister. He had hoped to be its President. It did not occur to enough people.",
+      "The whole country would like to walk behind him. His party would like to walk in front."
+    ],
+    "voices": [
+      ["A schoolgirl", "We never had to learn him. We knew him already."],
+      ["A deputy of the right", "He was a Social Democrat. Must we close the shops?"]
+    ],
+    "archive": "Rainis, whose name was Jānis Pliekšāns, died on 12 September 1929 and was buried in Rīga on the 15th. He had been Minister of Education from December 1926 to January 1928. The cemetery where he lies now has his name.",
+    "options": [
+      {
+        "id": "state",
+        "label": "A funeral by the state, and the day off",
+        "hint": "It is not about his party.",
+        "result": "It takes the procession three hours to pass. Nobody has asked them to be quiet.",
+        "headline": "THE COUNTRY WALKS BEHIND RAINIS",
+        "body": "We have nothing to add to what he wrote himself."
+      },
+      {
+        "id": "party",
+        "label": "Leave it to his party and the theatre",
+        "hint": "Correct. It will be noticed that it was only correct.",
+        "result": "The red flags go first. Behind them walks everybody else.",
+        "headline": "RAINIS IS BURIED",
+        "body": "The state sent a wreath. The people came."
+      },
+      {
+        "id": "books",
+        "label": "His plays, printed for every school",
+        "hint": "The day off can be had from any government.",
+        "result": "They are out by spring. In one parish they are read aloud at the dairy, and for a week the milk is late.",
+        "headline": "RAINIS FOR EVERY SCHOOL",
+        "body": "The printers have asked to keep the proofs."
+      }
+    ]
+  },
+  {
+    "id": "film",
+    "title": "The Bear-slayer goes to the pictures",
+    "place": "A cinema in Rīga",
+    "date": "3 March 1930",
+    "text": [
+      "The Home Guard has made a film, the longest that the country has ever made. The hero of the national epic tears a bear in half, wakes up in the twentieth century, and wins the war of independence. It takes him an hour and forty minutes.",
+      "The villain, a black knight, is quite clearly a German, although the film is silent."
+    ],
+    "voices": [
+      ["The German envoy", "He clicks his heels. One hears it."],
+      ["The cinema owner", "Sold out until April. At the end they stand up and sing, and then I cannot get them to leave."]
+    ],
+    "archive": "Lāčplēsis, directed by Aleksandrs Rusteiķis and produced by the Home Guard, had its first night on 3 March 1930. It has survived and been restored, and is part of the Latvian Culture Canon.",
+    "options": [
+      {
+        "id": "weep",
+        "label": "Go to the first night, and be seen to weep",
+        "hint": "It is dark. You will have to weep audibly.",
+        "result": "Everybody around you is weeping as well. It turns out that nobody had to try.",
+        "headline": "NOT A DRY EYE IN THE HOUSE",
+        "body": "The bear has been well reviewed."
+      },
+      {
+        "id": "halls",
+        "label": "Show it free of charge in every parish hall",
+        "hint": "A projector, a white sheet, and a man who can mend both.",
+        "result": "In Rucava the sheet is hung in a barn. When the bear appears, the horses leave.",
+        "headline": "THE BEAR-SLAYER ON TOUR",
+        "body": "He has now been seen in two hundred parishes, and shot at in one."
+      },
+      {
+        "id": "heels",
+        "label": "Have a word with the director about the heels",
+        "hint": "Berlin buys butter.",
+        "result": "The heels are cut. In the new version the knight arrives in complete silence, like everybody else in it.",
+        "public": {
+          "head": "FORTY SECONDS",
+          "body": "They are missing from the film since Tuesday. Those who saw them on Monday are being asked about it."
+        }
+      }
+    ]
+  },
+  {
+    "id": "zeppelin",
+    "title": "Somebody fired at the Zeppelin",
+    "place": "Near the Soviet border",
+    "date": "September 1930",
+    "text": [
+      "The airship Graf Zeppelin has passed over the country on its way to Moscow. Everybody looked up, and somebody shot. Berlin has asked who it was. Moscow says that it was you.",
+      "Your border guard has counted its cartridges, and is two short."
+    ],
+    "voices": [
+      ["A lieutenant", "The men were greeting it."],
+      ["A Soviet diplomat", "Our soldiers do not fire at airships. They would have to fill in a form."]
+    ],
+    "archive": "In September 1930 shots were reported at the Graf Zeppelin near the Russian border, on its flight to Moscow. The Soviet side blamed Latvia. “Somebody lied” was the headline in Auckland. The lieutenant and his cartridges are invented.",
+    "options": [
+      {
+        "id": "them",
+        "label": "Say that it was the Russians",
+        "hint": "They said it first about you.",
+        "result": "For a week two governments accuse each other of being able to hit something at that height.",
+        "headline": "IT WAS NOT US",
+        "body": "It was not them either, says Moscow. The Zeppelin has been asked whether it is certain."
+      },
+      {
+        "id": "count",
+        "label": "Publish the number of the cartridges",
+        "hint": "Two. It is not a large number.",
+        "result": "It is the first time in years that anybody has believed an army.",
+        "headline": "TWO CARTRIDGES ARE MISSING",
+        "body": "The army has said so itself. Foreign newspapers have printed it under “Curiosities”."
+      },
+      {
+        "id": "invite",
+        "label": "Apologise to nobody, and invite it to come again",
+        "hint": "Next time it might stop.",
+        "result": "It comes back in the spring. Trams stop, cows lie down, and nobody fires.",
+        "headline": "COME AGAIN, SAYS RĪGA",
+        "body": "The sky will be kept free, the government promises."
+      }
+    ]
+  },
+  {
+    "id": "legation",
+    "title": "The house where they read Pravda",
+    "place": "The American legation, Rīga",
+    "date": "1931",
+    "text": [
+      "The United States do not recognise the Soviet Union, so they watch it from Rīga. In a house full of newspapers young Americans read Pravda from the first line to the last, with a pencil. They know more than Moscow does about the price of galoshes in Omsk.",
+      "Moscow calls it a nest of spies. London, Berlin and Warsaw have opened nests of their own."
+    ],
+    "voices": [
+      ["A secretary of legation", "We only read what they print. It has not occurred to anybody there."],
+      ["A police officer", "In that café every third man is listening. The other two are being paid to talk."]
+    ],
+    "archive": "There was no American embassy in Moscow until the end of 1933, and the legation in Rīga had a section that studied the Soviet Union. From 1931 one of its young men was George Kennan, who later shaped American policy in the Cold War.",
+    "options": [
+      {
+        "id": "let",
+        "label": "Let them read",
+        "hint": "It is not forbidden, and they pay their rent.",
+        "result": "Another cart of newspapers arrives. The postman asks for a second postman.",
+        "headline": "NOTHING TO SEE IN THAT STREET",
+        "body": "Several gentlemen were seen there, seeing it."
+      },
+      {
+        "id": "share",
+        "label": "Ask whether they would share what they find",
+        "hint": "Everybody else in the café would like to know, too.",
+        "win": {
+          "result": "You are given a page a month. It is mostly about galoshes. Twice it is not.",
+          "public": {
+            "head": "A SUBSCRIPTION",
+            "body": "The Foreign Ministry has taken to reading about footwear in Siberia. Nobody can say why."
+          }
+        },
+        "lose": {
+          "result": "They are very polite, and unfortunately out of paper.",
+          "public": { "head": "OUT OF PAPER", "body": "It is said to have happened to a large country with a great many forests." }
+        }
+      },
+      {
+        "id": "curtains",
+        "label": "Ask them to do it with the curtains drawn",
+        "hint": "Moscow would call that a gesture.",
+        "result": "The curtains are drawn. Now everybody knows which house it is."
+      }
+    ]
+  },
+  {
+    "id": "dalins",
+    "title": "Fifty kilometres on foot",
+    "place": "Los Angeles",
+    "date": "3 August 1932",
+    "text": [
+      "Latvia sent two athletes to the Olympic Games, because that was the money. One of them, Jānis Daliņš, has walked fifty kilometres faster than anybody except an Englishman. It is the first Olympic medal that the country has ever won.",
+      "In a year with nothing in it people have something to talk about. In Valmiera they are walking to work with their elbows out."
+    ],
+    "voices": [
+      ["A boy from Valmiera", "He used to come past our gate. We thought he was late for something."],
+      ["Finance Minister", "Fifty kilometres. He could have started from here."]
+    ],
+    "archive": "Jānis Daliņš came second in the 50 kilometres walk in Los Angeles on 3 August 1932. It was Latvia’s first Olympic medal, won by one of the only two athletes whom it had sent.",
+    "options": [
+      {
+        "id": "station",
+        "label": "Meet him at the station with everybody",
+        "hint": "It costs a band and a wreath, and nobody has to queue for it.",
+        "result": "The crowd is so large that the train arrives forty minutes late. It had to come in at a walk.",
+        "headline": "SILVER, ON FOOT",
+        "body": "The unemployed of three parishes walked to Rīga to see him. They say that it was not difficult."
+      },
+      {
+        "id": "fields",
+        "label": "Sports grounds, built by people without work",
+        "hint": "Two shovels with one coin.",
+        "result": "By autumn there are nineteen. The one in Limbaži has a hill in it, because nobody had the heart to stop digging.",
+        "headline": "NINETEEN SPORTS GROUNDS",
+        "body": "Every one of them begins with a line drawn in the sand, and somebody walking along it."
+      },
+      {
+        "id": "thrift",
+        "label": "A telegram. It is a hard year",
+        "hint": "Forty santīms a word.",
+        "result": "The budget allows nine words. They take the Cabinet an hour, and are the shortest thing that it has ever agreed on."
+      }
+    ]
+  },
+  {
+    "id": "onehat",
+    "title": "The gentlemen are asked to be seated",
+    "place": "The Saeima",
+    "date": "Autumn 1932",
+    "variants": [
+      {
+        "id": "own",
+        "text": [
+          "Of the hundred deputies one is a woman, and she is from your party. Your own committee wanted her in, although a general had more votes. She has been there for a year. There is still no mirror in the building, and the bell still rings for “the gentlemen”.",
+          "In 1920, when the constitution was written, there were six. Then came lists on which voters could cross out names."
+        ]
+      }
+    ],
+    "text": [
+      "Of the hundred deputies one is a woman. She has been there for a year. There is still no mirror in the building, and the bell still rings for “the gentlemen”.",
+      "In 1920, when the constitution was written, there were six. Then came lists on which voters could cross out names."
+    ],
+    "voices": [
+      ["An usher", "I say “gentlemen”, and look up, and say it again."],
+      ["A voter in Cēsis", "I did not cross her out. I crossed out the other ninety."]
+    ],
+    "archive": "Berta Pīpiņa, a teacher and journalist, sat in the fourth Saeima as its only woman. The committee of the Democratic Centre had asked for her, although a general on the same list had more votes. The three Saeimas before had none. The Soviet authorities deported her, and she died in Siberia in 1942.",
+    "options": [
+      {
+        "id": "bill",
+        "label": "Give a day to what she has been asking for",
+        "hint": "Mothers, wages, schools. It has been “next week” since November.",
+        "result": "Forty deputies go for a smoke. Those who stay pass two paragraphs out of nine, and are surprised by themselves.",
+        "headline": "TWO PARAGRAPHS OUT OF NINE",
+        "body": "The other seven have been sent to a committee of gentlemen."
+      },
+      {
+        "id": "lists",
+        "label": "Ask every party for two women on its next list",
+        "hint": "Asking is free. So is saying yes.",
+        "result": "All agree at once. It strikes nobody that the next list is in 1934.",
+        "headline": "EVERY PARTY AGREES",
+        "body": "We print this because it is rare."
+      },
+      {
+        "id": "mirror",
+        "label": "Order a mirror",
+        "hint": "Begin somewhere.",
+        "result": "It is hung on Monday. By Wednesday there is a queue of gentlemen in front of it."
+      }
+    ]
+  },
+  {
+    "id": "token",
+    "title": "A token",
+    "place": "The Ministry of Finance",
+    "date": "December 1933",
+    "text": [
+      "The next instalment for the American flour of 1919 is due on 15 December. The reserve has other plans. Washington has let it be known that it would accept a “token”, which is English for a coin that nobody expects you to miss."
+    ],
+    "voices": [
+      ["Finance Minister", "How small may it be before it becomes an insult?"],
+      ["A clerk", "The French have found the answer. It is nothing at all."]
+    ],
+    "archive": "Latvia offered a token payment in December 1933, and Washington accepted it. A few months later an American law put an end to tokens, and Latvia stopped paying, like nearly everybody else. Finland paid.",
+    "options": [
+      {
+        "id": "token",
+        "label": "Send a token, and a long letter",
+        "hint": "The letter will be the more valuable of the two.",
+        "result": "It is acknowledged with thanks. The stamp on the acknowledgement costs more.",
+        "headline": "A TOKEN FOR WASHINGTON",
+        "body": "It was sent in one envelope, and did not need the second."
+      },
+      {
+        "id": "all",
+        "label": "Pay the whole instalment",
+        "hint": "It was good flour.",
+        "result": "The New York papers print a map to show where you are. It is the first time that they have needed one for good news.",
+        "headline": "WE HAVE PAID",
+        "body": "So has Finland. That is the end of the list."
+      },
+      {
+        "id": "nothing",
+        "label": "Pay nothing, and say why",
+        "hint": "Thirty-nine thousand people here have nothing either.",
+        "result": "Your reasons are excellent, and fill four pages. Washington files them with those of a good many other states.",
+        "headline": "NOT THIS WINTER",
+        "body": "America has been told that the bread is needed here."
       }
     ]
   },
@@ -2305,6 +3325,337 @@
         "label": "Show them the door",
         "hint": "Your own people will enjoy it. They may not come back.",
         "result": "They go down the stairs very slowly, in case you should call after them."
+      }
+    ]
+  },
+  {
+    "id": "c_cow",
+    "title": "Whose cow is it?",
+    "place": "A new farm near Jēkabpils",
+    "date": "",
+    "text": [
+      "The people who were given land by your law have borrowed for a house, for a well and for a cow. The house is up. The well is dry. The cow has been pawned twice, to two banks, and gives milk to neither.",
+      "There are several thousand such cows."
+    ],
+    "voices": [
+      ["A new farmer", "I fought for this land. Now I am fighting for the third instalment."],
+      ["Director of the Land Bank", "I have never seen so many people so proud of what they owe."]
+    ],
+    "options": [
+      {
+        "id": "years",
+        "label": "Give them five more years",
+        "hint": "The bank will live. It has a roof already.",
+        "result": "In the evening somebody drives a decorated cow past the bank. It stops there, from habit.",
+        "headline": "FIVE MORE YEARS FOR THE NEW FARMS",
+        "body": "The cows have not been told, so as not to make them careless."
+      },
+      {
+        "id": "together",
+        "label": "One bull, one thresher and one dairy for ten farms",
+        "hint": "Everybody is for it. Nobody wants to be second in the queue.",
+        "result": "It works from the second year. In the first they meet every Sunday, to say why it cannot.",
+        "headline": "TEN FARMS, ONE THRESHER",
+        "body": "The order in which it goes round was settled by drawing straws, and then by not speaking until Easter."
+      },
+      {
+        "id": "law",
+        "label": "A debt is a debt",
+        "hint": "The banks will be pleased. They are always the first to say so.",
+        "result": "Three hundred farms are sold. They are bought by neighbours, who look the other way while they pay."
+      }
+    ]
+  },
+  {
+    "id": "c_tailor",
+    "title": "A certificate from Moscow Street",
+    "place": "Your waiting room",
+    "date": "",
+    "text": [
+      "The tailor from Moscow Street is in the waiting room. He became a citizen under your law, and has brought you a waistcoat. He will not hear of money. He would like to know, since he is here, why the policeman still asks him where he comes from."
+    ],
+    "voices": [["The tailor", "I told him: from Moscow Street. He asked what I was doing there. I said: living, since 1889."]],
+    "options": [
+      {
+        "id": "walk",
+        "label": "Walk home with him, and past the policeman",
+        "hint": "It is on your way, if you go the wrong way.",
+        "result": "The policeman salutes the tailor, by mistake. After that it is difficult to stop.",
+        "headline": "A WALK IN THE MOSCOW SUBURB",
+        "body": "A well-known politician was seen there on foot, in a new waistcoat."
+      },
+      {
+        "id": "order",
+        "label": "Send an order to the police",
+        "hint": "In writing, with a number.",
+        "result": "The policeman now asks everybody. It takes him until evening to get to the end of the street."
+      },
+      {
+        "id": "pay",
+        "label": "Pay for the waistcoat, and say that you will look into it",
+        "hint": "It fits very well.",
+        "result": "It is looked into. It is lined with silk."
+      }
+    ]
+  },
+  {
+    "id": "c_hares",
+    "title": "Radio hares",
+    "place": "The Post Office",
+    "date": "",
+    "text": [
+      "According to the licences the country has nine thousand wireless sets. According to the washing lines on the roofs it has thirty thousand. People who listen without paying are called radio hares. The Post Office would like dogs."
+    ],
+    "voices": [
+      ["Post Office inspector", "In one house everybody was humming the evening concert. They said that they had thought of it themselves."]
+    ],
+    "options": [
+      {
+        "id": "hunt",
+        "label": "Send out inspectors",
+        "hint": "They will need ladders.",
+        "result": "Ten thousand washing lines are taken in within one night. For a week people hang their shirts in the kitchen.",
+        "headline": "THE HARE SEASON IS OPEN",
+        "body": "The Post Office reminds the public that a wire does not dry anything."
+      },
+      {
+        "id": "half",
+        "label": "Half price, and no questions",
+        "hint": "A small fee that is paid is larger than a large one that is not.",
+        "result": "Twenty thousand hares come in and pay. Several of them have been employed by the Post Office for years.",
+        "headline": "AMNESTY FOR HARES",
+        "body": "They were asked to form a queue. It reached the bridge."
+      },
+      {
+        "id": "let",
+        "label": "Let them listen",
+        "hint": "They are at least at home.",
+        "result": "The evening talk on tax morality has never had so many listeners."
+      }
+    ]
+  },
+  {
+    "id": "c_ditch",
+    "title": "What the water left",
+    "place": "Latgale",
+    "date": "",
+    "text": [
+      "It is two harvests since the great rain. The relief has been eaten, the postponed debts are no longer postponed, and there is still a rowing boat in the school at Rēzekne, because nobody knows whose it is.",
+      "An engineer says that the whole plain could be drained. He has been saying so since 1912."
+    ],
+    "voices": [["A farmer", "I have bought a duck. It is a kind of insurance."]],
+    "options": [
+      {
+        "id": "drain",
+        "label": "Dig: forty kilometres of ditches by winter",
+        "hint": "With wages, and boots.",
+        "result": "By November the water knows where to go. The people who dug are paid in cash. Several have never held a banknote that was theirs.",
+        "headline": "FORTY KILOMETRES OF DITCHES",
+        "body": "They run downhill. The engineer was there to see it, and had to sit down."
+      },
+      {
+        "id": "seed",
+        "label": "Forgive the seed, and only the seed",
+        "hint": "It is gone in any case.",
+        "result": "The first sack of the new harvest is brought to Rīga as a present. It is damp."
+      },
+      {
+        "id": "later",
+        "label": "Study the drainage plan",
+        "hint": "It has been studied since 1912.",
+        "result": "The plan is put into a drawer. The drawer is in the cellar, and the cellar is wet.",
+        "public": {
+          "head": "A PLAN FROM 1912",
+          "body": "It is being studied. The first page has been read by four governments and an emperor."
+        }
+      }
+    ]
+  },
+  {
+    "id": "c_dockers",
+    "title": "The cranes have stopped",
+    "place": "The harbour of Rīga",
+    "date": "",
+    "text": [
+      "The dockers have put down their hooks. They want what they earned before the war, and a roof under which to wait for ships. Butter is standing in the sun. The butter is not on strike."
+    ],
+    "voices": [
+      ["A docker", "I load butter all day. Ask me what is on my bread."],
+      ["A shipowner", "I sympathise. I also have a ship that leaves at four."]
+    ],
+    "options": [
+      {
+        "id": "talk",
+        "label": "Bring both sides to one table, and lock the door",
+        "hint": "They will want supper.",
+        "result": "They come out at five in the morning, with a wage, a roof and one hangover between them.",
+        "headline": "THE CRANES ARE TURNING AGAIN",
+        "body": "The butter has been inspected. It will be sold as cheese."
+      },
+      {
+        "id": "soldiers",
+        "label": "Let soldiers load the ships",
+        "hint": "It will be done by evening, and remembered for years.",
+        "result": "The ships leave on time. A crate marked “fragile” is dropped with great discipline.",
+        "headline": "BAYONETS IN THE HARBOUR",
+        "body": "Nobody was hurt. The dockers stood along the railings, and gave advice."
+      },
+      {
+        "id": "roof",
+        "label": "Build them the roof, and say nothing about the wage",
+        "hint": "Planks are cheaper than principles.",
+        "result": "They wait for ships in the dry now, and discuss the wage there."
+      }
+    ]
+  },
+  {
+    "id": "c_teachers",
+    "title": "Paid in promises",
+    "place": "A school in Vidzeme",
+    "date": "",
+    "text": [
+      "The teachers of several parishes have not been paid since Christmas. They have gone on teaching. This week the older children wrote to you, as an exercise in the use of the conditional: “If the teacher were paid, she would be able to buy shoes.”"
+    ],
+    "voices": [["A school inspector", "The grammar is faultless."]],
+    "options": [
+      {
+        "id": "pay",
+        "label": "Pay them today, out of the reserve",
+        "hint": "And answer the letter. They will be marking it.",
+        "result": "The answer comes back from the school, with two commas added in red.",
+        "headline": "“IF THE TEACHER WERE PAID”",
+        "body": "She has been. The class has gone on to the future tense."
+      },
+      {
+        "id": "wood",
+        "label": "Ask the parishes to pay them in firewood and potatoes",
+        "hint": "It was done before the war. That is what is wrong with it.",
+        "result": "A teacher in Piebalga now has potatoes until 1940."
+      },
+      {
+        "id": "merge",
+        "label": "Close the smallest schools, and pay the rest",
+        "hint": "It is arithmetic.",
+        "result": "It is arithmetic. In winter it is nine kilometres on foot, one way.",
+        "headline": "FORTY SCHOOLS CLOSE",
+        "body": "The benches have been given to forty others. The children were asked to bring themselves."
+      }
+    ]
+  },
+  {
+    "id": "c_border",
+    "title": "The man who went to look for a cow",
+    "place": "The Soviet border, near Zilupe",
+    "date": "",
+    "text": [
+      "A farmer went after his cow in the fog and has not come back. The cow has. On the other side they say that he is a spy, that he has confessed, and that they would exchange him for somebody who is sitting in your prison and really is one."
+    ],
+    "voices": [
+      ["His wife", "He cannot even keep a secret at Christmas."],
+      ["Border commander", "The fog was real. I would not swear to the rest."]
+    ],
+    "options": [
+      {
+        "id": "swap",
+        "label": "Exchange them",
+        "hint": "One farmer for one spy. The farmer is worth more.",
+        "result": "They pass each other in the middle of the bridge. The farmer says good morning.",
+        "headline": "A FARMER COMES HOME",
+        "body": "He has been told everything about himself that he did not know. The cow recognised him."
+      },
+      {
+        "id": "note",
+        "label": "Send a protest, and publish it",
+        "hint": "Moscow collects them.",
+        "result": "Moscow regrets that the weather is not a matter for diplomacy. In spring he walks home by himself, thinner, and will not speak about it.",
+        "headline": "A PROTEST TO MOSCOW",
+        "body": "It concerns a man, a cow and a good deal of fog."
+      },
+      {
+        "id": "fence",
+        "label": "Say nothing, and double the guard",
+        "hint": "One pair of eyes for every hundred paces.",
+        "result": "No further cows are lost. His wife writes to you every month. The letters are very short.",
+        "public": {
+          "head": "FOG NEAR ZILUPE",
+          "body": "People who live there are asked to count their cattle in the evening, and not to go after what is missing."
+        }
+      }
+    ]
+  },
+  {
+    "id": "c_butterhill",
+    "title": "Too much of a good thing",
+    "place": "The cold stores, Rīga",
+    "date": "",
+    "text": [
+      "The cows have done better than the plan. There is more butter than there are casks, and more casks than there are ships. The Ministry of Agriculture is congratulated wherever it goes, and is beginning to dislike it."
+    ],
+    "voices": [["Dairy instructor", "We told every farmer to feed them properly. Then they all did."]],
+    "options": [
+      {
+        "id": "school",
+        "label": "Butter on every school lunch",
+        "hint": "It melts either way.",
+        "result": "The children gain four pounds each by Easter. One of them asks whether there is a law against jam.",
+        "headline": "BUTTER GOES TO SCHOOL",
+        "body": "It is eaten before the first lesson. The arithmetic is said to have improved."
+      },
+      {
+        "id": "export",
+        "label": "Find a ship, any ship",
+        "hint": "London does not ask how it got there.",
+        "result": "It is a coal ship. London orders more of “the interesting dark sort”."
+      },
+      {
+        "id": "price",
+        "label": "Let the price fall",
+        "hint": "The towns will be pleased. They do not milk.",
+        "result": "For a month Rīga bakes as if somebody were getting married."
+      }
+    ]
+  },
+  {
+    "id": "c_receipt",
+    "title": "A receipt for curtains",
+    "place": "The State Controller’s office",
+    "date": "",
+    "text": [
+      "The State Controller has found that the new curtains of a minister’s office cost as much as a parish school. The minister says that he does not know what curtains cost. That is what the Controller is complaining about.",
+      "He is from a party that you cannot do without. The curtains are green."
+    ],
+    "voices": [
+      ["State Controller", "I have the receipt, the tailor, and the brother-in-law of the tailor."],
+      ["The minister", "They were there when I came."]
+    ],
+    "options": [
+      {
+        "id": "print",
+        "label": "Hand the receipt to the newspapers",
+        "hint": "It will be read aloud on trams.",
+        "result": "By Saturday every tram conductor knows the price of a metre of green velvet. The minister has asked for blinds.",
+        "headline": "A SCHOOL’S WORTH OF CURTAINS",
+        "body": "We print the receipt. The parish of Nereta, which has no school, asks for one metre as a souvenir."
+      },
+      {
+        "id": "repay",
+        "label": "Let him pay it back, quietly",
+        "hint": "Quietly means that only the ministries will know.",
+        "result": "He pays in seven instalments. The curtains stay. They are now the only thing in the office that has been paid for.",
+        "public": {
+          "head": "CURTAINS",
+          "body": "There is a pair of them in a ministry about which nobody wishes to be asked. They are said to be green."
+        }
+      },
+      {
+        "id": "lose",
+        "label": "Lose the receipt",
+        "hint": "Things do get lost behind curtains.",
+        "result": "It is lost. The Controller has a copy, and an excellent memory.",
+        "public": {
+          "head": "LOST AND NOT FOUND",
+          "body": "One receipt, green in subject. The State Controller asks the finder to look at the back of it, where his name is."
+        }
       }
     ]
   },
@@ -2892,6 +4243,496 @@
         "label": "Tell them what has happened",
         "hint": "They may laugh. That would be a first for them.",
         "result": "They laugh. An old lady in the front row says that she could do with a drink."
+      }
+    ]
+  },
+  {
+    "id": "f_lighthouse",
+    "title": "The light that nobody ordered",
+    "place": "An island off Kurzeme",
+    "date": "",
+    "text": [
+      "An inspector has found a lighthouse keeper who was forgotten in 1915. He has lit his lamp every evening, through two occupations and four governments, and sent a report every month to the Tsar’s ministry in Petrograd. He asks why his lamp oil has stopped."
+    ],
+    "voices": [["The lighthouse keeper", "Nobody told me to put it out."]],
+    "options": [
+      {
+        "id": "pay",
+        "label": "Pay him, from 1915 on",
+        "hint": "In which money is a question.",
+        "result": "He takes it in lamp oil, and asks for a new address for his reports."
+      },
+      {
+        "id": "medal",
+        "label": "Send a medal and an assistant",
+        "hint": "The medal is easy. The assistant will have to like silence.",
+        "result": "The assistant talks. After a month the keeper writes his first letter of complaint in twelve years."
+      }
+    ]
+  },
+  {
+    "id": "f_circus",
+    "title": "One elephant, used",
+    "place": "The customs shed, Rīga",
+    "date": "",
+    "text": [
+      "A circus has gone bankrupt and left an elephant in customs. If it is luggage, it must be stored. If it is livestock, it must be vaccinated. If it is theatre, there is a tax. It has eaten the forms."
+    ],
+    "voices": [["A customs officer", "It is very polite. It opens the door for the ladies."]],
+    "options": [
+      {
+        "id": "forest",
+        "label": "Lend it to the State Forests",
+        "hint": "They have asked for a tractor.",
+        "result": "It pulls logs for one winter, and is entered in the books as a tractor, second-hand, runs on hay."
+      },
+      {
+        "id": "zoo",
+        "label": "Give it to the children of Rīga",
+        "hint": "It comes with an appetite.",
+        "result": "Four thousand children propose a name. It is called after the Minister of Finance, who is asked not to take it personally."
+      },
+      {
+        "id": "form",
+        "label": "Write a new form",
+        "hint": "It has eaten the old ones.",
+        "result": "The form is ready in a month. By then the elephant has been cleared through customs by the elephant."
+      }
+    ]
+  },
+  {
+    "id": "f_atlas",
+    "title": "A country missing",
+    "place": "A bookshop",
+    "date": "",
+    "text": [
+      "The new school atlas has come from a printer in Leipzig, twelve thousand copies. It is beautifully done. Where you are, it says “Livland”, and there is a small picture of an elk."
+    ],
+    "voices": [["A bookseller", "They have offered to take the elk out."]],
+    "options": [
+      {
+        "id": "stamp",
+        "label": "Let the children draw the border in themselves",
+        "hint": "It will never be forgotten.",
+        "result": "Twelve thousand borders are drawn. In Valka several children draw them with the school on both sides."
+      },
+      {
+        "id": "back",
+        "label": "Send them back, with a map",
+        "hint": "Postage is on Leipzig.",
+        "result": "The second printing has the country. The elk is still in it, slightly to the left."
+      }
+    ]
+  },
+  {
+    "id": "f_choirprison",
+    "title": "First prize for the tenors",
+    "place": "The Central Prison",
+    "date": "",
+    "text": [
+      "The choir of the Central Prison has won the preliminary round of the song contest. The final is in June. Four of the tenors are to be released in May, and have asked whether they might stay until it is over."
+    ],
+    "voices": [["The prison governor", "One of them has offered to commit something small."]],
+    "options": [
+      {
+        "id": "guests",
+        "label": "Let them stay as guests",
+        "hint": "It is probably legal. Nobody has ever asked.",
+        "result": "They have a cell with the door open. In June they win, and leave by the front gate, in tune."
+      },
+      {
+        "id": "bus",
+        "label": "Release them, and drive them in for rehearsals",
+        "hint": "It will look odd from the outside.",
+        "result": "It is the first time that anybody has been late for prison and apologised."
+      }
+    ]
+  },
+  {
+    "id": "f_telegram",
+    "title": "One letter",
+    "place": "The telegraph office",
+    "date": "",
+    "text": [
+      "A telegram from London was received as “SEND NO BETTER”. The Export Office looked into its heart, was hurt, and stopped all shipments. The original has now come by post. It says “SEND NO BITTER”. They meant the butter."
+    ],
+    "voices": [["The telegraphist", "It was a windy day. The letters blow about."]],
+    "options": [
+      {
+        "id": "reply",
+        "label": "Answer in one word",
+        "hint": "“BETTER.”",
+        "result": "London understands at once. The order is doubled. Nobody ever finds out what they thought it meant."
+      },
+      {
+        "id": "train",
+        "label": "Send the telegraphists on a course",
+        "hint": "It will be about vowels.",
+        "result": "They come back able to spell in six languages, and ask for the wages of six telegraphists."
+      }
+    ]
+  },
+  {
+    "id": "f_portrait",
+    "title": "More frames than ministers",
+    "place": "The corridor of the Cabinet Office",
+    "date": "",
+    "text": [
+      "Every head of government has an oil painting in the corridor. The painter has two cabinets still to deliver and a third drying. He asks whether in future he may paint the coat and the background first."
+    ],
+    "voices": [["The painter", "The hands I can use again. Nobody looks at the hands."]],
+    "options": [
+      {
+        "id": "photo",
+        "label": "Photographs from now on",
+        "hint": "They are finished before the cabinet is.",
+        "result": "The photographer asks everybody to hold still. It is the longest that this has ever been managed."
+      },
+      {
+        "id": "coat",
+        "label": "Coat first, face later",
+        "hint": "Everybody is much the same up to the collar.",
+        "result": "There are now nine identical coats in the corridor. Visitors are told that this is continuity."
+      }
+    ]
+  },
+  {
+    "id": "f_five",
+    "title": "A pension from everybody",
+    "place": "The Pensions Office",
+    "date": "",
+    "text": [
+      "A man has applied for five soldier’s pensions. He served the Tsar, the Red Army, the Landeswehr, Colonel Bermondt and the Latvian army, between 1914 and 1920, without once leaving his own parish. He has all the papers. He was wounded once in each."
+    ],
+    "voices": [["The applicant", "I never changed sides. The sides changed."]],
+    "options": [
+      {
+        "id": "one",
+        "label": "One pension, the largest",
+        "hint": "He was after all only one man.",
+        "result": "He accepts, and asks whether the wounds could be added up."
+      },
+      {
+        "id": "book",
+        "label": "One pension, and somebody to write it down",
+        "hint": "It is the history of the country, seen from one ditch.",
+        "result": "It becomes the most borrowed book in Zemgale. The other four armies have asked for corrections."
+      }
+    ]
+  },
+  {
+    "id": "f_time",
+    "title": "Twenty minutes past what?",
+    "place": "The railway station, Daugavpils",
+    "date": "",
+    "text": [
+      "The railway keeps Rīga time, the church keeps Rome’s, and the mayor sets the town hall clock by his own watch, which was a present from the Tsar. On Sunday three weddings and a funeral arrived at the same church together."
+    ],
+    "voices": [["The stationmaster", "The train is never late. It is the town that is early."]],
+    "options": [
+      {
+        "id": "gun",
+        "label": "One time, and a gun at noon",
+        "hint": "As in Rīga.",
+        "result": "The gun is fired at noon. The church rings back seven minutes later, on principle."
+      },
+      {
+        "id": "leave",
+        "label": "Leave them their clocks",
+        "hint": "They have managed so far.",
+        "result": "The timetable now has a column for each. It is studied by foreign visitors."
+      }
+    ]
+  },
+  {
+    "id": "f_island",
+    "title": "New land",
+    "place": "The Daugava, below Koknese",
+    "date": "",
+    "text": [
+      "The spring flood has made an island, eighty paces long. Two parishes have claimed it. One has sent a flag and the other a goat. The goat has eaten the flag."
+    ],
+    "voices": [["A parish clerk", "The goat is a matter of record. It has been there since Tuesday."]],
+    "options": [
+      {
+        "id": "goat",
+        "label": "It belongs to whoever is living on it",
+        "hint": "That is the goat.",
+        "result": "It is entered in the land register under “Goat, one”. In the autumn flood it goes back to the river, without paying tax."
+      },
+      {
+        "id": "half",
+        "label": "Half each",
+        "hint": "A fence of forty paces will be needed.",
+        "result": "The fence is finished in September. The river moves it to a third parish."
+      }
+    ]
+  },
+  {
+    "id": "f_ghost",
+    "title": "Somebody walks at night",
+    "place": "Rīga Castle",
+    "date": "",
+    "text": [
+      "The Castle has a ghost. It walks between two and three, on the floor above the President, in boots. The night watchman says that it is a knight of the Livonian Order. The housekeeper says that it is the night watchman."
+    ],
+    "voices": [["The housekeeper", "A knight does not take sugar."]],
+    "options": [
+      {
+        "id": "keep",
+        "label": "Announce it to foreign visitors",
+        "hint": "Every castle in Scotland has one.",
+        "result": "The number of foreign visitors doubles. They ask for a room above the President."
+      },
+      {
+        "id": "sugar",
+        "label": "Lock up the sugar",
+        "hint": "It is an experiment.",
+        "result": "The ghost is not heard again. The watchman has asked for a transfer to a building with a longer history."
+      }
+    ]
+  },
+  {
+    "id": "f_motor",
+    "title": "The first collision",
+    "place": "The corner of Brīvības Street",
+    "date": "",
+    "text": [
+      "There are now enough motor cars in Rīga for two of them to meet. This morning the car of the Prime Minister’s office ran into the car of the opposition. Each driver says that he was going straight on."
+    ],
+    "voices": [["A policeman", "I had only one whistle, so I blew it at both."]],
+    "options": [
+      {
+        "id": "court",
+        "label": "Let a judge decide, as for anybody",
+        "hint": "It will be the best attended case of the year.",
+        "result": "The judge finds that both were on the wrong side of the road, and asks for his remark not to be quoted."
+      },
+      {
+        "id": "horse",
+        "label": "Take a cab to the next sitting",
+        "hint": "It sends a message. It is also slower.",
+        "result": "The horse is applauded in front of the Saeima. It is asked for its opinion by two newspapers."
+      }
+    ]
+  },
+  {
+    "id": "f_rhyme",
+    "title": "The state orders a poem",
+    "place": "The Ministry of Education",
+    "date": "",
+    "text": [
+      "The Ministry has ordered a poem for the opening of a new railway. The poet has delivered it on time. It is very beautiful, and it is about a woman who misses her train."
+    ],
+    "voices": [["The poet", "I was asked for feeling. Punctuality has none."]],
+    "options": [
+      {
+        "id": "print",
+        "label": "Have it read at the opening",
+        "hint": "She does miss it for a reason.",
+        "result": "The guests weep, the ribbon is cut, and the first train leaves nine minutes late, out of respect."
+      },
+      {
+        "id": "verse",
+        "label": "Ask for one more verse, in which she catches the next one",
+        "hint": "There is one at 14.40.",
+        "result": "He writes it. She catches the train, and meets on it the man on whose account she had missed the first."
+      }
+    ]
+  },
+  {
+    "id": "f_beach",
+    "title": "What to wear in the sea",
+    "place": "The beach at Majori",
+    "date": "",
+    "text": [
+      "The beach council has fixed the length of bathing costumes by a show of hands. The hands belonged to gentlemen of over sixty. A sergeant is walking along the water with a tape measure, and has been given an ice cream by every second family."
+    ],
+    "voices": [["The sergeant", "I measure when they are wet. They shrink. It is not simple."]],
+    "options": [
+      {
+        "id": "sergeant",
+        "label": "Give the sergeant a day off, and then another",
+        "hint": "Nobody will write to complain. He might.",
+        "result": "He comes back on Sunday with his wife. She has brought scissors."
+      },
+      {
+        "id": "hours",
+        "label": "Hours for ladies, hours for gentlemen, hours for everybody",
+        "hint": "There are only so many hours.",
+        "result": "The hour for everybody is at six in the morning. It has never been so crowded."
+      }
+    ]
+  },
+  {
+    "id": "f_echo20",
+    "title": "Order, order",
+    "place": "The Saeima",
+    "date": "",
+    "text": [
+      "The Speaker’s bell has worn out. It was cast for a parliament that would ring it twice a day. The foundry asks whether the new one should be louder, or whether something else could be quieter."
+    ],
+    "voices": [["An usher", "On Thursday he used the carafe."]],
+    "options": [
+      {
+        "id": "loud",
+        "label": "A louder bell",
+        "hint": "One hears it from the street already.",
+        "result": "It can be heard in Pārdaugava. Housewives there have begun to put the potatoes on by it."
+      },
+      {
+        "id": "soft",
+        "label": "A softer bell, and a rule: whoever cannot hear it sits down",
+        "hint": "It might even work.",
+        "result": "For three sittings there is such silence that two deputies hear what they are voting on, and vote against it."
+      }
+    ]
+  },
+  {
+    "id": "f_storks",
+    "title": "An engineer’s report on storks",
+    "place": "Along the new telegraph line",
+    "date": "",
+    "text": [
+      "Storks have built on forty-one of the new telegraph poles. Calls from Kuldīga to Rīga are interrupted by a clapping noise. In Kuldīga they had taken it for applause."
+    ],
+    "voices": [["The engineer", "I can move the nests. I cannot move the opinion of the parish."]],
+    "options": [
+      {
+        "id": "poles",
+        "label": "A second pole beside each, for the storks",
+        "hint": "Forty-one poles, and no voters lost.",
+        "result": "The storks inspect the new poles, and go on living on the old ones. The new ones are very good for washing."
+      },
+      {
+        "id": "autumn",
+        "label": "Wait until they leave for Africa",
+        "hint": "It is only until August.",
+        "result": "In August the line falls silent. The mayor of Kuldīga rings up to ask whether he has said something wrong."
+      }
+    ]
+  },
+  {
+    "id": "f_twins",
+    "title": "The mayor was in both places",
+    "place": "Kandava and Sabile",
+    "date": "",
+    "text": [
+      "The same man has been elected mayor of two towns. In fact it is two brothers, who have never been seen together. Each town says that it has the better one."
+    ],
+    "voices": [["The Interior Ministry", "We asked them both to come. One came, twice."]],
+    "options": [
+      {
+        "id": "one",
+        "label": "Let the two towns share one office",
+        "hint": "It would save a stove.",
+        "result": "It is agreed. The brothers take turns, and nobody can say whose turn it is."
+      },
+      {
+        "id": "race",
+        "label": "Ask them to open something together",
+        "hint": "With a photographer.",
+        "result": "The photograph shows two men with the same hat, looking at each other with dislike. Both towns have framed it."
+      }
+    ]
+  },
+  {
+    "id": "f_anthem",
+    "title": "The wrong anthem",
+    "place": "A football ground",
+    "date": "",
+    "text": [
+      "At the match against Lithuania the band played the anthem of a country that has not existed since 1917. Everybody stood up, and then it dawned on everybody. The bandmaster says that he had turned over two pages."
+    ],
+    "voices": [["The Lithuanian captain", "We liked it. We knew the words, unfortunately."]],
+    "options": [
+      {
+        "id": "again",
+        "label": "Play all the anthems again, in the right order",
+        "hint": "It will be dark by half-time.",
+        "result": "The match is finished by the light of two motor cars. It ends one all, or possibly two."
+      },
+      {
+        "id": "burn",
+        "label": "Go through all the music in the army, page by page",
+        "hint": "There are forty years of marches.",
+        "result": "They find three more. One of them is so good that it is given new words, and a new owner."
+      }
+    ]
+  },
+  {
+    "id": "f_sausage",
+    "title": "What is in it?",
+    "place": "The Central Market",
+    "date": "",
+    "text": [
+      "The new food laboratory has examined a sausage. It found pork, garlic, a little of the wrapping, and a tram ticket. The butcher says that it is an old recipe."
+    ],
+    "voices": [["The chemist", "The ticket was valid."]],
+    "options": [
+      {
+        "id": "list",
+        "label": "Print a list every Saturday of who sells what",
+        "hint": "It will be read before the politics.",
+        "result": "By the third Saturday the sausages of Rīga contain nothing but meat. Several customers find them dull."
+      },
+      {
+        "id": "warn",
+        "label": "Warn the butcher in private",
+        "hint": "He has a cousin in every party.",
+        "result": "He is very grateful. You receive a sausage.",
+        "public": {
+          "head": "A TRAM TICKET",
+          "body": "Line 5, punched once. It was found in a place where no tram goes, and the owner can have it back."
+        }
+      }
+    ]
+  },
+  {
+    "id": "f_balloon",
+    "title": "A visitor from above",
+    "place": "A potato field near Dobele",
+    "date": "",
+    "text": [
+      "A balloon has come down with three gentlemen from Belgium in it. They had set out to win a race to Paris. They ask in French where they are, and the farmer tells them, in Latvian, what they have landed on."
+    ],
+    "voices": [["The farmer", "They paid for the potatoes. They kept one."]],
+    "options": [
+      {
+        "id": "dinner",
+        "label": "Dinner, a bath and a ticket to Brussels",
+        "hint": "They have a good deal of rope to declare.",
+        "result": "At home they tell everybody that it is a civilised country, with very large potatoes."
+      },
+      {
+        "id": "charge",
+        "label": "Charge them for landing without a visa",
+        "hint": "There is a stamp for arriving from the sea.",
+        "result": "The stamp says that they came by ship. Belgium has asked which one."
+      }
+    ]
+  },
+  {
+    "id": "f_encyclo",
+    "title": "Volume one",
+    "place": "A publisher’s office",
+    "date": "",
+    "text": [
+      "The first volume of the great encyclopaedia is ready. It goes from A to Aizkraukle, and has a thousand and ten pages. The editors are asking for another forty years."
+    ],
+    "voices": [["The editor", "It is a matter of not leaving anything out. We had a difficulty with the river Abava."]],
+    "options": [
+      {
+        "id": "buy",
+        "label": "Order one for every library",
+        "hint": "All the volumes. Whenever they come.",
+        "result": "Children all over the country now know a great deal about everything that begins with A."
+      },
+      {
+        "id": "short",
+        "label": "Ask them to be brief from B onwards",
+        "hint": "The country begins with L.",
+        "result": "“Berlin” gets half a page. The German envoy counts the lines in “Belgium”."
       }
     ]
   }

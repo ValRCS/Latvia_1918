@@ -100,6 +100,44 @@
       "id": "f16",
       "head": "DEPUTY SPEAKS FOR FIVE HOURS",
       "body": "He was against. It is not certain what it was, since it had been withdrawn in the second hour."
+    },
+    {
+      "id": "f17",
+      "head": "A GOOD YEAR",
+      "body": "The barns are shut with difficulty. In the parish of Vecauce a farmer was seen to smile, and was asked about it by the neighbours."
+    },
+    {
+      "id": "f18",
+      "head": "THE STATE IS SOLVENT",
+      "body": "The Finance Minister has said so three times this week. After the third time people began to ask."
+    },
+    {
+      "id": "f19",
+      "head": "NO MONEY, SAYS MINISTRY",
+      "body": "It was asked by whom it had been spent. It asked for time to reply, and for an envelope."
+    },
+    {
+      "id": "f20",
+      "head": "THE RAILWAY REACHES FURTHER",
+      "body": "One can now get from Rīga to the sea, to the forest and to the point. The point is near Jēkabpils."
+    },
+    { "id": "f21", "head": "MINORITIES, SAYS GENEVA, ARE CONTENT", "body": "We asked them. They have made a list." },
+    {
+      "id": "f22",
+      "head": "A QUESTION FROM GENEVA",
+      "body": "It concerns schools, and has been sent on to the Ministry, which is looking for the drawer."
+    },
+    { "id": "f23", "head": "TWENTY-FIVE PARTIES AGREE", "body": "It was about the date of the summer recess." },
+    {
+      "id": "f24",
+      "head": "CROWDS IN THE STREET",
+      "body": "They had come to look at a motor bus. By evening it had come to look at them."
+    },
+    { "id": "f25", "head": "A WINTER LIKE THE OLD ONES", "body": "Wolves were heard in Ogre. They were asked to move on." },
+    {
+      "id": "f26",
+      "head": "THE HALL WAS FULL",
+      "body": "Six hundred people came to hear about the budget. It turned out that there was a stove."
     }
   ],
   "prices": [
@@ -270,7 +308,207 @@
     },
     { "id": "l41", "head": "BICYCLE RACE", "body": "It was won by a baker’s boy who had not entered. He had rolls to deliver." },
     { "id": "l42", "head": "CONCERT", "body": "The quartet stopped after the second movement, because somebody was snoring in tune." },
-    { "id": "l43", "head": "MISSING", "body": "A goose, grey, answers to “Minister”. The owner asks readers not to draw conclusions." }
+    { "id": "l43", "head": "MISSING", "body": "A goose, grey, answers to “Minister”. The owner asks readers not to draw conclusions." },
+    {
+      "id": "l44",
+      "head": "THE FLOUR TRAIN",
+      "body": "It went through Rēzekne at night, forty wagons long. The children had been put to bed, and stood at the window."
+    },
+    {
+      "id": "l45",
+      "head": "TWO CHAMPIONS",
+      "body": "They have been invited to play each other on the bandstand at Majori. The band has been asked to stop."
+    },
+    { "id": "l46", "head": "ON THE ICE", "body": "A man skated from Salacgrīva to Pērnava with a letter. It was a bill." },
+    {
+      "id": "l47",
+      "head": "ELBOWS",
+      "body": "The police remind the public that walking is not a race. In Valmiera the police were overtaken."
+    },
+    {
+      "id": "l48",
+      "head": "THE KING’S CHAIR",
+      "body": "The restaurant has put a rope round it. A gentleman from Bauska paid five lats to sit in it, and was disappointed."
+    },
+    {
+      "id": "l49",
+      "head": "RAINIS",
+      "body": "A copy of his plays has been returned to the library in Jelgava after nine years. The borrower asks for it back."
+    },
+    {
+      "id": "l50",
+      "head": "HUMMING",
+      "body": "A gentleman was asked to leave tram number 6 for humming the evening concert. He said that he had paid for it."
+    },
+    { "id": "l51", "head": "BORDER TRAFFIC", "body": "A Lithuanian cow was found in a Latvian barn. She has applied for nothing." },
+    {
+      "id": "l52",
+      "head": "THE NEW COIN",
+      "body": "A shopkeeper in Tukums bit into a lats to see whether it was real. It was. The tooth was not."
+    },
+    { "id": "l53", "head": "A PRESIDENTIAL WALK", "body": "The new President was asked for the time by a cyclist, and gave it." },
+    {
+      "id": "l54",
+      "head": "ABOVE THE CLOUDS",
+      "body": "People in Zilupe have been looking up since September. Two have been run over by a cart."
+    },
+    { "id": "l55", "head": "THE BEAR", "body": "He has been seen in the foyer, asking for his fee." },
+    { "id": "l56", "head": "GRAMMAR", "body": "A class in Smiltene has written to the Ministry in the future tense." },
+    {
+      "id": "l57",
+      "head": "A NEW SCHOOL",
+      "body": "It has nine windows. The children of the old one, which had two, were found in the doorway, counting."
+    },
+    {
+      "id": "l58",
+      "head": "SHOES",
+      "body": "A cobbler in Pārdaugava has mended the same pair for three brothers. They go to work in shifts."
+    },
+    {
+      "id": "l59",
+      "head": "HOT WATER",
+      "body": "In the new houses it comes out of the wall. A grandmother has asked who is standing behind it."
+    },
+    {
+      "id": "l60",
+      "head": "A LATE CAR",
+      "body": "A minister’s car stood outside the bakery until eight. The minister was at the tailor’s."
+    },
+    { "id": "l61", "head": "THANKED", "body": "A clerk at the tax office has been given flowers. An inquiry is under way." },
+    {
+      "id": "l62",
+      "head": "WAGONS",
+      "body": "Eleven hundred of them are to be built. The first has no door, so that everybody can see that it is finished."
+    },
+    {
+      "id": "l63",
+      "head": "TWELVE HUNDRED SHOVELS",
+      "body": "They were delivered to the building site by the river. So were twelve hundred and four men."
+    },
+    { "id": "l64", "head": "CAMERA", "body": "A photographer has offered to take the whole Saeima. It would not keep still." },
+    { "id": "l65", "head": "HONEY", "body": "The bees of Vecpiebalga have moved into the pulpit. The sermon was short." },
+    {
+      "id": "l66",
+      "head": "FOUND IN A HERRING",
+      "body": "A ring, with the inscription “For ever, Otto”. The fisherman’s wife is asking no questions. She is not called Otto."
+    },
+    {
+      "id": "l67",
+      "head": "CARP",
+      "body": "The largest carp in the pond at Alūksne has been caught by the mayor for the third time. It is said to be getting used to it."
+    },
+    {
+      "id": "l68",
+      "head": "PARROT",
+      "body": "It was left to a notary in Rīga by a sea captain. It has already been objected to by both parties."
+    },
+    { "id": "l69", "head": "SNOW IN MAY", "body": "The apple trees were in flower. They have been asked to do it again." },
+    {
+      "id": "l70",
+      "head": "BRASS BAND",
+      "body": "The band of Rūjiena has lost its tuba. It is large and yellow, and cannot have gone far by itself."
+    },
+    {
+      "id": "l71",
+      "head": "A LONG WEDDING",
+      "body": "It began in Dundaga on Friday. The parish hopes to have its horses back by Wednesday."
+    },
+    { "id": "l72", "head": "DENTIST", "body": "The new dentist in Ludza is painless. His patients deny it." },
+    {
+      "id": "l73",
+      "head": "AN HONEST FINDER",
+      "body": "He handed in a purse at the police station, and then came back for his gloves, his hat and the purse."
+    },
+    { "id": "l74", "head": "THE TOWER", "body": "The tower of St Peter’s has been measured again. It is the same." },
+    { "id": "l75", "head": "GOOSE", "body": "The goose that was to be first prize at the fair has won second prize for beauty." },
+    {
+      "id": "l76",
+      "head": "A RECORD",
+      "body": "A clerk at the Post Office has stamped eleven thousand letters in a day. Nobody knows yet where they are."
+    },
+    { "id": "l77", "head": "A PIANO FOR SALE", "body": "One key is missing. The owner has got used to it, and hums." },
+    { "id": "l78", "head": "TWO BARBERS", "body": "They live opposite each other in Kuldīga, and each has the worse haircut." },
+    { "id": "l79", "head": "SMOKE", "body": "The factory in Liepāja apologises for the smoke. The smoke has settled on the apology." },
+    { "id": "l80", "head": "CORRECTION", "body": "In our report on the fire at Bauska, the word “successful” should not have been used." },
+    {
+      "id": "l81",
+      "head": "THE OLDEST VOTER",
+      "body": "He is a hundred and one, and voted before breakfast. He said that he had been undecided until 1919."
+    },
+    {
+      "id": "l82",
+      "head": "AFTER THE ELECTION",
+      "body": "A crate of unused promises was found behind the printing works. They are to be pulped, and will come back as posters."
+    },
+    {
+      "id": "l83",
+      "head": "MOTOR RACE",
+      "body": "The first car went off the road at Sigulda, the second went after it to help, and the third won."
+    },
+    {
+      "id": "l84",
+      "head": "LADIES’ FOOTBALL",
+      "body": "The match was watched by nine hundred gentlemen. Not one of them could say afterwards who had won."
+    },
+    {
+      "id": "l85",
+      "head": "A NEW DANCE",
+      "body": "It came from America and takes up a great deal of room. In Cēsis it has been moved to the fire station."
+    },
+    { "id": "l86", "head": "TALKING PICTURES", "body": "They have arrived in Rīga. A lady in the third row answered." },
+    { "id": "l87", "head": "TELEPHONE BOOK", "body": "It is out. A gentleman whose number is wrong has made a great many new friends." },
+    { "id": "l88", "head": "THE ESCALATOR", "body": "The new shop has a staircase that moves. The police have asked it to stop at eight." },
+    { "id": "l89", "head": "PLUS FOURS", "body": "A bank clerk came to work in them. The bank has issued a statement." },
+    {
+      "id": "l90",
+      "head": "CROSSWORDS",
+      "body": "They are the rage of London. We print one next week, and the solution when we have found it."
+    },
+    {
+      "id": "l91",
+      "head": "SOUP",
+      "body": "The kitchen in Matīsa Street gave out nine hundred plates. The cook knew most of them by name. She had been their schoolteacher."
+    },
+    { "id": "l92", "head": "PAWNED", "body": "A gentleman came back for his violin, played it for ten minutes, and pawned it again." },
+    { "id": "l93", "head": "PEAT", "body": "It is black, wet and patriotic, and smells of all three." },
+    {
+      "id": "l94",
+      "head": "A CHEAP WEDDING",
+      "body": "The couple shared the cake with another couple. They had only one, and nobody minded the names."
+    },
+    {
+      "id": "l95",
+      "head": "A LETTER FROM BRAZIL",
+      "body": "An emigrant writes that oranges grow on the road there, and that he would give a cartload of them for one herring."
+    },
+    {
+      "id": "l96",
+      "head": "STATISTICS",
+      "body": "There are now nine bicycles for every motor car, and two and a half opinions for every bicycle."
+    },
+    {
+      "id": "l97",
+      "head": "A QUIET NEIGHBOUR",
+      "body": "The gentleman on the third floor has turned out to be a wax figure. The rent was always paid."
+    },
+    {
+      "id": "l98",
+      "head": "THE CLOCK ON THE CORNER",
+      "body": "It has been put there by a chocolate firm. People have begun to be on time, and to eat chocolate while they wait for those who are not."
+    },
+    {
+      "id": "l99",
+      "head": "A BOOK IS RETURNED",
+      "body": "It is a German grammar, borrowed in 1914. In it was a tram ticket, and the tram."
+    },
+    { "id": "l100", "head": "STRONG MAN", "body": "He lifted a horse at the fair in Talsi. The horse has asked not to be named." },
+    { "id": "l101", "head": "FOG", "body": "The ferry to Mangaļi left at nine and arrived at nine, on the same side." },
+    { "id": "l102", "head": "FORTUNE-TELLER", "body": "She has closed her shop, owing to unforeseen circumstances." },
+    {
+      "id": "l103",
+      "head": "BY MISTAKE",
+      "body": "The gentleman who took the umbrella of the State Controller on Tuesday is asked to bring it back. It has been counted."
+    }
   ],
   "voices": [
     {
@@ -336,7 +574,94 @@
       "id": "v15",
       "from": "A Geneva correspondent",
       "text": "“The three Baltic delegates agree on everything except which of them they are.”"
-    }
+    },
+    {
+      "id": "v16",
+      "from": "A Danish dairyman",
+      "text": "“They have learned everything that we could teach them. We are beginning to regret it.”"
+    },
+    {
+      "id": "v17",
+      "from": "A Paris newspaper",
+      "text": "“Lettonie: 2 millions of inhabitants, 25 parties, one opera. The opera is in tune.”"
+    },
+    { "id": "v18", "from": "A Warsaw daily", "text": "“Rīga is a charming city. One would like to know what it thinks.”" },
+    {
+      "id": "v19",
+      "from": "A Helsinki newspaper",
+      "text": "“Our southern friends govern for seven months at a time. In Finland that would be regarded as a visit.”"
+    },
+    {
+      "id": "v20",
+      "from": "A priest in Latgale",
+      "text": "“I christened four children and a lamp post this week. The electric light has come.”"
+    },
+    {
+      "id": "v21",
+      "from": "A postcard, Majori",
+      "text": "“The sea is cold, the milk is warm, and the Minister in the next chair is asleep. We are staying until Sunday.”"
+    },
+    {
+      "id": "v22",
+      "from": "An American guidebook",
+      "text": "“Riga: clean beds. The natives will not smile at strangers, but will run after one with a lost glove.”"
+    },
+    {
+      "id": "v23",
+      "from": "A teacher’s diary",
+      "text": "“Sixty-one children today. Fifty-nine had shoes. I have written down the names of the shoes.”"
+    },
+    {
+      "id": "v24",
+      "from": "A Moscow weekly",
+      "text": "“The Latvian worker groans. Our delegation heard it distinctly, during the second helping.”"
+    },
+    {
+      "id": "v25",
+      "from": "A stationmaster",
+      "text": "“You can tell how the country is by the luggage. This year they are carrying it themselves.”"
+    },
+    {
+      "id": "v26",
+      "from": "A Stockholm merchant",
+      "text": "“One is offered a chair, coffee, and only then the price. The price is the reason for the chair.”"
+    },
+    {
+      "id": "v27",
+      "from": "The Speaker’s stenographer",
+      "text": "“I have a sign for ‘applause on the left’, and one for ‘laughter’. I have asked for one for ‘sighs’.”"
+    },
+    { "id": "v28", "from": "A Baltic German lady", "text": "“We have kept the piano. One can play Schumann on seventy acres.”" },
+    {
+      "id": "v29",
+      "from": "A riflemen’s reunion",
+      "text": "“We drank to those who came back, and to those who came back to the other side.”"
+    },
+    { "id": "v30", "from": "A bank messenger", "text": "“I carry the same bag as last year. It has become a great deal easier.”" },
+    {
+      "id": "v31",
+      "from": "A chess column",
+      "text": "“White has the better position, more pieces and the move. In politics this is known as a crisis.”"
+    },
+    {
+      "id": "v32",
+      "from": "A Tallinn weekly",
+      "text": "“Latvia has built a bridge without a road. We congratulate her, and have measured it for our side.”"
+    },
+    { "id": "v33", "from": "A Königsberg newspaper", "text": "“In Rīga one hears German on every corner, spoken with resignation.”" },
+    {
+      "id": "v34",
+      "from": "A schoolboy, Daugavpils",
+      "text": "“The Saeima has a hundred deputies so that there is somebody to vote against.”"
+    },
+    {
+      "id": "v35",
+      "from": "A letter to the editor",
+      "text": "“Sir, I am seventy, and this is the first government at which I have been able to shout without going to prison. Please thank it.”"
+    },
+    { "id": "v36", "from": "A Vienna feuilletonist", "text": "“In Rīga even the pigeons have the air of belonging to a committee.”" },
+    { "id": "v37", "from": "A lighthouse logbook", "text": "“Saw nothing. Nothing saw us. A good night.”" },
+    { "id": "v38", "from": "A visitor’s book, Sigulda", "text": "“Beautiful ruins. We have newer ones at home. — A Belgian.”" }
   ],
   "world": {
     "1920-09": "The Red Army has been beaten back from Warsaw, and Poland and Soviet Russia are ready to talk.",
@@ -379,5 +704,134 @@
     "1934-03": "A state of emergency in Estonia. The elections are off.",
     "1934-04": "Greece, Yugoslavia, Romania and Turkey are trying out a pact of their own.",
     "1934-05": "Dust from the prairies has blown as far as New York."
-  }
+  },
+  "ads": [
+    { "id": "a0", "head": "SHOES", "body": "They have outlived four governments, and have only now been re-heeled." },
+    { "id": "a1", "head": "RADIO SETS", "body": "With two pairs of earphones, so that one can quarrel about the station." },
+    { "id": "a2", "head": "BICYCLES", "body": "On instalments. The bell at once, the front wheel in March." },
+    { "id": "a3", "head": "PHYSICIAN", "body": "For nervous complaints. Deputies before ten." },
+    { "id": "a4", "head": "SANATORIUM", "body": "Pine trees, sea air, silence, and a view of the Finance Minister." },
+    { "id": "a5", "head": "TYPEWRITERS", "body": "With all the new letters. The old letters at half price." },
+    { "id": "a6", "head": "CANARIES", "body": "Two. Both sing. Owner is moving to a smaller flat and would like to hear himself." },
+    { "id": "a7", "head": "SPEECHES", "body": "For weddings, funerals and votes of confidence. Applause by arrangement." },
+    { "id": "a8", "head": "INSURANCE", "body": "Against fire, hail and reform." },
+    { "id": "a9", "head": "DRY GOODS", "body": "Sale because of closing down. Eighth year." },
+    { "id": "a10", "head": "COUGH DROPS “SPEAKER”", "body": "For voices that have to be heard over ninety-nine others." },
+    { "id": "a11", "head": "MOTOR CAR", "body": "Used by one minister only. Seven months." },
+    { "id": "a12", "head": "GLOVES", "body": "Left at the Opera in ten seasons. By the pair, or nearly." },
+    { "id": "a13", "head": "DANCING TAUGHT", "body": "Foxtrot in six evenings, tango in nine, one’s own wife in twelve." },
+    { "id": "a14", "head": "LODGER WANTED", "body": "Quiet, clean, of any party with fewer than three seats." },
+    { "id": "a15", "head": "WIGS", "body": "By appointment to the Opera. Also for private tragedies." },
+    { "id": "a16", "head": "BUTTER", "body": "The King of England eats ours. He has not been asked what he thinks of it." },
+    { "id": "a17", "head": "TWENTY HECTARES", "body": "All of it flat, most of it dry." },
+    { "id": "a18", "head": "PAWNBROKER", "body": "Violins no longer accepted." },
+    {
+      "id": "a19",
+      "head": "STAMPS",
+      "body": "Bought and sold, in confidence. The gentlemen who are engaged to the Countess are asked to use the side door."
+    }
+  ],
+  "serialTitle": "THE COUNTESS OF KULDĪGA",
+  "serial": [
+    {
+      "id": "s1",
+      "text": "The Countess stood at the window of her castle. A stranger was riding up the avenue on a white horse. He was from the Land Commission. The horse was hers."
+    },
+    {
+      "id": "s2",
+      "text": "“Madam,” said the stranger, “you may keep fifty hectares.” “And you, sir?” whispered the Countess. He blushed. Nobody had asked him that at the other manors."
+    },
+    { "id": "s3", "text": "That night she buried the family silver under the third oak. Behind the second oak somebody was counting." },
+    {
+      "id": "s4",
+      "text": "It was Baron Otto, who had lost everything at cards except his moustache. “Marry me,” he hissed, “or I shall tell them about the spoons.”"
+    },
+    { "id": "s5", "text": "She dug until dawn. Where the silver had been lay a note in Russian, a rouble of 1913, and a live hen." },
+    {
+      "id": "s6",
+      "text": "The hen pecked at certain letters of the note. “L, A, T,” breathed the butler. “Latgale!” cried the Countess. “Or lats,” said the butler, who had not been paid."
+    },
+    {
+      "id": "s7",
+      "text": "The night train to Rēzekne carried a veiled lady in the second class and a hen in the third. In the tunnel the lamp went out. (There is no tunnel, writes a reader. We have passed this on to the author.)"
+    },
+    {
+      "id": "s8",
+      "text": "When the lamp was lit again the hen had gone. In its place sat the man from the Land Commission, out of breath, with a feather on his collar."
+    },
+    {
+      "id": "s9",
+      "text": "“I can explain,” he said. At that moment the train stopped. On the platform stood Baron Otto, with a pistol, two tickets and a cold."
+    },
+    { "id": "s10", "text": "The pistol went off. When the smoke had cleared, the Baron’s hat was dead." },
+    {
+      "id": "s11",
+      "text": "She took a room over a chemist’s, under the name of Smith. By Tuesday there were four other Smiths in the house, all with moustaches."
+    },
+    {
+      "id": "s12",
+      "text": "“I am not the man you think I am,” said the man from the Land Commission. “I know,” said the Countess. “You are late.” Below in the yard somebody was cranking a car."
+    },
+    {
+      "id": "s13",
+      "text": "The car belonged to a Dutchman who had come to buy flax, and had never seen any. The Countess got in. The Dutchman got out."
+    },
+    { "id": "s14", "text": "She had never driven before. After the third village she never did so again." },
+    {
+      "id": "s15",
+      "text": "In a hospital in Daugavpils she opened her eyes. Over her bent a doctor with the Baron’s eyes, the butler’s hands and somebody else’s diploma."
+    },
+    { "id": "s16", "text": "“You have lost your memory,” he said gently. “No,” said the Countess, “but I should be glad to.”" },
+    {
+      "id": "s17",
+      "text": "She escaped through the laundry, disguised as a sheet. On the line next to her hung another sheet. It sneezed."
+    },
+    {
+      "id": "s18",
+      "text": "That winter the sea froze. She crossed it on a kick-sledge, with the wolves behind her and the customs in front."
+    },
+    { "id": "s19", "text": "“Anything to declare?” asked the officer. “Love,” said the Countess. He looked it up. It was nine per cent." },
+    {
+      "id": "s20",
+      "text": "The letter had been posted in 1914 and had followed her ever since. “Come at once,” it said. “I have found the” – and the rest had been eaten by a hen."
+    },
+    {
+      "id": "s21",
+      "text": "So the hen was alive! The Countess wept. Then she looked at the stamp, stopped weeping, and asked for a magnifying glass."
+    },
+    { "id": "s22", "text": "It was worth more than the castle. By evening she was engaged to three philatelists." },
+    {
+      "id": "s23",
+      "text": "On Monday the bank in which the stamp lay closed its doors. On Tuesday they opened a little, and the manager ran out."
+    },
+    {
+      "id": "s24",
+      "text": "She took in washing. Nobody who saw her at the mangle would have guessed who she was, if the butler had not been doing the ironing."
+    },
+    {
+      "id": "s25",
+      "text": "One of the shirts bore a coat of arms. It was her own. A man was standing in the yard, waiting for it to dry."
+    },
+    { "id": "s26", "text": "It was the Count, her husband, who had gone out in 1905 to see what the noise was." },
+    {
+      "id": "s27",
+      "text": "“I can explain,” said the Count. “Everybody can,” said the Countess. And under the third oak something began to cackle."
+    },
+    {
+      "id": "s28",
+      "text": "They all dug: the Count, the Baron, the doctor, the butler and the man from the Land Commission. The spade struck iron. It was a box. On the lid was written"
+    },
+    {
+      "id": "s29",
+      "text": "“Property of the state”. “Of which state?” asked the Countess. It was the first sensible question in twenty-eight instalments."
+    },
+    {
+      "id": "s30",
+      "text": "The key was in the hen, and the hen was on the roof. The whole village stood below and held a sheet. “Jump!” cried the Countess. The hen, who had been waiting for this since 1920, opened her beak and said"
+    },
+    {
+      "id": "s31",
+      "text": "We regret that the conclusion of our novel cannot appear today. It was collected from the printer’s on Tuesday night by two gentlemen in a lorry, who gave no receipt."
+    }
+  ]
 }

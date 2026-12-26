@@ -35,7 +35,8 @@
         ],
         "weight": 95
       }
-    ]
+    ],
+    "variants": [{ "id": "left", "if": ["party.id", "==", "lsdsp"] }]
   },
   {
     "id": "landeswehr",
@@ -127,6 +128,10 @@
         ],
         "weight": 58
       }
+    ],
+    "variants": [
+      { "id": "everyone", "if": ["done.proclamation", "==", "democracy"] },
+      { "id": "land", "if": ["done.proclamation", "==", "land"] }
     ]
   },
   {
@@ -339,6 +344,10 @@
           "weight": 58
         }
       }
+    ],
+    "variants": [
+      { "id": "refused", "if": ["done.citizenship", "==", "refuse"] },
+      { "id": "promised", "if": ["done.citizenship", "==", "promise"] }
     ]
   },
   {
@@ -711,7 +720,8 @@
           ["morale", 2]
         ]
       }
-    ]
+    ],
+    "variants": [{ "id": "foiled", "if": ["done.coup_foiled", "!=", 0] }]
   },
   {
     "id": "terror",
@@ -1204,7 +1214,8 @@
           "weight": 70
         }
       }
-    ]
+    ],
+    "variants": [{ "id": "friends", "if": ["rel.estonia", ">=", 35] }]
   },
   {
     "id": "bermondt",
@@ -1343,7 +1354,8 @@
           "weight": 80
         }
       }
-    ]
+    ],
+    "variants": [{ "id": "bench", "if": ["office", "==", "opposition"] }]
   },
   {
     "id": "lacplesis",
@@ -1383,7 +1395,8 @@
           ["rel.britain", -3]
         ]
       }
-    ]
+    ],
+    "variants": [{ "id": "east", "if": ["region.latgale", "==", "RED"] }]
   },
   {
     "id": "liepaja",
@@ -1501,7 +1514,8 @@
         ],
         "weight": 44
       }
-    ]
+    ],
+    "variants": [{ "id": "warm", "if": ["rel.poland", ">=", 22] }]
   },
   {
     "id": "armistice",
@@ -1637,7 +1651,8 @@
         ],
         "weight": 42
       }
-    ]
+    ],
+    "variants": [{ "id": "flour", "if": ["done.flour", "==", "sell"] }]
   },
   {
     "id": "election",
@@ -1714,6 +1729,11 @@
         ],
         "weight": 97
       }
+    ],
+    "variants": [
+      { "id": "democracy", "if": ["done.proclamation", "==", "democracy"] },
+      { "id": "army", "if": ["done.proclamation", "==", "army"] },
+      { "id": "land", "if": ["done.proclamation", "==", "land"] }
     ]
   },
   {
@@ -1923,6 +1943,507 @@
           ],
           "weight": 98
         }
+      }
+    ]
+  },
+  {
+    "id": "sweden19",
+    "window": ["1919-03", "1919-10"],
+    "chance": 0.13,
+    "priority": 52,
+    "if": ["seat", "!=", "saratov"],
+    "options": [
+      {
+        "id": "trade",
+        "historical": true,
+        "effects": [
+          ["treasury", 4],
+          ["rel.sweden", 7]
+        ],
+        "weight": 46
+      },
+      {
+        "id": "press",
+        "odds": { "base": 0.5, "mods": [["recog", 0.004, 20]] },
+        "win": {
+          "effects": [
+            ["rel.sweden", 10],
+            ["recog", 5]
+          ],
+          "weight": 52
+        },
+        "lose": { "effects": [["rel.sweden", -5]] }
+      },
+      {
+        "id": "nurses",
+        "effects": [
+          ["food", 3],
+          ["people", 5],
+          ["rel.sweden", 5]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "danes",
+    "window": ["1919-08", "1919-08"],
+    "chance": 0.85,
+    "priority": 56,
+    "if": [
+      ["region.vidzeme", "==", "LV"],
+      ["region.riga", "==", "LV"]
+    ],
+    "options": [
+      {
+        "id": "thank",
+        "historical": true,
+        "effects": [
+          ["treasury", -1],
+          ["recog", 5],
+          ["morale", 4]
+        ],
+        "weight": 56
+      },
+      {
+        "id": "stay",
+        "odds": {
+          "base": 0.4,
+          "mods": [
+            ["morale", 0.006, 50],
+            ["people", 0.004, 50]
+          ]
+        },
+        "win": {
+          "effects": [
+            ["men", 0.2],
+            ["arms", 0.5],
+            ["morale", 5],
+            ["treasury", -2]
+          ],
+          "weight": 58
+        },
+        "lose": { "effects": [["morale", -2]] }
+      },
+      {
+        "id": "farm",
+        "effects": [
+          ["food", 5],
+          ["people", 4],
+          ["rel.germany", -3]
+        ],
+        "weight": 52
+      }
+    ]
+  },
+  {
+    "id": "helsinki20",
+    "window": ["1920-01", "1920-01"],
+    "chance": 0.9,
+    "priority": 58,
+    "if": ["region.riga", "==", "LV"],
+    "options": [
+      {
+        "id": "listen",
+        "historical": true,
+        "effects": [
+          ["rel.finland", 7],
+          ["rel.estonia", 4],
+          ["rel.lithuania", 3],
+          ["recog", 4]
+        ],
+        "weight": 56
+      },
+      {
+        "id": "league",
+        "odds": {
+          "base": 0.22,
+          "mods": [
+            ["rel.finland", 0.006],
+            ["rel.poland", 0.005],
+            ["rel.estonia", 0.004]
+          ]
+        },
+        "win": {
+          "effects": [
+            ["recog", 9],
+            ["rel.finland", 10],
+            ["rel.poland", 8],
+            ["rel.russia", -10],
+            ["morale", 5]
+          ],
+          "weight": 66
+        },
+        "lose": {
+          "effects": [
+            ["rel.russia", -5],
+            ["recog", 1]
+          ],
+          "weight": 50
+        }
+      },
+      {
+        "id": "finns",
+        "effects": [
+          ["rel.finland", 14],
+          ["arms", 1],
+          ["rel.poland", -4]
+        ],
+        "weight": 54
+      }
+    ]
+  },
+  {
+    "id": "imanta",
+    "window": ["1920-02", "1920-02"],
+    "priority": 60,
+    "if": ["region.riga", "==", "LV"],
+    "options": [
+      {
+        "id": "pay",
+        "historical": true,
+        "effects": [
+          ["treasury", -5],
+          ["people", 8],
+          ["morale", 5]
+        ],
+        "weight": 66
+      },
+      {
+        "id": "credit",
+        "odds": {
+          "base": 0.4,
+          "mods": [
+            ["rel.britain", 0.007],
+            ["recog", 0.004]
+          ]
+        },
+        "win": {
+          "effects": [
+            ["people", 7],
+            ["morale", 4],
+            ["rel.britain", -4]
+          ],
+          "weight": 64
+        },
+        "lose": {
+          "effects": [
+            ["people", -3],
+            ["rel.britain", -6],
+            ["treasury", -2]
+          ],
+          "weight": 58
+        }
+      },
+      {
+        "id": "wait",
+        "effects": [
+          ["people", -7],
+          ["morale", -5],
+          ["treasury", 1]
+        ],
+        "weight": 60
+      }
+    ]
+  },
+  {
+    "id": "m_bread",
+    "window": ["1919-02", "1920-07"],
+    "chance": 0.2,
+    "priority": 46,
+    "if": [
+      ["food", "<", 42],
+      ["held", ">=", 1],
+      ["seat", "!=", "saratov"]
+    ],
+    "archive": null,
+    "options": [
+      {
+        "id": "stores",
+        "effects": [
+          ["food", 6],
+          ["people", 6],
+          ["morale", -6]
+        ],
+        "weight": 54
+      },
+      {
+        "id": "clear",
+        "odds": { "base": 0.55, "mods": [["morale", 0.005, 50]] },
+        "win": {
+          "effects": [
+            ["conf", 4],
+            ["people", -3]
+          ]
+        },
+        "lose": {
+          "effects": [
+            ["people", -9],
+            ["conf", -4]
+          ],
+          "weight": 62
+        }
+      },
+      {
+        "id": "buy",
+        "effects": [
+          ["treasury", -4],
+          ["food", 9],
+          ["people", 3]
+        ],
+        "print": true
+      }
+    ]
+  },
+  {
+    "id": "m_council",
+    "window": ["1919-07", "1920-04"],
+    "chance": 0.3,
+    "priority": 48,
+    "if": [
+      ["conf", "<", 60],
+      ["seat", "!=", "saratov"],
+      ["flag.elected", "==", false]
+    ],
+    "archive": null,
+    "options": [
+      {
+        "id": "papers",
+        "odds": { "base": 0.5, "mods": [["people", 0.007, 50]] },
+        "win": {
+          "effects": [
+            ["conf", 12],
+            ["people", 3]
+          ],
+          "weight": 50
+        },
+        "lose": {
+          "effects": [
+            ["conf", -3],
+            ["people", -3],
+            ["party", -2]
+          ],
+          "weight": 60
+        }
+      },
+      {
+        "id": "post",
+        "effects": [
+          ["conf", 9],
+          ["party", -3]
+        ],
+        "weight": 46
+      },
+      {
+        "id": "dare",
+        "odds": { "base": 0.45, "mods": [["party", 0.012, 25]] },
+        "win": {
+          "effects": [
+            ["conf", 7],
+            ["party", 4]
+          ]
+        },
+        "lose": { "effects": [["conf", -10]], "weight": 62 }
+      }
+    ]
+  },
+  {
+    "id": "m_estate",
+    "window": ["1919-07", "1920-05"],
+    "chance": 0.09,
+    "priority": 47,
+    "if": [
+      ["held", ">=", 2],
+      ["region.vidzeme", "==", "LV"]
+    ],
+    "archive": null,
+    "options": [
+      {
+        "id": "string",
+        "effects": [
+          ["people", 7],
+          ["food", 3],
+          ["rel.germany", -5],
+          ["conf", -2]
+        ],
+        "weight": 52
+      },
+      {
+        "id": "lease",
+        "effects": [
+          ["people", 4],
+          ["treasury", 2],
+          ["food", 4]
+        ],
+        "print": true
+      },
+      {
+        "id": "out",
+        "effects": [
+          ["people", -8],
+          ["recog", 3],
+          ["rel.britain", 3],
+          ["rel.germany", 4]
+        ],
+        "weight": 54
+      }
+    ]
+  },
+  {
+    "id": "m_notes",
+    "window": ["1919-05", "1920-07"],
+    "chance": 0.3,
+    "priority": 45,
+    "if": [
+      ["flag.inflation", ">=", 9],
+      ["held", ">=", 1],
+      ["seat", "!=", "saratov"]
+    ],
+    "archive": null,
+    "options": [
+      {
+        "id": "goods",
+        "effects": [
+          ["food", -6],
+          ["people", 6],
+          ["flag.inflation", -6]
+        ],
+        "weight": 50
+      },
+      {
+        "id": "nought",
+        "effects": [
+          ["people", 3],
+          ["treasury", 2],
+          ["flag.inflation", 9]
+        ],
+        "weight": 52
+      },
+      {
+        "id": "wait",
+        "effects": [
+          ["people", -5],
+          ["arms", -0.5]
+        ],
+        "weight": 56
+      }
+    ]
+  },
+  {
+    "id": "m_teachers",
+    "window": ["1919-08", "1920-07"],
+    "chance": 0.07,
+    "priority": 44,
+    "if": [
+      ["held", ">=", 2],
+      ["region.riga", "==", "LV"]
+    ],
+    "archive": null,
+    "options": [
+      {
+        "id": "print",
+        "effects": [
+          ["treasury", -2],
+          ["people", 6],
+          ["recog", 2],
+          ["conf", -2]
+        ],
+        "weight": 52
+      },
+      {
+        "id": "soldiers",
+        "effects": [
+          ["men", -0.3],
+          ["people", 7],
+          ["morale", -1]
+        ],
+        "weight": 50
+      },
+      {
+        "id": "later",
+        "effects": [
+          ["people", -3],
+          ["treasury", 1]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "m_cousin",
+    "window": ["1919-08", "1920-07"],
+    "chance": 0.07,
+    "priority": 46,
+    "personal": true,
+    "if": [
+      ["held", ">=", 2],
+      ["region.riga", "==", "LV"]
+    ],
+    "archive": null,
+    "options": [
+      {
+        "id": "police",
+        "effects": [
+          ["party", -4],
+          ["people", 6],
+          ["conf", 4],
+          ["morale", 3]
+        ],
+        "weight": 58
+      },
+      {
+        "id": "resign",
+        "effects": [
+          ["party", 1],
+          ["people", -3],
+          ["conf", -2]
+        ]
+      },
+      {
+        "id": "car",
+        "effects": [
+          ["arms", 0.4],
+          ["party", -1],
+          ["morale", 4]
+        ],
+        "weight": 48
+      }
+    ]
+  },
+  {
+    "id": "imanta_home",
+    "window": ["1920-06", "1920-08"],
+    "priority": 52,
+    "if": [
+      ["done.imanta", "in", ["pay", "credit"]],
+      ["region.riga", "==", "LV"]
+    ],
+    "options": [
+      {
+        "id": "parade",
+        "historical": true,
+        "effects": [
+          ["people", 6],
+          ["morale", 3],
+          ["men", 0.3]
+        ],
+        "weight": 64
+      },
+      {
+        "id": "front",
+        "effects": [
+          ["men", 0.8],
+          ["morale", -2],
+          ["people", -4]
+        ],
+        "weight": 58
+      },
+      {
+        "id": "tell",
+        "effects": [
+          ["people", 5],
+          ["recog", 2],
+          ["men", 0.2]
+        ],
+        "weight": 54
       }
     ]
   },

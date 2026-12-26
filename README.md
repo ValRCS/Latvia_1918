@@ -33,6 +33,7 @@ npm run balance          # chapter 1: plays 2,700 campaigns and prints how they 
 npm run balance:1920     # chapter 2: the same with 2,200
 npm run balance:1934     # chapter 3: 200 campaigns for each kind of player, both ways
 node tools/replay.mjs campaign.json   # plays a saved campaign again from its file, and compares
+node tools/repeats.mjs   # how much of a second campaign is new, for each chapter
 npm run hooks            # once per clone: commits then stamp the version and time shown on the first screen
 ```
 

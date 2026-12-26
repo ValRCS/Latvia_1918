@@ -3,7 +3,7 @@ import { ownDice, pick, rand } from '../rng.js';
 import { label, monthKey } from '../calendar.js';
 import { test } from './lang.js';
 import { report } from './reports.js';
-import { among, isOpen, onePublic } from '../press.js';
+import { among, backPage, isOpen, onePublic } from '../press.js';
 
 /** The most stories in one number, without the leading article. */
 const MOST = 5;
@@ -68,7 +68,7 @@ export function buildPaper(s, c, { before, season, battles }) {
     lead: plain(lead), items: among(items, MOST, onePublic(s, { war: inWar, last: lastNumber })),
     cabinet: s.notes.filter((n) => n.kind === 'cabinet').map((n) => n.body),
     world: months.map((m) => N.world[m]).filter(Boolean).slice(0, 2),
-    voice,
+    voice, ...(lastNumber ? {} : backPage(s, N, test)),
     archive: months.map((m) => ({ month: m, text: c.archive[m] })).filter((x) => x.text),
     before, after: { ...s.stats }, told: s.way === 'leader' ? { people: seen('people'), army: seen('army') } : null,
   };

@@ -82,9 +82,11 @@ export function beginTurn(s, c) {
   const angry = unhappyPartner(s);
   if (angry && s.t < T('1934-03') && rand(s) < 0.75) { s.extra.ultimatum = { bloc: angry, pretext: pickFresh(s, c.news.pretexts.length, 'pretexts') }; queue.push('ultimatum'); }
   const live = queue.filter((id) => test(s, c.eventById[id].if)).length;
-  if (live < 2 && s.t < T('1934-03')) {
+  // How many small ones a turn gets that has none, one or two of its own. Campaigns from before 0.8.1 have the first line of figures.
+  const wanted = (c.scenario.fillers ?? [1, 0.55])[live] ?? 0;
+  if (wanted && s.t < T('1934-03')) {
     const fillers = c.events.filter((e) => e.filler && mayCome(s, e) && test(s, e.if));
-    const n = live === 0 ? 1 : rand(s) < 0.55 ? 1 : 0;
+    const n = Math.floor(wanted) + (wanted % 1 && rand(s) < wanted % 1 ? 1 : 0);
     for (let i = 0; i < n && fillers.length; i++) queue.push(fillers.splice(Math.floor(rand(s) * fillers.length), 1)[0].id);
   }
   s.queue = queue;

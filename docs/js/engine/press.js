@@ -4,6 +4,8 @@
 // It stands as `public` in the option (or in what came of it, if it was a gamble): { head, body }, or { regime: …, free: … } where it matters who reads over the
 // editor's shoulder, or a list if the same thing can happen more than once. `quiet` marks what may be printed in a war.
 
+import { ownDice, pick } from './rng.js';
+
 /** Which of the texts this press would print, if any. */
 function versions(o, press) {
   const all = Array.isArray(o.public) ? o.public : o.public ? [o.public] : [];
@@ -42,4 +44,18 @@ export function bind(s) {
   const { before, after, told, held, year, month, ...page } = s.paper;
   (s.papers ??= []).push({ ...page, unsaid: s.kept ?? [] });
   delete s.kept;
+}
+
+/**
+ * What is on the back page whatever has happened: an advertisement, and the next part of the novel. Has dice of its own.
+ * No advertisement comes twice before all that would suit have been printed. The novel has one part for every number (`s1`, `s2`, …), and stops when it stops.
+ */
+export function backPage(s, N, test) {
+  const suit = (N.ads ?? []).filter((x) => test(s, x.if));
+  let fresh = suit.filter((x) => !(s.flags.ads ?? []).includes(x.id));
+  if (!fresh.length && suit.length) { s.flags.ads = []; fresh = suit; }
+  const ad = fresh.length ? pick(ownDice(s, 'ads'), fresh) : null;
+  if (ad) (s.flags.ads ??= []).push(ad.id);
+  const part = (N.serial ?? []).find((x) => x.id === `s${s.turn}`);
+  return { ...(ad ? { ad: { head: ad.head, body: ad.body } } : {}), ...(part ? { serial: { head: N.serialTitle, part: s.turn, body: part.text, more: N.serial.at(-1) !== part } } : {}) };
 }

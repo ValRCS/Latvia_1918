@@ -38,6 +38,15 @@
         "headline": "REPUBLIC PROCLAIMED WITH PROMISE OF LAND",
         "body": "The new state was declared at the City Theatre. The loudest applause came from the cheapest seats."
       }
+    ],
+    "variants": [
+      {
+        "id": "left",
+        "voices": [
+          ["Your secretary", "Keep it short. The heating is off."],
+          ["A comrade", "Say “republic” three times and “workers” once. They will cheer in the wrong places, but they will cheer."]
+        ]
+      }
     ]
   },
   {
@@ -122,6 +131,25 @@
         "hint": "Popular, and dangerous.",
         "result": "Winnig puts on his hat. The council applauds, then asks who will hold the eastern road.",
         "headline": "NO PASSPORTS FOR HIRED SOLDIERS"
+      }
+    ],
+    "variants": [
+      {
+        "id": "everyone",
+        "voices": [
+          ["Commander of Defence", "I can hold the city with promises for a week. Without them, for a day."],
+          [
+            "Your secretary",
+            "In November you promised a republic for everyone who lives here. Does that include everyone who comes here to shoot?"
+          ]
+        ]
+      },
+      {
+        "id": "land",
+        "voices": [
+          ["Commander of Defence", "I can hold the city with promises for a week. Without them, for a day."],
+          ["A farmhand", "In November you were talking about land. I should like to know how many times you mean to give it away."]
+        ]
       }
     ]
   },
@@ -290,6 +318,25 @@
           "headline": "ALLIES SATISFIED WITH GERMAN COMMAND",
           "body": "London has thanked the government for its views, and has forwarded them to the general."
         }
+      }
+    ],
+    "variants": [
+      {
+        "id": "refused",
+        "voices": [
+          ["Defence Minister", "He is the best general in the country. I wish he were in some other country."],
+          [
+            "Foreign Minister",
+            "His men have been told that there is land here for them. You told them in writing that there is not. They have read only the first letter."
+          ]
+        ]
+      },
+      {
+        "id": "promised",
+        "voices": [
+          ["Defence Minister", "He is the best general in the country. I wish he were in some other country."],
+          ["A German sergeant", "I have been to look at my farm. There is a family in it."]
+        ]
       }
     ]
   },
@@ -579,6 +626,21 @@
         "label": "Leave Rīga to them and put everything into the north",
         "hint": "Needs the brigade in Estonia. Vidzeme will matter in June.",
         "result": "While the world watches Rīga, village after village in Vidzeme hangs out its flags."
+      }
+    ],
+    "variants": [
+      {
+        "id": "foiled",
+        "voices": [
+          [
+            "Commander of Defence",
+            "Our men can see the church towers from the forward posts. I would not like to be the one to stop them."
+          ],
+          [
+            "Foreign Minister",
+            "In April we caught them with a plan to overthrow us. Now they have a plan to save Rīga. It is on the same paper."
+          ]
+        ]
       }
     ]
   },
@@ -932,6 +994,15 @@
         },
         "lose": { "result": "It leaks within the week, through a delegate’s landlady.", "headline": "SECRET CONTACTS WITH MOSCOW REVEALED" }
       }
+    ],
+    "variants": [
+      {
+        "id": "friends",
+        "voices": [
+          ["The Estonian envoy", "We have had the same letter. The spelling mistakes are in the same places."],
+          ["Defence Minister", "Any month without fighting in Latgale is a month I can spend on Jelgava."]
+        ]
+      }
     ]
   },
   {
@@ -1051,6 +1122,15 @@
           "body": "The squadron is awaiting instructions. From the embankment one can see it doing so."
         }
       }
+    ],
+    "variants": [
+      {
+        "id": "bench",
+        "voices": [
+          ["Commander of Defence", "The staff recommends withdrawal. The students have not asked the staff."],
+          ["A student with a rifle", "You are in the opposition. Which end of the bridge is that?"]
+        ]
+      }
     ]
   },
   {
@@ -1081,6 +1161,15 @@
         "label": "Wait for more guns",
         "hint": "He is getting weaker. So is the city.",
         "result": "Another month of shells, soup and sandbags."
+      }
+    ],
+    "variants": [
+      {
+        "id": "east",
+        "voices": [
+          ["Commander of Defence", "From the river mouth, along the bank, under the ships’ guns. It is not elegant. It is ours."],
+          ["Foreign Minister", "Moscow is very quiet. It is watching two of its enemies save it the trouble."]
+        ]
       }
     ]
   },
@@ -1182,6 +1271,15 @@
         "headline": "QUIET ON THE LATGALE FRONT",
         "body": "Not a shot has been heard for days. The staff puts it down to the frost."
       }
+    ],
+    "variants": [
+      {
+        "id": "warm",
+        "voices": [
+          ["Commander of Defence", "With the Poles, a month. Without them, a spring."],
+          ["The Polish liaison officer", "We shall take the city and hand it to you. We should only like to be photographed."]
+        ]
+      }
     ]
   },
   {
@@ -1281,6 +1379,15 @@
         "result": "The shopkeepers go on looking at people.",
         "headline": "OLD MONEY TO STAY A WHILE"
       }
+    ],
+    "variants": [
+      {
+        "id": "flour",
+        "voices": [
+          ["Finance Minister", "If we do it, it will hurt once. If we do not, it will hurt daily."],
+          ["A shopkeeper", "I also take flour. I still have a sack with American writing on it. The ministry sold it to me."]
+        ]
+      }
     ]
   },
   {
@@ -1332,6 +1439,29 @@
         "result": "The applause is thoughtful.",
         "headline": "NATION VOTES",
         "body": "Queues at every polling station, and hardly a broken window."
+      }
+    ],
+    "variants": [
+      {
+        "id": "democracy",
+        "text": [
+          "For the first time, every man and woman in Latvia may choose who governs them. There are 150 seats, dozens of lists and more posters than wall. The assembly will write the constitution.",
+          "In a cold theatre in November 1918 you promised a republic for everyone who lives here. Everyone who lives here has come to vote."
+        ]
+      },
+      {
+        "id": "army",
+        "text": [
+          "For the first time, every man and woman in Latvia may choose who governs them. There are 150 seats, dozens of lists and more posters than wall. The assembly will write the constitution.",
+          "In a cold theatre in November 1918 you asked every man who could hold a rifle to stay behind afterwards. Those of them who are still alive are sitting in the second row."
+        ]
+      },
+      {
+        "id": "land",
+        "text": [
+          "For the first time, every man and woman in Latvia may choose who governs them. There are 150 seats, dozens of lists and more posters than wall. The assembly will write the constitution.",
+          "In a cold theatre in November 1918 you talked about land. They have walked in from the farms to hear the rest of it."
+        ]
       }
     ]
   },
@@ -1506,6 +1636,476 @@
           "headline": "SOVIET DELEGATION LEAVES RĪGA",
           "body": "The treaty is unsigned. Nobody will say when talks will resume."
         }
+      }
+    ]
+  },
+  {
+    "id": "sweden19",
+    "title": "Stockholm is very sorry",
+    "place": "Stockholm",
+    "date": "1919",
+    "text": [
+      "Your envoy has asked the Scandinavian ministers to recognise three small republics. They received him in a warm room, gave him coffee, and explained that neutrality is a delicate thing, and has to be protected from people who need something.",
+      "Swedish firms, on the other hand, would like to know whether you still have flax."
+    ],
+    "voices": [
+      ["Your envoy in Stockholm", "They wished us luck. They wished it from some distance."],
+      ["A Swedish merchant", "I am neutral until I have seen the price."]
+    ],
+    "archive": "In 1919 the Baltic states asked the Scandinavian governments for support and were turned away. Sweden recognised Latvia in law in February 1921, after the great powers had done so.",
+    "options": [
+      {
+        "id": "trade",
+        "label": "Leave the ministers, and talk to the firms",
+        "hint": "They answer letters.",
+        "result": "The flax goes out and paper comes back. It is very good paper. The next letter to the ministers is written on it.",
+        "headline": "SWEDEN BUYS FLAX",
+        "body": "It has not yet been noticed officially from whom."
+      },
+      {
+        "id": "press",
+        "label": "Tell the Swedish newspapers who used to own Rīga",
+        "hint": "They did. For ninety years.",
+        "win": {
+          "result": "It is printed on page three, with an old engraving of the harbour. Readers send in eleven crates of children’s clothes and a cannonball.",
+          "headline": "SWEDEN REMEMBERS RĪGA",
+          "body": "It was the largest city in the kingdom. The clothes will be given out on Thursday."
+        },
+        "lose": {
+          "result": "The minister writes that history is best left to the historians. He was the ambassador of it until this morning."
+        }
+      },
+      {
+        "id": "nurses",
+        "label": "Ask for doctors instead of a declaration",
+        "hint": "Nobody has ever been neutral about typhus.",
+        "result": "Nine nurses arrive with their own soap. They recognise everybody they meet."
+      }
+    ]
+  },
+  {
+    "id": "danes",
+    "title": "Two hundred Danes",
+    "place": "The eastern front",
+    "date": "August 1919",
+    "text": [
+      "In the spring some two hundred Danes came to fight in a war that was nobody’s idea of a holiday. They pushed the Red Army from southern Estonia to the Daugava, and have since been getting wet near Pskov. Their contract runs out on the first of September.",
+      "Their officers ask what you would like to do about it. Several of the men have learned to swear in Latvian, and one is engaged."
+    ],
+    "voices": [
+      ["A Danish volunteer", "We came for adventure. There has been a great deal of it, and very little tobacco."],
+      ["A farmer near Jēkabpils", "They asked before they took the hay. We thought that it was a trick."]
+    ],
+    "archive": "About two hundred Danish volunteers, the company of Captain Borgelin, came in the spring of 1919 and fought in Estonia and Latvia, from Võru to the Daugava and later near Pskov. The company was disbanded on 1 September 1919. Borgelin and seven others received the Order of Lāčplēsis.",
+    "options": [
+      {
+        "id": "thank",
+        "label": "Thank them, pay them, and give them medals",
+        "hint": "As soon as there is somebody who can make medals.",
+        "result": "They march to the station in step, for the first time. The medals follow by post.",
+        "headline": "THE DANES GO HOME",
+        "body": "They leave behind some graves, a great many friends and a recipe for liver paste."
+      },
+      {
+        "id": "stay",
+        "label": "Ask them to stay for Latgale",
+        "hint": "It is only another hundred and fifty kilometres.",
+        "win": {
+          "result": "Ninety of them stay. They say that they would like to see how it ends.",
+          "headline": "NINETY DANES STAY ON",
+          "body": "The others have promised to read about it."
+        },
+        "lose": { "result": "They thank you for the offer. One of them asks where Latgale is, and is told, and thanks you again." }
+      },
+      {
+        "id": "farm",
+        "label": "Offer land to any who will teach us to keep cows",
+        "hint": "You have land, or soon will. They have butter.",
+        "result": "Six accept. In a year’s time there will be a parish in Zemgale where the cows are brushed.",
+        "headline": "DANES TO STAY, WITH COWS",
+        "body": "It is a new kind of invasion. They ask for buckets."
+      }
+    ]
+  },
+  {
+    "id": "helsinki20",
+    "title": "Five small countries round one table",
+    "place": "Helsinki",
+    "date": "15 January 1920",
+    "text": [
+      "Finland has invited Estonia, Latvia, Lithuania and Poland to discuss what they would do if somebody large were to come back. There are five delegations and nine quarrels among them.",
+      "Estonia is quietly about to make peace with Moscow. Poland is loudly about to do the opposite."
+    ],
+    "voices": [
+      ["The Finnish host", "We put the Lithuanians and the Poles at opposite ends. It is a long table. It is not long enough."],
+      ["Foreign Minister", "Everybody is for an alliance. Everybody is for a different one."]
+    ],
+    "archive": "Finland, Estonia, Latvia, Lithuania and Poland met in Helsinki from 15 to 22 January 1920 to discuss common defence. They met again many times. No alliance of all five ever came of it.",
+    "options": [
+      {
+        "id": "listen",
+        "label": "Agree to meet again",
+        "hint": "It is what conferences are for.",
+        "result": "There is a communiqué. It says that there was a conference.",
+        "headline": "FIVE STATES AGREE TO MEET AGAIN",
+        "body": "It was unanimous. It was the only thing that was."
+      },
+      {
+        "id": "league",
+        "label": "Propose an alliance, with a staff and a map",
+        "hint": "Somebody has to say it.",
+        "win": {
+          "result": "They sign a paper about lending one another officers, maps and advice. It is the first time that all five have held the same pen.",
+          "headline": "FIVE STATES WILL SHARE A MAP",
+          "body": "It is a large map. The borders between the five have been left in pencil."
+        },
+        "lose": {
+          "result": "The proposal is referred to a committee, which is referred to another. The map goes home under your arm.",
+          "headline": "NO ALLIANCE IN HELSINKI",
+          "body": "There were nine speeches in favour of it."
+        }
+      },
+      {
+        "id": "finns",
+        "label": "Spend the week with the Finns",
+        "hint": "They won their war two years ago, and have things left over.",
+        "result": "It is settled in a very hot room, without clothes, so that nobody can tell the generals from the others.",
+        "headline": "FINLAND HELPS WITH RIFLES",
+        "body": "The delegation came home clean."
+      }
+    ]
+  },
+  {
+    "id": "imanta",
+    "title": "Latvians at the wrong end of Russia",
+    "place": "Vladivostok",
+    "date": "28 February 1920",
+    "text": [
+      "There is a Latvian regiment in Vladivostok. It is called Imanta. It was put together in Siberia from men whom the war had carried nine thousand kilometres past their stop, and it has twelve hundred rifles and one wish.",
+      "The French and the British have ships. They also have a price list. The way home goes by Singapore and Suez."
+    ],
+    "voices": [
+      ["Finance Minister", "Eight and a half million francs. For that we could buy a regiment that is here already."],
+      ["A mother from Cēsis", "He wrote that he would be a little late."]
+    ],
+    "archive": "The Imanta regiment, about 1,200 men, was formed in Vladivostok. Its first ship left on 28 February 1920, and it paraded before Jānis Čakste in Rīga on 5 June. Latvia paid France 8.5 million francs and Britain 150,000 pounds for the voyage. Men of a second unit, the Troitsk battalion, came the same way.",
+    "options": [
+      {
+        "id": "pay",
+        "label": "Pay for the ships",
+        "hint": "All of them, all the way.",
+        "result": "They will be at sea for three months. They have asked for a Latvian newspaper to be sent to Suez, so as to be up to date.",
+        "headline": "IMANTA SAILS FOR HOME",
+        "body": "Twelve hundred men left Vladivostok on Saturday. They expect to be in Rīga for the summer solstice, and have asked somebody to put beer aside."
+      },
+      {
+        "id": "credit",
+        "label": "Ask the Allies to bring them now, and send the bill later",
+        "hint": "They brought them there, in a manner of speaking.",
+        "win": {
+          "result": "It is agreed. The bill is printed on very thick paper.",
+          "headline": "THE ALLIES LEND US THREE SHIPS",
+          "body": "And our own soldiers."
+        },
+        "lose": {
+          "result": "One ship comes, a small one, with the sick and the band. The others will follow when they have been paid for.",
+          "headline": "ONE SHIP FROM VLADIVOSTOK",
+          "body": "The band is playing on deck, for warmth."
+        }
+      },
+      {
+        "id": "wait",
+        "label": "Let them wait for the railway",
+        "hint": "It is nine thousand kilometres, through several governments.",
+        "result": "They write back politely. They have started a choir, a chess club and a school of agriculture, and would like to know in which year you mean.",
+        "headline": "IMANTA MUST WAIT",
+        "body": "The ministry says that there is a train. It does not say where."
+      }
+    ]
+  },
+  {
+    "id": "m_bread",
+    "title": "A queue with stones",
+    "place": "Outside a bakery",
+    "date": "",
+    "text": [
+      "The queue began at four in the morning. At nine the baker put a card in the window that said “None”. At five past nine there was no window.",
+      "They have taken the scales and are weighing the baker."
+    ],
+    "voices": [
+      ["A woman with a bag", "I have three children and a number. The number is 611."],
+      ["A policeman", "I am number 540."]
+    ],
+    "options": [
+      {
+        "id": "stores",
+        "label": "Open an army store",
+        "hint": "The army will notice at supper.",
+        "result": "It is hard biscuit from 1915. It goes very well with the stones.",
+        "headline": "THE ARMY SHARES ITS BISCUIT",
+        "body": "People are asked to soak it first. It has been to France."
+      },
+      {
+        "id": "clear",
+        "label": "Clear the street",
+        "hint": "Quickly, and without shooting.",
+        "win": { "result": "The street is cleared. The queue re-forms round the corner, in the same order." },
+        "lose": {
+          "result": "Somebody shoots. Nobody is killed. Nobody forgets it either.",
+          "headline": "SHOT FIRED IN BREAD QUEUE",
+          "body": "It hit the word “Bakery”."
+        }
+      },
+      {
+        "id": "buy",
+        "label": "Buy grain at whatever the farmers ask",
+        "hint": "They have been waiting for this.",
+        "result": "It turns out that there is grain in the country after all. It had been afraid of the price."
+      }
+    ]
+  },
+  {
+    "id": "m_council",
+    "title": "Nine members would like a word",
+    "place": "The corridor of the People’s Council",
+    "date": "",
+    "text": [
+      "Nine members of the People’s Council have stopped greeting the Cabinet. They want to know who gave the timber contracts, why the Minister of Supply has gained weight, and whether they might have a ministry.",
+      "Without them you are two votes short."
+    ],
+    "voices": [
+      ["The eldest of the nine", "It is a question of principle. We have brought a list of them."],
+      ["Minister of Supply", "It is my winter coat."]
+    ],
+    "options": [
+      {
+        "id": "papers",
+        "label": "Show them the contracts",
+        "hint": "All of them.",
+        "win": {
+          "result": "They read until two in the morning and find an error, in the state’s favour.",
+          "headline": "THE BOOKS ARE IN ORDER",
+          "body": "Nine members of the Council said so, with some regret."
+        },
+        "lose": {
+          "result": "On page forty there is a brother-in-law.",
+          "headline": "A BROTHER-IN-LAW ON PAGE FORTY",
+          "body": "He sells timber. He does not have any."
+        }
+      },
+      {
+        "id": "post",
+        "label": "Give them a ministry",
+        "hint": "There is one without a stove.",
+        "result": "It is the Ministry of Statistics. By evening it has a stove.",
+        "headline": "NEW MINISTER OF STATISTICS",
+        "body": "There are now two of them, he says, counting the porter."
+      },
+      {
+        "id": "dare",
+        "label": "Let them vote against you",
+        "hint": "In a war. In public.",
+        "win": { "result": "Seven of them have a cold on the day." },
+        "lose": {
+          "result": "They do. You have learned to count to nine.",
+          "headline": "CABINET LOSES A VOTE",
+          "body": "It was about stamps. It was not about stamps."
+        }
+      }
+    ]
+  },
+  {
+    "id": "m_estate",
+    "title": "Forty families and a ballroom",
+    "place": "An estate in Vidzeme",
+    "date": "",
+    "text": [
+      "Forty families without land have moved into a manor whose owner is in Berlin. They have divided the park into strips, with string. There is a cow in the ballroom.",
+      "They say that they are only early."
+    ],
+    "voices": [
+      ["A farmhand", "My grandfather was exchanged for a pair of greyhounds. I should like to have the kennel."],
+      ["A lawyer from Rīga", "There is no law for this. That is to say, there is one, and it is against it."]
+    ],
+    "options": [
+      {
+        "id": "string",
+        "label": "Let the string stay until there is a law",
+        "hint": "Everybody else has string as well.",
+        "result": "By the end of the week no string can be bought between Valmiera and Cēsis.",
+        "headline": "STRING SOLD OUT IN VIDZEME",
+        "body": "It is not known what for, says the ministry, which has been to look."
+      },
+      {
+        "id": "lease",
+        "label": "Lease it to them for a year",
+        "hint": "With a stamp. A stamp is half a law.",
+        "result": "They pay in advance, in oats. The cow is entered in the lease as furniture."
+      },
+      {
+        "id": "out",
+        "label": "Have them put out",
+        "hint": "You will need the Allies, and the Allies like property.",
+        "result": "They go, and take the ballroom floor with them.",
+        "headline": "MANOR CLEARED",
+        "body": "The floor is being looked for."
+      }
+    ]
+  },
+  {
+    "id": "m_notes",
+    "title": "Paid in paper",
+    "place": "The state railway works",
+    "date": "",
+    "text": [
+      "The railwaymen have had their wages, and have sent them back. With the wages of a month one can now buy a goose, or half a goose, depending on whether one goes in the morning or in the afternoon.",
+      "They are asking to be paid in goose."
+    ],
+    "voices": [
+      ["A fitter", "I papered the privy with it. It was cheaper than paper."],
+      ["Finance Minister", "We could add a nought. The plates are ready."]
+    ],
+    "options": [
+      {
+        "id": "goods",
+        "label": "Pay half of it in flour and firewood",
+        "hint": "It cannot be printed.",
+        "result": "The trains run on time for two weeks, because the drivers want to be home for dinner.",
+        "headline": "WAGES THAT ONE CAN EAT",
+        "body": "The Ministry of Finance is having its own pay weighed as well."
+      },
+      {
+        "id": "nought",
+        "label": "Add a nought",
+        "hint": "It is very quick.",
+        "result": "Everybody is ten times as rich until Thursday.",
+        "headline": "WAGES RAISED TENFOLD",
+        "body": "So is the goose."
+      },
+      {
+        "id": "wait",
+        "label": "Ask them to be patient",
+        "hint": "They have been patient since 1914.",
+        "result": "They are patient, sitting down. For nine days nothing moves but the clocks.",
+        "headline": "RAILWAYS STAND STILL",
+        "body": "The nine o’clock train is still the nine o’clock train."
+      }
+    ]
+  },
+  {
+    "id": "m_teachers",
+    "title": "School without anything",
+    "place": "Ministry of Education",
+    "date": "",
+    "text": [
+      "There are to be Latvian schools in every parish. There are children. There are nine hundred teachers too few, and those who have come are teaching from the only book in the village, which is a seed catalogue."
+    ],
+    "voices": [["A teacher near Madona", "They can all spell “beetroot”. We are now going on to the others."]],
+    "options": [
+      {
+        "id": "print",
+        "label": "Print a primer before you print the next decree",
+        "hint": "It is the same machine.",
+        "result": "It has forty-eight pages and a picture of a horse. In some houses it is the grandfather who asks for it first.",
+        "headline": "THE NEW PRIMER IS OUT",
+        "body": "Forty-eight pages. The decrees will have to wait, and nobody has asked for them."
+      },
+      {
+        "id": "soldiers",
+        "label": "Release teachers from the army",
+        "hint": "They were its corporals.",
+        "result": "They come into the classroom at the double. The children stand up. They were not asked to.",
+        "headline": "CORPORALS GO BACK TO SCHOOL",
+        "body": "Break is now called “at ease”."
+      },
+      {
+        "id": "later",
+        "label": "After the war",
+        "hint": "It is what the children’s fathers were told.",
+        "result": "The seed catalogue goes into a second year."
+      }
+    ]
+  },
+  {
+    "id": "m_cousin",
+    "title": "A member of your party has bought a car",
+    "place": "Party office",
+    "date": "",
+    "text": [
+      "He is on the committee for army boots. In the spring he had a bicycle. It is a large car. It has curtains.",
+      "The boots have arrived too. They are made of very good cardboard."
+    ],
+    "voices": [
+      ["Party treasurer", "He gives generously. I had not asked myself from what."],
+      ["A soldier", "They are warm until it rains."]
+    ],
+    "options": [
+      {
+        "id": "police",
+        "label": "Telephone the police yourself",
+        "hint": "Before the other parties do.",
+        "result": "He is arrested at the theatre, in the second act. The audience thinks that it is part of the play and claps.",
+        "headline": "ARREST IN THE STALLS",
+        "body": "His own party had telephoned. That is new, and has been noticed."
+      },
+      {
+        "id": "resign",
+        "label": "Let him resign for his health",
+        "hint": "It is the usual illness.",
+        "result": "He goes to the seaside to recover. He goes by car.",
+        "public": {
+          "head": "RESIGNED FOR HIS HEALTH",
+          "body": "A member of the boots committee has left it. Friends say that he looked very well."
+        }
+      },
+      {
+        "id": "car",
+        "label": "Take the car for the army",
+        "hint": "With the curtains.",
+        "result": "It is now an ambulance. Nobody has complained about the curtains.",
+        "headline": "GENEROUS GIFT TO THE ARMY",
+        "body": "The donor wishes to remain unnamed. His neighbours have named him."
+      }
+    ]
+  },
+  {
+    "id": "imanta_home",
+    "title": "They have come the long way round",
+    "place": "Port of Rīga",
+    "date": "5 June 1920",
+    "text": [
+      "The Imanta regiment has landed. Twelve hundred men have seen Singapore, Ceylon and the Suez Canal, and all of them say that it is greener here. They are brown, they march beautifully, and one of them has a monkey.",
+      "They set out as prisoners, riflemen and railway clerks of an empire. While they were on the way, the country that they were going home to has held an election."
+    ],
+    "voices": [
+      ["A corporal of the Imanta", "We were told to turn left after Africa."],
+      ["The mother from Cēsis", "He has grown. He is thirty-one."]
+    ],
+    "archive": "On 5 June 1920 the Imanta regiment paraded in Rīga before Jānis Čakste, who presided over the Constitutional Assembly. It had travelled about 25,000 kilometres.",
+    "options": [
+      {
+        "id": "parade",
+        "label": "A parade, a dinner, and home",
+        "hint": "Most of them have not been there since 1914.",
+        "result": "By evening the regiment has dissolved into its families. The monkey has gone to Jelgava.",
+        "headline": "IMANTA IS HOME",
+        "body": "It marched through the Old Town for forty minutes. Several of the men were taken out of the ranks by their mothers."
+      },
+      {
+        "id": "front",
+        "label": "Ask them to stand guard in the east first",
+        "hint": "Until there is a treaty.",
+        "result": "They go. It is a very short journey, they say, and nobody has offered them pineapple.",
+        "headline": "IMANTA GOES EAST AGAIN",
+        "body": "It is only as far as Rēzekne this time."
+      },
+      {
+        "id": "tell",
+        "label": "Send them to the schools to talk about it",
+        "hint": "In uniform, with a map.",
+        "result": "In one school in Vidzeme all the boys now want to be corporals, and all the girls want to go to Singapore.",
+        "headline": "ROUND THE WORLD IN UNIFORM",
+        "body": "The regiment is visiting schools. The monkey answers questions."
       }
     ]
   },

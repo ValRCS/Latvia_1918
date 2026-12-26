@@ -21,12 +21,12 @@ export function filesFor(chapter, language = 'en') {
 const bare = (x) => { if (Array.isArray(x) || !x.about) return x; const { about, ...rest } = x; return rest; }; // a remark for whoever edits the file
 /** The rules of a chapter, without a word in them, as a campaign takes them along. */
 export const rulesetOf = (raw, chapter) => Object.fromEntries(RULE_FILES[chapter].map((f) => [f, bare(raw[f])]));
-/** Older rules may speak of something that has no wording any more. It is left out. */
-const worded = (parts) => ({
+/** Older rules may speak of something that has no wording any more, and older rules do not know of what has been written since. Both are left out. */
+const worded = (parts, kept) => ({
   ...parts,
   events: parts.events.map((e) => ({ ...e, options: e.options.filter((o) => o.label) })).filter((e) => e.title && e.options.length),
   actions: parts.actions.filter((a) => a.label),
-  news: Object.fromEntries(Object.entries(parts.news).map(([k, list]) => [k, Array.isArray(list) && list[0]?.id ? list.filter((x) => x.head || x.text) : list])),
+  news: Object.fromEntries(Object.entries(parts.news).map(([k, list]) => [k, Array.isArray(list) && list[0]?.id ? (kept.news[k] ? list.filter((x) => x.head || x.text) : []) : list])),
 });
 
 /** Rules and wording, joined. */
@@ -34,7 +34,7 @@ const join = (parts) => ({ ...parts, archive: parts['lang.archive'], ...Object.f
 
 /** kept: rules that a campaign brought with it, to be used instead of the present ones. */
 export function assemble(raw, chapter, kept = null) {
-  const parts = kept ? worded(join({ ...raw, ...kept })) : join(raw);
+  const parts = kept ? worded(join({ ...raw, ...kept }), kept) : join(raw);
   const ruleset = kept ?? rulesetOf(raw, chapter);
   const { chapters, scenario, regions, countries, actions, events, news, archive, endings, map } = parts;
   const envoys = Object.entries(countries).map(([id, k]) => ({

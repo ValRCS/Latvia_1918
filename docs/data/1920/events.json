@@ -220,7 +220,8 @@
           ["recog", 3]
         ]
       }
-    ]
+    ],
+    "chance": 0.7
   },
   {
     "id": "dejure",
@@ -257,7 +258,8 @@
         ],
         "weight": 94
       }
-    ]
+    ],
+    "variants": [{ "id": "bench", "if": ["office", "==", "opposition"] }]
   },
   {
     "id": "refugees",
@@ -298,7 +300,8 @@
           ["schools", -2]
         ]
       }
-    ]
+    ],
+    "chance": 0.45
   },
   {
     "id": "league",
@@ -334,7 +337,8 @@
           ["trade", 5]
         ]
       }
-    ]
+    ],
+    "chance": 0.7
   },
   {
     "id": "q2",
@@ -445,6 +449,10 @@
           "weight": 90
         }
       }
+    ],
+    "variants": [
+      { "id": "lost", "if": ["lost", "!=", ""] },
+      { "id": "left", "if": ["party.id", "==", "lsdsp"] }
     ]
   },
   {
@@ -482,6 +490,9 @@
           ["mood.latgale", 4]
         ]
       }
+    ],
+    "variants": [
+      { "id": "people", "if": ["done.satversme", "==", "people"], "options": [{ "id": "cakste" }, { "id": "own" }, { "id": "trade" }] }
     ]
   },
   {
@@ -489,7 +500,7 @@
     "window": ["1921-07", "1922-12"],
     "priority": 35,
     "ministry": "education",
-    "chance": 0.7,
+    "chance": 0.33,
     "options": [
       {
         "id": "new",
@@ -593,6 +604,10 @@
         ],
         "weight": 88
       }
+    ],
+    "variants": [
+      { "id": "promised", "if": ["done.election1", "==", "promise"] },
+      { "id": "clean", "if": ["done.election1", "==", "clean"] }
     ]
   },
   {
@@ -629,6 +644,10 @@
         ],
         "weight": 88
       }
+    ],
+    "variants": [
+      { "id": "promised", "if": ["done.election2", "==", "promise"] },
+      { "id": "clean", "if": ["done.election2", "==", "clean"] }
     ]
   },
   {
@@ -665,13 +684,17 @@
         ],
         "weight": 88
       }
+    ],
+    "variants": [
+      { "id": "bench", "if": ["office", "==", "opposition"] },
+      { "id": "chair", "if": ["office", "==", "pm"] }
     ]
   },
   {
     "id": "churches",
     "window": ["1923-07", "1923-12"],
     "priority": 60,
-    "chance": 0.85,
+    "chance": 0.7,
     "options": [
       {
         "id": "keep",
@@ -758,7 +781,8 @@
           ["mood.right", -6]
         ]
       }
-    ]
+    ],
+    "chance": 0.7
   },
   {
     "id": "compensation",
@@ -802,7 +826,8 @@
           ["mood.right", -6]
         ]
       }
-    ]
+    ],
+    "chance": 0.7
   },
   {
     "id": "tallinn",
@@ -843,6 +868,10 @@
         ],
         "weight": 66
       }
+    ],
+    "variants": [
+      { "id": "east", "if": ["region.latgale", "!=", "LV"] },
+      { "id": "left", "if": ["party.id", "==", "lsdsp"] }
     ]
   },
   {
@@ -885,7 +914,7 @@
     "id": "radio",
     "window": ["1925-07", "1925-12"],
     "priority": 50,
-    "chance": 0.9,
+    "chance": 0.7,
     "options": [
       {
         "id": "opera",
@@ -949,7 +978,8 @@
         ],
         "weight": 70
       }
-    ]
+    ],
+    "chance": 0.7
   },
   {
     "id": "neighbours",
@@ -989,6 +1019,10 @@
         ],
         "weight": 66
       }
+    ],
+    "variants": [
+      { "id": "shaky", "if": ["trust", "<", 50] },
+      { "id": "firm", "if": ["trust", ">=", 68] }
     ]
   },
   {
@@ -1043,6 +1077,16 @@
           ["mood.right", -5]
         ]
       }
+    ],
+    "variants": [
+      {
+        "id": "rival",
+        "if": [
+          ["done.president", "==", "own"],
+          ["done.satversme", "!=", "people"]
+        ]
+      },
+      { "id": "people", "if": ["done.satversme", "==", "people"], "options": [{ "id": "own" }] }
     ]
   },
   {
@@ -1176,13 +1220,14 @@
           ["recog", -4]
         ]
       }
-    ]
+    ],
+    "chance": 0.7
   },
   {
     "id": "kreuger",
     "window": ["1928-01", "1928-12"],
     "priority": 55,
-    "chance": 0.85,
+    "chance": 0.45,
     "ministry": "finance",
     "options": [
       {
@@ -1303,7 +1348,8 @@
           ["mood.centre", 5]
         ]
       }
-    ]
+    ],
+    "chance": 0.7
   },
   {
     "id": "kviesis",
@@ -1341,7 +1387,8 @@
           ["party", 0.5]
         ]
       }
-    ]
+    ],
+    "variants": [{ "id": "people", "if": ["done.satversme", "==", "people"], "options": [{ "id": "kviesis" }, { "id": "other" }] }]
   },
   {
     "id": "butter",
@@ -1382,7 +1429,8 @@
           ["people", -4]
         ]
       }
-    ]
+    ],
+    "chance": 0.7
   },
   {
     "id": "cathedral",
@@ -1496,7 +1544,8 @@
           ]
         }
       }
-    ]
+    ],
+    "variants": [{ "id": "bench", "if": ["office", "==", "opposition"] }]
   },
   {
     "id": "gold",
@@ -1567,7 +1616,8 @@
           ["mood.right", -6]
         ]
       }
-    ]
+    ],
+    "chance": 0.7
   },
   {
     "id": "jobless",
@@ -1608,7 +1658,8 @@
         ],
         "weight": 64
       }
-    ]
+    ],
+    "variants": [{ "id": "dam", "if": ["project.dam", ">=", 2] }]
   },
   {
     "id": "pact",
@@ -1646,7 +1697,8 @@
           ["army", 3]
         ]
       }
-    ]
+    ],
+    "variants": [{ "id": "lost", "if": ["lost", "!=", ""] }]
   },
   {
     "id": "q4",
@@ -1772,7 +1824,8 @@
         ],
         "weight": 70
       }
-    ]
+    ],
+    "variants": [{ "id": "names", "if": ["done.citizenship", "==", "pass"] }]
   },
   {
     "id": "dbutter",
@@ -1861,6 +1914,10 @@
           ["people", -4]
         ]
       }
+    ],
+    "variants": [
+      { "id": "people", "if": ["done.satversme", "==", "people"] },
+      { "id": "lesson", "if": ["done.neighbours", "==", "muse"] }
     ]
   },
   {
@@ -1889,7 +1946,8 @@
           ["mood.left", 6]
         ]
       }
-    ]
+    ],
+    "chance": 0.7
   },
   {
     "id": "gerpol34",
@@ -1929,6 +1987,745 @@
         ],
         "cost": 1,
         "print": true
+      }
+    ]
+  },
+  {
+    "id": "simpson",
+    "window": ["1921-01", "1921-06"],
+    "chance": 0.6,
+    "priority": 58,
+    "ministry": "foreign",
+    "options": [
+      {
+        "id": "accept",
+        "historical": true,
+        "effects": [
+          ["rel.lithuania", 9],
+          ["recog", 5],
+          ["mood.right", -5],
+          ["people", -1]
+        ],
+        "weight": 62
+      },
+      {
+        "id": "grumble",
+        "effects": [
+          ["mood.right", 6],
+          ["people", 3],
+          ["rel.lithuania", -5],
+          ["recog", -2]
+        ],
+        "weight": 60
+      },
+      {
+        "id": "graze",
+        "effects": [
+          ["farms", 4],
+          ["trade", 3],
+          ["rel.lithuania", 5],
+          ["army", -2]
+        ],
+        "print": true
+      }
+    ]
+  },
+  {
+    "id": "ara",
+    "window": ["1921-07", "1921-12"],
+    "chance": 0.55,
+    "priority": 64,
+    "options": [
+      {
+        "id": "free",
+        "cost": 1,
+        "effects": [
+          ["recog", 8],
+          ["rel.russia", 6],
+          ["trust", 2],
+          ["mood.right", -4]
+        ],
+        "weight": 72
+      },
+      {
+        "id": "rates",
+        "lean": 4,
+        "effects": [
+          ["trade", 5],
+          ["money", 1],
+          ["recog", 1],
+          ["rel.russia", 2]
+        ],
+        "weight": 60
+      },
+      {
+        "id": "latgale",
+        "effects": [
+          ["mood.latgale", 9],
+          ["people", 4],
+          ["recog", -6],
+          ["rel.russia", -6]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "warsaw",
+    "window": ["1922-01", "1922-06"],
+    "chance": 0.65,
+    "priority": 62,
+    "ministry": "foreign",
+    "options": [
+      {
+        "id": "sign",
+        "historical": true,
+        "effects": [
+          ["rel.poland", 8],
+          ["rel.finland", 4],
+          ["rel.estonia", 4],
+          ["recog", 4],
+          ["rel.lithuania", -8],
+          ["rel.russia", -5]
+        ],
+        "weight": 66
+      },
+      {
+        "id": "chair",
+        "effects": [
+          ["rel.lithuania", 10],
+          ["rel.poland", -8],
+          ["trust", 2],
+          ["recog", -1]
+        ],
+        "weight": 64
+      },
+      {
+        "id": "dinner",
+        "effects": [
+          ["rel.estonia", 9],
+          ["rel.russia", 3],
+          ["rel.poland", -6],
+          ["army", 2]
+        ],
+        "print": true
+      }
+    ]
+  },
+  {
+    "id": "memel",
+    "window": ["1923-01", "1923-06"],
+    "chance": 0.9,
+    "priority": 74,
+    "ministry": "foreign",
+    "options": [
+      {
+        "id": "cheer",
+        "effects": [
+          ["rel.lithuania", 12],
+          ["recog", -6],
+          ["rel.poland", -5],
+          ["rel.britain", -4],
+          ["people", 2]
+        ],
+        "weight": 66
+      },
+      {
+        "id": "powers",
+        "lean": 4,
+        "effects": [
+          ["recog", 4],
+          ["rel.poland", 2],
+          ["rel.lithuania", -4]
+        ],
+        "weight": 58
+      },
+      {
+        "id": "rates",
+        "cost": 1,
+        "effects": [
+          ["trade", 7],
+          ["towns", 2],
+          ["rel.lithuania", 2]
+        ],
+        "weight": 60
+      }
+    ]
+  },
+  {
+    "id": "matisons",
+    "window": ["1924-07", "1924-12"],
+    "chance": 0.6,
+    "priority": 42,
+    "personal": true,
+    "options": [
+      {
+        "id": "band",
+        "effects": [
+          ["people", 5],
+          ["schools", 2],
+          ["party", 0.3]
+        ],
+        "weight": 66
+      },
+      {
+        "id": "boards",
+        "cost": 1,
+        "effects": [
+          ["schools", 7],
+          ["people", 3]
+        ],
+        "weight": 62
+      },
+      {
+        "id": "lesson",
+        "effects": [
+          ["trust", 3],
+          ["party", 0.4]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "helsinki",
+    "window": ["1925-01", "1925-06"],
+    "chance": 0.85,
+    "priority": 60,
+    "ministry": "foreign",
+    "options": [
+      {
+        "id": "sign",
+        "historical": true,
+        "effects": [
+          ["recog", 5],
+          ["rel.finland", 5],
+          ["rel.estonia", 4],
+          ["rel.poland", 3]
+        ],
+        "weight": 62
+      },
+      {
+        "id": "valka",
+        "effects": [
+          ["people", 2],
+          ["mood.right", 4],
+          ["rel.estonia", -6],
+          ["recog", -2]
+        ],
+        "weight": 60
+      },
+      {
+        "id": "soldiers",
+        "effects": [
+          ["army", 3],
+          ["mood.right", 5],
+          ["rel.finland", -4],
+          ["rel.poland", -3],
+          ["recog", -4]
+        ],
+        "print": true
+      }
+    ]
+  },
+  {
+    "id": "usdebt",
+    "window": ["1925-07", "1925-12"],
+    "chance": 0.45,
+    "priority": 52,
+    "ministry": "finance",
+    "options": [
+      {
+        "id": "sign",
+        "historical": true,
+        "cost": 1,
+        "effects": [
+          ["recog", 8],
+          ["trade", 3],
+          ["trust", 1]
+        ],
+        "weight": 62
+      },
+      {
+        "id": "haggle",
+        "odds": { "base": 0.32, "mods": [["recog", 0.006, 50]] },
+        "win": {
+          "effects": [
+            ["recog", 3],
+            ["money", 1],
+            ["trust", 2]
+          ],
+          "weight": 62
+        },
+        "lose": { "effects": [["recog", -6]], "weight": 60 }
+      },
+      {
+        "id": "wait",
+        "effects": [
+          ["money", 1],
+          ["recog", -5]
+        ],
+        "print": true
+      }
+    ]
+  },
+  {
+    "id": "nette",
+    "window": ["1926-01", "1926-06"],
+    "chance": 0.65,
+    "priority": 72,
+    "ministry": "foreign",
+    "options": [
+      {
+        "id": "observer",
+        "effects": [
+          ["rel.russia", 9],
+          ["mood.right", -7],
+          ["army", -2],
+          ["recog", 2]
+        ],
+        "weight": 66
+      },
+      {
+        "id": "publish",
+        "lean": 4,
+        "effects": [
+          ["trust", 3],
+          ["recog", 4],
+          ["rel.russia", -6]
+        ],
+        "weight": 66
+      },
+      {
+        "id": "close",
+        "effects": [
+          ["rel.russia", -13],
+          ["mood.right", 5],
+          ["trust", -3]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "submarines",
+    "window": ["1927-01", "1927-12"],
+    "chance": 0.35,
+    "priority": 46,
+    "ministry": "war",
+    "options": [
+      {
+        "id": "sea",
+        "cost": 1,
+        "effects": [
+          ["army", 9],
+          ["mood.right", 4],
+          ["mood.left", -5]
+        ],
+        "weight": 60
+      },
+      {
+        "id": "sundays",
+        "effects": [
+          ["people", 5],
+          ["army", 4]
+        ],
+        "weight": 62
+      },
+      {
+        "id": "herring",
+        "effects": [
+          ["rel.finland", 7],
+          ["trade", 2],
+          ["army", 1],
+          ["people", -1]
+        ],
+        "print": true
+      }
+    ]
+  },
+  {
+    "id": "correspondents",
+    "window": ["1926-07", "1930-06"],
+    "chance": 0.11,
+    "priority": 44,
+    "ministry": "foreign",
+    "options": [
+      {
+        "id": "leave",
+        "lean": 4,
+        "effects": [
+          ["recog", 4],
+          ["trade", 1],
+          ["trust", 1],
+          ["rel.russia", -5]
+        ],
+        "weight": 60
+      },
+      {
+        "id": "one",
+        "effects": [
+          ["recog", 2],
+          ["rel.russia", 3],
+          ["people", 1]
+        ],
+        "print": true
+      },
+      {
+        "id": "expel",
+        "effects": [
+          ["rel.russia", 8],
+          ["recog", -7],
+          ["rel.britain", -6],
+          ["trust", -2]
+        ],
+        "weight": 64
+      }
+    ]
+  },
+  {
+    "id": "ice",
+    "window": ["1929-01", "1929-06"],
+    "chance": 0.8,
+    "priority": 70,
+    "options": [
+      {
+        "id": "grain",
+        "effects": [
+          ["people", 5],
+          ["towns", 4],
+          ["trade", -3]
+        ],
+        "weight": 72
+      },
+      {
+        "id": "tariff",
+        "effects": [
+          ["money", 2],
+          ["trade", 2],
+          ["recog", -5],
+          ["people", -3]
+        ],
+        "weight": 64
+      },
+      {
+        "id": "all",
+        "cost": 2,
+        "effects": [
+          ["recog", 9],
+          ["trade", 5],
+          ["people", 4]
+        ],
+        "weight": 76
+      }
+    ]
+  },
+  {
+    "id": "gustav",
+    "window": ["1929-01", "1929-06"],
+    "chance": 0.85,
+    "priority": 55,
+    "ministry": "foreign",
+    "options": [
+      {
+        "id": "china",
+        "lean": 4,
+        "cost": 1,
+        "effects": [
+          ["rel.sweden", 11],
+          ["recog", 6],
+          ["people", 4],
+          ["mood.left", -3]
+        ],
+        "weight": 74
+      },
+      {
+        "id": "school",
+        "effects": [
+          ["rel.sweden", 7],
+          ["recog", 4],
+          ["schools", 2],
+          ["farms", 2]
+        ],
+        "weight": 72
+      },
+      {
+        "id": "timber",
+        "effects": [
+          ["trade", 8],
+          ["rel.sweden", 2],
+          ["recog", -2]
+        ],
+        "print": true
+      }
+    ]
+  },
+  {
+    "id": "rainis",
+    "window": ["1929-07", "1929-12"],
+    "chance": 0.9,
+    "priority": 80,
+    "ministry": "education",
+    "variants": [{ "id": "own", "if": ["party.id", "==", "lsdsp"], "options": [{ "id": "party" }] }],
+    "options": [
+      {
+        "id": "state",
+        "lean": 5,
+        "cost": 1,
+        "effects": [
+          ["people", 7],
+          ["schools", 3],
+          ["trust", 3],
+          ["mood.left", 6],
+          ["mood.right", -4]
+        ],
+        "weight": 92
+      },
+      {
+        "id": "party",
+        "effects": [
+          ["people", -3],
+          ["mood.left", -3],
+          ["mood.right", 4],
+          ["trust", -1]
+        ],
+        "weight": 90
+      },
+      {
+        "id": "books",
+        "cost": 1,
+        "effects": [
+          ["schools", 9],
+          ["people", 4],
+          ["mood.left", 3]
+        ],
+        "weight": 90
+      }
+    ]
+  },
+  {
+    "id": "film",
+    "window": ["1930-01", "1930-06"],
+    "chance": 0.6,
+    "priority": 40,
+    "personal": true,
+    "options": [
+      {
+        "id": "weep",
+        "effects": [
+          ["people", 5],
+          ["party", 0.5],
+          ["mood.right", 4],
+          ["rel.germany", -5]
+        ],
+        "weight": 62
+      },
+      {
+        "id": "halls",
+        "cost": 1,
+        "effects": [
+          ["people", 6],
+          ["army", 4],
+          ["fair", -2]
+        ],
+        "weight": 62
+      },
+      {
+        "id": "heels",
+        "effects": [
+          ["rel.germany", 6],
+          ["trust", -3],
+          ["mood.right", -4]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "zeppelin",
+    "window": ["1930-07", "1930-12"],
+    "chance": 0.6,
+    "priority": 52,
+    "ministry": "war",
+    "options": [
+      {
+        "id": "them",
+        "effects": [
+          ["rel.russia", -7],
+          ["people", 3],
+          ["mood.right", 3]
+        ],
+        "weight": 60
+      },
+      {
+        "id": "count",
+        "effects": [
+          ["trust", 4],
+          ["recog", 4],
+          ["rel.germany", -3],
+          ["army", -2]
+        ],
+        "weight": 62
+      },
+      {
+        "id": "invite",
+        "cost": 1,
+        "effects": [
+          ["people", 6],
+          ["rel.germany", 5],
+          ["trade", 2]
+        ],
+        "weight": 62
+      }
+    ]
+  },
+  {
+    "id": "legation",
+    "window": ["1931-01", "1931-06"],
+    "chance": 0.85,
+    "priority": 54,
+    "ministry": "foreign",
+    "options": [
+      {
+        "id": "let",
+        "lean": 4,
+        "effects": [
+          ["recog", 5],
+          ["trade", 1],
+          ["rel.russia", -4]
+        ],
+        "weight": 56
+      },
+      {
+        "id": "share",
+        "odds": { "base": 0.45, "mods": [["recog", 0.006, 60]] },
+        "win": {
+          "effects": [
+            ["army", 4],
+            ["recog", 3],
+            ["trust", 1]
+          ]
+        },
+        "lose": { "effects": [["recog", -2]] }
+      },
+      {
+        "id": "curtains",
+        "effects": [
+          ["rel.russia", 7],
+          ["recog", -4],
+          ["people", 1]
+        ],
+        "print": true
+      }
+    ]
+  },
+  {
+    "id": "dalins",
+    "window": ["1932-07", "1932-12"],
+    "chance": 0.85,
+    "priority": 56,
+    "personal": true,
+    "options": [
+      {
+        "id": "station",
+        "effects": [
+          ["people", 7],
+          ["party", 0.3],
+          ["trust", 1]
+        ],
+        "weight": 76
+      },
+      {
+        "id": "fields",
+        "cost": 1,
+        "effects": [
+          ["towns", 6],
+          ["people", 5],
+          ["schools", 3]
+        ],
+        "weight": 74
+      },
+      {
+        "id": "thrift",
+        "effects": [
+          ["trust", 3],
+          ["people", -3],
+          ["mood.right", 2]
+        ],
+        "print": true
+      }
+    ]
+  },
+  {
+    "id": "onehat",
+    "window": ["1932-07", "1932-12"],
+    "chance": 0.6,
+    "priority": 48,
+    "personal": true,
+    "variants": [{ "id": "own", "if": ["party.id", "==", "dem"] }],
+    "options": [
+      {
+        "id": "bill",
+        "effects": [
+          ["towns", 4],
+          ["schools", 3],
+          ["people", 3],
+          ["mood.right", -5],
+          ["mood.farmers", -2]
+        ],
+        "weight": 64
+      },
+      {
+        "id": "lists",
+        "effects": [
+          ["trust", 3],
+          ["fair", 2],
+          ["mood.left", 3],
+          ["mood.farmers", -3]
+        ],
+        "weight": 60
+      },
+      {
+        "id": "mirror",
+        "effects": [
+          ["people", 3],
+          ["party", 0.2]
+        ],
+        "print": true
+      }
+    ]
+  },
+  {
+    "id": "token",
+    "window": ["1933-07", "1933-12"],
+    "chance": 0.5,
+    "priority": 50,
+    "ministry": "finance",
+    "options": [
+      {
+        "id": "token",
+        "historical": true,
+        "effects": [
+          ["recog", 3],
+          ["trust", 1]
+        ],
+        "weight": 58
+      },
+      {
+        "id": "all",
+        "cost": 2,
+        "effects": [
+          ["recog", 9],
+          ["trade", 3],
+          ["people", -4]
+        ],
+        "weight": 66
+      },
+      {
+        "id": "nothing",
+        "effects": [
+          ["money", 1],
+          ["people", 3],
+          ["mood.left", 3],
+          ["recog", -7]
+        ],
+        "weight": 62
       }
     ]
   },
@@ -2382,6 +3179,377 @@
           ["mood.@bloc", -11],
           ["party", 0.8],
           ["trust", 1]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c_cow",
+    "window": ["1923-07", "1933-06"],
+    "chance": { "base": 0.05, "mods": [["farms", -0.006, 55]] },
+    "again": 60,
+    "priority": 50,
+    "ministry": "agriculture",
+    "if": ["since.landlaw", ">=", 36],
+    "archive": null,
+    "options": [
+      {
+        "id": "years",
+        "cost": 1,
+        "effects": [
+          ["farms", 5],
+          ["people", 4],
+          ["mood.small", 9],
+          ["trust", 1]
+        ],
+        "weight": 66
+      },
+      {
+        "id": "together",
+        "effects": [
+          ["farms", 6],
+          ["schools", 1],
+          ["mood.small", 2],
+          ["people", -1]
+        ],
+        "weight": 62
+      },
+      {
+        "id": "law",
+        "effects": [
+          ["trade", 4],
+          ["farms", -4],
+          ["mood.small", -10],
+          ["mood.farmers", 3],
+          ["people", -3]
+        ],
+        "print": true
+      }
+    ]
+  },
+  {
+    "id": "c_tailor",
+    "window": ["1928-07", "1932-12"],
+    "chance": 0.4,
+    "priority": 44,
+    "personal": true,
+    "if": [
+      ["since.citizenship", ">=", 12],
+      ["done.citizenship", "in", ["pass", "some"]]
+    ],
+    "archive": null,
+    "options": [
+      {
+        "id": "walk",
+        "effects": [
+          ["fair", 7],
+          ["mood.minor", 7],
+          ["people", 1],
+          ["mood.right", -5]
+        ],
+        "weight": 60
+      },
+      {
+        "id": "order",
+        "effects": [
+          ["fair", 4],
+          ["trust", 2],
+          ["mood.minor", 4]
+        ],
+        "print": true
+      },
+      {
+        "id": "pay",
+        "effects": [
+          ["mood.minor", -3],
+          ["trust", 1]
+        ],
+        "print": true
+      }
+    ]
+  },
+  {
+    "id": "c_hares",
+    "window": ["1927-01", "1933-06"],
+    "chance": 0.13,
+    "priority": 40,
+    "ministry": "finance",
+    "if": ["since.radio", ">=", 12],
+    "archive": null,
+    "options": [
+      {
+        "id": "hunt",
+        "effects": [
+          ["money", 1],
+          ["people", -4],
+          ["trust", 1]
+        ],
+        "weight": 58
+      },
+      {
+        "id": "half",
+        "effects": [
+          ["schools", 4],
+          ["people", 3],
+          ["money", 1]
+        ],
+        "weight": 60
+      },
+      {
+        "id": "let",
+        "effects": [
+          ["people", 4],
+          ["trust", -1]
+        ],
+        "print": true
+      }
+    ]
+  },
+  {
+    "id": "c_ditch",
+    "window": ["1929-07", "1931-12"],
+    "chance": 0.18,
+    "priority": 56,
+    "ministry": "agriculture",
+    "if": [
+      ["flag.flood", "==", true],
+      ["since.floods", ">=", 9]
+    ],
+    "archive": null,
+    "options": [
+      {
+        "id": "drain",
+        "cost": 1,
+        "effects": [
+          ["farms", 7],
+          ["mood.latgale", 8],
+          ["towns", 2]
+        ],
+        "weight": 66
+      },
+      {
+        "id": "seed",
+        "effects": [
+          ["farms", 3],
+          ["mood.latgale", 4],
+          ["mood.small", 3],
+          ["money", -1]
+        ],
+        "print": true
+      },
+      {
+        "id": "later",
+        "effects": [
+          ["mood.latgale", -7],
+          ["farms", -2],
+          ["trust", -1]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c_dockers",
+    "window": ["1922-01", "1933-12"],
+    "chance": { "base": 0.07, "mods": [["towns", -0.008, 46]] },
+    "again": 42,
+    "priority": 60,
+    "ministry": "welfare",
+    "if": ["towns", "<", 46],
+    "archive": null,
+    "options": [
+      {
+        "id": "talk",
+        "effects": [
+          ["towns", 5],
+          ["trust", 2],
+          ["trade", -2],
+          ["mood.left", 5]
+        ],
+        "weight": 68
+      },
+      {
+        "id": "soldiers",
+        "effects": [
+          ["trade", 5],
+          ["towns", -5],
+          ["mood.left", -11],
+          ["mood.right", 5],
+          ["army", -2]
+        ],
+        "weight": 70
+      },
+      {
+        "id": "roof",
+        "cost": 1,
+        "effects": [
+          ["towns", 4],
+          ["people", 2],
+          ["mood.left", 2]
+        ],
+        "print": true
+      }
+    ]
+  },
+  {
+    "id": "c_teachers",
+    "window": ["1922-07", "1933-06"],
+    "chance": { "base": 0.05, "mods": [["schools", -0.012, 57]] },
+    "again": 42,
+    "priority": 55,
+    "ministry": "education",
+    "if": ["schools", "<", 57],
+    "archive": null,
+    "options": [
+      {
+        "id": "pay",
+        "cost": 1,
+        "effects": [
+          ["schools", 7],
+          ["people", 4],
+          ["trust", 2]
+        ],
+        "weight": 66
+      },
+      {
+        "id": "wood",
+        "effects": [
+          ["schools", 2],
+          ["farms", -2],
+          ["people", -2]
+        ],
+        "print": true
+      },
+      {
+        "id": "merge",
+        "effects": [
+          ["schools", 3],
+          ["money", 1],
+          ["mood.small", -5],
+          ["mood.latgale", -6],
+          ["people", -3]
+        ],
+        "weight": 62
+      }
+    ]
+  },
+  {
+    "id": "c_border",
+    "window": ["1921-07", "1933-12"],
+    "chance": 0.07,
+    "again": 48,
+    "priority": 66,
+    "ministry": "war",
+    "if": ["rel.russia", "<", 14],
+    "archive": null,
+    "options": [
+      {
+        "id": "swap",
+        "effects": [
+          ["people", 4],
+          ["mood.latgale", 4],
+          ["army", -3],
+          ["rel.russia", 4],
+          ["mood.right", -4]
+        ],
+        "weight": 68
+      },
+      {
+        "id": "note",
+        "effects": [
+          ["trust", 2],
+          ["recog", 3],
+          ["rel.russia", -6],
+          ["mood.right", 3]
+        ],
+        "weight": 62
+      },
+      {
+        "id": "fence",
+        "cost": 1,
+        "effects": [
+          ["army", 7],
+          ["people", -2],
+          ["mood.latgale", -3]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c_butterhill",
+    "window": ["1924-07", "1930-03"],
+    "chance": 0.12,
+    "again": 48,
+    "priority": 38,
+    "ministry": "agriculture",
+    "if": ["farms", ">=", 62],
+    "archive": null,
+    "options": [
+      {
+        "id": "school",
+        "effects": [
+          ["schools", 4],
+          ["people", 4],
+          ["farms", 2],
+          ["money", -1]
+        ],
+        "weight": 62
+      },
+      {
+        "id": "export",
+        "effects": [
+          ["trade", 6],
+          ["farms", 2],
+          ["recog", -1]
+        ],
+        "print": true
+      },
+      {
+        "id": "price",
+        "effects": [
+          ["towns", 5],
+          ["people", 2],
+          ["farms", -5],
+          ["mood.farmers", -6]
+        ],
+        "print": true
+      }
+    ]
+  },
+  {
+    "id": "c_receipt",
+    "window": ["1923-01", "1933-12"],
+    "chance": { "base": 0.05, "mods": [["trust", -0.009, 66]] },
+    "again": 48,
+    "priority": 58,
+    "personal": true,
+    "if": ["trust", "<", 66],
+    "archive": null,
+    "options": [
+      {
+        "id": "print",
+        "effects": [
+          ["trust", 7],
+          ["people", 2],
+          ["mood.farmers", -4],
+          ["mood.centre", -4],
+          ["party", -0.3]
+        ],
+        "weight": 74
+      },
+      {
+        "id": "repay",
+        "effects": [
+          ["trust", 2],
+          ["money", 1]
+        ]
+      },
+      {
+        "id": "lose",
+        "effects": [
+          ["trust", -6],
+          ["mood.farmers", 4],
+          ["mood.centre", 3],
+          ["party", 0.3]
         ]
       }
     ]
@@ -3005,6 +4173,518 @@
           ["trust", 2],
           ["people", 3]
         ]
+      }
+    ]
+  },
+  {
+    "id": "f_lighthouse",
+    "window": ["1921-01", "1931-12"],
+    "filler": true,
+    "archive": null,
+    "options": [
+      {
+        "id": "pay",
+        "effects": [
+          ["people", 4],
+          ["trust", 2],
+          ["money", -1]
+        ],
+        "print": true
+      },
+      {
+        "id": "medal",
+        "effects": [
+          ["people", 3],
+          ["trade", 2]
+        ],
+        "print": true
+      }
+    ]
+  },
+  {
+    "id": "f_circus",
+    "window": ["1921-07", "1933-12"],
+    "filler": true,
+    "ministry": "finance",
+    "archive": null,
+    "options": [
+      {
+        "id": "forest",
+        "effects": [
+          ["trade", 2],
+          ["farms", 2],
+          ["people", 2]
+        ],
+        "print": true
+      },
+      {
+        "id": "zoo",
+        "effects": [
+          ["people", 6],
+          ["money", -1]
+        ],
+        "print": true
+      },
+      {
+        "id": "form",
+        "effects": [
+          ["trust", -2],
+          ["people", 1]
+        ],
+        "print": true
+      }
+    ]
+  },
+  {
+    "id": "f_atlas",
+    "window": ["1921-01", "1930-12"],
+    "filler": true,
+    "ministry": "education",
+    "archive": null,
+    "options": [
+      {
+        "id": "stamp",
+        "effects": [
+          ["schools", 4],
+          ["people", 3]
+        ],
+        "print": true
+      },
+      {
+        "id": "back",
+        "effects": [
+          ["recog", 3],
+          ["rel.germany", -3],
+          ["schools", -1]
+        ],
+        "print": true
+      }
+    ]
+  },
+  {
+    "id": "f_choirprison",
+    "window": ["1922-01", "1933-12"],
+    "filler": true,
+    "personal": true,
+    "archive": null,
+    "options": [
+      {
+        "id": "guests",
+        "effects": [
+          ["people", 4],
+          ["trust", 1]
+        ],
+        "print": true
+      },
+      {
+        "id": "bus",
+        "effects": [
+          ["people", 3],
+          ["money", -1],
+          ["trust", 2]
+        ],
+        "print": true
+      }
+    ]
+  },
+  {
+    "id": "f_telegram",
+    "window": ["1921-01", "1933-12"],
+    "filler": true,
+    "archive": null,
+    "options": [
+      {
+        "id": "reply",
+        "effects": [
+          ["trade", 5],
+          ["recog", 1]
+        ],
+        "print": true
+      },
+      {
+        "id": "train",
+        "effects": [
+          ["schools", 2],
+          ["trade", 2]
+        ],
+        "print": true
+      }
+    ]
+  },
+  {
+    "id": "f_portrait",
+    "window": ["1922-11", "1933-12"],
+    "filler": true,
+    "archive": null,
+    "options": [
+      {
+        "id": "photo",
+        "effects": [
+          ["trust", 2],
+          ["money", 1],
+          ["people", -1]
+        ],
+        "print": true
+      },
+      {
+        "id": "coat",
+        "effects": [
+          ["people", 3],
+          ["trust", -1]
+        ],
+        "print": true
+      }
+    ]
+  },
+  {
+    "id": "f_five",
+    "window": ["1921-01", "1932-12"],
+    "filler": true,
+    "ministry": "welfare",
+    "archive": null,
+    "options": [
+      {
+        "id": "one",
+        "effects": [
+          ["people", 3],
+          ["trust", 2]
+        ],
+        "print": true
+      },
+      {
+        "id": "book",
+        "effects": [
+          ["schools", 4],
+          ["people", 2],
+          ["money", -1]
+        ],
+        "print": true
+      }
+    ]
+  },
+  {
+    "id": "f_time",
+    "window": ["1921-01", "1929-12"],
+    "filler": true,
+    "archive": null,
+    "options": [
+      {
+        "id": "gun",
+        "effects": [
+          ["trade", 3],
+          ["towns", 2],
+          ["people", -2]
+        ],
+        "print": true
+      },
+      {
+        "id": "leave",
+        "effects": [
+          ["people", 3],
+          ["mood.latgale", 3]
+        ],
+        "print": true
+      }
+    ]
+  },
+  {
+    "id": "f_island",
+    "window": ["1921-01", "1933-12"],
+    "filler": true,
+    "archive": null,
+    "options": [
+      {
+        "id": "goat",
+        "effects": [
+          ["people", 4],
+          ["trust", 1]
+        ],
+        "print": true
+      },
+      {
+        "id": "half",
+        "effects": [
+          ["trust", 2],
+          ["farms", 1],
+          ["people", -1]
+        ],
+        "print": true
+      }
+    ]
+  },
+  {
+    "id": "f_ghost",
+    "window": ["1922-11", "1933-12"],
+    "filler": true,
+    "archive": null,
+    "options": [
+      {
+        "id": "keep",
+        "effects": [
+          ["recog", 3],
+          ["people", 2],
+          ["trade", 1]
+        ],
+        "print": true
+      },
+      {
+        "id": "sugar",
+        "effects": [
+          ["trust", 2],
+          ["money", 1],
+          ["people", 1]
+        ],
+        "print": true
+      }
+    ]
+  },
+  {
+    "id": "f_motor",
+    "window": ["1923-01", "1931-12"],
+    "filler": true,
+    "personal": true,
+    "archive": null,
+    "options": [
+      {
+        "id": "court",
+        "effects": [
+          ["trust", 4],
+          ["people", 2],
+          ["party", -0.2]
+        ],
+        "print": true
+      },
+      {
+        "id": "horse",
+        "effects": [
+          ["people", 4],
+          ["party", 0.3]
+        ],
+        "print": true
+      }
+    ]
+  },
+  {
+    "id": "f_rhyme",
+    "window": ["1921-01", "1933-12"],
+    "filler": true,
+    "ministry": "education",
+    "archive": null,
+    "options": [
+      {
+        "id": "print",
+        "effects": [
+          ["people", 4],
+          ["schools", 2],
+          ["trade", -1]
+        ],
+        "print": true
+      },
+      {
+        "id": "verse",
+        "effects": [
+          ["trade", 3],
+          ["people", 2]
+        ],
+        "print": true
+      }
+    ]
+  },
+  {
+    "id": "f_beach",
+    "window": ["1921-07", "1933-12"],
+    "filler": true,
+    "archive": null,
+    "options": [
+      {
+        "id": "sergeant",
+        "effects": [
+          ["people", 5],
+          ["mood.right", -2],
+          ["trade", 1]
+        ],
+        "print": true
+      },
+      {
+        "id": "hours",
+        "effects": [
+          ["people", 2],
+          ["trust", 1],
+          ["mood.right", 2]
+        ],
+        "print": true
+      }
+    ]
+  },
+  {
+    "id": "f_echo20",
+    "window": ["1922-11", "1933-12"],
+    "filler": true,
+    "archive": null,
+    "options": [
+      {
+        "id": "loud",
+        "effects": [
+          ["trust", 1],
+          ["people", 3]
+        ],
+        "print": true
+      },
+      {
+        "id": "soft",
+        "effects": [
+          ["trust", 4],
+          ["people", -1]
+        ],
+        "print": true
+      }
+    ]
+  },
+  {
+    "id": "f_storks",
+    "window": ["1921-07", "1933-12"],
+    "filler": true,
+    "archive": null,
+    "options": [
+      {
+        "id": "poles",
+        "effects": [
+          ["people", 5],
+          ["farms", 2],
+          ["money", -1]
+        ],
+        "print": true
+      },
+      {
+        "id": "autumn",
+        "effects": [
+          ["trade", -2],
+          ["people", 3],
+          ["trust", 1]
+        ],
+        "print": true
+      }
+    ]
+  },
+  {
+    "id": "f_twins",
+    "window": ["1921-07", "1933-12"],
+    "filler": true,
+    "archive": null,
+    "options": [
+      {
+        "id": "one",
+        "effects": [
+          ["money", 1],
+          ["trust", 2],
+          ["people", -1]
+        ],
+        "print": true
+      },
+      { "id": "race", "effects": [["people", 4]], "print": true }
+    ]
+  },
+  {
+    "id": "f_anthem",
+    "window": ["1921-01", "1932-12"],
+    "filler": true,
+    "ministry": "foreign",
+    "archive": null,
+    "options": [
+      {
+        "id": "again",
+        "effects": [
+          ["rel.lithuania", 4],
+          ["people", 2],
+          ["recog", 1]
+        ],
+        "print": true
+      },
+      {
+        "id": "burn",
+        "effects": [
+          ["army", 3],
+          ["mood.right", 3],
+          ["people", -1]
+        ],
+        "print": true
+      }
+    ]
+  },
+  {
+    "id": "f_sausage",
+    "window": ["1922-01", "1933-12"],
+    "filler": true,
+    "ministry": "welfare",
+    "archive": null,
+    "options": [
+      {
+        "id": "list",
+        "effects": [
+          ["towns", 5],
+          ["trust", 2],
+          ["trade", -2]
+        ],
+        "print": true
+      },
+      {
+        "id": "warn",
+        "effects": [
+          ["trade", 2],
+          ["people", -2],
+          ["trust", -2]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "f_balloon",
+    "window": ["1921-07", "1933-12"],
+    "filler": true,
+    "archive": null,
+    "options": [
+      {
+        "id": "dinner",
+        "effects": [
+          ["recog", 4],
+          ["people", 2]
+        ],
+        "print": true
+      },
+      {
+        "id": "charge",
+        "effects": [
+          ["trust", 1],
+          ["money", 1],
+          ["recog", -3]
+        ],
+        "print": true
+      }
+    ]
+  },
+  {
+    "id": "f_encyclo",
+    "window": ["1927-07", "1933-12"],
+    "filler": true,
+    "ministry": "education",
+    "archive": null,
+    "options": [
+      {
+        "id": "buy",
+        "effects": [
+          ["schools", 6],
+          ["people", 1],
+          ["money", -1]
+        ],
+        "print": true
+      },
+      {
+        "id": "short",
+        "effects": [
+          ["schools", 3],
+          ["trust", 1]
+        ],
+        "print": true
       }
     ]
   }

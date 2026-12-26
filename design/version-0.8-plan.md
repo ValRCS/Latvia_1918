@@ -1,6 +1,6 @@
 # Plan for version 0.8: a second campaign worth playing
 
-Status: **proposal** of 26 December 2026, based on version 0.7.0. Nothing in the game has been changed. The pictures are mock-ups drawn over the real screens. Ten questions for Valdis are [at the end](#questions-for-valdis).
+Status: **being built**, with all recommendations accepted by Valdis on 26 December 2026. What has been done, and what came out of it, is in [Results](#results). The text below is the proposal as he read it, based on version 0.7.0. The pictures are mock-ups drawn over the real screens.
 
 He asked for targets in three groups: what can be added in the JSON files alone, what needs the engine, and what can be improved on the screen.
 
@@ -216,7 +216,22 @@ Sound, a framework, a choice of colours. Nobody has asked for them, and each wou
 | 0.8.2 | The desk begins in the upper 55% of a telephone screen. Every picture has a description for screen readers. First visit at most 100 KB heavier |
 | All | **A person has played it.** Automatic players measure repetition. They do not know whether something is funny |
 
+## Results
+
+| Release | Done | Measured |
+| --- | --- | --- |
+| **0.7.1** | All six repairs | No name is cut and no figure runs over at nine widths. Balance unchanged |
+| **0.8.0** | E1 to E4: dice of its own for the newspaper, words of chapters 1 and 2 apart, the same abilities in all chapters, rules in the save | 450 campaigns identical before and after moving the words. 120 campaigns begun in 0.7.0 could be finished |
+| **0.8.1** | J1 to J7: 60 dispatches (48 in chapter 2, 11 in chapter 1, one in chapter 3), 37 variants of 25 others, 100 newspaper stories, 32 voices, 44 advertisements, and *The Countess of Kuldīga* in 31 parts | In chapter 2 a second campaign repeats 73% of the dispatches and 45% of the small stories, and no newspaper is without a voice. Dispatches in a turn: 2.3 instead of 1.7. Balance within the agreed ranges |
+
+Two things turned out differently:
+
+- **More dispatches than planned in chapter 2** (48 instead of 24), because Valdis asked for more action there.
+- **The people’s President.** Until now, giving that choice to the people in 1922 changed nothing afterwards. The three presidential dispatches now know of it.
+
 ## Questions for Valdis
+
+All recommendations were accepted on 26 December 2026. Question 6 (who reads the Latvian) and 9 (*Jaunākās Ziņas*) remain open.
 
 Questions 1 to 5 decide what is built, and question 10 how well. The others can wait until their part begins.
 

@@ -175,7 +175,9 @@ export function sourcesSheet(on) {
       h('li', {}, link('https://www.lsm.lv/raksts/dzive-stils/vesture/01.11.2022-vai-zini-ka-sakas-latvijas-radio.a480510/', 'LSM: how Latvian radio began')),
       h('li', {}, link('https://www.vestnesis.lv/ta/id/31932', 'Latvijas Vēstnesis: the dam at Ķegums')),
       h('li', {}, link('https://en.wikipedia.org/wiki/1931_Latvian_Riga_Cathedral_referendum', 'The cathedral referendum of 1931')),
-      h('li', {}, link('https://www.jta.org/archive/disastrous-floods-in-jewish-towns-of-latvia-inhabitants-of-friedrichstadt-taken-refuge-in-synagogue', 'The floods of 1928'))),
+      h('li', {}, link('https://www.jta.org/archive/disastrous-floods-in-jewish-towns-of-latvia-inhabitants-of-friedrichstadt-taken-refuge-in-synagogue', 'The floods of 1928')),
+      h('li', {}, 'The neighbours: ', link('https://cilj.co.uk/?p=4593', 'the award on the Lithuanian border'), ', ', link('https://en.wikipedia.org/wiki/Klaip%C4%97da_Revolt', 'Memel'), ', ', link('https://www2.mfa.gov.lv/en/stockholm/bilateral-relations-of-latvia-and-sweden/history-of-diplomatic-relations-1776-2005', 'Sweden'), ', ', link('https://en.wikipedia.org/wiki/Theodor_Nette', 'the night train from Moscow')),
+      h('li', {}, 'People: ', link('https://memorialiemuzeji.lv/en/personalities/rainis/', 'Rainis'), ', ', link('https://en.wikipedia.org/wiki/Hermanis_Matisons', 'Hermanis Matisons'), ', ', link('https://www.olympedia.org/results/58015', 'Jānis Daliņš'), ', ', link('https://afsa.org/sites/default/files/flipping_book/0204/23/', 'the American legation'))),
     h('h2', {}, 'The map'), h('p', {}, 'Coastlines come from Natural Earth (public domain). Outer borders are approximate.'),
     h('div', { class: 'sheet-actions' }, h('button', { type: 'button', class: 'primary', onclick: on.closeModal }, 'Back')));
 }

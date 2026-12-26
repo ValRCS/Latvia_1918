@@ -882,5 +882,21 @@
     "1940-10": "Italy has attacked Greece. The Greeks have not been informed that they are losing.",
     "1940-11": "President Roosevelt has been elected for a third time. Coventry has been burned.",
     "1940-12": "The Italians are in retreat in Egypt and in Albania."
-  }
+  },
+  "ads": [
+    { "id": "a0", "head": "FRAMES", "body": "In the official size. Oak, with nail. The nail is free." },
+    { "id": "a1", "head": "WIRELESS SETS", "body": "They bring in Stockholm, Königsberg and Moscow. Each will tell the truth about the others." },
+    { "id": "a2", "head": "BACON", "body": "The breakfast of London. What London leaves, on Thursdays." },
+    { "id": "a3", "head": "THE COUNTESS OF KULDĪGA", "body": "The famous novel, complete in one volume, without the last page, which has not been returned to us." },
+    { "id": "a4", "head": "CAMERA", "body": "Made in Rīga, no longer than a finger. Not to be used near bridges." },
+    { "id": "a5", "head": "BLACK PAPER", "body": "For windows. By the metre." },
+    { "id": "a6", "head": "FURNITURE", "body": "Good, German, old. Owner is leaving on Thursday. So is the street." },
+    { "id": "a7", "head": "ATLAS OF EUROPE", "body": "Loose-leaf edition." },
+    { "id": "a8", "head": "TENT FOR TWO", "body": "Reason for sale: one." },
+    { "id": "a9", "head": "PIANO TUNER", "body": "Goes to the country. Stays until it is right." },
+    { "id": "a10", "head": "BEES", "body": "Quiet. They have a queen already, and have made no statement." },
+    { "id": "a11", "head": "LESSONS", "body": "Russian and German. The teacher does not say which will be needed." },
+    { "id": "a12", "head": "UMBRELLAS", "body": "As carried in Munich by the English." },
+    { "id": "a13", "head": "NATIONAL DRESS FOR HIRE", "body": "In all sizes. By the half-day." }
+  ]
 }

@@ -11,6 +11,9 @@ The game separates two kinds of text. Newspaper articles, conversations, headlin
 - [LV portāls: electing the Constitutional Assembly](https://lvportals.lv/skaidrojumi/340065-ka-veleja-satversmes-sapulci-2022)
 - [Peace treaty of 11 August 1920](https://documentsdedroitinternational.fr/?p=69921)
 - [US State Department papers on the Baltic peace talks, 1919](https://history.state.gov/historicaldocuments/frus1919Russia/d817)
+- The Imanta regiment: [LSM](https://www.lsm.lv/raksts/dzive--stils/vesture/28.02.2025-troickas-bataljons-un-imantas-pulks-pirms-105-gadiem-sarkanbaltsarkanie-strelnieki-devas-majup.a349970/), [American telegram on the two regiments](https://history.state.gov/historicaldocuments/frus1920v03/d835), which counts 3,500 men in both
+- The Danes: [*The Danish Factor*](https://letland.um.dk/-/media/country-sites/letland-da/om-letland/100-gadi-eng.ashx), Embassy of Denmark and National Library of Latvia, and [Danish-Baltic Auxiliary Corps](https://en.wikipedia.org/wiki/Danish-Baltic_Auxiliary_Corps)
+- Sweden: [Ministry of Foreign Affairs](https://www2.mfa.gov.lv/en/stockholm/bilateral-relations-of-latvia-and-sweden/history-of-diplomatic-relations-1776-2005)
 
 ## Where sources disagree
 
@@ -38,7 +41,8 @@ Sources are listed in [chapter-2-1920-1934.md](chapter-2-1920-1934.md#sources), 
 - **Projects** are compressed. Steps stand for many laws. “An honest civil service” is invented as a programme. The dam was only talked about in these years; Ķegums was begun in 1936.
 - **The peace that Poland and Soviet Russia negotiated in Rīga,** the League, the trade treaty of 1927 and the pact of 1932 are real. That Latvia used any of them to regain a lost region is invented, since in reality none was lost.
 - **Peter the Great’s statue** surfaces earlier than it did. The dispatch says so.
-- **Presidents.** Čakste, Zemgals and Kviesis are elected on their real dates whatever the player does, though the player can make it harder.
+- **Presidents.** Čakste, Zemgals and Kviesis are elected on their real dates whatever the player does, though the player can make it harder. If the player gave the choice to the whole people in 1922, the dispatches say so, and the same three win at the ballot box.
+- **The dispatches of 0.8.1** rest on the sources in the [plan for 0.8](version-0.8-plan.md#sources), and mostly on extracts of them, not on whole books. What people say and do in them is invented unless “What the record shows” has it.
 - **Tallinn, Kaunas, Berlin, Moscow** follow the record. Nothing the player does changes them.
 - **Spring 1934.** The visit of two officers, the typist’s carbon paper and the cloakroom attendant are invented. The coup was planned by Ulmanis himself. In the game it is offered to whoever is head of government, because the player may be in his place.
 - **Saving the parliament** is counterfactual throughout. There was no organised resistance on the night.

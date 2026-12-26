@@ -99,7 +99,8 @@ test('a region that has been lost is not spoken of as if it were at home', () =>
   many((s) => {
     const lost = Object.keys(PLACES).filter((r) => s.regions[r].owner !== 'LV');
     if (!lost.length || s.flags.fallen) return;
-    const hold = (text, where, may = []) => { for (const r of lost) if (!may.includes(r)) { checked++; if (PLACES[r].test(text)) wrong.add(`${where}, ${r} is lost: ${text.match(PLACES[r])}`); } };
+    const parties = Object.values(c.scenario.blocs).flatMap((b) => [b.name, b.the, b.short].filter(Boolean)); // a party keeps its name
+    const hold = (all, where, may = []) => { const text = parties.reduce((t, name) => t.replaceAll(name, ''), all); for (const r of lost) if (!may.includes(r)) { checked++; if (PLACES[r].test(text)) wrong.add(`${where}, ${r} is lost: ${text.match(PLACES[r])}`); } };
     if (s.phase === 'event') {
       const e = G.currentEvent(s, c); if (s.t < T('1939-09') && !e.filler) return; // before the war only Latgale can be missing, and the big dispatches are history
       hold([e.title, e.place, ...e.text, ...(e.voices ?? []).flat(), ...G.eventOptions(s, e, c).map((o) => words(o.option))].join('\n'), e.id, MAY[e.id]);

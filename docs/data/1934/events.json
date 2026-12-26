@@ -2467,6 +2467,17 @@
     ]
   },
   {
+    "id": "e_vienna",
+    "window": ["1937-10", "1937-10"],
+    "chance": 0.75,
+    "priority": 40,
+    "options": [
+      { "id": "meet", "effects": [["people", 4], ["schools", 1]], "weight": 56 },
+      { "id": "pitch", "effects": [["money", -1], ["towns", 2], ["people", 2]], "weight": 50 },
+      { "id": "paris", "effects": [["recog", 1]] }
+    ]
+  },
+  {
     "id": "e_basket",
     "window": ["1935-01", "1935-06"],
     "filler": true,
