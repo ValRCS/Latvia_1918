@@ -96,6 +96,9 @@ Recommended: only what it really printed, with date, issue and link.
 **E3. Rights.**
 Digitised does not mean free to reuse. Text, photographs and scans need checking before they go into a public repository. The MIT licence cannot cover them.
 
+**E4. What does the paper make of a secret?**
+Decided by Valdis on 26 December 2026, for 0.7: it can print a public version, and the player knows the fuller one. See [public versions of private stories](newspaper-public-versions.md).
+
 ### Languages
 
 **F1. When?**
@@ -119,7 +122,7 @@ The [architecture](architecture/README.md) was analysed on 25 December 2026. Wha
 ## Order of work
 
 1. ~~Release 0.2. Foundation for chapters. Agree the outline of chapter 2. Build it.~~ Done on 25 December 2026.
-2. Play chapters 2 and 3, then test all three with someone new. Chapter 3 was played on 26 December 2026. The [improvement plan](chapter-3-improvement-plan.md) follows from it: 0.5.2 is done, 0.6.0 (war, peace and the summer after) comes next. See [how to test](playtests/how-to-test.md).
+2. Play chapters 2 and 3, then test all three with someone new. Chapter 3 was played on 26 December 2026. The [improvement plan](chapter-3-improvement-plan.md) follows from it: 0.5.2 is done, 0.6.0 (war, peace and the summer after) comes next. Then 0.6.1, and 0.7 with the [public versions of private stories](newspaper-public-versions.md). See [how to test](playtests/how-to-test.md).
 3. Correct what they find. A historian reads May 1934 and June 1940.
 4. Language files (F1), then Latvian.
 5. ~~Plan chapter 3, and build it.~~ Done on 26 December 2026.
