@@ -50,8 +50,9 @@ export function mountMap(host, c, on) {
     layers.labels.append(svg('circle', { cx: x, cy: y, r: 2.6, class: 'dot foreign' }), svg('text', { x: anchor === 'end' ? x - 6 : x + 6, y: y + 4, class: 'city foreign', 'text-anchor': anchor, 'data-city': name }, name));
   }
   for (const [id, k] of Object.entries(c.countries)) {
-    const g = svg('g', { class: `country-label ${id}`, transform: `translate(${k.label.join(' ')})` },
-      svg('text', { class: 'country-name' }, k.name), svg('text', { class: 'country-rel', y: 19, 'data-rel': id }, ''));
+    const [one, ...rest] = k.name.split(' ');
+    const g = svg('g', { class: `country-label ${id}`, transform: `translate(${k.label.join(' ')})`, 'data-at': k.label.join(' ') },
+      svg('text', { class: 'country-name' }, svg('tspan', {}, one), rest.length > 0 && svg('tspan', { class: 'rest' }, ` ${rest.join(' ')}`)), svg('text', { class: 'country-rel', y: 19, 'data-rel': id }, ''));
     layers.labels.append(g);
   }
   // Britain has no land here: its ships are the way in.
@@ -62,6 +63,26 @@ export function mountMap(host, c, on) {
   root.append(defs, coast, lands, ships, regions, river, outline, layers.labels, layers.overlay);
   host.querySelector('svg.map')?.remove();
   host.prepend(root);
+  watch?.disconnect();
+  if (typeof ResizeObserver !== 'undefined') { watch = new ResizeObserver(fitNames); watch.observe(host); }
+}
+
+let watch = null;
+/** Keeps the names of the neighbours inside the part of the map that can be seen. On a small screen a long name takes two lines. */
+function fitNames() {
+  const m = root?.getScreenCTM?.(); const box = root?.parentNode?.getBoundingClientRect?.();
+  if (!m || !box?.width) return;
+  const edge = { left: (box.left - m.e) / m.a, right: (box.right - m.e) / m.a, top: (box.top - m.f) / m.d, bottom: (box.bottom - m.f) / m.d };
+  for (const g of root.querySelectorAll('.country-label')) {
+    const [x, y] = g.dataset.at.split(' ').map(Number);
+    const rest = g.querySelector('.rest');
+    if (rest) for (const [k, v] of [['x', 0], ['dy', '1em']]) if (narrow) rest.setAttribute(k, v); else rest.removeAttribute(k);
+    g.querySelector('.country-rel').setAttribute('y', narrow ? (rest ? 54 : 24) : 19);
+    const q = g.getBBox(); const pad = 8;
+    const seen = x + q.x < edge.right && x + q.x + q.width > edge.left && y + q.y < edge.bottom && y + q.y + q.height > edge.top;
+    const into = (at, from, size, lo, hi) => Math.max(lo + pad - from, Math.min(hi - pad - from - size, at));
+    g.setAttribute('transform', `translate(${seen ? into(x, q.x, q.width, edge.left, edge.right) : x} ${seen ? into(y, q.y, q.height, edge.top, edge.bottom) : y})`);
+  }
 }
 
 function hatch(id, base, line, angle) {
@@ -116,6 +137,7 @@ function drawLand(s, c, selected) {
     t.textContent = relWord(v);
     t.setAttribute('class', `country-rel ${v >= 10 ? 'good' : v <= -10 ? 'bad' : ''}`);
   }
+  fitNames();
 }
 function drawTowns(g, s, c) {
   for (const [name, anchor, dx, dy] of CITY_DOTS) {
@@ -201,4 +223,5 @@ export function drawPeace(s, c, selected) {
 export function cropMap(small) {
   narrow = small;
   root?.setAttribute('viewBox', small ? '128 130 780 626' : '0 0 1200 880');
+  fitNames();
 }

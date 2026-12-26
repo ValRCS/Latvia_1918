@@ -134,5 +134,5 @@ export function play(app) {
 /** A gauge whose value lies somewhere between two figures. */
 function ranged(name, value, lo, hi, title, tone) {
   if (hi - lo < 1) lo = 0; // known: an ordinary bar
-  return h('div', { class: `gauge ${tone ?? ''}`, title }, h('span', { class: 'g-name' }, name), h('span', { class: 'g-value' }, value), h('span', { class: 'g-bar' }, h('i', { style: { 'margin-left': `${Math.max(0, lo)}%`, width: `${Math.max(2, Math.min(100, hi) - Math.max(0, lo))}%` } })));
+  return h('div', { class: `gauge ${tone ?? ''}`, title }, h('span', { class: 'g-name' }, name), h('span', { class: `g-value ${value.length > 9 ? 'long' : ''}` }, value), h('span', { class: 'g-bar' }, h('i', { style: { 'margin-left': `${Math.max(0, lo)}%`, width: `${Math.max(2, Math.min(100, hi) - Math.max(0, lo))}%` } })));
 }

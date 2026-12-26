@@ -22,6 +22,7 @@
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 html, body { margin: 0; height: 100%; }
 body { background: var(--night); color: var(--linen); font: 15px/1.5 var(--body); -webkit-text-size-adjust: 100%; }
 button, input { font: inherit; color: inherit; }
@@ -59,7 +60,7 @@ h3 { font-size: 13px; font-weight: 600; color: var(--mist); margin-bottom: 8px; 
 .gauge:not(:first-child) { padding-left: 12px; } .gauge:last-child { border: 0; }
 .g-name { display: block; font-size: 12px; color: var(--mist); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .g-value { font-weight: 600; font-size: 17px; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.g-value small { font-weight: 400; font-size: 12px; margin-left: 6px; }
+.g-value.long { font-size: clamp(11.5px, 1.18vw, 17px); letter-spacing: -.02em; } .g-value small { font-weight: 400; font-size: 12px; margin-left: 6px; }
 small.up, .gauge .up { color: var(--good); } small.down { color: var(--bad); }
 .g-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--desk-2); }
 .g-bar i { display: block; height: 100%; background: var(--mist); transition: width .4s; }
@@ -71,7 +72,7 @@ small.up, .gauge .up { color: var(--good); } small.down { color: var(--bad); }
 #cue { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); background: var(--amber); color: #2a1c00; font-weight: 600; font-size: 14px; padding: 8px 15px; border-radius: 3px; pointer-events: none; white-space: nowrap; max-width: calc(100% - 24px); }
 #panel { background: var(--desk); border-left: 1px solid var(--line); min-height: 0; }
 #footer { display: flex; align-items: center; gap: 20px; background: var(--desk); border-top: 1px solid var(--line); padding: 9px 20px; }
-.belt-wrap { flex: 1; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+.belt-wrap { position: relative; flex: 1; overflow-x: auto; scrollbar-width: none; min-width: 0; }
 .belt-wrap::-webkit-scrollbar { display: none; }
 .belt { display: block; }
 .belt-warp { fill: #20393f; } .belt-thread { stroke: #35525a; stroke-width: 1; } .belt-cloth { fill: var(--linen); }
@@ -226,6 +227,7 @@ dialog .link { color: var(--carmine); } dialog h3 { color: inherit; } dialog :fo
 .version { text-align: center; color: #7f979c; padding-top: 6px; }
 
 /* ---------- smaller screens ---------- */
+@media (max-width: 1100px) and (min-width: 901px) { .g-name { font-size: 11px; letter-spacing: -.01em; } }
 @media (max-width: 1240px) { .gauge { padding: 6px 8px 9px 10px !important; } .top { padding-inline: 12px; } .g-value small { display: block; margin: 0; line-height: 1.1; } .top { gap: 18px; } #board { grid-template-columns: minmax(0, 1fr) 360px; } }
 @media (max-width: 900px) {
   #game { height: auto; min-height: 100dvh; display: block; padding-bottom: 68px; }
@@ -245,7 +247,7 @@ dialog .link { color: var(--carmine); } dialog h3 { color: inherit; } dialog :fo
 .volume { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; margin: -4px 0 14px; } .volume button { padding: 9px 14px; border: 1px solid #8d8b84; border-radius: 3px; } .volume button:hover:not(:disabled) { border-color: var(--carmine); } .volume button:disabled { opacity: .4; }
 .volume select { font: inherit; color: inherit; background: #f3f2ee; border: 1px solid #8d8b84; border-radius: 3px; padding: 8px 10px; min-width: 0; width: 100%; text-overflow: ellipsis; }
 .unsaid { padding-top: 12px; } .unsaid h3 { font-weight: 600; font-size: 13px; margin-bottom: 8px; } .unsaid li { font: 15.5px/1.45 var(--print); padding: 0 0 10px; } .unsaid p { font: 15.5px/1.45 var(--print); } .unsaid strong { font-weight: 700; } .made-of-it { display: block; font: 13px/1.4 var(--body); color: #4c4a45; margin-top: 2px; }
-.belt-hit { fill: transparent; cursor: pointer; } .belt g:hover > .belt-hit { fill: rgba(157, 47, 61, .14); }
+.belt-hit { fill: transparent; cursor: pointer; } .belt g:hover > .belt-hit { fill: rgba(157, 47, 61, .14); } .belt .at { outline: 2px solid var(--amber); outline-offset: 3px; } .belt-wrap:focus-visible { outline-offset: -2px; }
 .front-link { font: inherit; text-align: left; } .front-link:hover, .front-link:focus-visible { color: var(--carmine); text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- keys, a newer version, a report ---------- */

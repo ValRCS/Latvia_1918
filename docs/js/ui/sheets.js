@@ -60,7 +60,7 @@ export function paperSheet(s, c, on, { rows = WAR_ROWS, names = STAT_NAMES, duri
     page(p, N, during, plain),
     h('div', { class: 'below' },
       record(p),
-      h('table', { class: 'change' }, h('caption', {}, 'The state of the state'), h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, ''), h('th', { scope: 'col' }, 'Before'), h('th', { scope: 'col' }, 'Now'))),
+      h('table', { class: 'change' }, h('caption', {}, 'The state of the state'), h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, h('span', { class: 'unseen' }, 'Figure')), h('th', { scope: 'col' }, 'Before'), h('th', { scope: 'col' }, 'Now'))),
         h('tbody', {}, rows.map(([k, f]) => h('tr', {}, h('th', { scope: 'row' }, k === 'conf' && !isPm ? 'Cabinet’s majority' : names[k]), h('td', {}, f(p.before[k])), h('td', { class: f(p.after[k]) === f(p.before[k]) ? '' : p.after[k] > p.before[k] ? 'up' : 'down' }, f(p.after[k])))), more))),
     h('p', { class: 'fiction' }, N.note ?? 'Republikas Rīts is an invented newspaper reporting your campaign. “From abroad” and “What the record shows” are real history.'),
     h('div', { class: 'sheet-actions' }, h('button', { type: 'button', class: 'primary', onclick: on.closePaper }, s.over ? 'See how it ends' : 'Fold the paper')));

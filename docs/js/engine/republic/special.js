@@ -1,5 +1,5 @@
 // Named effects for chapter 2. Called from JSON as ["fn", "name", ...args].
-import { register, clamp } from './lang.js';
+import { apply, register, clamp } from './lang.js';
 import { holdElection, rivalForms, lookForCabinet, elderForms } from './parliament.js';
 
 /** What the player said to the voters. */
@@ -11,6 +11,15 @@ register('campaign', (s, ctx, line) => {
 });
 register('election', (s, ctx, no) => { holdElection(s, ctx.c, no); lookForCabinet(s, ctx.c, 'election'); });
 register('extraDecision', (s) => { s.ap += 1; });
+/** Steps of a project that a dispatch brings, never past its last one. Finishing it this way pays what finishing it always pays. */
+register('advance', (s, ctx, id, n = 1, most = Infinity) => {
+  const p = ctx.c.scenario.projects[id]; const had = s.projects[id] ?? 0;
+  const now = Math.max(had, Math.min(had + n, most, p.steps));
+  if (now === had) return;
+  s.projects[id] = now;
+  (s.flags.movedAt ??= {})[id] = s.t;
+  if (now === p.steps) { apply(s, p.finish, ctx); s.marks.push('star'); }
+});
 
 /** The region that was lost comes home, by paper. */
 register('regain', (s) => {

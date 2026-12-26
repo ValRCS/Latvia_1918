@@ -56,6 +56,7 @@ export function belt(s, total, meaning = MEANING, on = null) {
       root.append(svg('rect', { x: x + 1, y: 1.5, width: 3, height: 3, fill: 'var(--carmine)' }), svg('rect', { x: x + 1, y: H - 4.5, width: 3, height: 3, fill: 'var(--carmine)' }));
     }
   }
+  const signs = [];
   s.history.forEach((x, i) => {
     const g = sign(x.motif, px);
     g.setAttribute('transform', `translate(${i * cell + 9} 8)`);
@@ -65,7 +66,27 @@ export function belt(s, total, meaning = MEANING, on = null) {
       g.append(svg('rect', { x: -6, y: -8, width: cell, height: H, class: 'belt-hit' }));
       g.addEventListener('click', () => on.oldPaper(i + 1));
     }
+    signs.push(g);
     root.append(g);
   });
-  return h('div', { class: 'belt-wrap', title: 'Your campaign, woven turn by turn' }, root);
+  // From the keyboard the belt is one stop: arrows go from sign to sign, Enter reads the newspaper of that turn.
+  const wrap = h('div', { class: 'belt-wrap', title: 'Your campaign, woven turn by turn', tabindex: '0', role: 'group', 'aria-label': 'Your campaign, woven turn by turn. Arrow keys go from turn to turn.' }, root);
+  const said = h('span', { class: 'unseen', 'aria-live': 'polite' });
+  let at = signs.length;
+  const stand = (i) => {
+    signs[at]?.classList.remove('at');
+    at = Math.max(0, Math.min(signs.length - 1, i));
+    signs[at].classList.add('at');
+    const x = s.history[at];
+    said.textContent = `${label(x.t, x.span)}: ${meaning[x.motif].split(':')[1].trim()}. ${x.head}`;
+    if (wrap.scrollWidth > wrap.clientWidth) wrap.scrollLeft = at * cell - wrap.clientWidth / 2;
+  };
+  wrap.addEventListener('keydown', (e) => {
+    const to = { ArrowLeft: at - 1, ArrowRight: at + 1, Home: 0, End: signs.length - 1 }[e.key];
+    if (to !== undefined && signs.length) { e.preventDefault(); stand(to); }
+    if (e.key === 'Enter' && at < signs.length && on?.oldPaper && s.papers?.some((p) => p.no === at + 1)) { e.preventDefault(); on.oldPaper(at + 1); }
+  });
+  wrap.addEventListener('blur', () => { signs[at]?.classList.remove('at'); at = signs.length; });
+  wrap.append(said);
+  return wrap;
 }

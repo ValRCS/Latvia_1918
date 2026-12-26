@@ -7,7 +7,7 @@ import { playCampaign, history, step, lcg } from '../tools/bots-1920.mjs';
 import * as G from '../docs/js/engine/republic/turn.js';
 import * as P from '../docs/js/engine/republic/parliament.js';
 import { ceiling, income, lineEffect, LINES } from '../docs/js/engine/republic/economy.js';
-import { STATS, isRegistered, seatsOf } from '../docs/js/engine/republic/lang.js';
+import { STATS, apply, isRegistered, seatsOf } from '../docs/js/engine/republic/lang.js';
 import { resultOf1920 } from '../docs/js/engine/republic/endings.js';
 import { validate } from '../docs/js/engine/republic/validate.js';
 import { monthKey, monthOf, parseMonth } from '../docs/js/engine/calendar.js';
@@ -151,6 +151,7 @@ test('campaigns of every party and temper reach an end, and the rules hold all t
     places.add(s.over.id);
     assert.equal(nights.length, 1, `one night of 15 May, not ${nights}`);
     assert.equal(s.history.length, 31);
+    for (const [id, k] of Object.entries(s.projects)) assert.ok(k <= S.projects[id].steps, `${id} went past its last step`);
     assert.ok(['mine', 'theirs', 'parliament'].includes(s.flags.regime));
     if (party === 'lsdsp') assert.notEqual(s.flags.regime, 'mine', 'a Social Democrat cannot lead the coup');
     if (s.done.night_min) assert.equal(s.cabinet.head, 'farmers', 'the dispatch names Ulmanis as head of the cabinet');
@@ -369,3 +370,22 @@ test('changes shown after a decision match what happened', () => {
   const all = S.order.filter((b) => b !== 'red').map((b) => ({ path: `mood.${b}`, from: 50, to: 47 }));
   assert.deepEqual(describe(all, c), [{ text: 'Every other party −3', good: false }]);
 });
+
+test('a treaty that comes with a dispatch is finished once, and pays once', () => {
+  const at = (n) => { const s = playTo('1927-01'); s.projects.moscow = n; s.flags.sovietTrade = false; s.marks = []; s.stats.trade = 40; s.stats.towns = 40; s.rel.russia = 0; return s; };
+  const sign = (s, id) => { const o = c.eventById.sovtrade.options.find((x) => x.id === id); return apply(s, o.effects, { c }); };
+  for (const n of [0, 1, 2]) {
+    const s = at(n); sign(s, 'sign');
+    assert.equal(s.projects.moscow, 3); assert.equal(s.flags.sovietTrade, true); assert.deepEqual(s.marks, ['star']);
+    assert.ok(s.stats.trade > 47 && s.stats.trade <= 49 + 0.01, `trade ${s.stats.trade}`);
+  }
+  for (const [n, want] of [[0, 2], [1, 2], [2, 2]]) { const s = at(n); sign(s, 'small'); assert.equal(s.projects.moscow, want, 'a third of a treaty is not the whole of it'); assert.ok(!s.flags.sovietTrade); }
+  const old = playTo('1927-01'); old.projects.moscow = 5;
+  assert.equal(G.resume(old, c).projects.moscow, 3, 'a campaign from before 0.7.1 is put right when it is opened');
+});
+/** A sensible campaign, stopped at a given month with nothing left on the desk. */
+function playTo(month) {
+  const r = lcg(5); const s = G.newGame(c, { from: history(c, 'lzs'), seed: 'stop' });
+  while (s.t < T(month) || s.phase !== 'act') step(s, c, 'sensible', r);
+  return s;
+}

@@ -235,7 +235,7 @@ function render() {
   $('#game').hidden = !s;
   $('#start').replaceChildren(...(s ? [] : [startScreen()]));
   if (s) {
-    $('#header').replaceChildren(...book.header());
+    $('#header').replaceChildren(h('h1', { class: 'unseen' }, book.title), ...book.header());
     $('#neighbours').replaceChildren(...neighbours());
     const back = place($('#panel'));
     const body = $('#panel .panel-body');

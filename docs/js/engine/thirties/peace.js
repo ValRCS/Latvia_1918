@@ -59,6 +59,7 @@ export function endWar(s, c, deal) {
   F.peaceAt = s.t;
   reopen(s, c);
   F.mainFront = null;
+  s.marks.push(land || lease ? 'cross' : 'zigzag');
   s.war = null;
   s.lost = Object.keys(s.regions).find((r) => s.regions[r].owner !== 'LV') ?? null;
 }

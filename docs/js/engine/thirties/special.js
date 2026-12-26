@@ -42,6 +42,7 @@ function sign(s) {
   const few = (s.flags.terms ?? 0) >= 2;
   s.flags.guests = few ? 1 : 2;
   s.flags.shame = few ? 1 : 2;
+  s.marks.push('cross');
 }
 register('sign', sign);
 const signIt = (s) => { sign(s); after(s, 'signed'); };
@@ -65,7 +66,7 @@ register('refuse', (s, ctx) => {
     s.flags.before = before(s);
     s.callup = 2; // a war calls everybody up by itself
     after(s, 'october_war');
-  } else { s.flags.guests = 0; after(s, 'october_quiet'); }
+  } else { s.flags.guests = 0; s.marks.push('zigzag'); after(s, 'october_quiet'); }
 });
 
 // ------------------------------------------------------------ the winter war
@@ -100,7 +101,7 @@ register('fall', (s, ctx, how) => { s.flags.fallen = how; s.war = null; only(s, 
 register('stand', (s, ctx) => {
   s.flags.fought = true;
   losses(s, 3 + rand(s) * 4);
-  if (rand(s) < juneChance(s, ctx.c)) only(s, 'june_held');
+  if (rand(s) < juneChance(s, ctx.c)) { s.marks.push('zigzag'); only(s, 'june_held'); }
   else { s.flags.fallen = 'conquered'; losses(s, 2 + rand(s) * 4); only(s, 'june_broken', 'monday'); }
 });
 /** In reality Berlin told its legations to say nothing. Only a customer that it would really miss gets an answer. */

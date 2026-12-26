@@ -458,6 +458,9 @@ export function endTurn(s, c) {
     clampAll(s);
   }
 
+  if (F.fallen) s.marks.push('cross');
+  else if (F.out) s.marks.push('chevron');
+
   s.paper = buildPaper(s, c, { before, season, battles });
   bind(s);
   s.history.push({ t: s.t, span: s.span, office: s.office, motif: motif(s), head: s.paper.lead.head, stats: rounded(s.stats), ...(s.way === 'leader' ? { told: toldNow(s, c) } : {}), owners: Object.values(s.regions).map((r) => r.owner === 'LV') });

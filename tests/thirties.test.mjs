@@ -204,6 +204,9 @@ test('campaigns of every way, party and temper reach an end, and the rules hold 
     assert.ok(s.over.score >= 0 && s.over.score <= 100 && s.over.title && s.over.texts.every(Boolean) && s.over.how && s.over.fate);
     assert.ok(s.history.length <= G.TURNS);
     if (s.over.free && !s.over.out) assert.equal(s.history.length, G.TURNS, 'a Latvia that is there plays until New Year’s Eve');
+    // The belt tells the same story as the newspaper: a loss is not woven as a quiet turn.
+    if (s.flags.fallen && !s.over.out) assert.equal(s.history.at(-1).motif, 'cross', `the state fell (${s.flags.fallen}), and the belt says ${s.history.at(-1).motif}`);
+    if (s.flags.guests && s.flags.shame) assert.ok(s.history.some((x) => x.motif === 'cross'), 'the bases are not on the belt');
     all.push({ way, bot, free: s.over.free, latvia: s.over.latvia });
   }
   const never = c.events.filter((e) => !['kremlinold', 'peace_better', 'peace_worse', 'june_held', 'june_berlin', 'shaken'].includes(e.id) && !seen.has(e.id)).map((e) => e.id);

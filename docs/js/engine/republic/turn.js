@@ -141,8 +141,13 @@ export function stance(s, { stance: way, bad, swayed }) {
 }
 
 const cycle = makeCycle({ lang, clampAll, maxActions, mine: (s, e) => mine(s, e), first, fill, subject, lean: cabinetLeaning, lobbyChance, stance, why: special, odds: oddsOf, cost: costOf, perform, words: WORDS });
-export const { currentEvent, eventOptions, decide, respond, listActions, act, resume } = cycle;
+export const { currentEvent, eventOptions, decide, respond, listActions, act } = cycle;
 const { settle } = cycle;
+/** Picks up a saved campaign. Before version 0.7.1 a dispatch could carry a project past its last step. */
+export function resume(s, c) {
+  for (const [id, n] of Object.entries(s.projects)) s.projects[id] = Math.min(n, c.scenario.projects[id]?.steps ?? n);
+  return cycle.resume(s, c);
+}
 
 // ---------------------------------------------------------------- talks and budget
 

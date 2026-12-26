@@ -176,7 +176,7 @@
         "id": "fifty",
         "label": "Fifty hectares, like a large farm",
         "hint": "Enough to live on, not enough to rule on.",
-        "effects": [["people", 4], ["mood.small", 4], ["mood.left", 3], ["rel.germany", -7], ["fair", -2], ["project.land", 1]],
+        "effects": [["people", 4], ["mood.small", 4], ["mood.left", 3], ["rel.germany", -7], ["fair", -2], ["fn", "advance", "land"]],
         "result": "It passes late at night. In the gallery an old man in good boots puts on his hat and leaves.",
         "historical": true,
         "headline": "THE ESTATES WILL BE DIVIDED",
@@ -196,7 +196,7 @@
           ["rel.germany", -16],
           ["rel.britain", -6],
           ["fair", -9],
-          ["project.land", 1]
+          ["fn", "advance", "land"]
         ],
         "result": "The galleries sing. A telegram of protest arrives from Berlin before they have finished.",
         "headline": "NOT ONE HECTARE FOR THE BARONS",
@@ -215,7 +215,7 @@
           ["rel.germany", 6],
           ["rel.britain", 4],
           ["fair", 3],
-          ["project.land", 1]
+          ["fn", "advance", "land"]
         ],
         "result": "The barons are surprised, and wonder what you want. The landless are not surprised at all.",
         "headline": "ESTATES DIVIDED, GENTLY",
@@ -860,7 +860,7 @@
         "id": "sign",
         "label": "Sign it",
         "hint": "The first alliance either of you has had.",
-        "effects": [["project.baltic", 1], ["rel.estonia", 14], ["recog", 4], ["army", 4]],
+        "effects": [["fn", "advance", "baltic"], ["rel.estonia", 14], ["recog", 4], ["army", 4]],
         "result": "The orchestra plays both anthems. Estonia’s is longer, or is played slower.",
         "historical": true,
         "headline": "ALLIANCE WITH ESTONIA",
@@ -873,7 +873,7 @@
         "hint": "A real wall, if they would stand on the same side of it.",
         "odds": { "base": 0.22, "mods": [["rel.poland", 0.003, 15], ["rel.lithuania", 0.003, 15], ["recog", 0.004, 50]] },
         "win": {
-          "effects": [["project.baltic", 2], ["recog", 10], ["army", 5], ["rel.poland", 8], ["rel.lithuania", 5]],
+          "effects": [["fn", "advance", "baltic", 2], ["recog", 10], ["army", 5], ["rel.poland", 8], ["rel.lithuania", 5]],
           "result": "For one evening in Tallinn, Poles and Lithuanians are in the same photograph.",
           "headline": "FOUR STATES, ONE PHOTOGRAPH",
           "body": "Nobody had thought it could be done, and several had tried to prevent it.",
@@ -1255,13 +1255,11 @@
         "label": "Sign it",
         "hint": "Work now. Worry later.",
         "effects": [
-          ["project.moscow", 3],
-          ["flag.sovietTrade", true],
-          ["trade", 9],
-          ["towns", 5],
+          ["fn", "advance", "moscow", 3],
+          ["towns", 1],
           ["mood.left", 8],
           ["mood.right", -10],
-          ["rel.russia", 14],
+          ["rel.russia", 4],
           ["rel.britain", -6]
         ],
         "result": "The boilers are lit at three factories that had been silent since 1915. Old men come to listen to the noise.",
@@ -1274,7 +1272,7 @@
         "id": "small",
         "label": "Sign for a third of it",
         "hint": "Enough to earn by. Not enough to depend on.",
-        "effects": [["project.moscow", 2], ["trade", 5], ["towns", 2], ["rel.russia", 5], ["recog", 2]],
+        "effects": [["fn", "advance", "moscow", 2, 2], ["trade", 5], ["towns", 2], ["rel.russia", 5], ["recog", 2]],
         "result": "Moscow calls it timid. London calls it wise. You have been called worse by both."
       },
       {
@@ -2169,6 +2167,72 @@
         "hint": "Slower, and nobody will thank you.",
         "effects": [["trust", 7], ["mood.right", -6], ["mood.left", 6]],
         "result": "You are called a friend of Moscow by eleven newspapers, and a friend of the law by one."
+      }
+    ]
+  },
+  {
+    "id": "gerpol34",
+    "window": ["1934-01", "1934-02"],
+    "title": "Ten years of not shooting",
+    "place": "Berlin",
+    "date": "26 January 1934",
+    "priority": 72,
+    "ministry": "foreign",
+    "text": [
+      "Germany and Poland have promised not to use force against each other for ten years. Europe is surprised. So is your minister in Warsaw, who sends a newspaper cutting and his apologies.",
+      "Since 1920 these two could be relied upon to watch each other. Now both have time to look at something smaller."
+    ],
+    "voices": [
+      ["A clerk at the Foreign Ministry", "It is a declaration of peace. I have asked the archive why I am sweating."],
+      ["A Polish diplomat", "Nothing has changed between us. That is why it had to be signed."]
+    ],
+    "archive": "The declaration was signed in Berlin on 26 January 1934, for ten years, and surprised most of Europe. Three weeks later, on 17 February, Latvia and Estonia signed a treaty in Rīga that gave their alliance regular meetings and an open door for others. Lithuania came through it in September. Germany tore up its promise to Poland in April 1939.",
+    "options": [
+      {
+        "id": "alliance",
+        "label": "Write to Tallinn, and leave the door open for Kaunas",
+        "hint": "If the large can sign something, so can the small.",
+        "effects": [
+          ["rel.estonia", 7],
+          ["rel.lithuania", 6],
+          ["recog", 3],
+          ["rel.poland", -3]
+        ],
+        "result": "Three weeks later a treaty is signed in Rīga. It says that the two allies will meet regularly. They had been meaning to since 1923.",
+        "historical": true,
+        "headline": "THE ALLIANCE WILL MEET",
+        "body": "Rīga and Tallinn have agreed to agree more often. A third chair has been placed at the table.",
+        "weight": 70
+      },
+      {
+        "id": "berlin",
+        "label": "Ask Berlin for one like it",
+        "hint": "A signature costs them nothing. That is what is wrong with it.",
+        "effects": [
+          ["rel.germany", 9],
+          ["rel.poland", 2],
+          ["mood.right", 3],
+          ["mood.left", -8],
+          ["mood.minor", -6],
+          ["recog", -3]
+        ],
+        "result": "Berlin replies that it loves peace, and asks after the health of the German schools.",
+        "headline": "AN INQUIRY IN BERLIN",
+        "body": "The government has asked whether there is any peace left over. The left has asked what it costs.",
+        "weight": 68
+      },
+      {
+        "id": "masks",
+        "label": "Read it twice, and order gas masks",
+        "hint": "A quiet winter is a good time for counting.",
+        "effects": [
+          ["army", 6],
+          ["people", -1],
+          ["mood.right", 3]
+        ],
+        "cost": 1,
+        "result": "There are now enough for the General Staff, two regiments and one brass band. The band has asked to exchange them.",
+        "print": true
       }
     ]
   },
