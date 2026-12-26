@@ -5,9 +5,11 @@ import { samePerson, wayOf } from '../../engine/thirties/start.js';
 import { belt } from '../belt.js';
 import { frontPages } from '../sheets.js';
 import { signKey } from '../signs.js';
+import { picture, playback } from '../keepsake.js';
 import { swatch } from '../republic/chamber.js';
 import { listing } from '../republic/words.js';
 import { chanceText, chanceWord, list, speaker } from './words.js';
+import { course } from './panels.js';
 
 /** The chances of an option: of the gamble itself, and of what matters afterwards. */
 export const oddsLines = (c) => (x) => {
@@ -53,10 +55,10 @@ export function endingSheet(s, c, on) {
     h('div', { class: 'verdict' }, h('div', { class: 'score' }, h('strong', {}, String(o.score)), h('span', {}, t('ending.of')), h('span', {}, t('ending.history', { n: o.history }))), h('div', {}, h('h2', {}, o.rank.title), h('p', {}, o.rank.text))),
     h('table', { class: 'change' }, h('tbody', {}, o.rows.map(([id, v, m]) => h('tr', {}, h('th', { scope: 'row' }, t(`score.${id}`)), h('td', {}, `${v} / ${m}`))))),
     o.free && h('p', { class: 'small-print' }, t('ending.free')),
-    rollCall(s, c), toldChart(s, c),
+    playback(s, c), rollCall(s, c), toldChart(s, c),
     h('section', {}, h('h3', {}, t('ending.saved')), h('p', { class: 'end-text' }, `${built.length ? `${listing(built)}.` : t('ending.built')} ${o.dead ? t('ending.dead', { n: (Math.round(o.dead * 10) * 100).toLocaleString('en-GB') }) : ''}`)),
-    h('h3', {}, t('ending.fronts')), frontPages(s, on),
-    h('div', { class: 'sheet-actions' }, on.saves('Save'), h('button', { type: 'button', class: 'primary', onclick: on.newGame }, t('ending.again'))));
+    course(s, c, { print: true }), h('h3', {}, t('ending.fronts')), frontPages(s, on),
+    h('div', { class: 'sheet-actions' }, picture(s, c), on.saves('Save'), h('button', { type: 'button', class: 'primary', onclick: on.newGame }, t('ending.again'))));
 }
 
 /** **bold** in a sentence of the wording files. */

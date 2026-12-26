@@ -130,6 +130,12 @@
       "strength": "The cabinet’s grip",
       "callup": "Called up"
     },
+    "trend": {
+      "title": "How it has gone since 1934",
+      "pm": "You governed",
+      "minister": "You were a minister",
+      "war": "War in Europe"
+    },
     "start": {
       "newcomers": ["E. Dzērve", "M. Vītola"],
       "which": "Which Latvia?",

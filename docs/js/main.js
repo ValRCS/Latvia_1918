@@ -25,6 +25,8 @@ const saving = app.saving = makeSaving(app, resume);
 let book = null;
 const dialog = () => $('#sheet');
 const small = matchMedia('(max-width: 900px)');
+const phone = matchMedia('(max-width: 600px)');
+const size = () => (phone.matches ? 'phone' : small.matches ? 'small' : 'wide');
 const selected = () => (view.panel.type === 'tab' ? null : view.panel.id);
 let asked = null; // a new campaign that waits for an answer, because there is an old one
 const reset = () => Object.assign(view, fresh(), { picks: null, lines: null });
@@ -39,7 +41,7 @@ async function open(id, c = null) {
   app.on = { ...common, ...book.on };
   mountMap($('#map'), c, app.on);
   book.mounted?.();
-  cropMap(small.matches);
+  cropMap(size());
   document.title = book.title;
   Save.lastChapter(id);
 }
@@ -242,14 +244,19 @@ function render() {
   $('#game').hidden = !s;
   $('#start').replaceChildren(...(s ? [] : [startScreen()]));
   if (s) {
+    const row = $('.gauges')?.scrollLeft ?? 0; // on a telephone the figures are one row that can be pushed aside
     $('#header').replaceChildren(h('h1', { class: 'unseen' }, book.title), ...book.header());
+    const figures = $('.gauges');
+    if (figures.scrollWidth > figures.clientWidth + 1) { figures.tabIndex = 0; figures.setAttribute('role', 'group'); figures.setAttribute('aria-label', 'Figures'); figures.scrollLeft = row; }
     $('#neighbours').replaceChildren(...neighbours());
     const back = place($('#panel'));
     const body = $('#panel .panel-body');
     const keep = body && view.panel.id === $('#panel').dataset.id ? body.scrollTop : 0;
     $('#panel').replaceChildren(book.panel());
     $('#panel').dataset.id = view.panel.id;
-    $('#panel .panel-body').scrollTop = keep;
+    const desk = $('#panel .panel-body');
+    if (!desk.querySelector('button, a, summary')) desk.tabIndex = 0; // so that it can be scrolled from the keyboard
+    desk.scrollTop = keep;
     $('#footer').replaceChildren(...book.footer());
     const wrap = $('.belt-wrap');
     if (wrap) wrap.scrollLeft = Math.max(0, s.history.length * 39 - wrap.clientWidth / 2);
@@ -282,7 +289,7 @@ async function start() {
   await saving.ready();
   const wanted = new URLSearchParams(location.search).get('chapter') ?? Save.lastChapter();
   if (!await chapter(wanted in BOOKS ? wanted : '1918')) return;
-  small.addEventListener('change', () => { cropMap(small.matches); if (app.s) book.draw(selected()); });
+  for (const q of [small, phone]) q.addEventListener('change', () => { cropMap(size()); if (app.s) book.draw(selected()); });
   // Dispatches and the newspaper must be dealt with; only optional sheets close on Escape.
   dialog().addEventListener('cancel', (e) => { e.preventDefault(); if (view.modal) app.on.closeModal(); else if (view.outcome) app.on.closeOutcome(); });
   document.addEventListener('keydown', keys({ sheet: dialog, goOn: () => !view.modal && (!!view.outcome || app.s?.phase === 'paper') }));

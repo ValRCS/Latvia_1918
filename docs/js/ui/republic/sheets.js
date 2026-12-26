@@ -8,7 +8,8 @@ import { signed } from '../format.js';
 import { belt, MEANING_1920 } from '../belt.js';
 import { frontPages } from '../sheets.js';
 import { hemicycle, swatch } from './chamber.js';
-import { arrow } from './panels.js';
+import { picture } from '../keepsake.js';
+import { arrow, course } from './panels.js';
 import { coins, listing, moodOf } from './words.js';
 import { samePerson, wayOf } from '../../engine/thirties/start.js';
 
@@ -134,8 +135,8 @@ export function endingSheet(s, c, on) {
     h('section', {}, h('h3', {}, 'What you leave standing'), h('p', { class: 'end-text' }, `${built.length ? `${listing(built)}. ` : 'Nothing was finished, though a great deal was begun. '}You were head of government for ${Math.floor(pmTurns / 12)} years and ${pmTurns % 12} months of nearly fourteen years, and lost office ${s.flags.timesOut ?? 0} ${s.flags.timesOut === 1 ? 'time' : 'times'}.${s.flags.regained ? ` ${c.regions[s.flags.regained].name} came home, which never happened anywhere else.` : ''}`)),
     h('section', { class: `onward ${o.lost ? '' : 'ok'}` }, h('h2', {}, o.lost ? 'This Latvia ends here' : o.regime === 'parliament' ? 'Another history begins here' : 'This Latvia goes on'),
       o.lost ? h('p', {}, 'The republic did not reach the spring of 1934. You can begin again from 1920.') : onward(s, on)),
-    h('h3', {}, 'Your front pages'), frontPages(s, on),
-    h('div', { class: 'sheet-actions' }, on.saves('Save'), h('button', { type: 'button', class: 'primary', onclick: on.newGame }, 'Play again')));
+    course(s, { print: true }), h('h3', {}, 'Your front pages'), frontPages(s, on),
+    h('div', { class: 'sheet-actions' }, picture(s, c), on.saves('Save'), h('button', { type: 'button', class: 'primary', onclick: on.newGame }, 'Play again')));
 }
 
 export function helpSheet(on) {
@@ -150,6 +151,7 @@ export function helpSheet(on) {
     h('h2', {}, 'Cabinets'), h('p', {}, 'No party ever wins a majority. Invite other parties until more than half of the seats are behind you. Each has a price: coins on a line of the budget every year, yearly progress on a project, or a ministry, which costs a coin a year and cannot be broken. Partners who feel cheated leave.'),
     h('p', {}, 'The Saeima tab shows your chance of losing office in the coming half-year, and why. Losing office is not losing the game. You can be a minister in somebody else’s cabinet, or lead the opposition and bring it down.'),
     h('h2', {}, 'Money'), h('p', {}, 'Farms, schools, towns, trade and the army each need about two coins a year to stand still, more if the figure is high and fewer if it is low. The reserve pays for projects, for building in the regions and for bad years. There will be bad years.'),
+    h('h2', {}, 'The map'), h('p', {}, 'What has been finished stays on it: a school, a mast, a dam. Point at a sign to read what it is. Neighbours change too. Watch the light.'),
     h('h2', {}, 'If a region is missing'), h('p', {}, 'The army cannot bring it back. Four occasions will come, years apart, and each has to succeed. It costs money, trade and friends, and it very rarely works. Nothing like it happened in reality.'),
     h('h2', {}, 'The spring of 1934'), h('p', {}, 'The score is counted on 14 May 1934. What you do on the night after that decides how the story goes on, not how many points you have.'),
     h('h2', {}, 'Saving'), h('p', {}, 'The browser keeps your campaign after every decision. “Save” writes all of it to a file, which any other browser or computer can load.', on.openDrive() && ' It can also save to your Google Drive, where you find it again on any computer. It asks which you want the first time.'),

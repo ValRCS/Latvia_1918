@@ -8,7 +8,7 @@ import { h, $ } from '../dom.js';
 import { drawPeace } from '../map.js';
 import { belt, MEANING_1920 } from '../belt.js';
 import { eventSheet, outcomeSheet, paperSheet } from '../sheets.js';
-import { gauge, menuButtons, tokens } from '../play-1918.js';
+import { gauge, menuButtons, tokens, position } from '../play-1918.js';
 import { percent, signed } from '../format.js';
 import { renderPanel, chips } from './panels.js';
 import { results } from './chamber.js';
@@ -73,7 +73,7 @@ export function play(app) {
     const p = s.office === 'pm' && s.cabinet ? P.risk(s, c) : null;
     return [
       h('div', { class: 'top' },
-        h('div', { class: 'date' }, h('strong', {}, label(end.t, end.span)), h('span', { class: s.t >= 1930 * 12 + 6 && s.t < 1933 * 12 + 6 ? 'crisis' : 'calm' }, s.t >= 1934 * 12 + 2 ? 'The last spring: monthly turns' : s.t >= 1930 * 12 + 6 && s.t < 1933 * 12 + 6 ? 'World crisis' : s.chamber.no ? `${['First', 'Second', 'Third', 'Fourth'][s.chamber.no - 1]} Saeima` : 'Constitutional Assembly')),
+        h('div', { class: 'date' }, h('strong', {}, label(end.t, end.span)), h('span', { class: s.t >= 1930 * 12 + 6 && s.t < 1933 * 12 + 6 ? 'crisis' : 'calm' }, s.t >= 1934 * 12 + 2 ? 'The last spring: monthly turns' : s.t >= 1930 * 12 + 6 && s.t < 1933 * 12 + 6 ? 'World crisis' : s.chamber.no ? `${['First', 'Second', 'Third', 'Fourth'][s.chamber.no - 1]} Saeima` : 'Constitutional Assembly'), position(role)),
         h('div', { class: 'office' }, h('strong', {}, `${s.leader}, ${S.parties[s.party].abbr}`), h('span', {}, role)),
         tokens({ ap: s.apTurn === s.turn || s.over ? s.ap : G.maxActions(s) }, G.maxActions(s)), // counted out once your position is settled
         menuButtons(app)),

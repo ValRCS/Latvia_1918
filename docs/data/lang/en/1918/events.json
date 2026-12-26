@@ -2,6 +2,7 @@
   {
     "id": "proclamation",
     "title": "What do you tell the hall?",
+    "picture": "A full theatre seen from the back stalls. The red curtain is open. On the stage are three flags, a long table with eight people at it, and one who is speaking.",
     "place": "City Theatre, Rīga",
     "date": "18 November 1918",
     "text": [
@@ -201,6 +202,7 @@
   {
     "id": "riga_falls",
     "title": "The Red Army is at the gates",
+    "picture": "A train at a platform, at night, in the snow. People are waiting with crates, children and a typewriter. Behind the last waggon the edge of the city is glowing.",
     "place": "Rīga",
     "date": "2 January 1919",
     "text": [
@@ -1084,6 +1086,7 @@
   {
     "id": "bridges",
     "title": "The Daugava bridges",
+    "picture": "An iron bridge of five arches across the Daugava, with the towers of Rīga behind it. Shells are bursting, two aeroplanes are overhead, and five students are lying behind sandbags.",
     "place": "Rīga",
     "date": "8 October 1919",
     "text": [
@@ -1393,6 +1396,7 @@
   {
     "id": "election",
     "title": "The Constitutional Assembly",
+    "picture": "A small parish house with a flag, in spring. A long queue of men and women in hats, caps and headscarves winds away from its door.",
     "place": "Across Latvia",
     "date": "17–18 April 1920",
     "text": [

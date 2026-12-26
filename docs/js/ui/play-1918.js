@@ -14,6 +14,8 @@ import * as Save from './save.js';
 export function gauge(name, value, fraction, title, tone, trend) {
   return h('div', { class: `gauge ${tone ?? ''}`, title }, h('span', { class: 'g-name' }, name), h('span', { class: 'g-value' }, value, trend && h('small', { class: trend.startsWith('−') ? 'down' : 'up' }, trend)), h('span', { class: 'g-bar' }, h('i', { style: { width: `${Math.max(2, Math.min(100, fraction * 100))}%` } })));
 }
+/** Your position, under the date on a telephone. There is room for one half of a long one. */
+export const position = (role) => h('span', { class: 'role', title: role }, role.length > 34 ? role.split(',')[0] : role);
 export function tokens(s, most) {
   return h('div', { class: 'tokens', role: 'img', 'aria-label': `${s.ap} decisions left`, title: 'Shared by everything you do, at home and abroad' }, Array.from({ length: Math.max(most, s.ap) }, (_, i) => h('i', { class: i < s.ap ? 'full' : '' })), h('span', {}, `${s.ap} ${s.ap === 1 ? 'decision' : 'decisions'} left`));
 }
@@ -53,10 +55,11 @@ export function play(app) {
     const st = s.stats; const b = monthlyBalance(s, c);
     const low = (x, bad = 25) => (x < bad ? 'low' : '');
     const pm = s.office === 'pm';
+    const role = pm ? `Minister President, ${s.seat === 'saratov' ? 'aboard the Saratov' : `in ${c.seats[s.seat].name}`}` : 'Leader of the opposition';
     return [
       h('div', { class: 'top' },
-        h('div', { class: 'date' }, h('strong', {}, label(s.t, s.span)), h('span', { class: G.inCrisis(s) ? 'crisis' : 'calm' }, G.inCrisis(s) ? 'Crisis: monthly turns' : 'Calm: quarterly turns')),
-        h('div', { class: 'office' }, h('strong', {}, `${s.leader}, ${c.scenario.parties[s.party].abbr}`), h('span', {}, pm ? `Minister President, ${s.seat === 'saratov' ? 'aboard the Saratov' : `in ${c.seats[s.seat].name}`}` : 'Leader of the opposition')),
+        h('div', { class: 'date' }, h('strong', {}, label(s.t, s.span)), h('span', { class: G.inCrisis(s) ? 'crisis' : 'calm' }, G.inCrisis(s) ? 'Crisis: monthly turns' : 'Calm: quarterly turns'), position(role)),
+        h('div', { class: 'office' }, h('strong', {}, `${s.leader}, ${c.scenario.parties[s.party].abbr}`), h('span', {}, role)),
         tokens(s, G.maxActions(s)),
         menuButtons(app)),
       h('div', { class: 'gauges' },

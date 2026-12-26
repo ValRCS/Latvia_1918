@@ -131,6 +131,7 @@ Anything that needs a calculation or a sequence is a function in `special.js`: 5
 | `dynamic` `regional` `partner` | Written around a bloc, a minister or a region |
 | `personal` `ministry` | Always the player’s / the player’s if he holds that ministry |
 | `election` | The result of an election is shown with it |
+| `picture` | In the wording: a description. The engraving with the same id stands above the text, and in the newspaper if the dispatch makes the main headline |
 
 An answer can have `effects` `odds` `win` `lose` `cost` `if` `show` `needs` `result` `headline` `body` `weight` `print` `historical` `lean` `keepOpen`. A dispatch is over once it has been answered (`done`), except with `keepOpen`, or if it is `dynamic`.
 

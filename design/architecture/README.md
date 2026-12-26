@@ -347,7 +347,7 @@ A finished campaign is reduced to a **result**: facts in a shape that does not d
 
 ## 11. Checks, publishing, map
 
-**Tests.** `npm test` runs 114 tests in about three minutes, without a browser:
+**Tests.** `npm test` runs 149 tests in about four minutes, without a browser:
 
 | File | Checks |
 | --- | --- |
@@ -360,7 +360,10 @@ A finished campaign is reduced to a **result**: facts in a shape that does not d
 | `thirties.test.mjs`, `thirties-interface.test.mjs` | Chapter 3: data and wording fit together, every ending can be reached, the chances shown are the chances rolled, the truth is always inside the range, balance, advice |
 | `thirties-logic.test.mjs` | Chapter 3 does not contradict itself. Many campaigns are played, and whatever could be read or done is held against war or peace, the season, and who holds which region. Nothing private is printed. Every possible winter leads to a border that could exist |
 
-There is no automatic test of the screens in the repository. They were played through with a scripted browser before each release.
+| `golden.test.mjs`, `arrivals.test.mjs`, `repeats.test.mjs` | Old campaigns replay under their own rules; when dispatches come; how much a second campaign repeats |
+| `pages.test.mjs`, `press.test.mjs`, `screen.test.mjs` | Pages built with a stand-in for a document; what the newspaper may print; every engraving has a dispatch and a description, dark neighbours, the lines of the desk |
+
+There is no automatic test of how the screens look in the repository. They were played through with a scripted browser before each release.
 
 **Publishing.** Anything merged into `docs/` on `main` is live within a minute or two. Run `npm test` first. Notes, tests and tools are outside `docs/`, so they are not published as web pages. `.nojekyll` makes Pages serve the files unchanged.
 
@@ -376,6 +379,8 @@ There is no automatic test of the screens in the repository. They were played th
 | Add an event | A new entry in `events.json`. It appears by itself when its window comes | No |
 | Add something the player can do in a country | A new entry in `actions.json` with `"group": "country:sweden"` | No. In chapter 1, add a score in `ai.js` if rival cabinets should use it |
 | Add small news, a voice or an advertisement | A new entry at the **end** of its list in `news.json`: the rule and an id in `data/<chapter>/`, the wording under the same id in `data/lang/en/<chapter>/` | No |
+| Give a dispatch a picture | `picture` in its wording: what can be seen, for people who cannot see it. The drawing is `assets/engravings/<id>.svg`. The present ones are drawn by `tools/engrave.mjs`: a new scene there, then `node tools/engrave.mjs` | Only for the drawing |
+| Let a neighbour go dark | `shut` in `countries.json`: the first month without a parliament. `shutNote` in its wording is the line below its name | No |
 | Add a national project | `projects` in `scenario.json` of chapter 2 | No |
 | Give an event an effect that must be calculated | A named function in `special.js`, called with `["fn", …]` | A few lines |
 | Add an adviser’s remark or change a label | `advice()` or the label in the `panels.js` of the chapter | Yes, text only |

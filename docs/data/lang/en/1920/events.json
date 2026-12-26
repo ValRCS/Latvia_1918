@@ -122,6 +122,7 @@
   {
     "id": "landlaw",
     "title": "How much is a baron allowed to keep?",
+    "picture": "A manor with white columns behind a ploughed field. Two men are holding a measuring chain across it and a third writes down what it says. The owner looks on, with a stick and a small dog.",
     "place": "The Constitutional Assembly",
     "date": "16 September 1920",
     "text": [
@@ -500,6 +501,7 @@
   {
     "id": "election1",
     "title": "The first Saeima",
+    "picture": "A brick wall that has disappeared behind election posters. A boy on a ladder is putting up one more. Five people are reading.",
     "place": "The whole country",
     "date": "7–8 October 1922",
     "text": [
@@ -1263,6 +1265,7 @@
   {
     "id": "floods",
     "title": "It has rained since May",
+    "picture": "A farmhouse standing in water up to its windows, in the rain. A farmer is rowing away from it in a small boat, with a cow.",
     "place": "Rēzekne, Jaunjelgava, Krāslava",
     "date": "Summer 1928",
     "text": [
@@ -1460,6 +1463,7 @@
   {
     "id": "banks",
     "title": "The queue outside the bank",
+    "picture": "The closed red doors of a bank with a notice on them. In front of it stands a long and very orderly queue, in good hats.",
     "place": "Kaļķu Street, Rīga",
     "date": "July 1931",
     "text": [

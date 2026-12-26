@@ -2,7 +2,7 @@
 import { h, svg } from './dom.js';
 import { label } from '../engine/calendar.js';
 
-const PATTERNS = {
+export const PATTERNS = {
   star: ['..X...X..', '..XX.XX..', 'XXXXXXXXX', '.XXX.XXX.', '..X...X..', '.XXX.XXX.', 'XXXXXXXXX', '..XX.XX..', '..X...X..'],
   cross: ['X.......X', 'XX.....XX', '.XX...XX.', '..XX.XX..', '...XXX...', '..XX.XX..', '.XX...XX.', 'XX.....XX', 'X.......X'],
   zigzag: ['X...X...X', 'XX.XXX.XX', '.XXX.XXX.', '..X...X..', '.........', 'X...X...X', 'XX.XXX.XX', '.XXX.XXX.', '..X...X..'],

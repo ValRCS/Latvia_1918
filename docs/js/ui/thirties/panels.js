@@ -1,5 +1,6 @@
 // The desk beside the map in the last years before the war: six tabs, the regions and the neighbours.
 import { h } from '../dom.js';
+import { trends } from '../trends.js';
 import * as G from '../../engine/thirties/turn.js';
 import * as P from '../../engine/republic/parliament.js';
 import { LINES, income, lineEffect } from '../../engine/republic/economy.js';
@@ -59,7 +60,15 @@ function situation(s, c, on, K) {
     s.turn === 1 && s.phase === 'act' && h('section', { class: 'first' }, h('h3', {}, t('first.title')), h('p', {}, first[0].replace('{n}', s.ap), link(t('tabs.projects'), 'projects'), first[1], link(t(`tabs.${tabsOf(s)[1]}`), tabsOf(s)[1]), first[2], link(t('tabs.abroad'), 'abroad'), first[3], link(t('tabs.defence'), 'defence'), first[4])),
     h('section', {}, h('h3', {}, t('advice.title')), h('ul', { class: 'advice' }, advice(s, c).map((a) => h('li', {}, h('p', {}, a.text), h('span', { class: 'who' }, a.who), a.links.map(([x, target]) => link(x, target)))))),
     h('section', {}, h('h3', {}, t('health.title')), bars([[t('health.unity'), t('health.unityTitle'), u[0], u[1]], known('law'), known('fair'), known('recog'), ...(s.way === 'saeima' ? [known('trust')] : [])])),
+    course(s, c),
   ];
+}
+/** How the campaign has gone. Without a parliament the mood is only known as it was reported, and the army not at all, so it is left out. */
+export function course(s, c, o = {}) {
+  const N = list(c, 'names'); const w = list(c, 'trend'); const leader = s.way === 'leader';
+  const rows = ['farms', 'schools', 'towns', 'trade', 'law', ...(leader ? [] : ['army', 'people', 'party'])].map((key) => ({ name: N[key], key }));
+  if (leader && !o.print) rows.push({ name: N.people, of: (x) => x.told }); // the last page has a larger drawing of it
+  return trends(s, rows, { title: w.title, mark: { at: T('1939-09'), text: w.war }, ...(leader ? {} : { pm: w.pm, minister: w.minister }) }, o);
 }
 
 // ------------------------------------------------------------ the regime

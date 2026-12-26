@@ -11,6 +11,7 @@
   },
   "estonia": {
     "name": "Estonia",
+    "shutNote": "Emergency rule, 1934",
     "capital": "Tallinn",
     "offers": "An alliance, signed slowly",
     "about": "Your closest friend and near mirror image. Agrees to everything in principle and discusses Valka in practice.",
@@ -20,6 +21,7 @@
   },
   "germany": {
     "name": "Germany",
+    "shutNote": "Parties banned, 1933",
     "capital": "Berlin",
     "offers": "Machines, a trade treaty, and opinions about the estates",
     "about": "Beaten, busy and indispensable. Two fifths of what you import comes from here. The Baltic barons have friends in its ministries.",
@@ -29,6 +31,7 @@
   },
   "lithuania": {
     "name": "Lithuania",
+    "shutNote": "Coup, 1926",
     "capital": "Kaunas",
     "offers": "A third signature, when Vilnius permits",
     "about": "Cousins by language, at odds with Poland over Vilnius. Every conversation arrives there in the end.",
@@ -38,6 +41,7 @@
   },
   "poland": {
     "name": "Poland",
+    "shutNote": "Coup, 1926",
     "capital": "Warsaw",
     "offers": "A large friend, at a price in Kaunas",
     "about": "It helped free Latgale and has not forgotten. Large, quick to take offence, and next to everybody.",

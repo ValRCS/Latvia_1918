@@ -40,6 +40,7 @@ export function drawThirties(s, c, selected) {
   for (const id of Object.keys(c.countries)) { const x = standing(s, id); if (x) say(id, list(c, 'standing')[x], x === 'war'); }
   if (isGone(s, 'poland')) say('poland', gone.poland[0]);
   if (occupied) { say('estonia', gone.estonia[0]); say('lithuania', gone.lithuania[0]); }
+  layer('.regions')?.classList.toggle('shut', s.way === 'leader' && !s.flags.saeima); // and it is light again when the Saeima is
   layer('.map')?.classList.toggle('dark', !!s.war || !!s.flags.fallen);
   layer('.ships')?.classList.toggle('closed', s.t >= T('1939-09'));
 

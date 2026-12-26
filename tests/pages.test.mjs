@@ -7,14 +7,7 @@ import * as War from '../tools/bots.mjs';
 import * as Peace from '../tools/bots-1920.mjs';
 import * as Last from '../tools/bots-1934.mjs';
 import * as G1 from '../docs/js/engine/turn.js';
-
-/** Just enough of a document to build nodes in and to read their text. */
-class Node { constructor(tag) { this.localName = tag; this.kids = []; this.attributes = {}; this.style = { setProperty() {} }; }
-  setAttribute(k, v) { this.attributes[k] = String(v); } getAttribute(k) { return this.attributes[k] ?? null; } addEventListener() {}
-  append(...x) { for (const y of x) { assert.ok(y !== undefined && y !== null, 'nothing was appended'); this.kids.push(y); } } prepend(...x) { this.kids.unshift(...x); }
-  get text() { return this.kids.map((k) => (k instanceof Node ? k.text : String(k))).join(' '); }
-  all(test) { return this.kids.flatMap((k) => (k instanceof Node ? [...(test(k) ? [k] : []), ...k.all(test)] : [])); } }
-globalThis.document ??= { createElement: (t) => new Node(t), createElementNS: (_, t) => new Node(t), querySelector: () => null, querySelectorAll: () => [] };
+import { Node } from './fake-dom.mjs';
 
 const on = new Proxy({}, { get: (_, k) => (k === 'openDrive' ? () => null : k === 'open' ? () => false : k === 'saves' ? () => [] : () => {}) });
 const whole = (node, where) => { const t = node.text; assert.ok(t.length > 80, `${where} is empty`); assert.doesNotMatch(t, /undefined|\[object|NaN|\{\w+\}/, `${where}: ${/.{0,60}(undefined|\[object|NaN|\{\w+\}).{0,40}/.exec(t)?.[0]}`); return node; };

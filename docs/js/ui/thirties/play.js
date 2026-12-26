@@ -9,7 +9,7 @@ import { label, parseMonth as T } from '../../engine/calendar.js';
 import { h, $ } from '../dom.js';
 import { belt } from '../belt.js';
 import { eventSheet, outcomeSheet, paperSheet } from '../sheets.js';
-import { gauge, menuButtons, tokens } from '../play-1918.js';
+import { gauge, menuButtons, tokens, position } from '../play-1918.js';
 import { percent, signed } from '../format.js';
 import { results } from '../republic/chamber.js';
 import { talksSheet, joinSheet, budgetSheet } from '../republic/sheets.js';
@@ -81,7 +81,7 @@ export function play(app) {
     const moscow = () => { const [d, k] = bothSides(s, c); const [lo, hi] = moscowSpread(s, c); const [x, y] = [k[0], k[1]].map((v) => (v / Math.max(d[1], 1)) * 100); return ranged(t('gauges.moscow'), `${span(...d)} : ${span(...k)}`, y - x < 1 ? 0 : x, y, t('gauges.moscowTitle', { p: chanceText(lo, hi) }), lo > 0.65 ? 'low' : ''); };
     return [
       h('div', { class: 'top' },
-        h('div', { class: 'date' }, h('strong', {}, label(end.t, end.span)), h('span', { class: ['war', 'demand'].includes(when) ? 'crisis' : 'calm' }, leader || when !== 'quiet' ? t(`when.${when}`) : list(c, 'saeima.short')[s.chamber.no - 1])),
+        h('div', { class: 'date' }, h('strong', {}, label(end.t, end.span)), h('span', { class: ['war', 'demand'].includes(when) ? 'crisis' : 'calm' }, leader || when !== 'quiet' ? t(`when.${when}`) : list(c, 'saeima.short')[s.chamber.no - 1]), position(role)),
         h('div', { class: 'office' }, h('strong', {}, leader ? s.leader : `${s.leader}, ${S.parties[s.party].abbr}`), h('span', {}, role)),
         tokens({ ap: s.apTurn === s.turn || s.over ? s.ap : G.maxActions(s) }, G.maxActions(s)), menuButtons(app)),
       h('div', { class: 'gauges' }, first,

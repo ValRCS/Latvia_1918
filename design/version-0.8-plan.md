@@ -1,6 +1,6 @@
 # Plan for version 0.8: a second campaign worth playing
 
-Status: **being built**, with all recommendations accepted by Valdis on 26 December 2026. What has been done, and what came out of it, is in [Results](#results). The text below is the proposal as he read it, based on version 0.7.0. The pictures are mock-ups drawn over the real screens.
+Status: **built**, with all recommendations accepted by Valdis on 26 December 2026. What has been done, and what came out of it, is in [Results](#results). The text below is the proposal as he read it, based on version 0.7.0. The pictures are mock-ups drawn over the real screens.
 
 He asked for targets in three groups: what can be added in the JSON files alone, what needs the engine, and what can be improved on the screen.
 
@@ -223,11 +223,14 @@ Sound, a framework, a choice of colours. Nobody has asked for them, and each wou
 | **0.7.1** | All six repairs | No name is cut and no figure runs over at nine widths. Balance unchanged |
 | **0.8.0** | E1 to E4: dice of its own for the newspaper, words of chapters 1 and 2 apart, the same abilities in all chapters, rules in the save | 450 campaigns identical before and after moving the words. 120 campaigns begun in 0.7.0 could be finished |
 | **0.8.1** | J1 to J7: 60 dispatches (48 in chapter 2, 11 in chapter 1, one in chapter 3), 37 variants of 25 others, 100 newspaper stories, 32 voices, 44 advertisements, and *The Countess of Kuldīga* in 31 parts | In chapter 2 a second campaign repeats 73% of the dispatches and 45% of the small stories, and no newspaper is without a voice. Dispatches in a turn: 2.3 instead of 1.7. Balance within the agreed ranges |
+| **0.8.2** | V1 to V6: telephone layout, lines on the desk and the last page, twelve engravings, neighbours that go dark, finished reforms on the map, a picture on the front page, playback and a picture to send | On a telephone of 390 × 844 the desk begins at 460 instead of 723, which is 54% of the height. Every engraving is described and has 4 to 10 KB. A first visit is about 35 KB heavier. No name cut, nothing running over at seven widths, no serious finding in the accessibility check |
 
-Two things turned out differently:
+Four things turned out differently:
 
 - **More dispatches than planned in chapter 2** (48 instead of 24), because Valdis asked for more action there.
 - **The people’s President.** Until now, giving that choice to the people in 1922 changed nothing afterwards. The three presidential dispatches now know of it.
+- **On small telephones** the desk still begins below the middle: at 442 of 740 points when the screen is 360 wide.
+- **Playback** is on the last page of chapters 1 and 3 only, and there only if land has changed hands. In chapter 2 nothing moves on the map.
 
 ## Questions for Valdis
 

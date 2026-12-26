@@ -1,4 +1,5 @@
 // The desk beside the map: situation, departments, and whichever place you have selected.
+import { trends } from './trends.js';
 import { h } from './dom.js';
 import * as G from '../engine/turn.js';
 import { monthlyBalance } from '../engine/economy.js';
@@ -141,9 +142,11 @@ function situation(s, c, on) {
     h('section', {}, h('h3', {}, s.span > 1 ? 'Each month at this rate' : 'This month’s forecast'), h('dl', { class: 'ledger' },
       h('dt', {}, 'Taxes and customs'), h('dd', {}, `${signed(b.income, 1)} m`), h('dt', {}, 'Army and offices'), h('dd', {}, `${signed(-b.upkeep, 1)} m`),
       h('dt', {}, 'Food'), h('dd', { class: b.food < 0 ? 'bad' : 'good' }, signed(b.food, 1)))),
-    s.election ? electionChart(s, c) : null,
+    course(s), s.election ? electionChart(s, c) : null,
   ];
 }
+/** How the campaign has gone, on the desk and on the last page. */
+export const course = (s, o) => trends(s, [{ name: 'Army, in thousands', key: 'men', digits: 1 }, { name: 'Morale', key: 'morale' }, { name: 'Food', key: 'food' }, { name: 'Public mood', key: 'people' }, { name: 'Your party', key: 'party' }, { name: 'Standing', key: 'recog' }], { title: 'How it has gone', pm: 'You governed' }, o);
 
 export function electionChart(s, c) {
   const L = c.scenario.election.labels; const real = c.scenario.election.real;

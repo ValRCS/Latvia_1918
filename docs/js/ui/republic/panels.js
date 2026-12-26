@@ -1,5 +1,6 @@
 // The desk beside the map in the parliamentary years.
 import { h } from '../dom.js';
+import { trends } from '../trends.js';
 import * as G from '../../engine/republic/turn.js';
 import * as P from '../../engine/republic/parliament.js';
 import { LINES, income, lineEffect } from '../../engine/republic/economy.js';
@@ -109,8 +110,11 @@ function situation(s, c, on) {
     h('section', {}, h('h3', {}, 'The health of the republic'), h('ul', { class: 'bars' },
       bar(NAMES.trust, s.stats.trust, 'Whether people would miss the Saeima if it were gone. It falls with every short-lived cabinet, broken promise and rule by decree.'),
       bar(NAMES.recog, s.stats.recog, 'How seriously other countries take Latvia'), bar(NAMES.fair, s.stats.fair, 'How the Germans, Jews, Russians, Poles and others fare'))),
+    course(s),
   ];
 }
+/** How the campaign has gone, on the desk and on the last page. */
+export const course = (s, o) => trends(s, [...LINES, 'people', 'party'].map((key) => ({ name: { people: 'Public mood', party: 'Your party' }[key] ?? NAMES[key], key })), { title: 'How it has gone since 1920', pm: 'You governed', minister: 'You were a minister', mark: { at: T('1930-07'), text: 'The world crisis arrives' } }, o);
 
 // ------------------------------------------------------------ Saeima
 

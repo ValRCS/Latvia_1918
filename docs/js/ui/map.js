@@ -3,6 +3,7 @@ import { svg } from './dom.js';
 import { forces1918 } from '../engine/forces.js';
 import { percent, relWord } from './format.js';
 import { drawForces } from './signs.js';
+import { parseMonth } from '../engine/calendar.js';
 
 const SEAT_CITY = { riga: 'Rīga', jelgava: 'Jelgava', liepaja: 'Liepāja', cesis: 'Cēsis', rezekne: 'Rēzekne' };
 const REGION_LABEL = { kurzeme: [391, 432], zemgale: [604, 530], riga: [574, 474], vidzeme: [668, 372], latgale: [806, 470] };
@@ -51,8 +52,8 @@ export function mountMap(host, c, on) {
   }
   for (const [id, k] of Object.entries(c.countries)) {
     const [one, ...rest] = k.name.split(' ');
-    const g = svg('g', { class: `country-label ${id}`, transform: `translate(${k.label.join(' ')})`, 'data-at': k.label.join(' ') },
-      svg('text', { class: 'country-name' }, svg('tspan', {}, one), rest.length > 0 && svg('tspan', { class: 'rest' }, ` ${rest.join(' ')}`)), svg('text', { class: 'country-rel', y: 19, 'data-rel': id }, ''));
+    const g = svg('g', { class: `country-label ${id}`, transform: `translate(${k.label.join(' ')})`, 'data-at': k.label.join(' '), 'data-id': id },
+      svg('text', { class: 'country-name' }, svg('tspan', {}, one), rest.length > 0 && svg('tspan', { class: 'rest' }, ` ${rest.join(' ')}`)), svg('text', { class: 'country-rel', y: 19, 'data-rel': id }, ''), k.shutNote && svg('text', { class: 'country-note', y: 37 }, ''));
     layers.labels.append(g);
   }
   // Britain has no land here: its ships are the way in.
@@ -68,6 +69,7 @@ export function mountMap(host, c, on) {
 }
 
 let watch = null;
+const id = (label) => label.dataset.id;
 /** Keeps the names of the neighbours inside the part of the map that can be seen. On a small screen a long name takes two lines. */
 function fitNames() {
   const m = root?.getScreenCTM?.(); const box = root?.parentNode?.getBoundingClientRect?.();
@@ -78,6 +80,7 @@ function fitNames() {
     const rest = g.querySelector('.rest');
     if (rest) for (const [k, v] of [['x', 0], ['dy', '1em']]) if (narrow) rest.setAttribute(k, v); else rest.removeAttribute(k);
     g.querySelector('.country-rel').setAttribute('y', narrow ? (rest ? 54 : 24) : 19);
+    g.querySelector('.country-note')?.setAttribute('y', id(g) === 'lithuania' && !narrow ? -29 : narrow ? 45 : 37); // Kaunas is below
     const q = g.getBBox(); const pad = 8;
     const seen = x + q.x < edge.right && x + q.x + q.width > edge.left && y + q.y < edge.bottom && y + q.y + q.height > edge.top;
     const into = (at, from, size, lo, hi) => Math.max(lo + pad - from, Math.min(hi - pad - from - size, at));
@@ -196,7 +199,33 @@ const BUILT = {
   vidzeme: 'M-3 8V3Q-9 -1 -9 -6Q-9 -14 0 -14Q9 -14 9 -6Q9 -1 3 3V8Z',
   latgale: 'M-12 8V-2L0 -11L12 -2V8ZM-3 8V1H3V8Z',
 };
+// What a finished reform looks like from above, and where. Those that cannot be seen from there have no sign.
+const SCHOOL = 'M-12 8V-3L0 -11L12 -3V8ZM-2 8V2H2V8ZM-9 0H-5V4H-9ZM5 0H9V4H5Z';
+const FINISHED = {
+  1920: {
+    land: [[[404, 508]], 'M-11 8V-1L-4 -8L3 -1V8ZM-6 8V3H-2V8ZM6 8V-9H8V8ZM8 -9L14 -6L8 -3Z'],
+    lats: [[[592, 398]], 'M0 -9A9 9 0 1 0 0 9A9 9 0 1 0 0 -9ZM-3 -5H-0.6V3.2H4V5.4H-3Z'],
+    insurance: [[[600, 312]], 'M-11 8V-4H11V8ZM-1.8 -13H1.8V-10H4.6V-6.6H-4.6V-10H-1.8ZM-8 0H-4V4H-8ZM4 0H8V4H4ZM-2 8V1H2V8Z'],
+    minority: [[[742, 566]], 'M0 6Q-6 1.5 -13 4V-7Q-6 -9.5 0 -5Q6 -9.5 13 -7V4Q6 1.5 0 6ZM-0.7 -4V4.4H0.7V-4Z'],
+    university: [[[716, 440], [858, 434]], SCHOOL],
+    baltic: [[[774, 364]], 'M-5 -7A7 7 0 1 0 -5 7A7 7 0 1 0 -5 -7ZM5 -7A7 7 0 1 0 5 7A7 7 0 1 0 5 -7Z', 'line'],
+    moscow: [[[818, 564]], 'M-13 -8H13V4H-13ZM-9 5A2.6 2.6 0 1 0 -8.9 5ZM9 5A2.6 2.6 0 1 0 9.1 5ZM-3 -6V2H3V-6Z'],
+    dam: [[[692, 500]], 'M-15 -5V6H15V-5L10 -5V0H5V-5H-1V0H-6V-5ZM-15 8Q-10 5 -5 8T5 8T15 8V10H-15Z'],
+    radio: [[[626, 436]], 'M-7 10L0 -14L7 10M-5 3H5M-3.4 -3H3.4M-10 -14Q-14 -18 -10 -22M10 -14Q14 -18 10 -22M-5 -15Q-7 -18 -5 -21M5 -15Q7 -18 5 -21', 'line'],
+  },
+  1934: {
+    dam: [[[692, 500]], 'M-15 -5V6H15V-5L10 -5V0H5V-5H-1V0H-6V-5ZM-15 8Q-10 5 -5 8T5 8T15 8V10H-15Z'],
+    arsenal: [[[626, 440]], 'M-13 8V-2L-5 -6V-2L3 -6V-2H6L7 -14H10L11 -2H13V8ZM-9 2H-6V5H-9ZM-2 2H1V5H-2ZM5 2H8V5H5Z'],
+  },
+};
 const BUILT_AT = { riga: [516, 452], kurzeme: [391, 459], zemgale: [681, 541], vidzeme: [748, 396], latgale: [853, 516] };
+
+/** Whether the region at this place is ours. The drawn regions know. */
+function at(s, c, x, y) {
+  const p = root.createSVGPoint?.(); if (!p) return true; p.x = x; p.y = y;
+  const r = [...root.querySelectorAll('.region')].find((n) => n.isPointInFill?.(p));
+  return !r || s.regions[r.dataset.region].owner === 'LV';
+}
 
 /** Chapter 2: no fronts, no arrows. What there is to see is what has been built. */
 export function drawPeace(s, c, selected) {
@@ -216,12 +245,27 @@ export function drawPeace(s, c, selected) {
     g.append(svg('g', { class: `built ${x0.works >= 3 ? 'done' : ''}`, transform: `translate(${bx} ${by}) scale(1.6)` }, svg('title', {}, r.work.name), svg('path', { d: BUILT[id], class: id === 'kurzeme' ? 'track' : '' }),
       x0.works < 3 && [0, 1, 2].map((i) => svg('rect', { x: -13 + i * 9, y: 12, width: 7, height: 4, class: i < x0.works ? 'on' : 'off' }))));
   }
+  const P = c.scenario.projects;
+  for (const [id, [places, d, how]] of Object.entries(FINISHED[c.chapter.id] ?? {})) {
+    const name = id === 'radio' ? s.done.radio && 'Rīga Radio' : (s.projects[id] ?? 0) >= P[id]?.steps && P[id].name;
+    if (!name) continue;
+    for (const [x, y] of places) if (at(s, c, x, y)) g.append(svg('g', { class: `finished ${how ?? ''}`, transform: `translate(${x} ${y})`, 'data-finished': id }, svg('title', {}, name), svg('path', { d })));
+  }
+  // Who is no longer governed by a parliament. Nobody says a word about it, apart from the year.
+  for (const [id, k] of Object.entries(c.countries)) {
+    const shut = !!k.shut && s.t >= parseMonth(k.shut);
+    for (const land of root.querySelectorAll(`.land.${id}:not(.piece)`)) land.classList.toggle('shut', shut);
+    const note = root.querySelector(`.country-label.${id} .country-note`); if (note) note.textContent = shut ? k.shutNote : '';
+  }
+  fitNames();
   const [sx, sy] = c.map.cities['Rīga'];
   g.append(svg('circle', { cx: sx, cy: sy, r: 3.5, class: 'dot on-light' }), svg('g', { class: 'seat', transform: `translate(${sx} ${sy})` }, flag()));
 }
 
-export function cropMap(small) {
-  narrow = small;
-  root?.setAttribute('viewBox', small ? '128 130 780 626' : '0 0 1200 880');
+/** What part of the map is shown: 'wide' beside the desk, 'small' above it, 'phone' where every line counts. */
+const CROPS = { wide: '0 0 1200 880', small: '128 130 780 626', phone: '128 188 780 500' };
+export function cropMap(size) {
+  narrow = size !== 'wide';
+  root?.setAttribute('viewBox', CROPS[size]);
   fitNames();
 }

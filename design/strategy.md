@@ -126,4 +126,5 @@ The [architecture](architecture/README.md) was analysed on 25 December 2026. Wha
 3. Correct what they find. A historian reads May 1934 and June 1940.
 4. Language files (F1), then Latvian.
 5. ~~Plan chapter 3, and build it.~~ Done on 26 December 2026.
-6. Version 0.8. The [plan](version-0.8-plan.md) proposes repairs, then engine, content and screen, and waits for ten answers from Valdis. It moves the language files (4) into 0.8 and the Latvian text after it.
+6. ~~Version 0.8.~~ Done on 26 December 2026, in four releases: repairs, engine, content, screen. [Plan and results](version-0.8-plan.md#results). The words of all three chapters are now in files of their own, so (4) has become a matter of writing.
+7. Next: a person plays 0.8, chapter 2 above all. Then 0.9: one door to the engine, and chapter 1 in Latvian as a trial.

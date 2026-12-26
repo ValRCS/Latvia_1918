@@ -2,11 +2,12 @@
 import { h } from './dom.js';
 import { label, MONTHS } from '../engine/calendar.js';
 import { oddsWord, percent, men, STAT_NAMES } from './format.js';
-import { deltaChips, electionChart } from './panels.js';
+import { course, deltaChips, electionChart } from './panels.js';
 import { continuation } from '../engine/chapters.js';
 import { belt, MEANING } from './belt.js';
 import { reached, storageWorks } from './save.js';
 import { signKey } from './signs.js';
+import { picture, playback } from './keepsake.js';
 
 const monthName = (key) => { const [y, m] = key.split('-').map(Number); return `${MONTHS[m - 1]} ${y}`; };
 const fillText = (t, s) => t.replace('{mySeats}', String(s.flags.mySeats ?? 0));
@@ -22,7 +23,7 @@ export function eventSheet(s, c, on, G, { odds = null } = {}) {
   const oddsLine = (o) => o.odds !== null && h('span', { class: 'odds' }, `${oddsWord(o.odds)}, ${percent(o.odds)}`);
   return h('article', { class: 'telegram' },
     h('header', {}, h('span', {}, e.place), e.date && h('span', {}, e.date)),
-    h('h2', { id: 'sheet-title' }, e.title),
+    engraving(e), h('h2', { id: 'sheet-title' }, e.title),
     e.text.map((t) => h('p', {}, fillText(t, s))),
     e.voices?.length ? h('ul', { class: 'voices' }, e.voices.map(([who, says]) => h('li', {}, h('q', {}, says), h('span', {}, who)))) : null,
     mine
@@ -53,11 +54,16 @@ export function outcomeSheet(s, c, out, on, { chips = deltaChips(out.deltas, c),
 }
 
 const WAR_ROWS = [['men', (x) => men(x)], ['arms', (x) => men(x)], ['treasury', (x) => `${x.toFixed(0)} m`], ['food', (x) => x.toFixed(0)], ['people', (x) => x.toFixed(0)], ['conf', (x) => x.toFixed(0)]];
+/** An engraving, if there is one. It has the name of its dispatch, and its description is in the wording. */
+const engraving = (e) => e?.picture && h('img', { class: 'engraving', src: `assets/engravings/${e.id}.svg`, alt: e.picture, width: 640, height: 200, decoding: 'async' });
+/** The dispatch with a picture that made this headline. */
+const pictured = (c, head) => c.events.find((e) => e.picture && [e, ...(e.variants ?? [])].some((v) => v.options?.some((o) => o && [o.headline, o.win?.headline, o.lose?.headline].includes(head))));
+
 export function paperSheet(s, c, on, { rows = WAR_ROWS, names = STAT_NAMES, during = 'this month', plain = false, more = null } = {}) {
   const p = s.paper; const N = c.news;
   const isPm = s.office === 'pm';
   return h('article', { class: `paper ${p.bare ? 'bare' : ''}` },
-    page(p, N, during, plain),
+    page(p, c, during, plain),
     h('div', { class: 'below' },
       record(p),
       h('table', { class: 'change' }, h('caption', {}, 'The state of the state'), h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, h('span', { class: 'unseen' }, 'Figure')), h('th', { scope: 'col' }, 'Before'), h('th', { scope: 'col' }, 'Now'))),
@@ -66,10 +72,11 @@ export function paperSheet(s, c, on, { rows = WAR_ROWS, names = STAT_NAMES, duri
     h('div', { class: 'sheet-actions' }, h('button', { type: 'button', class: 'primary', onclick: on.closePaper }, s.over ? 'See how it ends' : 'Fold the paper')));
 }
 /** Title, leading article and columns: the same on the day and in the bound volume. */
-function page(p, N, during, plain) {
+function page(p, c, during, plain) {
+  const N = c.news;
   return [
     h('header', { class: 'masthead' }, h('p', { class: 'folio' }, h('span', {}, `No. ${p.no}`), h('span', {}, `${p.place}, ${p.date}`), h('span', {}, 'Price: what you have')), h('h1', { id: 'sheet-title' }, N.title), h('p', { class: 'tagline' }, p.tagline ?? N.tagline)),
-    h('div', { class: 'lead' }, h('h2', {}, p.lead.head), h('p', {}, p.lead.body)),
+    h('div', { class: 'lead' }, h('h2', {}, p.lead.head), engraving(pictured(c, p.lead.head)), h('p', {}, p.lead.body)),
     h('div', { class: 'columns' }, p.items.map((i) => h('section', { class: `k-${i.kind}` }, h('h3', {}, i.head), h('p', {}, i.body))),
       p.cabinet.length ? h('section', {}, h('h3', {}, 'FROM THE CABINET OFFICE'), h('p', {}, `Ministers were busy ${during} with the following: ${p.cabinet.map((x) => (plain ? x : x[0].toLowerCase() + x.slice(1))).join('; ')}.`)) : null,
       p.world.length ? h('section', { class: 'world' }, h('h3', {}, 'FROM ABROAD'), p.world.map((w) => h('p', {}, w))) : null,
@@ -92,7 +99,7 @@ export function oldPaperSheet(s, c, on, no) {
     h('nav', { class: 'volume', 'aria-label': 'Past numbers' }, turn(at - 1, 'Earlier', 'earlier'),
       h('select', { 'aria-label': 'Choose a number', onchange: (e) => on.oldPaper(Number(e.target.value)) }, all.map((x) => h('option', { value: x.no, selected: x === p }, `${x.date}: ${x.lead.head}`))),
       turn(at + 1, 'Later', 'later')),
-    page(p, c.news, p.date.includes('–') ? 'in these months' : 'this month', plain),
+    page(p, c, p.date.includes('–') ? 'in these months' : 'this month', plain),
     h('div', { class: 'below' }, record(p),
       h('aside', { class: 'unsaid' }, h('h3', {}, 'What the paper did not know'),
         p.unsaid?.length ? h('ul', {}, p.unsaid.map((x) => h('li', {}, h('strong', {}, closed(x.title)), h('em', {}, closed(x.label)), x.text, x.paper && h('span', { class: 'made-of-it' }, `What it made of that: “${x.paper}”`))))
@@ -123,9 +130,9 @@ export function endingSheet(s, c, on) {
       h('div', {}, h('h2', {}, o.rank.title), h('p', {}, o.rank.text))),
     h('table', { class: 'change' }, h('tbody', {}, o.rows.map(([n, v, m]) => h('tr', {}, h('th', { scope: 'row' }, n), h('td', {}, `${v} / ${m}`))))),
     onward(s, c, on),
-    s.election && electionChart(s, c),
+    playback(s, c), course(s, { print: true }), s.election && electionChart(s, c),
     h('h3', {}, 'Your front pages'), frontPages(s, on),
-    h('div', { class: 'sheet-actions' }, on.saves('Save'), h('button', { type: 'button', class: 'primary', onclick: on.newGame }, 'Play again')));
+    h('div', { class: 'sheet-actions' }, picture(s, c), on.saves('Save'), h('button', { type: 'button', class: 'primary', onclick: on.newGame }, 'Play again')));
 }
 
 export function helpSheet(on) {

@@ -33,6 +33,7 @@ npm run balance          # chapter 1: plays 2,700 campaigns and prints how they 
 npm run balance:1920     # chapter 2: the same with 2,200
 npm run balance:1934     # chapter 3: 200 campaigns for each kind of player, both ways
 node tools/replay.mjs campaign.json   # plays a saved campaign again from its file, and compares
+node tools/engrave.mjs   # draws the engravings again, after a change in that file
 node tools/repeats.mjs   # how much of a second campaign is new, for each chapter
 npm run hooks            # once per clone: commits then stamp the version and time shown on the first screen
 ```
@@ -61,7 +62,7 @@ Opening `docs/index.html` directly from disk does not work, because browsers do 
 - [Strategy](design/strategy.md): what has been decided, and what has not
 - [Chapter 2, 1920–1934](design/chapter-2-1920-1934.md): how it works, and what it is based on
 - [Chapter 3, 1934–1940](design/chapter-3-1934-1940.md): how it works, what it is based on, and how likely each ending is
-- [Plan for version 0.8](design/version-0.8-plan.md): what comes next, sorted into content, engine and screen, with open questions
+- [Plan for version 0.8](design/version-0.8-plan.md): a second campaign worth playing. What was proposed, what was built, and what came out of it
 - [Google Drive](design/google-drive.md): how saving there works, and how to switch it on
 - [Playtests](design/playtests/): feedback from people, and [how to run a test](design/playtests/how-to-test.md)
 

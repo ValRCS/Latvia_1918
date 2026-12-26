@@ -1,10 +1,10 @@
 {
   "britain": { "code": "gb", "label": [212, 486], "envoyBonus": [["recog", 3]] },
-  "estonia": { "code": "ee", "label": [690, 170] },
-  "germany": { "code": "de", "label": [190, 800] },
-  "lithuania": { "code": "lt", "label": [560, 690] },
-  "poland": { "code": "pl", "label": [800, 745] },
+  "estonia": { "code": "ee", "shut": "1934-04", "label": [690, 170] },
+  "germany": { "code": "de", "shut": "1933-07", "label": [190, 800] },
+  "lithuania": { "code": "lt", "shut": "1927-01", "label": [560, 690] },
+  "poland": { "code": "pl", "shut": "1926-07", "label": [800, 745] },
   "sweden": { "code": "se", "label": [95, 235] },
   "finland": { "code": "fi", "label": [545, 22] },
-  "russia": { "code": "ru", "label": [1035, 420] }
+  "russia": { "code": "ru", "shut": "1920-09", "label": [1035, 420] }
 }
