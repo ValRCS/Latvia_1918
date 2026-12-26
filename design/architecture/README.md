@@ -8,6 +8,8 @@ An analysis of version 0.3 (commit `4101376`), 25 December 2026. It describes th
 | [state.md](state.md) | Every field of the saved state, and what is kept where |
 | [tuning.md](tuning.md) | Where each weight lives, how to change it, and which ones matter most |
 | [evolution.md](evolution.md) | What Latvian, chapter 3, a new look or a desktop version would need, what is weak today, and in which order to proceed |
+| [engine.md](engine.md) | Version 0.6.1: the whole engine in one place. Rule language, dispatches, turns, the rules of each chapter, every command, and what is Latvian in the code |
+| [general-engine.md](general-engine.md) | What it would take to make an engine that knows no country and gets everything from its rules, with trials |
 | [headless-and-saves.md](headless-and-saves.md) | Version 0.6.1: how completely a save can be replayed, playing without a screen, and how far regions, countries and histories can be bent |
 
 ## 1. The short answer

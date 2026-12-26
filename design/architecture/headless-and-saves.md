@@ -98,7 +98,7 @@ A replay takes 5 to 8 milliseconds a chapter.
 | --- | --- | --- | --- |
 | 0.3.1 | 60 identical | 0, all stop at a command that no longer fits | – |
 | 0.5.0 | 60 identical | 0, all stop | 0, all stop |
-| 0.5.2 and 0.6.0 | 60 identical | 60 identical | 32 take the same course, 28 stop |
+| 0.5.2 and 0.6.0 | 60 identical | 60 identical | 29 take the same course, 3 another, 28 stop |
 
 *Loading* is not affected: the finished saves of all these releases are accepted by 0.6.1.
 
@@ -241,6 +241,8 @@ The last two are the real extension of the model. The others are the same step t
 
 ## 6. Proposal: the save
 
+**Replaced** by [rules inside the save](general-engine.md#4-rules-inside-the-save). `begun` and the comparison with the state remain, the fingerprint gives way to the rules themselves.
+
 Keep the present design, in which **the state is the truth and the record is the proof**. A save made only of commands would be smaller, but every change of a rule would destroy it.
 
 Two additions inside `state`, so that the browser, files and Google Drive all get them:
@@ -311,6 +313,10 @@ Each step is useful alone. “Proof” is how we know that nothing else has chan
 - Raising `SAVE_VERSION` for this. Nothing here requires that old campaigns be refused.
 
 ## 9. Decisions for Valdis
+
+**Answered on 26 December 2026.** (1) Saves should carry the rules of their version, so that they can always be replayed. Section 6 is replaced by [general-engine.md](general-engine.md#4-rules-inside-the-save), which was tested and works. (2) Yes, the replay of older campaigns may end once. They still load and go on. (3) and (4) Prepare the engine for both, keep the present behaviour, and split no region yet.
+
+The questions as they were asked:
 
 | | Question | Recommendation | Alternative |
 | --- | --- | --- | --- |

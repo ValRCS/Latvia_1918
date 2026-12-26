@@ -1,0 +1,339 @@
+# The engine as it is
+
+A complete description of the engine of version 0.6.1 (commit `faef038`), written on 26 December 2026. Back to the [overview](README.md).
+
+It describes what exists and proposes nothing. What it would take to make the engine independent of Latvia is in [general-engine.md](general-engine.md). Fields of the save are explained in [state.md](state.md), the weights in [tuning.md](tuning.md), replay and play without a screen in [headless-and-saves.md](headless-and-saves.md).
+
+## 1. The parts
+
+All files are in `docs/js/engine/`. Lines are lines of code, without comments: 3,522 in all.
+
+| Part | Files | Lines | Knows about Latvia? |
+| --- | --- | --- | --- |
+| **Shared** | `dsl` `cycle` `wording` `content` `rng` `calendar` `log` `version` | 432 | Hardly: `dsl.js` contains the figures of chapter 1 and counts regions held by `LV`; `content.js` lists the chapters |
+| **Handing on** | `chapters` | 57 | Yes |
+| **Chapter 1** | `turn` `war` `economy` `ai` `special` `news` `endings` | 872 | Yes |
+| **Chapter 2** | `republic/`: `turn` `parliament` `economy` `lang` `special` `start` `ai` `news` `endings` `validate` | 932 | Yes |
+| **Chapter 3** | `thirties/`: `turn` `sum` `front` `peace` `regime` `reports` `situation` `economy` `lang` `special` `start` `ai` `news` `endings` `validate` | 1,229 | Yes |
+
+Chapter 2 uses the shared part. Chapter 3 uses the shared part and chapter 2’s parliament and budget. Chapter 1 has a turn cycle of its own. Nothing in the engine imports anything from the interface.
+
+## 2. Two objects
+
+| | `s`, the state | `c`, the content |
+| --- | --- | --- |
+| Is | One campaign | One chapter’s rules and texts |
+| Made by | `newGame()`, or a save | `assemble()` from the JSON files |
+| Changes | With every command | Never |
+| Saved | Yes | No |
+
+**Loading.** `filesFor(chapter)` names the files, `loadContent` fetches them, `assemble` joins them. In chapter 3, `overlay()` first lays the wording over the rules, by `id` or by position. `assemble` then does three things: it makes one “send an envoy” action for each country, fills in defaults (`office: 'pm'`, `ap: 1`), and builds tables by id.
+
+An envoy succeeds with `envoyBase + 0.005 × (recog − 20) + 0.003 × relations`, bringing +10, otherwise +2.
+
+## 3. Time
+
+A month is a whole number, `year × 12 + month − 1`. A turn begins at `t` and lasts `span` months. What happens “per month” or “per half-year” is scaled by `span`.
+
+| Chapter | Length of a turn |
+| --- | --- |
+| 1 | One month in a crisis, otherwise to the end of the quarter. Crisis: no ceasefire yet, Germans or Bermondt in the country, or Germans hostile |
+| 2 | 4 months in September 1920, then 6, then 2 in January 1934, and 1 from March 1934 |
+| 3 | 2 in May 1934, 6 until the end of 1937, 3 until June 1939, then 1, except 2 in July 1939 and in January, August and October 1940. 28 turns |
+
+## 4. Dice
+
+One generator for everything, `mulberry32`. Its state is the number `s.rng`. The seed is a text, turned into a number by the FNV-1a hash. There are four ways to use it:
+
+| Function | Gives |
+| --- | --- |
+| `rand(s)` | A number from 0 up to 1 |
+| `between(s, lo, hi)` | A number in between |
+| `pick(s, list)` | One of a list |
+| `noise(s, sd)` | Roughly normal, from three draws |
+
+`pickFresh` (in `cycle.js`) picks what has not come up lately. Every draw moves all later ones. A campaign uses about 360 to 890 draws.
+
+## 5. The rule language
+
+`makeLanguage()` in `dsl.js` builds a language for a set of figures. Each chapter has its own vocabulary with the same grammar.
+
+### Grammar
+
+| | Form | Meaning |
+| --- | --- | --- |
+| Condition | `[path, op, value]` | `==` `!=` `<` `>` `<=` `>=` `in`. `true` and `false` compare as “is there anything” |
+| | `[cond, cond]`, `{all}`, `{any}`, `{not}` | A plain list means all |
+| Effect | `[path, number]` | Adds |
+| | `[path, anything else]` | Sets |
+| | `["=", path, value]` | Sets a number |
+| | `["fn", name, …]` | Calls a named function |
+| Odds | `{base, mods: [[path, k, ref]], min, max}` | `base + Σ k × (value − ref)`, between 5% and 95% unless given otherwise |
+| Outcome | `{effects, odds, win, lose, result, headline, body, weight}` | Effects first, then the roll, then `win` or `lose` |
+
+An unknown path, operator or function is an error. A flag that was never set counts as 0.
+
+**Limits and wear.** Each figure has a lowest and a highest value. Moods wear off:
+
+| | Gains count | Losses count |
+| --- | --- | --- |
+| Chapters 1 and 2 | `(100 − x) / 50`, from 0.12 to 1 | `0.35 + x / 50`, at most 1 |
+| Chapter 3 | `((100 − x) / 70)^1.5`, from 0.05 to 1 | `0.4 + x / 80`, at most 1.2 |
+
+**Changes.** `apply` returns the visible changes as `{path, from, to}`. `skip` leaves out what does not concern the player when others act.
+
+### Paths
+
+| In | Paths |
+| --- | --- |
+| All chapters | every figure, `office` `party.id` `date` `span` `held` `rel.<country>` `region.<id>` `flag.<name>` `done.<dispatch>` |
+| Chapter 1 | `seat` `stance` `fort.<region>` `force.<army>` |
+| Chapters 2 and 3 | `strength` `seats` `lost` `seats.<bloc>` `in.<bloc>` `mood.<…>` `project.<id>` `works.<region>` `line.<id>`; in chapter 2 also `turns.out` |
+| Chapter 3 | `way` `unity` `callup` `war` `season` `month.<1–12>` `estonia` `signed` `terms` `cancede` `ceded` `had.<region>` `first.<chair>` `bloc.<id>` `chair.<id>` |
+
+### Figures
+
+| Chapter | Figures |
+| --- | --- |
+| 1 | `men` `arms` `morale` `treasury` `food` `people` `conf` `party` `recog` |
+| 2 | `money` `farms` `schools` `army` `towns` `trade` `people` `trust` `recog` `fair` `party` |
+| 3 | `money` `farms` `schools` `towns` `trade` `people` `recog` `fair` `men` `arms` `lines` `army` `law` `candour` `stake` `trust` `party`. `army = √(men × arms)` |
+
+### Named functions
+
+Anything that needs a calculation or a sequence is a function in `special.js`: 52 of them.
+
+| Chapter | Functions |
+| --- | --- |
+| 1 (15) | **Means:** `recruit` `conscript` `print` `fleet`. **War:** `order` `abandon` `claimCoast` `exile` `return` `bermondt` `gerLeave`\* `gamble`\*. **Politics:** `leaveOffice` `takeOffice` `election` |
+| 2 (6) | `campaign` `election` `extraDecision` `regain` `lastCabinet` `after` |
+| 3 (31) | **Means:** `order` `inspect` `atLeastQuiet` `replace` `advance` `honour`. **Autumn 1939:** `estoniaAnswers` `sign` `signIt` `again` `haggle` `gained` `rebuffed` `refuse`. **Winter war:** `spirit` `peace` `fightOn`. **June 1940:** `juneDraw` `fall` `stand` `askBerlin` `rollcall` `fate`. **November 1940:** `novemberDraw` `client` `shakeOff`. **Saeima:** `campaign` `election` `allParties` `votedOut` `oneVoice` |
+
+\* no longer used by the data.
+
+### Wording and variants (chapter 3)
+
+- `variants`: each has a condition. All that hold are laid over the thing, the later ones on top (`dress`). The record notes which were worn.
+- `more`: other words for what is done often. Which one is used follows from the number of times in the record (`retold`), without dice.
+- `shows`: the button shows a chance that belongs to the situation, calculated on a copy of the state (`after`).
+
+## 6. Dispatches
+
+| Field | Meaning |
+| --- | --- |
+| `id` `title` `place` `date` `text` `voices` `archive` | What is read. `archive` is what really happened |
+| `window` | First and last month. It is due in every turn that touches the window |
+| `if` | Tested when its turn in the queue comes, not when it is queued |
+| `priority` | Order in the queue, 50 unless given |
+| `chance` | A fixed number. Rolled again each turn within the window |
+| `filler` | Only for quiet turns |
+| `then` / `called` | Another dispatch directly after it / never comes by itself |
+| `dynamic` `regional` `partner` | Written around a bloc, a minister or a region |
+| `personal` `ministry` | Always the player’s / the player’s if he holds that ministry |
+| `election` | The result of an election is shown with it |
+
+An answer can have `effects` `odds` `win` `lose` `cost` `if` `show` `needs` `result` `headline` `body` `weight` `print` `historical` `lean` `keepOpen`. A dispatch is over once it has been answered (`done`), except with `keepOpen`, or if it is `dynamic`.
+
+**What comes in a turn**
+
+| | Chapter 1 | Chapter 2 | Chapter 3 |
+| --- | --- | --- | --- |
+| Due | All in their window | The same | The same, without `called` |
+| Added | – | An ultimatum, 75%, if a partner’s goodwill is below 40 | The same with a Saeima. Without one, once a year, a minister who refuses (80%) |
+| Fillers | One, 75%, if fewer than two others are possible | One if nothing else is possible, 55% if one is | Two, one, or one at 60%, with none, one or two others. None from September 1939 |
+
+**When it is not the player’s decision,** the cabinet leans towards one answer, by weight: `lean`, or 5 for the historical one and 1.2 for others. The player can back it, denounce it, or lobby for another answer.
+
+## 7. Standing decisions
+
+| Field | Meaning |
+| --- | --- |
+| `group` | Where it is offered: `home`, `army`, `council`, `bench`, `region`, `project`, `bloc`, `pillar`, `chair`, `country:<id>` … |
+| `office` | Who may do it |
+| `ap` `cost` `cool` `from` `to` `once` | Decisions, money, months until it can be repeated, first and last month |
+| `if` `needs` `show` | Condition, the reason given if it fails, whether it is visible at all |
+| `war` | Chapter 3: `true`, `false` or `only` |
+| `special` | Handled by code: `offensive` `fortify` `motion`; `project` `work` `dinner` `reshuffle` `resign`; `appoint` `counter` `callup` |
+
+`why()` asks in a fixed order: office, dates, once, cooling off, condition, the chapter’s own reasons, money, decisions left. The same check runs again when the command is given.
+
+## 8. The turn
+
+### Phases
+
+| Phase | What is awaited | Chapters |
+| --- | --- | --- |
+| `talks` | A cabinet | 2, 3 |
+| `budget` | Coins on five lines, in January | 2, 3 |
+| `event` | An answer | all |
+| `act` | Decisions, or the end of the turn | all |
+| `paper` | The newspaper is folded away | all |
+| `over` | Nothing | all |
+
+`settle()` chooses the next phase. In `cycle.js` it asks the chapter first (`first`: talks, budget), then goes through the queue, then asks once more (`last`: has the state fallen?), and otherwise opens `act`.
+
+### What a chapter hands to `cycle.js`
+
+`lang` `clampAll` `maxActions` `mine` `first` `last` `fill` `subject` `lean` `lobbyChance` `stance` `why` `odds` `cost` `perform` `dress` `view` `words`. Each is described at the head of the file.
+
+### Decisions a turn
+
+| Chapter | |
+| --- | --- |
+| 1 | 3 as head of government (2 at sea), one more in a long turn. 2 in opposition |
+| 2 | 3 as head of government, otherwise 2 |
+| 3 | As leader 3 in a turn of two months or more, otherwise 2. One more with three ministers who agree, one less with a reopened Saeima, in long turns only. With a Saeima 3 as head of government in long turns, otherwise 2, one more with decrees until May 1940 |
+
+### End of a turn
+
+| Chapter 1 | Chapter 2 | Chapter 3 |
+| --- | --- | --- |
+| Rival cabinet acts | Rival cabinet works | Rival cabinet works |
+| Battles | Promises about projects | Promises about projects |
+| Gains and losses change moods | Half a year of the economy | Battles, if there is a war |
+| Each month: economy, outside armies | Goodwill, the party | Half a year of the economy |
+| Seat of government | Politics | Regime and the risk of the chair, or parliament |
+| Politics | | |
+| Newspaper, history, ending | Newspaper, history, ending | Newspaper, history, ending |
+
+## 9. Rules of chapter 1
+
+**War.** Strength is counted in thousands of men who can fight.
+
+| | |
+| --- | --- |
+| Own army | `(armed + 0.3 × unarmed) × (0.55 + morale / 110)` |
+| Its division | By the size of each threat, 2.2 times for the main front. An offensive takes at least 1.5 |
+| Chance of the attacker | `0.5 + 2.2 × (A − D) / (A + D)`, from 3% to 97% |
+| Defence | `0.5 + share`, then helpers, trenches (+15% each), ground, ships (+30%) |
+| Occupier | A share of the army by the number of regions held: 0.38, 0.45 or 0.6 |
+| Attack | 65% of the share, then ships (+15%), helpers |
+
+**Outside armies** return by 40 to 50% a month to tables by month (`driftForces`). `planMoves` decides where they go:
+
+| Army | Rule |
+| --- | --- |
+| Red Army | Until the ceasefire. The first one or two regions in a fixed order that touch Russia or red ground |
+| Germans | As allies or enemies: Zemgale, then Rīga, not before May 1919 |
+| Estonians | Vidzeme if it is red, and relations are above −30 |
+| Bermondt | Zemgale, then Rīga or Kurzeme; Kurzeme in November 1919. Melts away from October |
+
+**Each month:** taxes by region and public mood, upkeep by men and regions, harvest by season. An empty treasury costs morale, confidence and 3% of the men. Hunger begins below 18, famine below 6. Moods drift back, the council tires by 3.2.
+
+**Office.** Below a confidence of 24 the council votes: 25% to 95%. In opposition the player is asked if confidence in the cabinet falls below 18, or after a motion that succeeds.
+
+**Endings.** All regions red and three months at sea; no region and six months at sea; public mood at 5; party at 2; otherwise the end of August 1920. Points: territory 52, treaty 12, election 8, standing 7, mood 7, party 14.
+
+## 10. Rules of chapter 2
+
+**Coalitions** (`parliament.js`). A bloc joins for one price from a goodwill of 45, for both from 25. Some never sit together. The President wants 40% of the seats. Rival cabinets are chosen from every workable set of blocs, small ones with a majority preferred.
+
+| Chance, for half a year | |
+| --- | --- |
+| The player’s cabinet falls | 3.5%, plus missing seats, partners, time in office, mood below 48, the crisis, less friends outside |
+| A partner walks out | From a goodwill below 26 |
+| A rival cabinet falls | `0.6 − 0.0095 × strength` |
+| The President asks the player | 20%, plus size, results, time out of office and the reason |
+
+**Budget.** Whole coins on `farms` `schools` `army` `towns` `trade`, at most 6 on a line and 3 from the reserve. A figure needs `1 + x / 50` coins. One coin more or less is worth 2.5 points in half a year. Income is `4 + 0.07 × trade + 0.045 × farms`, then single items.
+
+**Projects** have steps, a cost, friends and enemies among the blocs, effects of each step and of the last. Two bills a turn.
+
+**Elections** start from the real results. The state of the country moves each bloc, the player’s own bloc gets what `party` says, at most 46 seats.
+
+**Endings.** 15 May 1934, with place and regime chosen by the last dispatch; earlier if public mood falls to 6, or perhaps, from July 1926, if trust in the Saeima is below 14 (35% each half-year). The points are counted before the last choice.
+
+## 11. Rules of chapter 3
+
+**Moscow’s sum** (`sum.js`). What draws it minus what it would cost, as a list of reasons, each with a weight from `rules.json`. The chance that it comes is `1 / (1 + e^(−balance / 5.5))`, from 2% to 99%. It is asked in October 1939, June 1940 and November 1940.
+
+| Other chances | Depend on |
+| --- | --- |
+| Estonia refuses | Common staff, the north, army, call-up, pledges |
+| Germany’s friendship becomes a leash | `stake`, from 45 |
+| A region is held | Army with unity, trenches, Estonia, the north, ground, main front |
+| The army stands in June 1940 | The same defence against 100, or 112 with garrisons inside |
+| The house refuses | Every way the blocs can vote, added up exactly |
+
+**War** lasts at most four turns. The attacks per month are in `rules.json`. Rīga lost means the state is lost.
+
+**Regime** (`regime.js`). Six pillars and five ministers who argue, agree or are friends. They move candour, law and the work of their fields. The risk of being shown out is a sum of reasons.
+
+**Reports.** A leader sees mood, men, arms and pillars as ranges, wider the less he is told. The truth is always inside.
+
+**Endings.** What became of Latvia, of the player, and how he behaved are worked out separately, then combined in pairs.
+
+## 12. Newspaper
+
+Everything that happens leaves a note with a weight in `s.notes`. `buildPaper` sorts them, adds battles, politics, small stories and a letter, and prints the heaviest first with at most five more. It uses the same dice as the rules.
+
+## 13. From chapter to chapter
+
+`resultOf` and `resultOf1920` reduce a finished campaign to facts. `settleOpening` turns them, or history in the same shape, into the next opening. To go on from chapter 1 takes Rīga, two more regions and a ceasefire. From chapter 2 the regime decides: `mine` and `theirs` lead to the chair, `parliament` to the Saeima.
+
+## 14. Commands and questions
+
+`s` and `c` always come first.
+
+| Command | Chapter 1 | Chapters 2 and 3 |
+| --- | --- | --- |
+| Begin | `newGame(c, {party, leader, seed})` | `newGame(c, {from, seed})`, in chapter 3 also `way` |
+| Dispatch | `decide(option)` `respond(stance, option)` | the same |
+| Decision | `act(id, region)` | `act(id, target)` |
+| Cabinet | – | `form(picks)` `declineLead()` `acceptPost(ministry)` `declinePost()` |
+| Budget | – | `budget(lines)` |
+| War | `setFocus(region)` `cancelOffensive()` | chapter 3: `setFocus(region)` |
+| Turn | `endTurn()` `closePaper()` | the same |
+| Pick up a save | `resume()` | the same |
+
+`setFocus` takes `s` and the region, without `c`.
+
+| Question | Chapters |
+| --- | --- |
+| `currentEvent` `eventOptions` `listActions` `allActions` `maxActions` `lobbyChance` `motionChance` | all |
+| `inCrisis` `threats` `offensiveOdds` `holdOdds` `monthlyBalance` | 1 |
+| `mine` `offers` `whyNot` `riskParts` `risk` `askChance` `income` `ceiling` `lineEffect` `sponsorChance` | 2, 3 |
+| `parts` `comeChance` `estoniaChance` `leashChance` `holdChance` `juneChance` `palaceParts` `report` `spread` `targetsOf` | 3 |
+
+## 15. What is Latvian in the code
+
+### Names
+
+| Written into the rules | How often |
+| --- | --- |
+| The five regions | about 120 places |
+| Countries | about 60 |
+| Parties and blocs | about 100 |
+| `'LV'` as the owner of a region | 70 |
+| Dates | 47 |
+| Flags | 94 different names, 54 of them also used by the data |
+| Dispatches | A few of chapters 1 and 2, about 30 of chapter 3 |
+| Standing decisions | 30 of 47 in chapter 1, because the rival cabinet scores them by name |
+| Sentences | about 100, nearly all in chapters 1 and 2 |
+
+### Country by country
+
+| Country | In code, chapter 1 | In code, chapters 2 and 3 |
+| --- | --- | --- |
+| **Russia** | Its advance, its reserves in Latgale, the ending when it holds everything | Relations at each opening are limited. Moscow’s sum, the winter war, the terms of peace, June and November 1940 |
+| **Germany** | Five attitudes (`stance`), the advance, the April coup, the plot, what it gives back, Bermondt | The leash, the answer from Berlin |
+| **Estonia** | Its advance, help in Vidzeme, armoured trains | Its own decision in 1939, seven situations (`situation.js`), its part in the defence |
+| **Lithuania** | Help against Bermondt | A small part in Moscow’s sum, the date of its end |
+| **Poland** | 8,000 men in Latgale if there is a pact | The date of its end |
+| **Britain** | Ships on the coast, displeasure at an attack on the Germans | – |
+| **Finland** | – | Its part in the defence and in Moscow’s sum, a bonus for parliaments |
+| **Sweden** | – | A bonus for parliaments |
+
+In data are, for every country: relations at the start, the envoy, everything the player can do there, its texts, and in chapter 3 the weights of all sums.
+
+### Not a country, but fixed as well
+
+- The seats of government and the order in which it moves
+- Which bloc stands for which pillar, and what each pillar’s mood tends to
+- The five budget lines, and how they make up public mood (0.28, 0.28, 0.24, 0.2)
+- Special treatment of single projects: the dam, land reform, the lats, Latgale
+- The rows and the points of every last page
+
+## 16. Checks
+
+Tests read every condition, effect, function and date in the data, play some thousand campaigns, replay recorded ones, and compare the odds shown with the odds rolled. They run on our computers and not in the game: **content is not checked when it is loaded.** Saves are checked for version, phase and shape.
