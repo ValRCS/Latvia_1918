@@ -1,6 +1,6 @@
 # The public version of a private story
 
-Status: **planned for 0.7**, noted on 26 December 2026. Nothing is built yet.
+Status: **planned for 0.7**, noted on 26 December 2026. Nothing is built yet. The choice of stories, the first texts and the order of work are in the [plan for 0.7](version-0.7-plan.md).
 
 ## The idea
 

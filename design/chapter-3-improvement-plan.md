@@ -251,7 +251,7 @@ Say what they do, and let them do it. Before 1939 the card says honestly that go
 | **0.5.2 Repairs** | Description of the situation; what is open in war; automatic mobilisation; names by season; labels and headings; private news; D1–D8; no Finnish dispatch after an own war | About 50 texts, `turn.js`, `news.js`, `cycle.js`, the content check | Hardly. Tried on a copy: 24.8% independent instead of 24.9%, and no strategy moves by more than 2 points |
 | **0.6.0 War, peace and the summer after** | Sections 2 (front), 3, 4, 5 and 9 | 5 new dispatches, about 10 variants, 2 new endings, `special.js`, `sum.js`, `front.js` | Yes. Measure again and publish new tables |
 | **0.6.1 Polish** | Relations with Moscow, country descriptions by period, new fillers, war newspaper, last reading of all texts | About 40 texts | A little |
-| **0.7 The newspaper** | Added on 26 December 2026: [public versions of private stories](newspaper-public-versions.md), in chapters 2 and 3 | About 55 texts, `cycle.js` | No |
+| **0.7 The newspaper and the armies** | Added on 26 December 2026: public versions of private stories in chapters 2 and 3, armies in pictograms, small improvements. It has a [plan of its own](version-0.7-plan.md) | See there | No |
 
 0.5.2 can go out alone. Until 0.6.0 I would close the June hole with the simplest rule: no June attack after an own peace. It raises independence over all campaigns to 26.3%, and most of all for the mixed strategy with a parliament, from 41% to 46%. That is tolerable until 0.6.0.
 
