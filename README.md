@@ -59,6 +59,7 @@ Opening `docs/index.html` directly from disk does not work, because browsers do 
 - [Strategy](design/strategy.md): what has been decided, and what has not
 - [Chapter 2, 1920–1934](design/chapter-2-1920-1934.md): how it works, and what it is based on
 - [Chapter 3, 1934–1940](design/chapter-3-1934-1940.md): how it works, what it is based on, and how likely each ending is
+- [Plan for version 0.8](design/version-0.8-plan.md): what comes next, sorted into content, engine and screen, with open questions
 - [Google Drive](design/google-drive.md): how saving there works, and how to switch it on
 - [Playtests](design/playtests/): feedback from people, and [how to run a test](design/playtests/how-to-test.md)
 
