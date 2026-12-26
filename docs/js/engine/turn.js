@@ -3,7 +3,7 @@
 
 import { apply as applyEffects, chance, get, heldBy, resolve, test, clamp } from './dsl.js';
 import { hashSeed, rand, pick } from './rng.js';
-import { label, monthsToQuarterEnd, overlaps, parseMonth } from './calendar.js';
+import { label, monthsToQuarterEnd, parseMonth } from './calendar.js';
 import { clampAll, monthlyBalance, runMonth } from './economy.js';
 import { driftForces, holdOdds, offensiveOdds, planMoves, reachable, resolveWar, HOSTILE } from './war.js';
 import { cabinetLeaning, chooseAction } from './ai.js';
@@ -12,19 +12,27 @@ import { buildPaper } from './news.js';
 import { finalReport } from './endings.js';
 import { outcome, record } from './log.js';
 import { bind, keepPrivate } from './press.js';
+import { dress, retold } from './wording.js';
+import { comes, mayCome } from './arrivals.js';
 import { BUILD } from './version.js';
+import { begun, goOn } from './begun.js';
 
 export const SAVE_VERSION = 1;
 
 const apply = (s, c, effects) => applyEffects(s, effects, { c });
+/** Anything with variants, as it is worded in the present situation. */
+const dressed = (s, item) => dress(item, (v) => test(s, v.if));
+const worn = (x) => (x.worn ? { worn: x.worn } : {});
+const times = (s, same) => (s.log ?? []).filter(same).length;
 
 export function newGame(c, { party = 'lzs', leader = '', seed = String(Date.now()) } = {}) {
   const S = c.scenario;
   const P = S.parties[party];
+  const name = leader.trim() || P.defaultLeader;
   const s = {
-    v: SAVE_VERSION, build: BUILD, scenario: S.id, seed: String(seed), rng: hashSeed(seed),
+    v: SAVE_VERSION, build: BUILD, ...begun(c, { party, leader: name }), scenario: S.id, seed: String(seed), rng: hashSeed(seed),
     t: parseMonth(S.start), span: 1, turn: 1, phase: 'event',
-    party, leader: leader.trim() || P.defaultLeader, office: P.office,
+    party, leader: name, office: P.office,
     ap: 0, stats: { ...S.stats }, rel: { ...S.rel }, forces: { ...S.forces },
     regions: Object.fromEntries(Object.keys(c.regions).map((r) => [r, { owner: S.regions[r], fort: 0 }])),
     stance: 'withdrawing', seat: 'riga', focus: null, orders: { offensive: null },
@@ -60,11 +68,11 @@ export function beginTurn(s, c) {
   if (s.focus && s.regions[s.focus].owner !== 'LV') s.focus = null;
   // Everything scheduled for now is queued, even if its conditions do not hold yet: an earlier
   // decision this turn may create them. settle() drops whatever is still impossible when its turn comes.
-  const due = c.events.filter((e) => !s.done[e.id] && !e.filler && overlaps(s.t, s.span, e.window[0], e.window[1]));
-  const queue = due.filter((e) => e.chance === undefined || rand(s) < e.chance)
+  const due = c.events.filter((e) => !e.filler && mayCome(s, e));
+  const queue = due.filter((e) => comes(s, e, chance))
     .sort((a, b) => (b.priority ?? 50) - (a.priority ?? 50)).map((e) => e.id);
   if (queue.filter((id) => test(s, c.eventById[id].if)).length < 2 && s.turn > 1) {
-    const fillers = c.events.filter((e) => e.filler && !s.done[e.id] && overlaps(s.t, s.span, e.window[0], e.window[1]) && test(s, e.if));
+    const fillers = c.events.filter((e) => e.filler && mayCome(s, e) && test(s, e.if));
     if (fillers.length && rand(s) < 0.75) queue.push(pick(s, fillers).id);
   }
   s.queue = queue;
@@ -73,10 +81,12 @@ export function beginTurn(s, c) {
   settle(s, c);
 }
 
+const eventNow = (s, c, id) => (c.eventById[id] ? dressed(s, c.eventById[id]) : null);
+
 /** Skip queued events whose conditions no longer hold; open the action phase when none remain. */
 function settle(s, c) {
   while (s.queue.length) {
-    const e = c.eventById[s.queue[0]];
+    const e = eventNow(s, c, s.queue[0]);
     if (e && test(s, e.if)) {
       if (s.office !== 'pm' && !e.personal && !s.leanings[e.id]) {
         s.leanings[e.id] = cabinetLeaning(s, e.options.filter((o) => test(s, o.if)));
@@ -91,6 +101,7 @@ function settle(s, c) {
 
 /** Picks up a saved campaign. A dispatch that no longer exists in the content is passed over. */
 export function resume(s, c) {
+  goOn(s, c);
   if (s.phase === 'event' && !c.eventById[s.queue[0]]) settle(s, c);
   return s;
 }
@@ -100,7 +111,7 @@ function advanceQueue(s, e) {
   if (e.then && !s.done[e.then] && !s.queue.includes(e.then)) s.queue.unshift(e.then);
 }
 
-export const currentEvent = (s, c) => (s.phase === 'event' && s.queue.length ? c.eventById[s.queue[0]] : null);
+export const currentEvent = (s, c) => (s.phase === 'event' && s.queue.length ? eventNow(s, c, s.queue[0]) : null);
 
 export function eventOptions(s, e) {
   return e.options.map((o) => ({ option: o, enabled: test(s, o.if), odds: o.odds ? chance(s, o.odds) : null }));
@@ -109,7 +120,7 @@ export function eventOptions(s, e) {
 function takeOption(s, c, e, optionId, ctx) {
   const o = e.options.find((x) => x.id === optionId);
   if (!o || !test(s, o.if)) throw new Error(`Option ${optionId} is not available for ${e.id}`);
-  const out = resolve(s, o, { ...ctx, c });
+  const out = resolve(s, retold(o, times(s, (x) => x.event === e.id && x.option === o.id)), { ...ctx, c });
   if (!o.keepOpen) s.done[e.id] = o.id;
   if (out.headline) s.notes.push({ w: out.weight ?? e.weight ?? 60, kind: 'event', head: out.headline, body: out.body ?? out.text });
   else keepPrivate(s, e, o, out);
@@ -123,7 +134,7 @@ export function decide(s, c, optionId) {
   if (!e) throw new Error('No event to decide');
   if (s.office !== 'pm' && !e.personal) throw new Error('The cabinet decides this one');
   const out = takeOption(s, c, e, optionId, {});
-  record(s, 'decide', { event: e.id, option: optionId, ...outcome(out) });
+  record(s, 'decide', { event: e.id, option: optionId, ...worn(e), ...outcome(out) });
   advanceQueue(s, e);
   settle(s, c);
   return { ...out, event: e };
@@ -153,7 +164,7 @@ export function respond(s, c, stance, optionId) {
     const prev = out.deltas.find((x) => x.path === d.path);
     if (prev) prev.to = d.to; else out.deltas.push(d);
   }
-  record(s, 'respond', { event: e.id, stance, ...(stance === 'lobby' ? { wanted: optionId, swayed } : {}), option: choice, ...outcome(out) });
+  record(s, 'respond', { event: e.id, stance, ...(stance === 'lobby' ? { wanted: optionId, swayed } : {}), option: choice, ...worn(e), ...outcome(out) });
   advanceQueue(s, e);
   settle(s, c);
   return { ...out, event: e, stance, swayed };
@@ -194,7 +205,8 @@ const visibleNow = (s, a) => {
 
 /** Actions for a group ('home', 'army', 'country:estonia', 'region'), with reasons when blocked. */
 export function listActions(s, c, group, region = null) {
-  return c.actions.filter((a) => a.group === group && visibleNow(s, a)).map((a) => {
+  return c.actions.filter((a) => a.group === group && visibleNow(s, a)).map((plain) => {
+    const a = dressed(s, plain);
     const reason = s.phase === 'act' ? why(s, c, a, region) : 'Deal with the dispatches first.';
     let odds = a.odds ? chance(s, a.odds) : null;
     if (a.special === 'offensive' && !reason) odds = offensiveOdds(s, c, region);
@@ -229,20 +241,21 @@ function perform(s, c, a, region) {
       body: won ? 'The motion was carried. By evening the council had asked the mover to form a government.' : 'It failed. The cabinet’s friends are said to have enjoyed the debate more than its author did.',
       text: won ? 'The motion carries. By evening the council has asked you to form a government.' : 'The motion fails. The cabinet’s friends enjoy your speech more than you did.' };
   } else {
-    out = resolve(s, { ...a, effects: (a.effects ?? []).map((e) => (e[0] === 'fort' ? [`fort.${region}`, e[1]] : e)) }, { c });
+    const told = retold(a, times(s, (x) => x.do === 'act' && x.id === a.id));
+    out = resolve(s, { ...told, effects: (told.effects ?? []).map((e) => (e[0] === 'fort' ? [`fort.${region}`, e[1]] : e)) }, { c });
   }
   clampAll(s);
   return out;
 }
 
 export function act(s, c, actionId, region = null) {
-  const a = c.actionById[actionId];
+  const a = dressed(s, c.actionById[actionId]);
   const reason = s.phase === 'act' ? why(s, c, a, region) : 'Not now.';
   if (reason) throw new Error(`${actionId}: ${reason}`);
   s.ap -= a.ap ?? 1;
   if (a.group.startsWith('country:')) s.flags.lastAbroad = s.t;
   const out = perform(s, c, a, region);
-  record(s, 'act', { id: a.id, ...(region ? { target: region } : {}), ...outcome(out) });
+  record(s, 'act', { id: a.id, ...(region ? { target: region } : {}), ...worn(a), ...outcome(out) });
   if (out.headline) s.notes.push({ w: out.weight ?? 35, kind: 'action', head: out.headline, body: out.body ?? out.text });
   return { ...out, action: a };
 }

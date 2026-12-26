@@ -1,109 +1,79 @@
 {
   "kurzeme": {
-    "name": "Kurzeme",
-    "town": "Liepāja",
     "coast": true,
     "adjacent": ["zemgale"],
-    "about": "The western coast. An ice-free harbour at Liepāja, a naval port with no navy, and a great many gulls.",
     "work": {
-      "name": "The Liepāja railway",
       "from": "1923-01",
-      "desc": "From Liepāja to Rīga the shortest line runs through Lithuania. This has come to seem unwise.",
-      "each": [["trade", 2.5], ["farms", 1]],
-      "finish": [["trade", 6], ["farms", 3]],
-      "texts": [
-        "The route is surveyed through two bogs and a deputy’s orchard. The orchard is spared.",
-        "Rails go down across Kurzeme. Farmers bring their children to look at the straightness.",
-        "The first train arrives eleven minutes early. The stationmaster asks whether it would like to go out and come in again."
+      "each": [
+        ["trade", 2.5],
+        ["farms", 1]
       ],
-      "headline": "FIRST RAILWAY OF OUR OWN",
-      "body": "It runs from Liepāja to Glūda without leaving the country, which no train had managed before.",
-      "record": "The Liepāja–Glūda line, 164 kilometres long, was the first built by the Latvian state. Work began in spring 1925 and it opened on 25 September 1929."
+      "finish": [
+        ["trade", 6],
+        ["farms", 3]
+      ]
     }
   },
   "zemgale": {
-    "name": "Zemgale",
-    "town": "Jelgava",
     "adjacent": ["kurzeme", "riga", "vidzeme", "latgale"],
-    "about": "Flat, rich and burnt over twice. The best soil in the country, and the people who know it.",
     "work": {
-      "name": "The Jelgava sugar factory",
       "from": "1923-01",
-      "desc": "The best soil in the country could grow beet, if anybody would boil it.",
-      "each": [["farms", 2.5], ["trade", 1]],
-      "finish": [["farms", 5], ["trade", 3], ["towns", 2]],
-      "texts": [
-        "Farmers are persuaded to plant beet. They ask what it is for, and are told: Christmas.",
-        "A factory chimney goes up at Jelgava, taller than the palace. The palace does not comment.",
-        "The first sugar is weighed. Allowing for everything, it is the most expensive in Europe, and it is ours."
+      "each": [
+        ["farms", 2.5],
+        ["trade", 1]
       ],
-      "headline": "LATVIA MAKES ITS OWN SUGAR",
-      "body": "Tea is reported to taste more independent.",
-      "record": "The Jelgava factory began work on 14 November 1926. It lost money, and the state soon had to take it over. Two more followed, at Krustpils and Liepāja, in the 1930s."
+      "finish": [
+        ["farms", 5],
+        ["trade", 3],
+        ["towns", 2]
+      ]
     }
   },
   "riga": {
-    "name": "Rīga",
-    "town": "Rīga",
     "coast": true,
     "adjacent": ["zemgale", "vidzeme"],
-    "about": "The capital, a third foreign and entirely sure of itself. The factories that moved to Russia in 1915 have not come back.",
     "work": {
-      "name": "The Central Market",
       "from": "1923-07",
-      "desc": "The city wants a market hall. In Kurzeme stand two German airship hangars that nobody has a use for.",
-      "each": [["trade", 2], ["towns", 2]],
-      "finish": [["trade", 5], ["towns", 5], ["people", 3]],
-      "texts": [
-        "The hangars are bought and taken apart. Each bolt is numbered, some of them correctly.",
-        "Five pavilions rise by the railway, large enough for a Zeppelin or four hundred butchers.",
-        "The market opens. Under the ribs of an airship shed, a woman sells you a lamprey."
+      "each": [
+        ["trade", 2],
+        ["towns", 2]
       ],
-      "headline": "MARKET OPENS IN AIRSHIP SHEDS",
-      "body": "The largest and most modern market in Europe smells, on its first morning, entirely of fish.",
-      "record": "Rīga’s Central Market was built from June 1924 to the autumn of 1930, reusing the frames of the German Zeppelin hangars at Vaiņode. Money ran out in between, and work stopped from 1926 to 1928."
+      "finish": [
+        ["trade", 5],
+        ["towns", 5],
+        ["people", 3]
+      ]
     }
   },
   "vidzeme": {
-    "name": "Vidzeme",
-    "town": "Cēsis",
     "adjacent": ["riga", "latgale", "zemgale"],
-    "about": "Hills, dairies, choirs. Half the cabinet comes from here and the other half has been told about it.",
     "work": {
-      "name": "Power from small rivers",
       "from": "1922-07",
-      "desc": "Vidzeme has hills, streams, and dairies that churn by hand.",
-      "each": [["farms", 2], ["towns", 1]],
-      "finish": [["farms", 5], ["trade", 3]],
-      "texts": [
-        "An old mill on the Amata is given a turbine. The miller is given a title.",
-        "Wires reach the dairy. Butter is made at the turn of a handle, by a handle that turns itself.",
-        "Cēsis has street lamps. Courting couples petition for their removal."
+      "each": [
+        ["farms", 2],
+        ["towns", 1]
       ],
-      "headline": "LIGHT IN THE HILLS",
-      "body": "Forty dairies are connected. The cows have been told.",
-      "record": "Small power stations were built on Vidzeme’s rivers in the 1920s. The one at Kārļi on the Amata was begun in 1924 and opened in 1927."
+      "finish": [
+        ["farms", 5],
+        ["trade", 3]
+      ]
     }
   },
   "latgale": {
-    "name": "Latgale",
-    "town": "Daugavpils",
     "adjacent": ["vidzeme", "zemgale"],
-    "about": "The Catholic east, poor and proud, with its own dialect, its own bishops and its own opinion of Rīga.",
     "work": {
-      "name": "Villages into farms",
       "from": "1921-07",
-      "desc": "In Latgale families still farm narrow strips shared by the whole village. Divide the land properly, and build a road to it.",
-      "each": [["farms", 2], ["schools", 1], ["mood.latgale", 7]],
-      "finish": [["farms", 6], ["schools", 3], ["people", 3], ["mood.latgale", 10]],
-      "texts": [
-        "The first village votes to divide itself. The vote takes three days, and one ear.",
-        "Houses are taken apart and carted, beam by beam, to their own land. Neighbours wave to each other from an unfamiliar distance.",
-        "The road reaches Latgale. The first thing to come down it is a tax inspector."
+      "each": [
+        ["farms", 2],
+        ["schools", 1],
+        ["mood.latgale", 7]
       ],
-      "headline": "LATGALE GETS ITS OWN GROUND",
-      "body": "Where there were villages there are now farms, and where there was mud there is a road, with mud on it.",
-      "record": "Dividing Latgale’s villages into separate farmsteads was a large part of the land reform there, and changed the look of the countryside to match the rest of Latvia."
+      "finish": [
+        ["farms", 6],
+        ["schools", 3],
+        ["people", 3],
+        ["mood.latgale", 10]
+      ]
     }
   }
 }

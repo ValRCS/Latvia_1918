@@ -1,0 +1,303 @@
+[
+  {
+    "id": "volunteers",
+    "label": "Call for volunteers",
+    "desc": "Posters, brass bands and a sergeant with a table. Works better the more territory and goodwill you have.",
+    "result": "They come in farm boots, some with their own rifles, one with his own horse.",
+    "headline": "VOLUNTEERS ANSWER THE CALL",
+    "body": "Recruiting sergeants report queues, a shortage of boots and no shortage of opinions."
+  },
+  {
+    "id": "conscription",
+    "label": "Call up a class of conscripts",
+    "needs": "You need at least two regions under your own administration.",
+    "desc": "Real numbers at last. Families will not thank you, and every man needs a rifle.",
+    "result": "The lists are posted on church doors. Most of the men on them turn up.",
+    "headline": "GOVERNMENT CALLS UP NEW CLASS",
+    "body": "District commandants report that the great majority have presented themselves."
+  },
+  {
+    "id": "drill",
+    "label": "Drill, boots and hot soup",
+    "needs": "There is hardly anyone to drill yet.",
+    "desc": "Turn a crowd with rifles into an army.",
+    "result": "The men complain about the drill and stop complaining about the soup. The officers call this discipline."
+  },
+  {
+    "id": "salvage",
+    "label": "Collect abandoned weapons",
+    "desc": "Three armies have passed through in four years, and none of them tidied up.",
+    "win": { "result": "Barns, wells and one organ loft give up enough rifles to matter." },
+    "lose": { "result": "Mostly bayonets, and a field gun with a tree growing through it." }
+  },
+  {
+    "id": "fortify",
+    "label": "Dig in",
+    "desc": "Trenches, wire and machine-gun posts. Each level makes the region harder to take.",
+    "result": "The ground is frozen, then flooded, then dug anyway."
+  },
+  {
+    "id": "offensive",
+    "label": "Launch an offensive",
+    "desc": "Commit the army to taking this region when the turn ends. Allies striking the same place will join in."
+  },
+  {
+    "id": "notes",
+    "label": "Print treasury notes",
+    "desc": "The quickest way to pay an army. Each issue buys less than the last, and prices remember.",
+    "result": "The ink is dry by morning and the first forgery is found by evening.",
+    "headline": "NEW TREASURY NOTES IN CIRCULATION",
+    "body": "Shopkeepers are examining the notes with interest and, in some cases, with their teeth."
+  },
+  {
+    "id": "ration",
+    "label": "Requisition grain",
+    "needs": "You control no countryside.",
+    "desc": "Take from the barns to feed the towns and the army. Farmers will notice.",
+    "result": "The carts come in full. So do the letters of complaint."
+  },
+  {
+    "id": "kitchens",
+    "label": "Open public kitchens",
+    "needs": "There is not enough in store to give away.",
+    "desc": "Hot meals for the towns. Costs food and money, and buys gratitude.",
+    "result": "The soup is thin, but it is hot, and nobody asks which party you vote for."
+  },
+  {
+    "id": "land",
+    "label": "Promise land to the landless",
+    "desc": "Announce that the great estates will be broken up, with soldiers first in line. The barons will take it as a declaration of war.",
+    "result": "In the trenches the men argue about soil quality. In the manor houses they argue about what to do with you.",
+    "headline": "LAND FOR THOSE WHO DEFEND IT",
+    "body": "The government promises that the great estates will be divided and that soldiers will have first claim."
+  },
+  {
+    "id": "university",
+    "label": "Found a university in Rīga",
+    "needs": "You must hold Rīga.",
+    "desc": "Expensive, impractical in wartime, and exactly what a real country would do.",
+    "result": "Half the first students attend in uniform. Lectures are given in Latvian, some of it invented that week.",
+    "headline": "HIGHER SCHOOL OPENS ITS DOORS",
+    "body": "Rīga has a Latvian university. Students are asked to bring their own firewood."
+  },
+  {
+    "id": "council",
+    "label": "Bargain with the People’s Council",
+    "desc": "Posts, promises and long evenings. Raises confidence in your cabinet.",
+    "win": { "result": "You give away two under-secretaryships and a railway. The majority holds." },
+    "lose": { "result": "Everyone agrees in principle, which in the council means no." }
+  },
+  {
+    "id": "speech",
+    "label": "Tour the districts",
+    "needs": "There is nowhere to tour.",
+    "desc": "Speak in barns, stations and churches. Good for the country’s mood, and for your party.",
+    "result": "Nine speeches, four villages, one cold. The crowds are larger than the halls."
+  },
+  {
+    "id": "watch",
+    "label": "Watch the Landeswehr’s officers",
+    "desc": "Quietly find out what the Baltic German officers and their friends are planning.",
+    "result": "Your people take jobs as waiters, cab drivers and a piano tuner. The officers’ mess has never been so well looked after."
+  },
+  {
+    "id": "organise",
+    "label": "Build up your party",
+    "desc": "Branches, pamphlets and a treasurer who can count. There will be an election one day.",
+    "result": "Three new branches. The council notices that you found the time."
+  },
+  {
+    "id": "resign",
+    "label": "Resign and go into opposition",
+    "needs": "The council would not hear of it.",
+    "desc": "Hand the disaster to someone else, keep your party’s good name, and come back later. If you can.",
+    "result": "You clear your desk. The new cabinet finds the note you left in the safe, but not the money.",
+    "headline": "GOVERNMENT RESIGNS",
+    "body": "The head of government has stepped down. A rival cabinet takes office."
+  },
+  {
+    "id": "motion",
+    "label": "Move no confidence in the cabinet",
+    "desc": "Bring the government down and form your own. Easier when the cabinet is weak, your party is strong and you have waited a while."
+  },
+  {
+    "id": "bench-attack",
+    "label": "Attack the cabinet in print",
+    "desc": "Weakens the government and makes your name. A little unity goes with it.",
+    "result": "The article runs to two pages and is read aloud in three languages.",
+    "headline": "OPPOSITION TEARS INTO CABINET",
+    "body": "A leading article accuses ministers of losing the war, the peace and the filing."
+  },
+  {
+    "id": "bench-support",
+    "label": "Offer the cabinet your votes",
+    "desc": "Country before party. It steadies the war effort, and people remember it later.",
+    "result": "You shake hands across the chamber. Both of you count your fingers afterwards."
+  },
+  {
+    "id": "bench-company",
+    "label": "Raise a volunteer company",
+    "desc": "Your members can fight as well as argue.",
+    "result": "Trade unionists, students and a choir. The choir turns out to be the best shots."
+  },
+  {
+    "id": "bench-organise",
+    "label": "Build up your party",
+    "desc": "No ministries to run, so the evenings are free.",
+    "result": "Six new branches and a newspaper that comes out on time."
+  },
+  {
+    "id": "gb-fleet",
+    "label": "Ask for the squadron",
+    "desc": "Cruisers off Rīga and Liepāja. Naval guns make the coast much harder to take for three months.",
+    "win": {
+      "result": "Grey hulls appear off the coast. The officers come ashore, admire the churches and measure the ranges.",
+      "headline": "BRITISH WARSHIPS OFF OUR COAST",
+      "body": "The squadron’s presence is described as a courtesy visit. Its guns are described as six-inch."
+    },
+    "lose": { "result": "The Admiralty regrets that its ships are needed in the Gulf of Finland." }
+  },
+  {
+    "id": "gb-arms",
+    "label": "Request rifles and uniforms",
+    "needs": "Relations with London must reach 15.",
+    "desc": "Surplus from the last war for use in this one.",
+    "win": {
+      "result": "Crates of rifles, and greatcoats cut for men a head taller than yours.",
+      "headline": "ALLIED ARMS LANDED",
+      "body": "Rifles, cartridges and coats have come ashore. Tailors are asked to report for duty."
+    },
+    "lose": { "result": "One ship arrives. It carries a great many belts." }
+  },
+  {
+    "id": "gb-relief",
+    "label": "Ask the Americans for flour",
+    "needs": "Nothing can be unloaded while the government is at sea.",
+    "desc": "The American Relief Administration feeds hungry countries that can show it an orderly port.",
+    "win": {
+      "result": "White flour. Children who have never seen it ask what it is for.",
+      "headline": "AMERICAN FLOUR REACHES PORT",
+      "body": "Bakers have been told to expect white flour. Several asked for the statement to be repeated."
+    },
+    "lose": { "result": "The next ship has been sent to Finland. A smaller one is promised, and arrives." }
+  },
+  {
+    "id": "gb-loan",
+    "label": "Float a loan in the City",
+    "needs": "Relations with London must reach 35 and standing abroad 30.",
+    "desc": "Timber and flax as security, optimism as interest.",
+    "result": "The bankers count your forests twice and sign.",
+    "headline": "LOAN SECURED IN LONDON",
+    "body": "The terms are severe, but the money is real."
+  },
+  {
+    "id": "ee-valka",
+    "label": "Give way over Valka",
+    "desc": "Concede most of the junction town to Estonia now, instead of quarrelling through the war.",
+    "result": "Tallinn is delighted. The town clerk of Valka is not.",
+    "headline": "GOVERNMENT YIELDS ON VALKA",
+    "body": "Ministers call it the price of an alliance. Others have a shorter word."
+  },
+  {
+    "id": "ee-trains",
+    "label": "Borrow the armoured trains",
+    "needs": "Relations with Tallinn must reach 25.",
+    "desc": "Estonia’s armoured trains are the best weapon in the Baltic that floats on nothing. They would steady the front at Rīga.",
+    "result": "Two armoured trains steam south, flying one flag and carrying a great deal of soup.",
+    "headline": "ESTONIAN ARMOURED TRAINS IN RĪGA",
+    "body": "They are parked where everyone can see them, which is most of the point."
+  },
+  {
+    "id": "ru-riflemen",
+    "label": "Appeal to the Red Riflemen",
+    "desc": "Many of the Red Army’s best soldiers are Latvians who want to go home. Tell them home is this way.",
+    "win": {
+      "result": "They come over at night in small groups, bringing their rifles and strong views about officers.",
+      "headline": "RIFLEMEN CROSS THE LINES",
+      "body": "Latvian soldiers of the Red Army are coming home without asking anyone’s permission."
+    },
+    "lose": { "result": "The leaflets are popular on the other side. Cigarette paper is scarce there." }
+  },
+  {
+    "id": "ru-talks",
+    "label": "Open secret talks",
+    "needs": "There is already a ceasefire.",
+    "desc": "Moscow has let it be known that it wants peace on its Baltic side. The Allies would rather you kept fighting.",
+    "result": "Two gentlemen who do not exist meet in a railway carriage that is not there."
+  },
+  {
+    "id": "lt-front",
+    "label": "Coordinate against the Germans",
+    "needs": "Relations with Kaunas must reach 12.",
+    "desc": "The same Germans are camped in both your countries. Agree to push from both ends.",
+    "result": "The two staffs exchange maps, and are each surprised by the other’s."
+  },
+  {
+    "id": "lt-transit",
+    "label": "Offer free transit through Liepāja",
+    "needs": "You must hold Kurzeme.",
+    "desc": "Lithuania has goods and no port. You have a port and no goods.",
+    "result": "Bacon, flax and butter roll through Liepāja. A little of the butter stays there.",
+    "headline": "LITHUANIAN GOODS FLOW THROUGH LIEPĀJA",
+    "body": "Both governments call the arrangement free of duty. The harbour cats call it a golden age."
+  },
+  {
+    "id": "pl-arms",
+    "label": "Buy Polish rifles",
+    "needs": "Relations with Warsaw must reach 10.",
+    "desc": "Not cheap, but they arrive.",
+    "result": "A mixed lot of four patterns and three calibres. The armourers cry, then get to work."
+  },
+  {
+    "id": "pl-pact",
+    "label": "Propose a joint attack on Latgale",
+    "needs": "Relations with Warsaw must reach 15, and Latgale must still be in Soviet hands.",
+    "desc": "Polish divisions stand across the river from Daugavpils. Kaunas will take it badly.",
+    "result": "The Poles agree at once. They had already drawn the arrows.",
+    "headline": "POLISH STAFF OFFICERS IN RĪGA",
+    "body": "They are said to be interested in winter sports."
+  },
+  {
+    "id": "de-volunteers",
+    "label": "Recruit German volunteers",
+    "desc": "Experienced soldiers for hire. Useful at once, and hard to get rid of afterwards.",
+    "result": "They are professional, thirsty and curious about farmland."
+  },
+  {
+    "id": "de-arms",
+    "label": "Buy German army stores",
+    "desc": "The occupation army is selling up before it leaves. Some of it was never theirs.",
+    "win": { "result": "Rifles, machine guns and a field bakery, at a price. The receipt describes them as furniture." },
+    "lose": { "result": "The good crates went to the Landeswehr last night. You are offered saddles." }
+  },
+  {
+    "id": "de-protest",
+    "label": "Demand the troops go home",
+    "desc": "Publicly insist on a date for German withdrawal. London approves. General von der Goltz does not.",
+    "result": "The note is delivered with ceremony and filed without it.",
+    "headline": "GERMANS TOLD TO NAME THE DAY",
+    "body": "The government asks when its guests intend to leave."
+  },
+  {
+    "id": "fi-loan",
+    "label": "Ask for a small loan",
+    "desc": "A modest sum, modestly asked for.",
+    "win": { "result": "The answer is one line long and says yes." },
+    "lose": { "result": "Helsinki sends a small gift instead of a loan, so that neither side need mention it again." }
+  },
+  {
+    "id": "se-arms",
+    "label": "Trade timber for arms",
+    "needs": "You need a forest and a port.",
+    "desc": "The rifles are described on the manifest as agricultural machinery.",
+    "win": { "result": "Excellent agricultural machinery. It takes five rounds at a time." },
+    "lose": { "result": "Swedish customs can read a manifest. Half the deposit comes back." }
+  },
+  {
+    "id": "se-loan",
+    "label": "Seek commercial credit",
+    "needs": "Relations with Stockholm must reach 15.",
+    "desc": "Sweden wants its trade with the east back and will pay a little in advance.",
+    "result": "The contract is forty pages long and every one of them is initialled."
+  }
+]

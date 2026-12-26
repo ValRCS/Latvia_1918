@@ -19,7 +19,7 @@ export const oddsLines = (c) => (x) => {
 export function rollCall(s, c) {
   const t = speaker(c); const S = c.scenario;
   if (!s.flags.roll) return null;
-  return h('table', { class: 'change roll' }, h('caption', {}, t('ending.vote')), h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, ''), h('th', { scope: 'col' }, t('ending.no')), h('th', { scope: 'col' }, t('ending.yes')))),
+  return h('table', { class: 'change roll' }, h('caption', {}, t('ending.vote')), h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, h('span', { class: 'unseen' }, 'Party')), h('th', { scope: 'col' }, t('ending.no')), h('th', { scope: 'col' }, t('ending.yes')))),
     h('tbody', {}, s.flags.roll.filter(([id]) => id).map(([id, seats, no]) => h('tr', {}, h('th', { scope: 'row' }, swatch(id), S.blocs[id].short), h('td', {}, String(no)), h('td', {}, String(seats - no)))),
       h('tr', { class: 'mine' }, h('th', { scope: 'row' }, ''), h('td', {}, String(s.flags.roll.reduce((a, r) => a + r[2], 0))), h('td', {}, String(s.flags.roll.reduce((a, r) => a + r[1] - r[2], 0))))));
 }

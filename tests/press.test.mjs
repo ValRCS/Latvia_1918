@@ -93,8 +93,8 @@ test('chapters 1 and 2 bind their newspapers too', () => {
 
 test('a campaign from before the volume goes on, and binds from now on', () => {
   let half = null;
-  Last.playCampaign(c3, { way: 'leader', party: 'lzs', seed: 5, bot: 'mixed', onStep: (s) => { if (!half && s.turn === 9 && s.phase === 'act') { half = JSON.parse(JSON.stringify(s)); delete half.papers; delete half.kept; delete half.flags.rumours; } } });
-  const r = Last.lcg(5);
+  Last.playCampaign(c3, { way: 'leader', party: 'lzs', seed: 6, bot: 'mixed', onStep: (s) => { if (!half && s.turn === 9 && s.phase === 'act') { half = JSON.parse(JSON.stringify(s)); delete half.papers; delete half.kept; delete half.flags.rumours; } } });
+  const r = Last.lcg(6);
   while (half.phase !== 'over') Last.step(half, c3, 'mixed', r);
   assert.equal(half.papers[0].no, 9);
   assert.equal(half.papers.length, half.history.length - 8);

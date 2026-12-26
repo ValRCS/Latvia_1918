@@ -2,7 +2,7 @@
 
 What a campaign consists of, field by field. Back to the [overview](README.md).
 
-The whole campaign is one plain JavaScript object, `s`. It holds only text, numbers, lists and objects, so `JSON.stringify(s)` **is** the save file. To look inside a running campaign, press **Save** and open [the file](#7-the-campaign-file) in any editor.
+The whole campaign is one plain JavaScript object, `s`. It holds only text, numbers, lists and objects, so `JSON.stringify(s)` **is** the save file. To look inside a running campaign, press **Save** and open [the file](#8-the-campaign-file) in any editor.
 
 The automatic save grows from about 3 KB to 45 KB in chapter 1 and to 60 or 70 KB in the other two. More than half of a finished one is `papers`, and most of the rest `history` and `log`.
 
@@ -23,6 +23,8 @@ Reloading the page in the middle of cabinet talks therefore brings the talks bac
 | --- | --- | --- |
 | `v` | number | Shape of the save (`SAVE_VERSION`). Another number is refused |
 | `build` | text | Release that started the campaign, such as `0.3.0`. For information only |
+| `begun` | object | What the campaign began with: `rules`, `engine`, and the opening (party and leader, or the result of the chapter before). Missing before 0.8 |
+| `rules`, `engine` | text, number | The print of the rules it is played by now, and the number of the engine. See [rules](#7-rules-and-replay) |
 | `chapter` | text | `"1920"`. Missing in chapter 1, whose saves are older than the idea of chapters |
 | `seed`, `rng` | text, number | Where the dice started, and where they are now |
 | `t` | number | First month of the turn: `year × 12 + month − 1`. 23034 is July 1919 |
@@ -202,16 +204,31 @@ The first two kinds belong together. The other two would be better elsewhere.
 | `form` `decline` `accept` `refuse` | Cabinet talks: partners and prices, or the ministry |
 | `budget` | Coins on each line |
 | `focus` `cancel` | Chapter 1: the main front, an offensive called off |
+| `rules` `engine` | It went on under other rules, or in another engine: `to` |
 
 ```json
 { "t": "1922-01", "turn": 4, "do": "act", "id": "project", "target": "lats" }
 ```
 
-**The record is complete.** With the same opening, seed and rules, giving the recorded commands again plays the same campaign to the last digit. A test does this for 36 campaigns, 12 of each chapter. Nothing in the game uses it yet, but undo, replays and comparing two versions of the rules could all be built on it.
+**The record is complete.** With the same opening, seed and rules, giving the recorded commands again plays the same campaign to the last digit. A test does this for 36 campaigns, 12 of each chapter.
 
 Campaigns begun before version 0.3.1 have short entries for standing actions only, `[month, id, …]`. Both forms are understood.
 
-## 7. The campaign file
+## 7. Rules and replay
+
+**A campaign keeps the rules it was begun with** (since 0.8.0). The rules of a chapter are its files in `docs/data/<chapter>/`: 36, 47 and 96 KB, without a sentence in them. Their *print* is a short name worked out from the content (`engine/begun.js`).
+
+- The browser keeps each set once, as `latvia.rules.<print>`, for as long as a campaign needs it. A file carries its own.
+- When a campaign with older rules is opened, the game asks once whether it should keep them or change to the new ones. A change is written into the record.
+- Words always come from the present files. A dispatch that no longer has any is left out.
+- Rules from a file are checked before use (`engine/check.js`): every function, figure and operator in them has to exist. If something is wrong, the rules of the day are used.
+- Campaigns from before 0.8 get the rules of the day, as they always did.
+
+**The newspaper has dice of its own**, worked out from the seed and the turn (`ownDice` in `engine/rng.js`). A new small story changes no campaign.
+
+**Any campaign begun since 0.8.0 can be played again** from its file: `node tools/replay.mjs campaign.json`. `engine/replay.js` uses only `begun`, `log` and the rules, and compares the result with `state`. Thirty campaigns in `tests/golden/` are played again at every test. If they come out differently, either something is broken, or the engine was changed on purpose. Then `ENGINE` in `begun.js` goes up by one, and `node tools/golden.mjs` writes new ones.
+
+## 8. The campaign file
 
 **Save** is beside the Menu, below every dispatch, and on the first screen. The file is JSON for people as well as for the game:
 
@@ -221,6 +238,7 @@ Campaigns begun before version 0.3.1 have short entries for standing actions onl
 | `about` | When it was saved, version, chapter, player, date, turn, position | no |
 | `story` | Turn by turn: office, headline, and every decision in words | no |
 | `state` | The whole of `s` | **yes** |
+| `rules` | The rules it was played by, by print | **yes** |
 
 ```json
 {
@@ -237,7 +255,7 @@ Campaigns begun before version 0.3.1 have short entries for standing actions onl
 - In [Google Drive](../google-drive.md) the same text is stored, with a few properties for the list: `campaign`, `trail`, `turn`, `over`, `who`, `when`, `years`.
 - Files written before version 0.3.1 held only the state, on one line. They still load.
 
-## 8. Storage
+## 9. Storage
 
 | Key in the browser | Content |
 | --- | --- |
@@ -255,7 +273,7 @@ Campaigns begun before version 0.3.1 have short entries for standing actions onl
 - On loading, `validate()` checks the version, the phase, that every figure is a number, and that parties, regions and blocs are known. Then `resume()` passes over a waiting dispatch that no longer exists.
 - **A new figure in `STATS` makes older saves of chapter 2 invalid**, because every figure must be present. Raise `SAVE_VERSION`, or fill in the missing one while loading.
 
-## 9. Finished text inside the state
+## 10. Finished text inside the state
 
 Most of the state is language-free: ids and numbers. These fields hold finished English sentences, which matters for [a second language](evolution.md#3-latvian-and-english):
 

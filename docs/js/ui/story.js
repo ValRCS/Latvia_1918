@@ -55,6 +55,8 @@ export function sentence(x, c) {
     case 'decline': return x.why === 'reshuffle' ? 'Left the coalition as it was' : 'Let somebody else form the cabinet';
     case 'accept': return `Joined the cabinet as ${S.ministries[x.ministry].title}`;
     case 'refuse': return 'Declined a ministry, and stayed in opposition';
+    case 'rules': return 'Went on under the rules of a newer version of the game';
+    case 'engine': return 'Went on in a newer version of the game';
     case 'budget': return `Budget: ${Object.entries(x.lines).map(([k, n]) => `${S.lines[k].name} ${n}`).join(', ')}`;
     default: return x.do;
   }

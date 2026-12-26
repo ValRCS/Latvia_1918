@@ -5,7 +5,8 @@
 import * as lang from './lang.js';
 import { WORDS, makeCycle, merge, pickFresh } from '../cycle.js';
 import { hashSeed, rand, pick } from '../rng.js';
-import { label, monthOf, overlaps, parseMonth, yearOf } from '../calendar.js';
+import { label, monthOf, parseMonth, yearOf } from '../calendar.js';
+import { comes, mayCome } from '../arrivals.js';
 import { LINES, ceiling, defaultBudget, driftParty, setBudget } from '../republic/economy.js';
 import * as P from '../republic/parliament.js';
 import { cabinetLeaning } from '../republic/ai.js';
@@ -24,6 +25,7 @@ import { dress, retold } from '../wording.js';
 import { record } from '../log.js';
 import { bind } from '../press.js';
 import { BUILD } from '../version.js';
+import { begun, goOn } from '../begun.js';
 
 const { apply: applyEffects, clamp, clampAll, cabinetSeats, chance, get, majority, resolve, test, PILLARS } = lang;
 export const SAVE_VERSION = 1;
@@ -39,7 +41,7 @@ export const dressed = (s, item) => dress(item, (v) => test(s, v.if));
 export function newGame(c, { from, way, seed = String(Date.now()) }) {
   const S = c.scenario;
   const s = {
-    v: SAVE_VERSION, chapter: '1934', build: BUILD, seed: String(seed), rng: hashSeed(seed), way,
+    v: SAVE_VERSION, chapter: '1934', build: BUILD, ...begun(c, { from: structuredClone(from), way }), seed: String(seed), rng: hashSeed(seed), way,
     t: T(S.start), span: spanAt(T(S.start)), turn: 1, phase: 'event',
     party: from.party, bloc: S.parties[from.party].bloc, leader: from.leader, office: 'opposition', out: 0,
     ap: 0, stats: {}, rel: {}, regions: {}, pillars: {}, chairs: null, blocs: {}, chamber: null, cabinet: null, talks: null, fell: null,
@@ -70,7 +72,6 @@ export function maxActions(s) {
   return (s.office === 'pm' && long ? 3 : 2) + (s.flags.decrees && s.t < T('1940-06') ? 1 : 0);
 }
 
-const here = (s, e) => overlaps(s.t, s.span, e.window[0], e.window[1]);
 export function beginTurn(s, c) {
   s.ap = maxActions(s);
   s.opening = { ...s.stats };
@@ -87,8 +88,8 @@ export function beginTurn(s, c) {
   if (s.fell) { const why = s.fell; s.fell = null; P.lookForCabinet(s, c, why); }
   s.budgetDue = monthOf(s.t) === 1 && s.budget.year !== yearOf(s.t);
 
-  const due = c.events.filter((e) => !s.done[e.id] && !e.filler && !e.dynamic && !e.called && here(s, e));
-  const queue = due.filter((e) => e.chance === undefined || rand(s) < e.chance)
+  const due = c.events.filter((e) => !e.filler && !e.dynamic && !e.called && mayCome(s, e));
+  const queue = due.filter((e) => comes(s, e, chance))
     .sort((a, b) => (b.priority ?? 50) - (a.priority ?? 50)).map((e) => e.id);
   // Once a year a minister who argues does what he was appointed for.
   if (s.way === 'leader' && s.t < T('1939-09') && s.span >= 2 && s.t - (s.flags.lastRefusal ?? T('1934-06')) >= 12) {
@@ -99,7 +100,7 @@ export function beginTurn(s, c) {
   if (angry && !P.lastSpring(s) && rand(s) < 0.75) { s.extra.ultimatum = { bloc: angry, pretext: pickFresh(s, c.news.pretexts.length, 'pretexts') }; queue.push('ultimatum'); }
   const live = queue.filter((id) => test(s, c.eventById[id].if)).length;
   if (live < 3 && s.t < T('1939-09')) {
-    const fillers = c.events.filter((e) => e.filler && !s.done[e.id] && here(s, e) && test(s, e.if));
+    const fillers = c.events.filter((e) => e.filler && mayCome(s, e) && test(s, e.if));
     const n = live === 0 ? 2 : live === 1 ? 1 : rand(s) < 0.6 ? 1 : 0;
     for (let i = 0; i < n && fillers.length; i++) queue.push(fillers.splice(Math.floor(rand(s) * fillers.length), 1)[0].id);
   }
@@ -349,6 +350,7 @@ const cycle = makeCycle({ lang, clampAll, maxActions, mine: (s, e) => mine(s, e)
 export const { currentEvent, eventOptions, decide, respond, listActions, act } = cycle;
 /** Picks up a saved campaign. One that signed its peace before version 0.6.1 has its relations with Moscow reopened now. */
 export function resume(s, c) {
+  goOn(s, c);
   if (s.flags.peace && !s.flags.reopened && !s.over) reopen(s, c);
   return cycle.resume(s, c);
 }

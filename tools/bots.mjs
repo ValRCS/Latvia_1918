@@ -31,7 +31,7 @@ export function playActions(s, c, bot, r) {
       G.act(s, c, id);
       continue;
     }
-    const pickd = chooseAction(s, c, options.filter((o) => o.action.id !== 'resign'), bot === 'sensible' ? 0.5 : 2);
+    const pickd = chooseAction(s, c, options.filter((o) => o.action.id !== 'resign'), bot === 'sensible' ? 0.5 : 2, r);
     if (!pickd) break;
     G.act(s, c, pickd.action.id, pickd.region);
   }

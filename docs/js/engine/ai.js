@@ -52,11 +52,11 @@ export function scoreAction(s, c, a, region) {
   }
 }
 
-/** Pick the best available action, with a little human inconsistency. */
-export function chooseAction(s, c, options, jitter = 2) {
+/** Pick the best available action, with a little human inconsistency. r: whose dice, those of the campaign unless told otherwise. */
+export function chooseAction(s, c, options, jitter = 2, r = () => rand(s)) {
   let best = null;
   for (const o of options) {
-    const v = scoreAction(s, c, o.action, o.region) + rand(s) * jitter;
+    const v = scoreAction(s, c, o.action, o.region) + r() * jitter;
     if (!best || v > best.v) best = { ...o, v };
   }
   return best && best.v > 1.8 ? best : null;

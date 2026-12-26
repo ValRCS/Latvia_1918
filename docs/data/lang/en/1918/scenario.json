@@ -1,0 +1,54 @@
+{
+  "title": "The War of Independence",
+  "seats": {
+    "riga": { "name": "Rīga", "dateline": "RĪGA" },
+    "jelgava": { "name": "Jelgava", "dateline": "JELGAVA" },
+    "liepaja": { "name": "Liepāja", "dateline": "LIEPĀJA" },
+    "cesis": { "name": "Cēsis", "dateline": "CĒSIS" },
+    "rezekne": { "name": "Rēzekne", "dateline": "RĒZEKNE" },
+    "saratov": { "name": "the steamship Saratov", "dateline": "ABOARD S.S. SARATOV" }
+  },
+  "sides": {
+    "LV": { "name": "Republic of Latvia", "short": "Latvian", "plural": "the Latvian army" },
+    "RED": { "name": "Red Army", "short": "Soviet", "plural": "the Red Army" },
+    "GER": { "name": "German forces", "short": "German", "plural": "the Germans" },
+    "WRA": { "name": "Bermondt’s West Russian Volunteer Army", "short": "Bermondt", "plural": "Bermondt’s army" },
+    "EST": { "name": "Estonian army", "short": "Estonian", "plural": "the Estonians" }
+  },
+  "parties": {
+    "lzs": {
+      "name": "Latvian Farmers’ Union",
+      "native": "Latviešu Zemnieku savienība",
+      "abbr": "LZS",
+      "defaultLeader": "J. Kalniņš",
+      "difficulty": "Recommended first",
+      "blurb": "The largest farmers’ party. You begin as Minister President, with a council behind you, a rented office and almost no army."
+    },
+    "dem": {
+      "name": "Democratic Centre",
+      "native": "Demokrātiskais centrs",
+      "abbr": "DC",
+      "defaultLeader": "A. Ozola",
+      "difficulty": "Smaller party, shakier majority",
+      "blurb": "The small town-based liberal parties of 1918, combined here into one for play. London likes you. The council put up with you as a compromise, and could change its mind."
+    },
+    "lsdsp": {
+      "name": "Social Democratic Workers’ Party",
+      "native": "Latvijas Sociāldemokrātiskā strādnieku partija",
+      "abbr": "LSDSP",
+      "defaultLeader": "R. Liepiņa",
+      "difficulty": "You begin in opposition",
+      "blurb": "The oldest and best organised party in the country. You support independence but sit outside the cabinet. You can back it, bend it or bring it down."
+    }
+  },
+  "election": {
+    "labels": {
+      "lsdsp": "Social Democrats",
+      "lzs": "Farmers’ Union",
+      "latgale": "Latgale farmers",
+      "dem": "Democratic Centre",
+      "minorities": "Minority lists",
+      "others": "Others"
+    }
+  }
+}

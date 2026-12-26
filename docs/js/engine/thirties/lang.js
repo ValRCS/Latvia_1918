@@ -59,6 +59,7 @@ export const curve = (x, d) => (d > 0 ? d * clamp(((100 - x) / 70) ** 1.5, 0.05,
 
 const lang = makeLanguage({
   stats: STATS, curve,
+  paths: ['way', 'unity', 'callup', 'war', 'season', 'month', 'estonia', 'signed', 'terms', 'cancede', 'ceded', 'had', 'first', 'chair', 'bloc', 'strength', 'seats', 'lost', 'mood', 'in', 'project', 'works', 'line'],
   soft: new Set(['farms', 'schools', 'towns', 'trade', 'people', 'recog', 'fair', 'men', 'arms', 'lines', 'law', 'candour', 'stake', 'trust']),
   read(s, path) {
     if (path === 'way') return s.way;
@@ -107,7 +108,7 @@ const lang = makeLanguage({
   watch: (s) => ['callup', ...Object.keys(s.pillars).map((p) => `mood.${p}`), ...Object.keys(s.blocs).map((b) => `bloc.${b}`)],
 });
 
-export const { get, test, apply, chance, resolve, register, isRegistered } = lang;
+export const { get, test, apply, chance, resolve, register, isRegistered, knows } = lang;
 export { clamp, heldBy };
 
 export const seatsOf = (s, ids) => ids.reduce((a, b) => a + s.blocs[b].seats, 0);

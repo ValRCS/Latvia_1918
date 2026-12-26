@@ -257,7 +257,7 @@ Each step is useful alone, and one can stop after any of them. “Proof” is al
 
 | | Step | What it brings at once | Cells of section 3 |
 | --- | --- | --- | --- |
-| **1** | **Saves with rules.** Opening, rules and engine number in the save. Newspaper with its own dice. Checker. Golden saves | Every campaign can be replayed and analysed for good | – |
+| **1** | **Saves with rules. Done in 0.8.0** ([how](state.md#7-rules-and-replay)). Opening, rules and engine number in the save. Newspaper with its own dice. Checker. Golden saves | Every campaign can be replayed and analysed for good | – |
 | **2** | **One door.** `game.js` with `begin`, `legal`, `command`, `view`, `replay` ([proposal](headless-and-saves.md#7-proposal-the-interface)) | Play without a screen, one automatic player for all chapters | – |
 | **3** | **Numbers and formulas into data.** Language for formulas. `rules.json` for chapters 1 and 2. Moscow, Berlin, Estonia as lists of reasons | Everything can be tuned without code | Countries |
 | **4** | **Names into data.** Regions, armies, seats, owners, dates. `main` instead of `LV` | Regions can be split | Regions, owners, years |

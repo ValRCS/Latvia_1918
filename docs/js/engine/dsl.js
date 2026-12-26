@@ -6,10 +6,12 @@
 //              ["flag.convention", true]   set a flag, owner, seat, stance...
 //              ["=", "flag.plot", 0]       set a number outright
 //              ["fn", "recruit", 1.5]      call a registered function (special.js)
+//              ["since.land", ">=", 12]    a year or more after the dispatch “land” was answered
 // Odds:        {"base": 0.5, "mods": [["rel.britain", 0.004, 20]]}   base + coef * (value - ref)
 
 import { monthKey } from './calendar.js';
 import { rand } from './rng.js';
+import { since } from './arrivals.js';
 
 export const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
 export const heldBy = (s, owner) => Object.keys(s.regions).filter((r) => s.regions[r].owner === owner);
@@ -28,11 +30,16 @@ export function soften(x, d) {
  * write:  (s, path, value) => true if it handled the path
  * shown:  (path) => true if a change is worth telling the player about
  * watch:  (s) => further paths that a registered function might change
+ * paths:  names of what only this chapter knows: whole paths, or what stands before the dot
  */
-export function makeLanguage({ stats, soft, curve = soften, read, write, shown = () => false, watch = () => [] }) {
+const COMMON = ['office', 'party', 'date', 'held', 'span', 'rel', 'region', 'flag', 'done', 'since'];
+export function makeLanguage({ stats, soft, curve = soften, read, write, shown = () => false, watch = () => [], paths = [] }) {
   const registry = {};
   const register = (name, fn) => { registry[name] = fn; };
   const isRegistered = (name) => name in registry;
+  const known = new Set([...Object.keys(stats), ...COMMON, ...paths]);
+  /** Is there anything of that name? */
+  const knows = (path) => known.has(path) || known.has(path.split('.')[0]);
 
   function get(s, path) {
     if (path in stats) return s.stats[path];
@@ -51,6 +58,7 @@ export function makeLanguage({ stats, soft, curve = soften, read, write, shown =
       case 'region': return s.regions[key].owner;
       case 'flag': return s.flags[key] ?? 0;
       case 'done': return s.done[key] ?? 0;
+      case 'since': return since(s, key); // months, see arrivals.js
     }
     throw new Error(`Unknown path: ${path}`);
   }
@@ -162,7 +170,7 @@ export function makeLanguage({ stats, soft, curve = soften, read, write, shown =
     };
   }
 
-  return { stats, get, test, apply, chance, resolve, register, isRegistered };
+  return { stats, get, test, apply, chance, resolve, register, isRegistered, knows };
 }
 
 // ---------------------------------------------------------------- chapter 1
@@ -175,6 +183,7 @@ export const STATS = {
 const war = makeLanguage({
   stats: STATS,
   soft: new Set(['morale', 'people', 'conf', 'party', 'recog']),
+  paths: ['seat', 'stance', 'fort', 'force'],
   read(s, path) {
     if (path === 'seat') return s.seat;
     if (path === 'stance') return s.stance;
@@ -194,4 +203,4 @@ const war = makeLanguage({
     return true;
   },
 });
-export const { get, test, apply, chance, resolve, register, isRegistered } = war;
+export const { get, test, apply, chance, resolve, register, isRegistered, knows } = war;

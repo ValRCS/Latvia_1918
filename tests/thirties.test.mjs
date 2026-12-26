@@ -127,17 +127,10 @@ test('every turn has its history, and every ending its words', () => {
 });
 
 test('rules and wording are kept apart, and fit together', () => {
-  // Nothing that a translator has to change is among the rules.
-  const strings = [];
-  const walk = (x) => { if (typeof x === 'string') strings.push(x); else if (x && typeof x === 'object') Object.values(x).forEach(walk); };
-  for (const f of ['scenario', 'regions', 'countries', 'actions', 'events', 'news', 'endings']) walk(readRules(f));
-  for (const x of strings) assert.ok(!/ /.test(x), `“${x}” is wording and belongs in data/lang`);
   assert.deepEqual(overlay([{ id: 'a', n: 1 }, { id: 'b', n: 2 }], [{ id: 'b', text: 'x' }]), [{ id: 'a', n: 1 }, { id: 'b', n: 2, text: 'x' }]);
   assert.deepEqual(overlay([[null, 3]], { 0: { 0: 'x' } }), [['x', 3]]);
   assert.throws(() => c.say('engine.nothing'));
 });
-import { readData } from '../tools/content-node.mjs';
-const readRules = (f) => readData(`1934/${f}.json`);
 
 test('no real newspaper is named, nobody is addressed as a man, and no blank is left open', () => {
   const all = JSON.stringify([c.events, c.news, c.archive, c.endings, c.actions, S, c.regions, c.countries]);

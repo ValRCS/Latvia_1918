@@ -1,0 +1,23 @@
+{
+  "kurzeme": {
+    "name": "Kurzeme",
+    "town": "Liepāja",
+    "about": "The western coast. Liepāja has an ice-free port, which means food, rifles and a way out."
+  },
+  "zemgale": {
+    "name": "Zemgale",
+    "town": "Jelgava",
+    "about": "Flat, rich grain country south of the Daugava. Easy to farm and hard to defend."
+  },
+  "riga": { "name": "Rīga", "town": "Rīga", "about": "The capital. Whoever holds it is taken seriously. It also has to be fed." },
+  "vidzeme": {
+    "name": "Vidzeme",
+    "town": "Cēsis",
+    "about": "Uplands and forest between Rīga and the Estonian border, with the railway junction at Valka in dispute."
+  },
+  "latgale": {
+    "name": "Latgale",
+    "town": "Daugavpils",
+    "about": "The Catholic east, long governed apart from the rest of Latvia. Without it, the republic is unfinished."
+  }
+}

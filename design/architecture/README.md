@@ -23,7 +23,7 @@ An analysis of version 0.3 (commit `4101376`), 25 December 2026. It describes th
 | Loading of content is separate | One function fetches the files, another assembles them. The tests use the second without the first | **Yes** |
 | State is explicit and preserved | One plain object holds the whole campaign, including the random generator. It is saved after every decision | **Yes** |
 | Anybody can look inside and change it | Nothing is compiled or hidden. The published files are the source files | **Yes** |
-| Ready for a Latvian and English switch | The fonts have the letters. Chapter 3 keeps its wording apart. In chapters 1 and 2, 87% of it shares its files with the rules it belongs to, and 13% is in code | **One chapter of three** |
+| Ready for a Latvian and English switch | The fonts have the letters. All three chapters keep their wording apart (since 0.8.0). The labels on the screens of chapters 1 and 2 are still in code, about 13% of their words | **Mostly** |
 | Chapters are independent | Each has its own rules, data and screens behind one shell. Chapters 2 and 3 share one turn cycle, chapter 1 still has its own | **Mostly** |
 | Could move to another front end | The rules and data, yes. The advisers’ judgement and all goals shown to the player live in the interface and would be left behind | **Mostly** |
 
@@ -34,14 +34,13 @@ The two largest gaps between the plan and the code are the weights and the langu
 ```mermaid
 flowchart TB
   subgraph DATA["docs/data · JSON: what the game says, and most of its numbers"]
-    D1["1918/ · 8 files"]
-    D2["1920/ · 9 files"]
-    D3["1934/ · 10 files<br/>lang/en/1934/ · 9 files"]
+    D1["Rules<br/>1918/ · 1920/ · 1934/"]
+    D2["Wording, same ids<br/>lang/en/1918/ · 1920/ · 1934/"]
     DS["chapters.json · map.json"]
   end
   subgraph ENGINE["docs/js/engine · the rules, no browser code (4,500 lines)"]
     LOAD["content.js<br/>load and assemble"]
-    SH["Shared<br/>dsl · rng · calendar · chapters<br/>press · forces"]
+    SH["Shared<br/>dsl · rng · calendar · arrivals · chapters<br/>press · forces · begun · check · replay"]
     R1["Chapter 1<br/>turn · war · economy · ai<br/>special · news · endings"]
     CY["cycle.js<br/>turn cycle of chapters 2 and 3"]
     R2["Chapter 2 · republic/<br/>turn · parliament · economy · ai<br/>special · start · news · endings"]
@@ -58,7 +57,7 @@ flowchart TB
   STORE[("Browser storage,<br/>campaign files,<br/>Google Drive")]
   TOOLS["tools/ and tests/<br/>automatic players, balance, checks"]
 
-  D1 & D2 & D3 & DS --> LOAD
+  D1 & D2 & DS --> LOAD
   R1 --> SH
   CY --> SH
   R2 --> CY
@@ -339,7 +338,7 @@ flowchart LR
 
 A finished campaign is reduced to a **result**: facts in a shape that does not depend on the rules that produced them. History itself is written in the same shape, so chapter 2 begins the same way from either. Chapter 3 joins in the same manner, with one file of history for each of its two ways. Details are in [state.md](state.md).
 
-- Each chapter has one automatic save in the browser, written after every decision. **Save** writes the whole campaign to a [file](state.md#7-the-campaign-file), at any moment of the game, and any computer can load it. The same file can go to [Google Drive](../google-drive.md).
+- Each chapter has one automatic save in the browser, written after every decision. **Save** writes the whole campaign to a [file](state.md#8-the-campaign-file), at any moment of the game, and any computer can load it. The same file can go to [Google Drive](../google-drive.md).
 - Opening a campaign asks first if the one in the browser has decisions that would be lost (`take` in `saving.js`).
 - A dispatch that has since been removed from the game is passed over when a campaign is picked up (`resume`).
 - A save from another version, or a damaged one, is refused, and the player starts afresh. There is no conversion of old saves yet. Raise `SAVE_VERSION` whenever the state changes shape.

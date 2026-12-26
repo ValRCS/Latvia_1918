@@ -16,6 +16,7 @@ export const STATS = {
 const lang = makeLanguage({
   stats: STATS,
   soft: new Set(['farms', 'schools', 'army', 'towns', 'trade', 'people', 'trust', 'recog', 'fair']),
+  paths: ['strength', 'seats', 'lost', 'turns', 'mood', 'in', 'project', 'works', 'line'],
   read(s, path) {
     if (path === 'strength') return s.cabinet?.strength ?? 0;
     if (path === 'seats') return cabinetShare(s);
@@ -47,7 +48,7 @@ const lang = makeLanguage({
   watch: (s) => Object.keys(s.blocs).map((b) => `mood.${b}`),
 });
 
-export const { get, test, apply, chance, resolve, register, isRegistered } = lang;
+export const { get, test, apply, chance, resolve, register, isRegistered, knows } = lang;
 export { clamp, heldBy };
 
 export const seatsOf = (s, ids) => ids.reduce((a, b) => a + s.blocs[b].seats, 0);

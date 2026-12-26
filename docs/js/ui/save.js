@@ -4,6 +4,7 @@ import { BUILD } from '../engine/version.js';
 import { hashSeed } from '../engine/rng.js';
 import { label, monthKey } from '../engine/calendar.js';
 import { validResult } from '../engine/chapters.js';
+import { printOf } from '../engine/begun.js';
 import { validate as validate1920 } from '../engine/republic/validate.js';
 import { validate as validate1934 } from '../engine/thirties/validate.js';
 import { officeName, story } from './story.js';
@@ -16,12 +17,39 @@ export let storageWorks = true;
 
 export function store(s) {
   try { localStorage.setItem(KEYS[chapterOf(s)], JSON.stringify(s)); storageWorks = true; } catch { storageWorks = false; }
+  holdRules(s);
   return storageWorks;
 }
 export function load(chapter = '1918') {
   try { const s = validate(JSON.parse(localStorage.getItem(KEYS[chapter]))); return s && chapterOf(s) === chapter ? s : null; } catch { return null; }
 }
 export function clear(chapter) { try { localStorage.removeItem(KEYS[chapter]); } catch { /* nothing to clear */ } }
+
+// ------------------------------------------------------------ the rules of a campaign
+
+const RULES = 'latvia.rules.';
+const met = new Map(); // rules seen since the page was opened: from the game itself, or from a file
+const held = new Set(); // those that this browser has written down
+/** Remembers a set of rules by its print. */
+export const meet = (ruleset, print = printOf(ruleset)) => { met.set(print, ruleset); return print; };
+/** The rules with that print, or null. A set that does not match its print has been changed by hand, and is not used. */
+export function ruleset(print) {
+  if (met.has(print)) return met.get(print);
+  try { const x = JSON.parse(localStorage.getItem(RULES + print)); if (x && printOf(x) === print) { met.set(print, x); held.add(print); return x; } } catch { /* not here */ }
+  return null;
+}
+/** Every set of rules that a campaign was played by, the first one first. */
+export const rulesUsed = (s) => [...new Set([s.begun?.rules, ...(s.log ?? []).filter((x) => x.do === 'rules').map((x) => x.to), s.rules].filter(Boolean))];
+/** A campaign takes its rules along, so that a new version of the game does not change it. Written once for all campaigns that share them. */
+function holdRules(s) {
+  const fresh = rulesUsed(s).filter((p) => !held.has(p) && met.has(p));
+  if (!fresh.length) return;
+  try {
+    const inUse = new Set([s, ...Object.keys(KEYS).flatMap((k) => [load(k), before(k)])].filter(Boolean).flatMap(rulesUsed));
+    for (const k of Object.keys(localStorage)) if (k.startsWith(RULES) && !inUse.has(k.slice(RULES.length))) { localStorage.removeItem(k); held.delete(k.slice(RULES.length)); }
+    for (const p of fresh) { localStorage.setItem(RULES + p, JSON.stringify(met.get(p))); held.add(p); }
+  } catch { /* the campaign then goes on under the rules of the day */ }
+}
 
 // ------------------------------------------------------------ the campaign before this one
 
@@ -93,9 +121,10 @@ export function pretty(x, pad = '', lead = 0) {
 
 /** The whole campaign as text: a summary and its story for people, then the state for the game. */
 export function fileText(s, c, now = new Date()) {
-  return `${pretty({
+  meet(c.ruleset, c.print);
+  const text = pretty({
     file: 'Latvia 1918–1940: a saved campaign',
-    use: 'Open the game on any computer, choose “Load a file” and pick this file. The game reads back only “state”. The rest is for people.',
+    use: 'Open the game on any computer, choose “Load a file” and pick this file. The game reads back “state” and “rules”. The rest is for people.',
     about: {
       saved: `${now.toLocaleString('sv-SE')}, ${Intl.DateTimeFormat().resolvedOptions().timeZone}`, game: BUILD, begunIn: s.build ?? null,
       chapter: `${c.chapter.title}, ${c.chapter.years}`, player: s.way === 'leader' ? s.leader : `${s.leader}, ${c.scenario.parties[s.party].name}`,
@@ -103,7 +132,10 @@ export function fileText(s, c, now = new Date()) {
     },
     story: story(s, c),
     state: s,
-  })}\n`;
+  });
+  // The rules by which it was played, one line for each kind. They contain no wording.
+  const sets = rulesUsed(s).filter(ruleset).map((p) => `    ${JSON.stringify(p)}: {\n${Object.entries(ruleset(p)).map(([k, v]) => `      ${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(',\n')}\n    }`);
+  return `${text.slice(0, -2)}${sets.length ? `,\n  "rules": {\n${sets.join(',\n')}\n  }` : ''}\n}\n`;
 }
 export const fileName = (s) => `latvia-chapter-${Object.keys(KEYS).indexOf(chapterOf(s)) + 1}-${s.over ? `finished-${s.over.score}-points` : `${monthKey(s.t)}-turn-${s.turn}`}.json`;
 
@@ -136,7 +168,12 @@ export function card(s, c) {
 
 /** Reads a campaign from a file, in the present form or as versions before 0.3.1 wrote it. */
 export function readText(text) {
-  try { const x = JSON.parse(text); return validate(x?.state && x.file ? x.state : x); } catch { return null; }
+  try {
+    const x = JSON.parse(text);
+    if (!x?.file || !x.state) return validate(x);
+    for (const [print, r] of Object.entries(x.rules ?? {})) if (r && typeof r === 'object' && printOf(r) === print) meet(r, print);
+    return validate(x.state);
+  } catch { return null; }
 }
 
 export function exportFile(s, c) {
@@ -150,6 +187,6 @@ export function exportFile(s, c) {
   setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
 }
 export async function importFile(file) {
-  if (file.size > 5_000_000) return null;
+  if (file.size > 8_000_000) return null;
   return readText(await file.text());
 }

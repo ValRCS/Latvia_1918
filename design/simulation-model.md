@@ -27,7 +27,7 @@ When several armies take a region together, the Latvian flag goes up only if the
 
 ## Writing an event
 
-Events are in `docs/data/1918/events.json`.
+Every event has two halves with the same `id`. Its rules are in `docs/data/<chapter>/events.json`:
 
 ```json
 {
@@ -35,20 +35,28 @@ Events are in `docs/data/1918/events.json`.
   "window": ["1919-08", "1919-09"],
   "priority": 50,
   "if": ["region.riga", "==", "LV"],
-  "title": "…", "place": "…", "date": "…", "text": ["…"],
-  "voices": [["Foreign Minister", "…"]],
-  "archive": "What really happened, or null for an invented filler event.",
   "options": [
-    { "id": "a", "historical": true, "label": "…", "hint": "…",
-      "effects": [["people", 4], ["rel.britain", 5], ["flag.example", true]],
-      "result": "…", "headline": "…", "weight": 60 },
-    { "id": "b", "label": "…", "hint": "…",
-      "odds": { "base": 0.4, "mods": [["rel.britain", 0.006]] },
-      "win": { "effects": [], "result": "…" },
-      "lose": { "effects": [], "result": "…" } }
+    { "id": "a", "historical": true, "effects": [["people", 4], ["rel.britain", 5], ["flag.example", true]], "weight": 60 },
+    { "id": "b", "odds": { "base": 0.4, "mods": [["rel.britain", 0.006]] }, "win": { "effects": [] }, "lose": { "effects": [] } }
   ]
 }
 ```
+
+Its wording is in `docs/data/lang/en/<chapter>/events.json`:
+
+```json
+{
+  "id": "example",
+  "title": "…", "place": "…", "date": "…", "text": ["…"],
+  "voices": [["Foreign Minister", "…"]],
+  "archive": "What really happened. An invented event has “filler” and “archive”: null among its rules instead.",
+  "options": [
+    { "id": "a", "label": "…", "hint": "…", "result": "…", "headline": "…", "body": "…" },
+    { "id": "b", "label": "…", "hint": "…", "win": { "result": "…" }, "lose": { "result": "…" } }
+  ]
+}
+```
+
 
 - **Conditions:** `[path, operator, value]`. A list of conditions means all of them. `{"any": […]}` and `{"not": …}` also work.
 - **Effects:** a number is added, anything else is set. `["=", path, n]` sets a number. `["fn", name, …]` calls a function from `special.js`.
@@ -56,6 +64,11 @@ Events are in `docs/data/1918/events.json`.
 - **`keepOpen`:** choosing this option leaves the event available next turn.
 - **`then`:** another event that follows immediately.
 - **`lean`:** how strongly a rival cabinet prefers an option. The default is 5 for the historical one and 1.2 for others.
+- **`chance`:** the event may stay away. `0.7`, or `{"base": 0.3, "mods": [["farms", -0.01, 50]]}` if that depends on the situation, written like the odds of an option.
+- **`again`: 24:** it may come back that many months after it was last answered.
+- **`["since.example", ">=", 12]`** in any condition: a year or more after the event `example` was answered. Before it has been answered no such comparison holds.
+- **`variants`:** `{"id", "if", …}` lays other rules or other words over the event while its condition holds. **`more`** in an option, in the wording: other ways of telling the result when it happens again. **`public`:** what the newspaper makes of a private decision ([public versions](newspaper-public-versions.md)). All three work in every chapter, for actions as well.
+- An `id` is for ever. Campaigns keep the rules they were begun with and take their words from the present files, so a sentence may be improved at any time, but the wording of an id must not be deleted while campaigns with it are about.
 
 `npm test` checks every path, flag, function and window in the data.
 
@@ -73,7 +86,7 @@ These are bots. The target for people is that sensible play keeps the whole coun
 
 # Chapter 2, 1920–1934
 
-The files are in `docs/js/engine/republic/` and `docs/data/1920/`. Events are written exactly as above. The differences:
+The files are in `docs/js/engine/republic/`, `docs/data/1920/` (rules) and `docs/data/lang/en/1920/` (wording). Events are written exactly as above. The differences:
 
 | | |
 | --- | --- |
@@ -95,7 +108,7 @@ The files are in `docs/js/engine/republic/` and `docs/data/1920/`. Events are wr
 
 # Chapter 3, 1934–1940
 
-The files are in `docs/js/engine/thirties/`, `docs/data/1934/` (rules) and `docs/data/lang/en/1934/` (wording). An event has the same `id` in both `events.json` files: conditions, effects and odds in the first, title, text, voices, hints and results in the second. [Why the numbers are what they are](chapter-3-1934-1940.md#odds).
+The files are in `docs/js/engine/thirties/`, `docs/data/1934/` (rules) and `docs/data/lang/en/1934/` (wording).  [Why the numbers are what they are](chapter-3-1934-1940.md#odds).
 
 | | |
 | --- | --- |

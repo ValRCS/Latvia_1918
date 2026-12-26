@@ -1,5 +1,5 @@
 // The newspaper of chapter 3. What may be printed depends on who is reading over the editor's shoulder.
-import { pick, rand } from '../rng.js';
+import { ownDice, pick, rand } from '../rng.js';
 import { label, monthKey } from '../calendar.js';
 import { test } from './lang.js';
 import { report } from './reports.js';
@@ -10,12 +10,13 @@ const MOST = 5;
 
 export function buildPaper(s, c, { before, season, battles }) {
   const N = c.news; const F = s.flags;
+  const d = ownDice(s, 'paper');
   // Nothing is printed twice within two years. If there is nothing new, the newspaper is shorter.
   const printed = F.printed ??= Object.fromEntries((F.usedNews ?? []).map((id) => [id, s.t]));
   delete F.usedNews; // as versions before 0.5.2 kept it
   const allowed = (list) => list.filter((x) => test(s, x.if));
   const fresh = (list) => allowed(list).filter((x) => s.t - (printed[x.id] ?? -99) >= 24);
-  const take = (list) => { const x = pick(s, list); printed[x.id] = s.t; return x; };
+  const take = (list) => { const x = pick(d, list); printed[x.id] = s.t; return x; };
   /** Something has to be said about every battle, but not the same thing twice in one number. */
   const saidNow = new Set();
   const tell = (list) => { const open = fresh(list); const rest = allowed(list).filter((x) => !saidNow.has(x.id)); const x = take(open.length ? open : rest.length ? rest : allowed(list)); saidNow.add(x.id); return x; };
@@ -46,9 +47,9 @@ export function buildPaper(s, c, { before, season, battles }) {
     const small = fresh(inWar || test(s, ['signed', '==', true]) ? N.wartime : N.local);
     let need = Math.max(1, (s.span >= 3 ? 5 : 4) - items.length);
     while (need-- > 0 && small.length) {
-      const [x] = small.splice(Math.floor(rand(s) * small.length), 1);
+      const [x] = small.splice(Math.floor(rand(d) * small.length), 1);
       printed[x.id] = s.t;
-      items.push({ kind: 'local', w: 12 + rand(s) * 6, head: x.head, body: x.body });
+      items.push({ kind: 'local', w: 12 + rand(d) * 6, head: x.head, body: x.body });
     }
   }
   if (!items.length) items.push({ kind: 'home', w: 1, ...N.blank });

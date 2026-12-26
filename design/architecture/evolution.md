@@ -67,7 +67,7 @@ What the plans for the game ask of the architecture: how far it is ready, what i
 
    `assemble()` merges it into `c`. The rules never notice. Whatever is not yet translated appears in English, so the work can be published in pieces, and a tool can list what is missing.
 2. **Give the words in the code ids as well.** The rules should answer `{ reason: "needsReserve", n: 2 }`, and the screens should say it.
-3. **Keep finished sentences out of saves** ([the list](state.md#9-finished-text-inside-the-state)). Store the id and the numbers. Otherwise a campaign shows English headlines after a switch.
+3. **Keep finished sentences out of saves** ([the list](state.md#10-finished-text-inside-the-state)). Store the id and the numbers. Otherwise a campaign shows English headlines after a switch.
 4. **Remember the choice of language** beside the last chapter, and offer it on the first screen and in the menu.
 
 Chapter 3 was written this way (point 1 in reverse: English is a layer too, and the rules contain no words). Its 43,000 words can be translated without touching a rule.

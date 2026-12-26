@@ -1,5 +1,5 @@
-// Chapter 3 keeps its wording apart from its rules, so that it can be translated without touching a number.
-// data/1934/ holds the rules. data/lang/<language>/1934/ holds every sentence, in the same shape.
+// Wording is kept apart from rules, so that it can be translated, or improved, without touching a number.
+// data/<chapter>/ holds the rules. data/lang/<language>/<chapter>/ holds every sentence, in the same shape.
 
 const isObject = (x) => !!x && typeof x === 'object';
 

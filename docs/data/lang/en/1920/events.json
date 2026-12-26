@@ -1,0 +1,2898 @@
+[
+  {
+    "id": "peace",
+    "title": "A war with no ending",
+    "place": "The Foreign Ministry",
+    "date": "Autumn 1920",
+    "text": [
+      "The guns have been quiet for months, but nobody has signed anything. Soviet Russia proposes a treaty along the line where the armies stopped. It would like an answer before the weather turns."
+    ],
+    "voices": [
+      ["Foreign Minister", "A bad line on good paper is still paper."],
+      ["Commander of Defence", "I cannot keep the army awake for ever."]
+    ],
+    "archive": "In reality the peace treaty between Latvia and Soviet Russia had been signed on 11 August 1920. In it Russia recognised Latvia’s independence and gave up all claims to its territory for ever.",
+    "options": [
+      {
+        "id": "sign",
+        "label": "Sign, along the present line",
+        "hint": "Peace now. What is missing stays missing, for the present.",
+        "result": "It is signed at two in the morning. The Russian delegation gives you a pen, which turns out to be yours.",
+        "headline": "PEACE WITH SOVIET RUSSIA",
+        "body": "The war is over in writing as well."
+      },
+      {
+        "id": "haggle",
+        "label": "Hold out for better terms",
+        "hint": "Every week costs money. They might need quiet more than you do.",
+        "win": {
+          "result": "Warsaw has frightened them more than you have. They sign, and add a little gold.",
+          "headline": "PEACE, AND GOLD WITH IT",
+          "body": "Moscow signs on better terms than it offered."
+        },
+        "lose": {
+          "result": "They wait too. In the end you sign what you were first offered, in worse handwriting.",
+          "headline": "PEACE AT LAST",
+          "body": "It took longer than it should have, says everyone who was not there."
+        }
+      }
+    ]
+  },
+  {
+    "id": "delegations",
+    "title": "Two delegations, one cloakroom",
+    "place": "House of the Blackheads, Rīga",
+    "date": "21 September 1920",
+    "text": [
+      "Poland and Soviet Russia have moved their peace talks to your capital. For the next six months Rīga will be full of diplomats who do not greet each other on the stairs.",
+      "The city has two good hotels and both delegations want the same one."
+    ],
+    "voices": [
+      ["Chief of Protocol", "If they meet at the buffet, I resign."],
+      ["Interior Minister", "Half of the waiters are ours. I am trying to find out about the other half."]
+    ],
+    "archive": "The Polish–Soviet talks opened in Minsk in August 1920 and resumed in Rīga on 21 September. An armistice was signed on 12 October and the Peace of Rīga on 18 March 1921, in the House of the Blackheads.",
+    "options": [
+      {
+        "id": "host",
+        "label": "Be the perfect host",
+        "hint": "Good food, warm rooms, no opinions.",
+        "result": "Both sides complain equally about the coffee. It is their first joint statement.",
+        "headline": "THE WORLD NEGOTIATES IN RĪGA",
+        "body": "Hotel prices have doubled. So has the number of people who can find us on a map."
+      },
+      {
+        "id": "ears",
+        "label": "Put clever waiters on every table",
+        "hint": "You would learn a good deal. So might they.",
+        "win": { "result": "You now know what Moscow fears, what Warsaw wants, and how much caviar a commissar can eat." },
+        "lose": {
+          "result": "A waiter is asked for the bill in shorthand.",
+          "headline": "EMBARRASSMENT AT THE BUFFET",
+          "body": "A foreign power has protested about the soup, and what was behind it."
+        }
+      },
+      {
+        "id": "charge",
+        "label": "Charge them for everything",
+        "hint": "The treasury is empty, and they are not leaving.",
+        "result": "The Soviet delegation pays in gold and asks for a receipt. The Polish one asks to see theirs."
+      }
+    ]
+  },
+  {
+    "id": "q1",
+    "title": "The question of {region}",
+    "place": "A side room, Rīga",
+    "date": "",
+    "text": [
+      "{region} is on the wrong side of the line. Nobody in the Saeima has forgotten it, and nobody has the means to take it back.",
+      "But the Soviet delegation is living three streets away, and while it talks to the Poles it wants no trouble at its back. You could at least have the matter written down."
+    ],
+    "voices": [
+      ["Foreign Minister", "We will not get the land. We might get the word “provisional”."],
+      ["Party whip", "Half your partners will ask why you bother. The other half will ask why you waited."]
+    ],
+    "options": [
+      {
+        "id": "press",
+        "label": "Press for a clause about {region}",
+        "hint": "It costs goodwill in Moscow and a decision’s worth of your time. This is the first of four locks.",
+        "win": {
+          "result": "The line is described as existing “pending a final settlement”. Three words. It took eleven nights.",
+          "headline": "{REGION}: THE LINE IS “PENDING”",
+          "body": "The Foreign Ministry calls it a door left ajar."
+        },
+        "lose": { "result": "They listen with great attention and write nothing down." }
+      },
+      {
+        "id": "quiet",
+        "label": "Say nothing for now",
+        "hint": "There will be other years. Perhaps.",
+        "result": "You are thanked for your restraint. It is not the kind of thanks one frames."
+      },
+      {
+        "id": "loud",
+        "label": "Make a speech about it",
+        "hint": "Excellent for the party. Useless for {region}.",
+        "result": "The applause can be heard across the border, where it changes nothing."
+      }
+    ]
+  },
+  {
+    "id": "landlaw",
+    "title": "How much is a baron allowed to keep?",
+    "place": "The Constitutional Assembly",
+    "date": "16 September 1920",
+    "text": [
+      "The estates are to be broken up. Everyone agrees on that who does not own one. What remains is a number: how much land may a former owner keep?"
+    ],
+    "voices": [
+      ["A New Farmer", "Nothing. They have had seven hundred years of it."],
+      ["Foreign Minister", "Something. Their cousins edit newspapers in Berlin and London."]
+    ],
+    "archive": "The land reform law of 16 September 1920 placed the estates in a State Land Fund. Former owners could keep 50 hectares.",
+    "options": [
+      {
+        "id": "fifty",
+        "label": "Fifty hectares, like a large farm",
+        "hint": "Enough to live on, not enough to rule on.",
+        "result": "It passes late at night. In the gallery an old man in good boots puts on his hat and leaves.",
+        "headline": "THE ESTATES WILL BE DIVIDED",
+        "body": "Former owners may keep fifty hectares and their opinions."
+      },
+      {
+        "id": "none",
+        "label": "Nothing at all",
+        "hint": "Loudest cheers, longest consequences.",
+        "result": "The galleries sing. A telegram of protest arrives from Berlin before they have finished.",
+        "headline": "NOT ONE HECTARE FOR THE BARONS",
+        "body": "Berlin has protested. The galleries have not."
+      },
+      {
+        "id": "hundred",
+        "label": "A hundred, for the sake of peace abroad",
+        "hint": "Quiet embassies, noisy villages.",
+        "result": "The barons are surprised, and wonder what you want. The landless are not surprised at all.",
+        "headline": "ESTATES DIVIDED, GENTLY",
+        "body": "Some of those waiting for land will wait longer."
+      }
+    ]
+  },
+  {
+    "id": "volunteers",
+    "title": "A bill from 1918",
+    "place": "The Ministry of Justice",
+    "date": "",
+    "text": [
+      "In December 1918, with the Red Army two days from Rīga, a Latvian government promised citizenship to every foreign soldier who fought for four weeks. Several thousand gentlemen from Bavaria have now written to ask about their farms.",
+      "They enclose photographs of themselves with rifles."
+    ],
+    "voices": [
+      ["Justice Minister", "The paper says citizenship. It does not say farms."],
+      ["A clerk", "They have underlined “farms”."]
+    ],
+    "options": [
+      {
+        "id": "void",
+        "label": "Reply that the promise died with the April coup",
+        "hint": "They broke it first, with machine-guns.",
+        "result": "One letter answers four thousand. It is a very short letter.",
+        "headline": "NO FARMS FOR VON DER GOLTZ’S MEN",
+        "body": "The government considers the account closed."
+      },
+      {
+        "id": "court",
+        "label": "Let the courts look at each case",
+        "hint": "Slow, correct, and slow.",
+        "result": "The first case is heard within the year. The last may be heard by their grandchildren."
+      },
+      {
+        "id": "settle",
+        "label": "Pay a small sum and be done with it",
+        "hint": "Cheaper than a newspaper campaign.",
+        "result": "They take the money. Most of them spend it on being angry elsewhere."
+      }
+    ]
+  },
+  {
+    "id": "dejure",
+    "title": "Five signatures in Paris",
+    "place": "Paris",
+    "date": "26 January 1921",
+    "text": [
+      "The Supreme Council of the Allies has recognised Latvia as a state in law. It has taken two years, two months and eight days.",
+      "The telegram reaches Rīga after dark. Before it can be translated there are people in the street with candles, singing, in the snow."
+    ],
+    "voices": [["Foreign Minister", "We exist. I have it in writing, in French."]],
+    "archive": "On 26 January 1921 the Allied Supreme Council in Paris recognised Latvia and Estonia de jure. The foreign minister, Zigfrīds Meierovics, had spent months making the case in Europe’s capitals.",
+    "options": [
+      {
+        "id": "sing",
+        "label": "Go out and sing with them",
+        "hint": "Some evenings are not for governing.",
+        "result": "Nobody makes a speech, and it is remembered as the best one you ever gave.",
+        "headline": "LATVIA RECOGNISED",
+        "body": "The Allied powers have acknowledged what the snow in front of the Castle already knew."
+      },
+      {
+        "id": "credit",
+        "label": "Send the telegram straight to the bankers",
+        "hint": "A country in law can borrow like one.",
+        "result": "By morning three banks have discovered that they always believed in you.",
+        "headline": "LATVIA RECOGNISED",
+        "body": "And its credit with it. The Finance Minister was seen to smile."
+      },
+      {
+        "id": "party",
+        "label": "Point out whose foreign policy this was",
+        "hint": "Yours, broadly. It would be a pity if people missed it.",
+        "result": "The posters are up by breakfast. Your partners read them with interest.",
+        "headline": "LATVIA RECOGNISED",
+        "body": "The parties are already discussing by whose efforts."
+      }
+    ]
+  },
+  {
+    "id": "refugees",
+    "title": "Trains from the East",
+    "place": "Rēzekne, the quarantine station",
+    "date": "",
+    "text": [
+      "They come home in goods wagons: factory hands evacuated in 1915, riflemen who chose the wrong revolution, families who walked to Siberia and back. Thousands a month, with typhus, samovars and children who speak no Latvian."
+    ],
+    "voices": [
+      ["Quarantine doctor", "I need soap, soup and somebody to stop the trains for one day."],
+      ["Interior Minister", "Some of them were Bolsheviks. Some of them are."]
+    ],
+    "archive": "About 220,000 people came back to Latvia from Russia and other countries in the first years of independence. The country had lost more than a third of its inhabitants since 1914.",
+    "options": [
+      {
+        "id": "open",
+        "label": "Take them all, and pay for it",
+        "hint": "Money, beds, bread. They are yours.",
+        "result": "Within a year most of them have work, and one of them has your job in mind.",
+        "headline": "SIXTY WAGONS A WEEK",
+        "body": "The country is getting its people back, one goods train at a time."
+      },
+      {
+        "id": "sift",
+        "label": "Question everyone first",
+        "hint": "Safer. Slower. Colder.",
+        "result": "The camp fills. A child born there is entered in the register as “pending”."
+      },
+      {
+        "id": "land",
+        "label": "Send them straight to the new farms",
+        "hint": "They need ground, and the ground needs people.",
+        "result": "A lathe operator from Rīga is given twelve hectares and a horse. He looks at the horse for the controls."
+      }
+    ]
+  },
+  {
+    "id": "league",
+    "title": "A chair in Geneva",
+    "place": "Geneva",
+    "date": "22 September 1921",
+    "text": [
+      "The League of Nations admits the three Baltic states on the same afternoon. You are given a chair, a carafe and a translation of what everybody is not saying.",
+      "It is your first speech to the world. The world is having lunch at one."
+    ],
+    "voices": [["Your secretary", "Ten minutes. Eight, if you wish to be loved."]],
+    "archive": "Estonia, Latvia and Lithuania were admitted to the League of Nations on 22 September 1921. Sources differ by a day.",
+    "options": [
+      {
+        "id": "small",
+        "label": "Speak for the small states",
+        "hint": "They have most of the chairs and none of the ships.",
+        "result": "It is quoted in Bern, Helsinki and a newspaper in Uruguay.",
+        "headline": "OUR FLAG IN GENEVA",
+        "body": "Latvia has taken its seat among the nations, between a carafe and Liberia."
+      },
+      {
+        "id": "schools",
+        "label": "Promise to be a model for minorities",
+        "hint": "Applause in Geneva, a mutter at home.",
+        "result": "You are applauded by people who will now check.",
+        "headline": "LATVIA PLEDGES FAIR SCHOOLS FOR ALL",
+        "body": "Geneva applauds. Several parties at home ask to see the bill."
+      },
+      {
+        "id": "trade",
+        "public": {
+          "head": "LATVIA’S SPEECH IN GENEVA",
+          "body": "It was not held. It is said to have been the most profitable of the session."
+        },
+        "label": "Skip the speech and work the corridor",
+        "hint": "More is sold there than in the hall.",
+        "result": "You leave with a flax contract and the address of a man in Antwerp."
+      }
+    ]
+  },
+  {
+    "id": "q2",
+    "title": "{region} goes to Geneva",
+    "place": "Geneva",
+    "date": "",
+    "text": [
+      "The clause you won last year says the line is not final. The League exists to hear complaints from people who cannot do anything else. The two could be introduced to each other."
+    ],
+    "voices": [
+      ["Legal adviser", "A petition from {region}, with forty thousand names. I have checked some of them. They are magnificent names."]
+    ],
+    "options": [
+      {
+        "id": "case",
+        "label": "Lodge the case of {region}",
+        "hint": "Moscow will be furious, and does not recognise the League. The second of four locks.",
+        "win": {
+          "result": "A committee finds that there is “a question”. It has been elevated from an ache to an agenda item.",
+          "headline": "GENEVA HEARS THE CASE OF {REGION}",
+          "body": "The League has found that there is a question. It has not found an answer."
+        },
+        "lose": { "result": "It is referred to a sub-committee that met last in the spring." }
+      },
+      {
+        "id": "drop",
+        "label": "Let it rest",
+        "hint": "You have a chair now. It would be a pity to be moved to a worse one.",
+        "result": "The file is closed with string, and put where files of that kind are put."
+      }
+    ]
+  },
+  {
+    "id": "satversme",
+    "title": "Eighty-eight articles",
+    "place": "The Constitutional Assembly",
+    "date": "15 February 1922",
+    "text": [
+      "The constitution is ready. It is short, clear and suspicious of anyone who might enjoy power. The last argument is about the President: chosen by the Saeima, or by the whole people?"
+    ],
+    "voices": [
+      ["A Social Democrat", "Elect him directly and you elect a king with a waistcoat."],
+      ["A Farmers’ Union elder", "Elect him in there and you elect whoever offends nobody."]
+    ],
+    "archive": "The Constitution, the Satversme, was adopted on 15 February 1922, with 88 articles. The Saeima was to elect the President, who had modest powers. A second part, on the rights of citizens, failed to win enough votes on 5 April 1922.",
+    "options": [
+      {
+        "id": "saeima",
+        "label": "Let the Saeima choose the President",
+        "hint": "Power stays with a hundred people who dislike each other.",
+        "result": "The President will have a castle, a sash and the right to be consulted.",
+        "headline": "THE REPUBLIC HAS ITS CONSTITUTION",
+        "body": "Eighty-eight articles, and not a word too many."
+      },
+      {
+        "id": "people",
+        "label": "Let the people choose him",
+        "hint": "A counterweight. Weights can also fall on you.",
+        "result": "The left walks out, then comes back for its hats, then stays to vote against.",
+        "headline": "THE PEOPLE WILL ELECT THEIR PRESIDENT",
+        "body": "The Constitution passes, by less than its authors had hoped."
+      },
+      {
+        "id": "rights",
+        "label": "Spend your credit on a chapter of rights",
+        "hint": "The part everybody praises and nobody votes for.",
+        "win": {
+          "result": "It passes by two votes, one of them asleep and carried in.",
+          "headline": "RIGHTS OF CITIZENS WRITTEN INTO THE CONSTITUTION",
+          "body": "Speech, assembly, conscience. The deputies used all three before agreeing."
+        },
+        "lose": {
+          "result": "The first part passes. The second, about rights, fails for want of a few votes and an early lunch.",
+          "headline": "CONSTITUTION ADOPTED, WITHOUT ITS SECOND HALF",
+          "body": "The chapter on rights did not find a majority."
+        }
+      }
+    ]
+  },
+  {
+    "id": "president",
+    "title": "A president is wanted",
+    "place": "The first Saeima",
+    "date": "14 November 1922",
+    "text": [
+      "The new Saeima’s first real decision is to choose a head of state. Jānis Čakste has presided over every assembly this country has had, and has the rare gift of being respected by people who agree on nothing else."
+    ],
+    "voices": [["Party whip", "We could put up our own man. He would lose, but he would lose beautifully."]],
+    "archive": "Jānis Čakste was elected President on 14 November 1922 with 92 votes. He was re-elected in 1925 and died in office on 14 March 1927.",
+    "options": [
+      {
+        "id": "cakste",
+        "label": "Vote for Čakste",
+        "hint": "So will nearly everyone. It feels strange.",
+        "result": "Ninety-two votes. For a whole afternoon the Saeima is unanimous, and slightly embarrassed.",
+        "headline": "ČAKSTE ELECTED PRESIDENT",
+        "body": "Ninety-two votes for the man who has chaired us from the beginning."
+      },
+      { "id": "own", "label": "Put up a candidate of your own", "hint": "For the look of it.", "result": "He loses, beautifully." },
+      {
+        "id": "trade",
+        "public": {
+          "head": "A JUNCTION",
+          "body": "A village of sixty people is to have one. It is not known what the trains will do there. In the Saeima the vote for the presidency went smoothly."
+        },
+        "label": "Sell your votes for a favour",
+        "hint": "There is a railway junction you have always wanted.",
+        "result": "The junction is promised. The story is in one newspaper by evening, and in the others by morning."
+      }
+    ]
+  },
+  {
+    "id": "spelling",
+    "title": "War over the letter H",
+    "place": "The Ministry of Education",
+    "date": "",
+    "text": [
+      "A commission of scholars proposes to drop the old German spelling and write Latvian as it is spoken, with small marks above and below the letters. The printers have bought new type. The older generation has bought ink."
+    ],
+    "voices": [
+      ["A pastor", "My grandmother was buried in the old spelling, and she is staying in it."],
+      ["A schoolteacher", "The children learn the new one in a week. It is the parents who fail."]
+    ],
+    "archive": "The modern Latvian alphabet, with its marks for long vowels and soft consonants, was introduced in the early 1920s after years of argument. Many newspapers went on printing in the old style until the 1930s.",
+    "options": [
+      {
+        "id": "new",
+        "label": "New spelling in schools, freedom elsewhere",
+        "hint": "Two alphabets, one language, no blood.",
+        "result": "A generation grows up that cannot read its parents’ letters, which is a relief to both."
+      },
+      {
+        "id": "force",
+        "label": "New spelling everywhere, from Monday",
+        "hint": "One country, one alphabet.",
+        "result": "On Tuesday nobody can find the railway timetable, which is now under Z."
+      },
+      {
+        "id": "old",
+        "label": "Leave the language to those who speak it",
+        "hint": "They have managed so far.",
+        "result": "The scholars resign in perfect grammar."
+      }
+    ]
+  },
+  {
+    "id": "election1",
+    "title": "The first Saeima",
+    "place": "The whole country",
+    "date": "7–8 October 1922",
+    "text": [
+      "One hundred seats, and a list for everyone who has ever had an opinion. Voters receive a bundle of ballot papers as thick as a prayer book and are asked to choose one.",
+      "What do you say to them?"
+    ],
+    "voices": [["Party whip", "There are more lists than ideas. Speak slowly."]],
+    "archive": "In the election of 7–8 October 1922 the Social Democrats won 30 seats and the Farmers’ Union 17. Twenty lists entered the Saeima, seven of them with one deputy each. Turnout was 83 per cent.",
+    "options": [
+      {
+        "id": "record",
+        "label": "Run on what you have done",
+        "hint": "Works if people feel it has been done to somebody’s benefit.",
+        "result": "The ballots are counted by lamplight. Somebody has voted for the horse.",
+        "headline": "THE FIRST SAEIMA IS ELECTED",
+        "body": "A hundred deputies from every corner of the country and of the imagination."
+      },
+      {
+        "id": "promise",
+        "label": "Promise something to everybody",
+        "hint": "More seats now. They will all come to collect.",
+        "result": "The ballots are counted by lamplight. You have promised three bridges to one village, which has no river.",
+        "headline": "THE FIRST SAEIMA IS ELECTED",
+        "body": "A hundred deputies from every corner of the country and of the imagination."
+      },
+      {
+        "id": "clean",
+        "label": "Promise nothing you cannot keep",
+        "hint": "Unusual. Some voters are moved by it. Some are confused.",
+        "result": "The ballots are counted by lamplight. A farmer in Kuldīga says that he voted for you because you looked sorry.",
+        "headline": "THE FIRST SAEIMA IS ELECTED",
+        "body": "A hundred deputies from every corner of the country and of the imagination."
+      }
+    ]
+  },
+  {
+    "id": "election2",
+    "title": "The second Saeima",
+    "place": "The whole country",
+    "date": "3–4 October 1925",
+    "text": [
+      "Three years, and most of the promises are still in good condition, having hardly been used. The voters are tired. The posters are larger."
+    ],
+    "voices": [
+      [
+        "Party whip",
+        "There is a new party for people whose houses were destroyed, and one for people who want peace and order. Both are against us."
+      ]
+    ],
+    "archive": "On 3–4 October 1925 the Social Democrats won 32 seats and the Farmers’ Union 16. Twenty-five parties were represented, among them one for districts destroyed in the war. Turnout fell to 75 per cent.",
+    "options": [
+      {
+        "id": "record",
+        "label": "Run on what you have done",
+        "hint": "Works if people feel it has been done to somebody’s benefit.",
+        "result": "The result is described as a clear verdict by eleven parties, in eleven directions.",
+        "headline": "TWENTY-FIVE PARTIES ENTER THE SAEIMA",
+        "body": "The cloakroom has been enlarged."
+      },
+      {
+        "id": "promise",
+        "label": "Promise something to everybody",
+        "hint": "More seats now. They will all come to collect.",
+        "result": "You promise butter to the towns and high butter prices to the farms. Neither compares notes until November.",
+        "headline": "TWENTY-FIVE PARTIES ENTER THE SAEIMA",
+        "body": "The cloakroom has been enlarged."
+      },
+      {
+        "id": "clean",
+        "label": "Promise nothing you cannot keep",
+        "hint": "Unusual. Some voters are moved by it. Some are confused.",
+        "result": "“An honest man”, says a voter in Bauska, of somebody else.",
+        "headline": "TWENTY-FIVE PARTIES ENTER THE SAEIMA",
+        "body": "The cloakroom has been enlarged."
+      }
+    ]
+  },
+  {
+    "id": "election3",
+    "title": "The third Saeima",
+    "place": "The whole country",
+    "date": "6–7 October 1928",
+    "text": [
+      "It has rained since May. The candidates stand on platforms in the mud and talk about sunlight.",
+      "The Communists are banned as a party, and have discovered trade unions."
+    ],
+    "voices": [
+      [
+        "Party whip",
+        "People who lost their savings in the war have a list of their own now. They are the angriest people I have ever met, and they are right."
+      ]
+    ],
+    "archive": "On 6–7 October 1928 the Social Democrats fell to 25 seats, partly to the communist-led Left Trade Unions, who won 5. The Farmers’ Union kept 16. There were 27 parties, one of them for former money depositors. Turnout was 79 per cent.",
+    "options": [
+      {
+        "id": "record",
+        "label": "Run on what you have done",
+        "hint": "Works if people feel it has been done to somebody’s benefit.",
+        "result": "The ballots arrive damp. The verdict is legible.",
+        "headline": "A WET ELECTION",
+        "body": "Twenty-seven parties have waded into the Saeima."
+      },
+      {
+        "id": "promise",
+        "label": "Promise something to everybody",
+        "hint": "More seats now. They will all come to collect.",
+        "result": "You promise drainage. In the circumstances it goes down well.",
+        "headline": "A WET ELECTION",
+        "body": "Twenty-seven parties have waded into the Saeima."
+      },
+      {
+        "id": "clean",
+        "label": "Promise nothing you cannot keep",
+        "hint": "Unusual. Some voters are moved by it. Some are confused.",
+        "result": "You promise that the rain will stop in due course. It is the only pledge of the campaign that is kept.",
+        "headline": "A WET ELECTION",
+        "body": "Twenty-seven parties have waded into the Saeima."
+      }
+    ]
+  },
+  {
+    "id": "election4",
+    "title": "The fourth Saeima",
+    "place": "The whole country",
+    "date": "3–4 October 1931",
+    "text": [
+      "The banks have been half shut since July. A third of the men at your meetings have nowhere else to be that morning.",
+      "Everybody on every platform is against the crisis. A few of the younger ones have begun to say that they are against the platforms as well."
+    ],
+    "voices": [["Party whip", "They do not heckle any more. I used to complain about the heckling."]],
+    "archive": "On 3–4 October 1931 the Social Democrats won 21 seats and the Farmers’ Union 14, the lowest either had ever had. Twenty-seven parties were elected. It was the last free election for the Saeima until 1993.",
+    "options": [
+      {
+        "id": "record",
+        "label": "Run on what you have done",
+        "hint": "Works if people feel it has been done to somebody’s benefit.",
+        "result": "You read them the figures. Somebody at the back asks if they can be eaten.",
+        "headline": "THE FOURTH SAEIMA",
+        "body": "Elected in a bad month, by people with long memories and short purses."
+      },
+      {
+        "id": "promise",
+        "label": "Promise something to everybody",
+        "hint": "More seats now. They will all come to collect.",
+        "result": "You promise work. The hall is quiet, and then somebody asks when.",
+        "headline": "THE FOURTH SAEIMA",
+        "body": "Elected in a bad month, by people with long memories and short purses."
+      },
+      {
+        "id": "clean",
+        "label": "Promise nothing you cannot keep",
+        "hint": "Unusual. Some voters are moved by it. Some are confused.",
+        "result": "You tell them that it will be hard and that nobody knows for how long. An old woman nods, and writes it down.",
+        "headline": "THE FOURTH SAEIMA",
+        "body": "Elected in a bad month, by people with long memories and short purses."
+      }
+    ]
+  },
+  {
+    "id": "churches",
+    "title": "Which bishop gets which church",
+    "place": "Rīga",
+    "date": "September 1923",
+    "text": [
+      "The Catholic archbishop needs a cathedral in Rīga, as the state promised Rome. The only way to give him one is to take it from the Lutherans, who are using it.",
+      "There is to be a referendum. Everyone you know has stopped talking to someone."
+    ],
+    "voices": [["A verger", "I have had the keys for thirty years. Nobody has asked me."]],
+    "archive": "A law of 1923 gave St James’s Church in Rīga to the Catholic archbishop. A referendum to overturn it was held on 1–2 September 1923 and failed, because too few people voted.",
+    "options": [
+      {
+        "id": "keep",
+        "label": "Keep the promise to Rome",
+        "hint": "A state’s word, and Latgale’s heart.",
+        "result": "The keys are handed over in silence. The new bishop says that he will leave the heating as he found it.",
+        "headline": "ST JAMES’S CHANGES HANDS",
+        "body": "The referendum fell asleep before it could decide."
+      },
+      {
+        "id": "build",
+        "label": "Offer to build him a new one",
+        "hint": "Peace, at a price per brick.",
+        "result": "The foundation stone is laid by both bishops, who hold the trowel by opposite ends."
+      },
+      {
+        "id": "hide",
+        "label": "Take no side and let people vote",
+        "hint": "You were ill that weekend.",
+        "result": "So was most of the electorate."
+      }
+    ]
+  },
+  {
+    "id": "eealliance",
+    "title": "A friend with conditions",
+    "place": "Tallinn",
+    "date": "1 November 1923",
+    "text": [
+      "Estonia offers a military alliance against any attacker. The text is ready, and Estonia has already crossed out the parts it does not like."
+    ],
+    "voices": [["Commander of Defence", "Together we could hold for two weeks. Alone, one. I recommend two."]],
+    "archive": "Latvia and Estonia signed a defence alliance on 1 November 1923, together with a preliminary treaty on a customs union.",
+    "options": [
+      {
+        "id": "sign",
+        "label": "Sign it",
+        "hint": "The first alliance either of you has had.",
+        "result": "The orchestra plays both anthems. Estonia’s is longer, or is played slower.",
+        "headline": "ALLIANCE WITH ESTONIA",
+        "body": "If one is attacked, the other will come. The railway gauge has been checked."
+      },
+      {
+        "id": "wide",
+        "label": "Hold out for Lithuania and Poland as well",
+        "hint": "A real wall, if they would stand on the same side of it.",
+        "win": {
+          "result": "For one evening in Tallinn, Poles and Lithuanians are in the same photograph.",
+          "headline": "FOUR STATES, ONE PHOTOGRAPH",
+          "body": "Nobody had thought it could be done, and several had tried to prevent it."
+        },
+        "lose": { "result": "Kaunas will not sign with Warsaw, Warsaw will not wait, and Tallinn has a train to catch." }
+      },
+      {
+        "id": "neutral",
+        "label": "Prefer to be everyone’s friend",
+        "hint": "Geography suggests otherwise.",
+        "result": "You are congratulated on your moderation by Moscow, which worries you."
+      }
+    ]
+  },
+  {
+    "id": "compensation",
+    "title": "What is a stolen manor worth?",
+    "place": "The Saeima",
+    "date": "April 1924",
+    "text": [
+      "The former owners of the estates want to be paid. They have lawyers, a petition to Geneva and a table of valuations going back to the Teutonic Order."
+    ],
+    "voices": [
+      ["Finance Minister", "If we pay the market price, we could sell them the country and still owe something."],
+      ["A Baltic German deputy", "One does not build a state on a robbery."],
+      ["A Social Democrat", "He is quite right. That is why we are undoing it."]
+    ],
+    "archive": "A law of 14 April 1924 settled that the owners of the nationalised estates would receive no compensation. Baltic German landowners took their case to the League of Nations, without success.",
+    "options": [
+      {
+        "id": "none",
+        "label": "Pay nothing",
+        "hint": "They were paid in advance, by seven centuries of labour.",
+        "result": "The law has one sentence that matters, and it has the word “without” in it.",
+        "headline": "NO COMPENSATION FOR THE ESTATES",
+        "body": "The former owners have appealed to Geneva. Geneva is thinking."
+      },
+      {
+        "id": "some",
+        "label": "Pay something small, over forty years",
+        "hint": "A gesture. It will please nobody equally.",
+        "result": "The first instalment buys each baron a good dinner. Several send a note to say that it was cold.",
+        "headline": "ESTATES: A SMALL SUM, SLOWLY",
+        "body": "Both sides are insulted, which the government takes as a sign of balance."
+      },
+      {
+        "id": "swap",
+        "label": "Offer them citizenship, seats and peace instead",
+        "hint": "They live here. It might be remembered in a bad year.",
+        "result": "A few accept with grace. One of them turns out to know everything about drainage."
+      }
+    ]
+  },
+  {
+    "id": "tallinn",
+    "title": "Shots before breakfast",
+    "place": "Tallinn",
+    "date": "1 December 1924",
+    "text": [
+      "At a quarter past five this morning some three hundred armed Communists tried to take over Estonia. By nine it was finished. They had the station, the post office and a plan. They did not have anybody else.",
+      "Your own Communists say that they read about it in the papers."
+    ],
+    "voices": [
+      ["Interior Minister", "They had friends in Moscow and overalls from our own shops."],
+      ["Commander of Defence", "It took the Estonians four hours. I would like us to need less."]
+    ],
+    "archive": "On 1 December 1924 about 300 armed Communists tried to seize power in Tallinn with Soviet backing. The rising was put down within hours. Estonia afterwards rebuilt its Defence League, and all three Baltic states tightened their security.",
+    "options": [
+      {
+        "id": "guards",
+        "label": "Strengthen the Home Guard, the Aizsargi",
+        "hint": "A rifle in every parish. It matters whose friends they are.",
+        "result": "Forty thousand farmers drill on Sundays. The Social Democrats start a sports club, with batons.",
+        "headline": "HOME GUARD TO BE ENLARGED",
+        "body": "After Tallinn, nobody asks why. A few ask for whom."
+      },
+      {
+        "id": "law",
+        "label": "Trust the police and the courts",
+        "hint": "Dull, lawful, and probably enough.",
+        "result": "Nineteen people are tried, with lawyers. Eleven are released, with apologies."
+      },
+      {
+        "id": "ban",
+        "label": "Arrest everyone on the list",
+        "hint": "It is a long list, and nobody remembers who wrote it.",
+        "result": "The list includes two postmen, a choir and a man who died in 1922. He is not found.",
+        "headline": "HUNDREDS HELD",
+        "body": "The Interior Ministry says that the innocent have nothing to fear except the food."
+      }
+    ]
+  },
+  {
+    "id": "meierovics",
+    "title": "The road near Tukums",
+    "place": "Kurzeme",
+    "date": "22 August 1925",
+    "text": [
+      "Zigfrīds Meierovics, the foreign minister, has been killed in a motor accident. He was thirty-eight. He had walked into the chanceries of Europe with a cardboard suitcase and walked out with a country.",
+      "The shops have closed without being asked."
+    ],
+    "voices": [["An old doorman at the ministry", "He always said good morning. In all the languages."]],
+    "archive": "Zigfrīds Anna Meierovics, foreign minister since 1918 and twice head of government, died in a car accident on 22 August 1925. He was 38.",
+    "options": [
+      {
+        "id": "state",
+        "label": "Bury him as the state itself would be buried",
+        "hint": "Everyone will walk behind him. Let them.",
+        "result": "The procession is an hour long and nobody in it belongs to a party.",
+        "headline": "MEIEROVICS IS DEAD",
+        "body": "The man who had us recognised will be recognised by everyone who lines the road today."
+      },
+      {
+        "id": "school",
+        "label": "Endow a school for diplomats in his name",
+        "hint": "He would have preferred it.",
+        "result": "The first class has nine students. Within ten years they will be the best thing the ministry owns.",
+        "headline": "MEIEROVICS IS DEAD",
+        "body": "A school for young diplomats will carry his name."
+      },
+      {
+        "id": "work",
+        "label": "Say little, and take over his files yourself",
+        "hint": "Somebody has to answer Paris on Monday.",
+        "result": "In his desk you find a list headed “Things they will ask next”. It is eleven pages long.",
+        "headline": "MEIEROVICS IS DEAD",
+        "body": "He was thirty-eight, and leaves a country."
+      }
+    ]
+  },
+  {
+    "id": "radio",
+    "title": "“Hello, this is Rīga”",
+    "place": "The Post Office, top floor",
+    "date": "1 November 1925",
+    "text": [
+      "The wireless is ready. It has cost the price of a small railway station and can be heard by 331 subscribers, as long as they sit still.",
+      "The opening programme is a speech by a minister, the anthem, and then the whole of Madama Butterfly."
+    ],
+    "voices": [
+      ["Director of the Opera", "If people can hear it at home, why would they come to me?"],
+      ["Post Office engineer", "I would keep the speech short. They can switch it off."]
+    ],
+    "archive": "The Rīga Radiophone went on the air on 1 November 1925 with a minister’s speech, the anthem and a live performance of Madama Butterfly. It had 331 subscribers on the first day, and an unknown number of “radio hares” listening without a licence.",
+    "options": [
+      {
+        "id": "opera",
+        "label": "Five minutes of speech, three hours of Puccini",
+        "hint": "The right proportion.",
+        "result": "Three hundred and thirty-one households weep in unison.",
+        "headline": "RĪGA IS ON THE AIR",
+        "body": "Listeners as far away as Jelgava report hearing a Japanese lady die, very clearly."
+      },
+      {
+        "id": "mine",
+        "label": "Use it to explain your programme",
+        "hint": "For the first time you can speak to the nation without the nation answering.",
+        "result": "At nine o’clock the telephone rings. It is a listener in Cēsis, asking for the opera."
+      },
+      {
+        "id": "farm",
+        "label": "Give the evenings to farming lessons",
+        "hint": "Butter first, Butterfly later.",
+        "result": "A talk on mastitis becomes the most popular programme in Zemgale."
+      }
+    ]
+  },
+  {
+    "id": "songs",
+    "title": "Six thousand people take a breath",
+    "place": "The Esplanade, Rīga",
+    "date": "June 1926",
+    "text": [
+      "The first Song Festival of independent Latvia. The choirs come by train, by cart and on foot, sleep in schools and rehearse in cemeteries. For three days the traffic in Rīga is in four voices.",
+      "They are fifty lats short for the stage."
+    ],
+    "voices": [["The conductor", "I have six thousand singers and one pair of steps."]],
+    "archive": "The Sixth Song Festival, the first since independence, was held in Rīga in 1926, with a stage built on the Esplanade. The Seventh followed in June 1931 and the Eighth in 1933. Singer numbers in this dispatch are approximate.",
+    "options": [
+      {
+        "id": "pay",
+        "label": "Pay for the stage, and stand in the crowd",
+        "hint": "No box, no speech.",
+        "result": "When they begin, a Social Democrat and a Farmers’ Union man are seen sharing an umbrella and a tenor line.",
+        "headline": "THE COUNTRY SANG",
+        "body": "For an hour nobody in the Saeima had anything to add."
+      },
+      {
+        "id": "box",
+        "public": {
+          "head": "HALF A TONE",
+          "body": "At the Song Festival one voice from the best box was too low throughout. The wireless has it on record. The choir has decided not to ask."
+        },
+        "label": "Pay for it, and take the best box",
+        "hint": "People should see who paid.",
+        "result": "You are seen. You are also heard, half a tone flat, by a microphone."
+      },
+      {
+        "id": "all",
+        "label": "Invite the minorities’ choirs too",
+        "hint": "Somebody will object. Somebody always does, in every key.",
+        "result": "A Jewish choir from Daugavpils sings a Latvian folk song so well that it has to be repeated twice.",
+        "headline": "ALL OF RĪGA SANG",
+        "body": "In five languages, and for once at the same time."
+      }
+    ]
+  },
+  {
+    "id": "neighbours",
+    "title": "The neighbours have stopped voting",
+    "place": "Warsaw and Kaunas",
+    "date": "December 1926",
+    "text": [
+      "In May Marshal Piłsudski marched into Warsaw. In December, officers broke up the Lithuanian parliament in the middle of a sitting. In both countries it was done to restore order, by the people with the rifles.",
+      "Rīga’s cafés are full of men explaining that it could never happen here, and of others explaining how."
+    ],
+    "voices": [
+      ["A retired colonel", "One night, three hundred men, no shooting. I speak in general terms."],
+      ["Speaker of the Saeima", "When they praise our calm, count the spoons."]
+    ],
+    "archive": "Józef Piłsudski took power in Poland in May 1926. On 17 December 1926 a military coup ended parliamentary government in Lithuania. Estonia followed in March 1934 and Latvia in May 1934.",
+    "options": [
+      {
+        "id": "stand",
+        "label": "Stand up for the Saeima, loudly",
+        "hint": "It is easier now than later.",
+        "result": "You say that a parliament is a place where people shout so that they need not shoot. It is embroidered on several cushions.",
+        "headline": "“HERE WE SHOUT, SO AS NOT TO SHOOT”",
+        "body": "The speech was interrupted by applause, and by shouting."
+      },
+      {
+        "id": "officers",
+        "public": { "head": "FOUR MAJORS", "body": "They have asked to be posted to the coast. None of them can swim." },
+        "label": "Have a quiet word with the officers",
+        "hint": "Find out who admires Warsaw, and post them to the lighthouses.",
+        "result": "Four majors discover a sudden interest in coastal navigation."
+      },
+      {
+        "id": "muse",
+        "label": "Remark that the Saeima might draw a lesson",
+        "hint": "A hint. People will hear it as they please.",
+        "result": "The remark is quoted for years, by people you would rather not be quoted by.",
+        "headline": "A LESSON FROM THE NEIGHBOURS?",
+        "body": "The remark was brief. The replies were not."
+      }
+    ]
+  },
+  {
+    "id": "cakste",
+    "title": "The empty chair in the Castle",
+    "place": "Rīga Castle",
+    "date": "14 March 1927",
+    "text": [
+      "President Čakste is dead. He proclaimed nothing, commanded nothing and offended no one, and the country has only now noticed that he was holding it together.",
+      "The Saeima must find a successor. It needs fifty-one votes, and it has twenty-five parties."
+    ],
+    "voices": [["Speaker of the Saeima", "I am acting President until you agree. I have cancelled my summer."]],
+    "archive": "President Jānis Čakste died on 14 March 1927. The Speaker, Pauls Kalniņš, acted for him until 8 April, when Gustavs Zemgals of the Democratic Centre was elected.",
+    "options": [
+      {
+        "id": "zemgals",
+        "label": "Settle on Gustavs Zemgals",
+        "hint": "He was in the chair when the republic was proclaimed. Calm, and acceptable to nearly all.",
+        "result": "He asks for time to think, and then for a smaller car.",
+        "headline": "ZEMGALS ELECTED PRESIDENT",
+        "body": "He succeeds a man whom nobody can replace, and says so."
+      },
+      {
+        "id": "own",
+        "label": "Fight for your own candidate",
+        "hint": "Three weeks of ballots.",
+        "win": {
+          "result": "On the ninth ballot somebody gets the coat-check tickets mixed up with the voting papers, and your man is in.",
+          "headline": "NINTH BALLOT DECIDES",
+          "body": "The new President owes his office to several parties, and to patience."
+        },
+        "lose": {
+          "result": "After fourteen ballots the country is laughing. Zemgals is elected on the fifteenth, out of pity for the stenographers.",
+          "headline": "FIFTEEN BALLOTS FOR ONE PRESIDENT",
+          "body": "The stenographers have been given the day off."
+        }
+      },
+      {
+        "id": "modest",
+        "label": "Propose to leave the Castle and live in a flat",
+        "hint": "It is what he would have liked.",
+        "result": "The Castle’s cat is given a pension."
+      }
+    ]
+  },
+  {
+    "id": "sovtrade",
+    "title": "Forty million lats a year",
+    "place": "Moscow",
+    "date": "2 June 1927",
+    "text": [
+      "The Soviet Union offers a trade treaty. Rīga’s idle factories would build wagons and spinning machines for the East, up to forty million lats of them a year. The left is delighted. The right wants to know what else is in the crates."
+    ],
+    "voices": [
+      ["Factory owner", "They pay late, but they pay in gold."],
+      ["An officer", "They paid the men in Tallinn, too."]
+    ],
+    "archive": "The trade treaty with the Soviet Union was signed on 2 June 1927 and ratified on 27 October, after a bitter debate. It foresaw up to 40 million lats of orders a year. Soviet orders came, but never at that level, and later stopped at Moscow’s convenience.",
+    "options": [
+      {
+        "id": "sign",
+        "label": "Sign it",
+        "hint": "Work now. Worry later.",
+        "result": "The boilers are lit at three factories that had been silent since 1915. Old men come to listen to the noise.",
+        "headline": "FACTORIES TO BUILD FOR MOSCOW",
+        "body": "Ratified after a debate in which nobody was persuaded."
+      },
+      {
+        "id": "small",
+        "label": "Sign for a third of it",
+        "hint": "Enough to earn by. Not enough to depend on.",
+        "result": "Moscow calls it timid. London calls it wise. You have been called worse by both."
+      },
+      {
+        "id": "no",
+        "label": "Decline with thanks",
+        "hint": "You have seen how they close an account.",
+        "result": "The orders go to Tallinn and Berlin. The factories stay quiet, and independent."
+      }
+    ]
+  },
+  {
+    "id": "q3",
+    "title": "Something other than money",
+    "place": "Moscow",
+    "date": "",
+    "text": [
+      "Moscow wants transit to the sea and factories that can keep a secret. For once it is the one asking.",
+      "You could take the gold. Or you could ask for a mixed commission on {region}: schools, border crossings, families, and the line itself."
+    ],
+    "voices": [["Trade delegate", "He asked what we would like. I said I would have to telephone."]],
+    "options": [
+      {
+        "id": "ask",
+        "label": "Ask for the commission on {region}, not the gold",
+        "hint": "The orders shrink, and the bankers sulk. The third of four locks.",
+        "win": {
+          "result": "The commission meets in a railway carriage, exactly on the line. Letters cross. So does a choir.",
+          "headline": "A COMMISSION FOR {REGION}",
+          "body": "It sits in a railway carriage with one door on each side."
+        },
+        "lose": { "result": "“What question?” asks the commissar, and pours you some tea." }
+      },
+      {
+        "id": "gold",
+        "label": "Take the gold",
+        "hint": "You can see it, and count it.",
+        "result": "It is real gold. In the parishes along the line they are told that the time was not right."
+      }
+    ]
+  },
+  {
+    "id": "citizenship",
+    "title": "Who is from here?",
+    "place": "The Saeima",
+    "date": "December 1927",
+    "text": [
+      "Thousands of people were born in this country, fled from it in 1915, and came home without a paper to prove it. A law would let them become citizens more easily. Many of them are Jews and Russians, which is mentioned by everybody who says that this is not the point."
+    ],
+    "voices": [
+      ["A deputy of the right", "A country is not a waiting room."],
+      ["A tailor from Moscow Street", "I have been waiting in it since before it was a country."]
+    ],
+    "archive": "The Saeima eased the citizenship law in 1927. Opponents forced a referendum on 17–18 December. Most of those who came voted against the changes, but fewer than a quarter of registered voters took part.",
+    "options": [
+      {
+        "id": "pass",
+        "label": "Pass the law and defend it",
+        "hint": "They were here before most of the ministries.",
+        "result": "The referendum against it brings out fewer than a quarter of the voters. In a flat on Moscow Street a certificate is framed.",
+        "headline": "CITIZENSHIP MADE EASIER",
+        "body": "The referendum came and went with less noise than the posters."
+      },
+      {
+        "id": "some",
+        "label": "Pass half of it",
+        "hint": "For those who served, taught or can recite the anthem.",
+        "result": "Officials now examine people on the second verse, which many officials do not know."
+      },
+      {
+        "id": "no",
+        "label": "Withdraw it",
+        "hint": "Quiet at home, letters from Geneva.",
+        "result": "The bill is withdrawn. The people it was about are still here."
+      }
+    ]
+  },
+  {
+    "id": "kreuger",
+    "title": "The Match King would like a word",
+    "place": "Hotel de Rome, Rīga",
+    "date": "",
+    "text": [
+      "Ivar Kreuger of Stockholm lends money to governments. In return he asks only to be the one person in the country who may sell matches. He has already lent to Poland, Greece and Estonia, and never raises his voice.",
+      "It would pay for railways, seed grain and next year."
+    ],
+    "voices": [
+      ["Finance Minister", "Six million dollars. For matches. I have checked that he knows what matches cost."],
+      ["A tobacconist", "And when he goes bankrupt?"],
+      ["Finance Minister", "Mr Kreuger? Please."]
+    ],
+    "archive": "Ivar Kreuger’s Swedish Match lent Latvia about 6 million dollars in return for a match monopoly. Such loans paid for railways and seed grain in Latvia and Estonia. He died in Paris in March 1932, and his empire turned out to be largely invented.",
+    "options": [
+      {
+        "id": "take",
+        "label": "Take the money, and light your pipe with his matches",
+        "hint": "Three coins now, one a year in interest.",
+        "result": "He signs without reading, which impresses the Finance Minister and worries his secretary.",
+        "headline": "MATCHES FOR MILLIONS",
+        "body": "Swedish capital will light our fires, and only Swedish capital."
+      },
+      {
+        "id": "part",
+        "label": "Ask for the loan without the monopoly",
+        "hint": "He has been asked before.",
+        "win": {
+          "result": "He looks at you for some time. “You are the first,” he says, and signs.",
+          "public": {
+            "head": "MATCHES",
+            "body": "Mr Kreuger has left Rīga. He is said to have been surprised. It is not known when that last happened."
+          }
+        },
+        "lose": { "result": "He finishes his coffee, compliments you on the hotel, and takes the evening boat to Tallinn." }
+      },
+      {
+        "id": "no",
+        "public": {
+          "head": "THE PORTER OF THE FINANCE MINISTRY",
+          "body": "He has bought a bicycle. He says that he held a door open for somebody."
+        },
+        "label": "Show him the door, politely",
+        "hint": "Matches are a small thing. So are you, to him.",
+        "result": "He bows. On the way out he tips the porter more than your monthly salary."
+      }
+    ]
+  },
+  {
+    "id": "floods",
+    "title": "It has rained since May",
+    "place": "Rēzekne, Jaunjelgava, Krāslava",
+    "date": "Summer 1928",
+    "text": [
+      "Three towns are under water and the rye is rotting where it stands. In Jaunjelgava people are living in the synagogue, because it is on a hill. The hay floats past.",
+      "There will be nothing to sell this autumn and little to eat by spring."
+    ],
+    "voices": [
+      ["A farmer", "I sowed rye. I seem to be growing pike."],
+      ["Finance Minister", "We have been saving for a rainy day. I would like that not to be a joke."]
+    ],
+    "archive": "In the summer of 1928 Rēzekne, Jaunjelgava and Krāslava were flooded, and people sheltered in the synagogue at Jaunjelgava. Banks were told to postpone forced sales in the flooded districts.",
+    "options": [
+      {
+        "id": "relief",
+        "label": "Open the reserve: bread, seed and paid work",
+        "hint": "This is what it was for.",
+        "result": "Ditches are dug by men who last year owned the field. They are paid on Fridays, in cash and rye.",
+        "headline": "THE STATE RESERVE GOES EAST",
+        "body": "Seed, flour and wages for the flooded parishes."
+      },
+      {
+        "id": "loans",
+        "label": "Postpone everybody’s debts",
+        "hint": "Cheap for you. The banks will notice.",
+        "result": "No farm is auctioned that winter. No farm is lent anything, either.",
+        "headline": "NO AUCTIONS IN FLOODED PARISHES",
+        "body": "The banks have been asked to be patient, and are not used to it."
+      },
+      {
+        "id": "charity",
+        "label": "Appeal to the public",
+        "hint": "A concert, a collection, a stirring poem.",
+        "result": "The concert is sold out. The proceeds would rebuild one bridge, if it were a small one.",
+        "headline": "A CONCERT FOR THE FLOODED",
+        "body": "The programme included “How the Daugava Moaned”."
+      }
+    ]
+  },
+  {
+    "id": "jubilee",
+    "title": "Ten years old",
+    "place": "Rīga",
+    "date": "18 November 1928",
+    "text": [
+      "The republic is ten. There will be a parade, a gala and a honey cake in the shape of the country. The pastry cook would like to know what to do about Valka."
+    ],
+    "voices": [["A veteran", "I was at the theatre in 1918. There were more people there every year."]],
+    "archive": "The tenth anniversary of the republic was celebrated across the country on 18 November 1928.",
+    "options": [
+      {
+        "id": "soldiers",
+        "label": "Give the day to the veterans",
+        "hint": "And the land that they were promised.",
+        "result": "They march badly and are cheered as if they marched well."
+      },
+      {
+        "id": "children",
+        "label": "Give the day to the children born that year",
+        "hint": "They are ten as well. They have no idea what all this is about.",
+        "result": "Asked what independence means, a girl from Talsi says: “It means it is Sunday on a weekday.”",
+        "headline": "TEN YEARS",
+        "body": "A girl from Talsi explained it to us."
+      },
+      {
+        "id": "truth",
+        "label": "Read out what has not been done",
+        "hint": "A short list, honestly kept.",
+        "result": "There is silence, then applause, then a queue of people with additions."
+      }
+    ]
+  },
+  {
+    "id": "kviesis",
+    "title": "A judge for the Castle",
+    "place": "The Saeima",
+    "date": "9 April 1930",
+    "text": [
+      "Gustavs Zemgals will not stand for a second term. In the corridors they say that once is a duty and twice is a habit. The Farmers’ Union proposes Alberts Kviesis, a judge, correct in all things. Whoever is elected will be sitting in the Castle in four years’ time, when it may matter."
+    ],
+    "voices": [["A Social Democrat", "He would never break a rule. I only wonder what he would do if somebody else did."]],
+    "archive": "Alberts Kviesis of the Farmers’ Union was elected President on 9 April 1930 with 55 votes, and again on 4 April 1933. He stayed in office after the coup of 1934, until 1936.",
+    "options": [
+      {
+        "id": "kviesis",
+        "label": "Vote for Kviesis",
+        "hint": "Safe hands.",
+        "result": "Fifty-five votes. He thanks each of them in alphabetical order.",
+        "headline": "KVIESIS ELECTED PRESIDENT",
+        "body": "A judge moves into the Castle, and asks where the statutes are kept."
+      },
+      {
+        "id": "oath",
+        "label": "Vote for him, if he swears in public to protect the Saeima",
+        "hint": "An unusual request. He finds it unusual too.",
+        "result": "He says that he considers it superfluous, and then says it very clearly.",
+        "headline": "PRESIDENT SWEARS TO DEFEND THE SAEIMA",
+        "body": "He called the promise superfluous. We hope that he is right."
+      },
+      {
+        "id": "other",
+        "label": "Look for somebody else",
+        "hint": "Eleven ballots, at least.",
+        "result": "In the end it is Kviesis, by a smaller margin, with a longer memory."
+      }
+    ]
+  },
+  {
+    "id": "butter",
+    "title": "The price of butter",
+    "place": "The Ministry of Finance",
+    "date": "Autumn 1930",
+    "text": [
+      "In London a pound of butter costs half of what it did. Nobody there is eating less. They have simply stopped paying. A third of everything you sell abroad is butter.",
+      "In New York they are calling it a correction."
+    ],
+    "voices": [
+      ["Finance Minister", "I have looked at next year’s figures. I would like to look at somebody else’s."],
+      ["A dairy farmer", "I could pour it on the road. It would at least be a better road."]
+    ],
+    "archive": "The world crisis reached Latvia at the end of 1930. Butter made up nearly a third of exports. A law of 7 May 1931 committed the state to supporting farm prices.",
+    "options": [
+      {
+        "id": "price",
+        "label": "Guarantee the farmers a price",
+        "hint": "Expensive, popular, and hard to stop.",
+        "result": "The state now owns a great deal of butter. It is put next to the gold, where it is cooler.",
+        "headline": "STATE GUARANTEES BUTTER PRICE",
+        "body": "The reserve is now partly in gold and partly in butter."
+      },
+      {
+        "id": "towns",
+        "label": "Let butter be cheap, and feed the towns",
+        "hint": "Somebody ought to benefit.",
+        "result": "For the first time in its history Rīga’s working class eats like the gentry. The gentry are selling the piano."
+      },
+      { "id": "wait", "label": "Call it a correction", "hint": "They seem very sure, in New York.", "result": "It goes on correcting." }
+    ]
+  },
+  {
+    "id": "cathedral",
+    "title": "The cathedral and its keys",
+    "place": "Rīga Cathedral",
+    "date": "September 1931",
+    "text": [
+      "The largest church in Rīga belongs to a German congregation of a few thousand. Two Latvian congregations would like more of it. A referendum was called and too few people came. Those who came were all of one mind, and are now standing outside."
+    ],
+    "voices": [
+      ["A Baltic German deputy", "We have mended that roof for four hundred years."],
+      ["A garrison chaplain", "And we have stood under the leaks."]
+    ],
+    "archive": "The referendum on Rīga Cathedral on 5–6 September 1931 failed, although 98 per cent of the valid votes were in favour, because turnout was only 32 per cent. Later that month the government divided the administration of the cathedral by ordinance, which in effect gave control to the Latvian congregations.",
+    "options": [
+      {
+        "id": "ordinance",
+        "label": "Settle it by ordinance, over the Saeima’s head",
+        "hint": "Popular on the square. Remembered in Geneva.",
+        "result": "The locks are changed on a Tuesday. The German bishop walks out through the main door, past a very quiet crowd.",
+        "headline": "CATHEDRAL: GOVERNMENT DECIDES BY ORDINANCE",
+        "body": "What the voters did not settle has been settled for them."
+      },
+      {
+        "id": "share",
+        "label": "Make them share it, hour by hour",
+        "hint": "Three congregations, one organ, one stove.",
+        "result": "A timetable is nailed to the door. Within a month they have a common enemy: the timetable."
+      },
+      {
+        "id": "respect",
+        "label": "Respect the result: too few voted",
+        "hint": "The law, and an unhappy square.",
+        "result": "You are shouted at for an hour by people singing hymns."
+      }
+    ]
+  },
+  {
+    "id": "banks",
+    "title": "The queue outside the bank",
+    "place": "Kaļķu Street, Rīga",
+    "date": "July 1931",
+    "text": [
+      "A great bank in Berlin has shut its doors. By noon there is a queue in Kaļķu Street, very orderly, in its best hats. Everyone in it is there only to see what everyone else is doing.",
+      "By evening they will all have done it."
+    ],
+    "voices": [
+      ["Bank of Latvia", "The banks are sound. That has never yet helped a bank."],
+      ["A widow in the queue", "I only want to look at it."]
+    ],
+    "archive": "After the German banking crisis Latvian depositors began to withdraw their money. From 21 July 1931 withdrawals were limited to 5 per cent of a deposit a week.",
+    "options": [
+      {
+        "id": "limit",
+        "label": "Limit withdrawals to five per cent a week",
+        "hint": "The banks live. So does the anger.",
+        "result": "The queue reads the notice, folds its bank-books and goes home without a word. It is the quietest thing you have ever heard.",
+        "headline": "FIVE PER CENT A WEEK",
+        "body": "The banks are open, though not very."
+      },
+      {
+        "id": "gold",
+        "label": "Pay everybody, from the reserve",
+        "hint": "It works if they believe that you can do it twice.",
+        "win": {
+          "result": "By the third day people are queuing to put it back in.",
+          "headline": "EVERY DEPOSIT PAID",
+          "body": "On Monday they came to take it out. On Thursday they came to put it back."
+        },
+        "lose": {
+          "result": "It lasts four days. On the fifth you limit withdrawals anyway, and have no gold.",
+          "headline": "RESERVE SPENT, BANKS CLOSED",
+          "body": "The queue has gone home. So has the money."
+        }
+      },
+      {
+        "id": "speech",
+        "label": "Go down and join the queue yourself",
+        "hint": "With your own bank-book. To make a deposit.",
+        "win": {
+          "result": "You hand forty lats across the counter. Behind you, one after another, people put their hats back on.",
+          "headline": "FORTY LATS",
+          "body": "What our head of government paid in, and what it bought."
+        },
+        "lose": { "result": "You are let through to the front. The queue draws its own conclusions." }
+      }
+    ]
+  },
+  {
+    "id": "gold",
+    "title": "Britain has left the gold standard",
+    "place": "The Bank of Latvia",
+    "date": "8 October 1931",
+    "text": [
+      "On a Monday in September the Bank of England stopped paying in gold, and the pound fell by a quarter. Your butter is sold in pounds. The lats is still worth exactly what it says on it, which is becoming a problem."
+    ],
+    "voices": [
+      ["Bank of Latvia", "A currency is a promise."],
+      ["An exporter", "So is bankruptcy."]
+    ],
+    "archive": "Latvia kept the lats at its gold parity and introduced currency controls on 8 October 1931. It gave up the old parity only in September 1936.",
+    "options": [
+      {
+        "id": "controls",
+        "label": "Hold the lats, and control every payment abroad",
+        "hint": "A form for everything. Three forms for shoes.",
+        "result": "A commission now decides who may buy what from whom. Its members have never had so many friends.",
+        "headline": "THE LATS STANDS FIRM",
+        "body": "Anyone wishing to buy abroad may apply in writing."
+      },
+      {
+        "id": "devalue",
+        "label": "Let it fall with the pound",
+        "hint": "Exports live. Savers will not forgive you.",
+        "result": "By spring the butter is moving again. So are the prices in every shop, and the lips of every pensioner.",
+        "headline": "LATS FOLLOWS THE POUND",
+        "body": "Exporters are relieved. Everybody with a savings book is not."
+      },
+      {
+        "id": "barter",
+        "label": "Barter: butter for coal, bacon for ball-bearings",
+        "hint": "Undignified. It feeds people.",
+        "result": "Two shiploads of pork are exchanged for a locomotive and eleven thousand pairs of galoshes, all left."
+      }
+    ]
+  },
+  {
+    "id": "monument",
+    "title": "A monument in a bad year",
+    "place": "Rīga",
+    "date": "18 November 1931",
+    "text": [
+      "The Freedom Monument is to be paid for by the people, in coins. The foundation stone is ready. So are the unemployed, who are standing at the edge of the square in their good coats."
+    ],
+    "voices": [
+      ["The sculptor", "It will take four years."],
+      ["A docker", "Will it take labourers?"]
+    ],
+    "archive": "The foundation stone of the Freedom Monument, designed by Kārlis Zāle, was laid on 18 November 1931. It was paid for by public donations and unveiled on 18 November 1935.",
+    "options": [
+      {
+        "id": "lay",
+        "label": "Lay the stone, and hire the men at the edge of the square",
+        "hint": "A monument is also a building site.",
+        "result": "By the next morning the first of them is mixing mortar. He puts ten santīms of his first wage into the box.",
+        "headline": "FOUNDATION LAID, IN SMALL COINS",
+        "body": "The donors include a school in Valmiera, a prison and eleven thousand people who cannot afford it."
+      },
+      {
+        "id": "wait",
+        "label": "Put it off until better times",
+        "hint": "Sensible. Nobody ever built a monument out of sense.",
+        "result": "The stone is covered with a tarpaulin. People leave flowers on the tarpaulin."
+      }
+    ]
+  },
+  {
+    "id": "jobless",
+    "title": "Thirty-nine thousand",
+    "place": "The Labour Exchange",
+    "date": "January 1932",
+    "text": [
+      "That is how many have registered in the towns. Those who have stopped registering are not on the list. In the forests they are paying men in soup."
+    ],
+    "voices": [
+      ["Labour Exchange clerk", "A concert pianist came in. I sent him to the peat bog. He said that it had a good echo."],
+      ["Finance Minister", "Every one of them is perfectly right, and I have no money."]
+    ],
+    "archive": "Registered unemployment in the towns peaked at 39,086 in January 1932. The state answered with public works, many of them in forests, peat bogs and on the roads.",
+    "options": [
+      {
+        "id": "works",
+        "label": "Public works: roads, peat, forest",
+        "hint": "Hard, badly paid, and better than the wall outside.",
+        "result": "Two hundred kilometres of road are built by barbers, clerks and one tenor.",
+        "headline": "WORK FOR TWENTY THOUSAND",
+        "body": "It is outdoors, it is in February, and there is a queue for it."
+      },
+      {
+        "id": "farms",
+        "label": "Send them to the farms for board and lodging",
+        "hint": "The farms have beds. They do not all have manners.",
+        "result": "Some stay. Some walk back, two hundred kilometres, with an opinion."
+      },
+      {
+        "id": "wait",
+        "label": "Wait for the spring",
+        "hint": "Things often look better in the spring.",
+        "result": "In the spring they look the same, with better light.",
+        "headline": "SPRING IS EXPECTED",
+        "body": "The government has no other announcement."
+      }
+    ]
+  },
+  {
+    "id": "pact",
+    "title": "Moscow promises not to attack",
+    "place": "Rīga",
+    "date": "5 February 1932",
+    "text": [
+      "The Soviet Union offers a treaty of non-aggression. It already promised in 1920 never to want your territory. Now it promises not to take it."
+    ],
+    "voices": [
+      ["Foreign Minister", "It costs nothing."],
+      ["Commander of Defence", "Things that cost nothing have a price as well."]
+    ],
+    "archive": "Latvia and the Soviet Union signed a non-aggression treaty on 5 February 1932. The Soviet Union broke it in June 1940.",
+    "options": [
+      {
+        "id": "sign",
+        "label": "Sign it",
+        "hint": "Paper is better than no paper.",
+        "result": "It is signed under a portrait of nobody. They had taken Lenin down for the occasion, and you had taken down the angels.",
+        "headline": "NON-AGGRESSION PACT WITH MOSCOW",
+        "body": "Both sides promise to go on doing nothing."
+      },
+      {
+        "id": "league",
+        "label": "Sign, and lodge a copy in Geneva",
+        "hint": "So that somebody has read it.",
+        "result": "Moscow finds the gesture unnecessary. That is roughly what you hoped to hear it say."
+      },
+      {
+        "id": "no",
+        "label": "Decline. You already have one",
+        "hint": "From 1920. It says “for ever”.",
+        "result": "The ambassador remarks that “for ever” is a long time, and looks at the map."
+      }
+    ]
+  },
+  {
+    "id": "q4",
+    "title": "The last door",
+    "place": "A dacha outside Moscow",
+    "date": "",
+    "text": [
+      "Twelve years of patience have come to this: a wooden house, a samovar, and a man who says that {region} is poor, Catholic and badly drained, and that Moscow might conceivably be persuaded that it was never worth the trouble.",
+      "He wants the use of your harbours for ninety-nine years, and your signature under a promise to stay neutral whatever happens to your neighbours."
+    ],
+    "voices": [
+      ["Foreign Minister", "He means it. I think that is what frightens me."],
+      ["Party whip", "If you sign, the coalition is finished by Friday. If you do not, you will wonder about it for the rest of your life."]
+    ],
+    "options": [
+      {
+        "id": "sign",
+        "label": "Sign, and bring {region} home",
+        "hint": "The fourth lock. Estonia will not forgive it, and most of your partners will leave.",
+        "win": {
+          "result": "On a grey morning the frontier posts are carried sixty kilometres east on a farm cart. Nobody fires. An old woman asks the soldiers which army they are, and will not believe the answer.",
+          "headline": "{REGION} COMES HOME",
+          "body": "Without a shot, and not without a price."
+        },
+        "lose": {
+          "result": "You sign. Moscow does not. The man with the samovar is not in his post the following week, or anywhere else.",
+          "headline": "SECRET TALKS WITH MOSCOW FAIL",
+          "body": "The government is asked what it had been ready to give."
+        }
+      },
+      {
+        "id": "refuse",
+        "public": { "head": "TALKS END WITHOUT A STATEMENT", "body": "There had been talks, then." },
+        "label": "Refuse, and tell nobody why",
+        "hint": "Some prices are the thing itself.",
+        "result": "You walk back to the car through birch trees. It is a very beautiful evening, and you never speak of it."
+      }
+    ]
+  },
+  {
+    "id": "match2",
+    "title": "The Match King is dead",
+    "place": "Paris",
+    "date": "March 1932",
+    "text": [
+      "Ivar Kreuger has been found dead in his flat in Paris. His accountants have opened the safe and found Italian government bonds worth a hundred million dollars, which he had printed himself. The spelling was poor.",
+      "You still owe him money. It is not clear who he is now."
+    ],
+    "voices": [["A tobacconist", "I did ask."]],
+    "archive": "Kreuger died in Paris on 12 March 1932. Forged Italian bonds were found among his papers, and his companies collapsed. The states that had borrowed from him went on repaying the loans to his creditors.",
+    "options": [
+      {
+        "id": "pay",
+        "public": {
+          "head": "AN HONEST DEBTOR",
+          "body": "In New York they are asking which country it is that has never been late. We can say that it is a small one, and that it would rather not be named."
+        },
+        "label": "Go on paying whoever sends the bill",
+        "hint": "A small country lives on its signature.",
+        "result": "A receiver in New York writes to say that you are the only debtor who has not asked for a discount."
+      },
+      {
+        "id": "stop",
+        "label": "Stop paying until somebody explains",
+        "hint": "One coin a year saved. A little less credit.",
+        "result": "Eleven firms of lawyers explain, at the same time."
+      }
+    ]
+  },
+  {
+    "id": "thunder",
+    "title": "Boys in grey shirts",
+    "place": "Rīga",
+    "date": "March 1933",
+    "text": [
+      "They call themselves the Fiery Cross, and their slogan is “Latvia for the Latvians”. They have a salute, a newspaper and a list of people who are to blame. A few hundred of them march on Sundays. A few thousand watch, and do not laugh.",
+      "In Berlin something similar has just been given the keys."
+    ],
+    "voices": [
+      ["Interior Minister", "Students, clerks, some officers’ sons. All of them out of work, and all of them certain."],
+      ["A Jewish deputy", "You ask whether they are serious. I ask you to read the list."]
+    ],
+    "archive": "The Ugunskrusts, a radical nationalist and antisemitic movement, was founded on 5 November 1931. On 17 March 1933 the Saeima told the government to close it down. It returned as Pērkonkrusts, the Thunder Cross. Its members were among those interned after the coup of May 1934.",
+    "options": [
+      {
+        "id": "ban",
+        "label": "Close it down",
+        "hint": "They will be back under another name. Do it anyway.",
+        "result": "By June they are the Thunder Cross. The newspaper has changed one word.",
+        "headline": "FIERY CROSS BANNED",
+        "body": "The police have collected six hundred shirts and one gramophone record."
+      },
+      {
+        "id": "jobs",
+        "label": "Ban it, and find work for the ones who only came for company",
+        "hint": "Dear, dull, and it empties the back rows.",
+        "result": "Half of them are building a road by summer. One is found to be teaching the foreman’s children to read.",
+        "headline": "FIERY CROSS BANNED, ITS BACK ROWS HIRED",
+        "body": "A road near Ogre is the winner."
+      },
+      {
+        "id": "ignore",
+        "label": "Ignore them",
+        "hint": "Attention is what they live on. So is patience.",
+        "result": "A window is broken in Moscow Street. Then a tailor’s arm.",
+        "headline": "INCIDENTS IN THE MOSCOW SUBURB",
+        "body": "The Interior Ministry urges calm on those who were hit."
+      }
+    ]
+  },
+  {
+    "id": "dbutter",
+    "title": "Berlin has stopped eating our butter",
+    "place": "The harbour, Rīga",
+    "date": "June 1933",
+    "text": [
+      "Jewish and left-wing organisations in Rīga have called a boycott of German goods. Germany replies by turning back your butter at the frontier. It is melting on the quay while you read this."
+    ],
+    "voices": [
+      ["Exporter", "Four hundred barrels. By Thursday it will be soup."],
+      ["Foreign Minister", "They are not talking about butter."]
+    ],
+    "archive": "In June 1933 Germany stopped importing Latvian butter in reply to a boycott of German goods in Latvia. It was one of the first times the new regime used trade as political pressure on a neighbour.",
+    "options": [
+      {
+        "id": "settle",
+        "label": "Discourage the boycott, sell the butter",
+        "hint": "Four days, and you are back in business.",
+        "result": "The first ship is unloaded in Hamburg by the end of the month. You try not to think about how fast it worked.",
+        "headline": "BUTTER WAR ENDS",
+        "body": "Four days after it began. Berlin will have noticed how long it took."
+      },
+      {
+        "id": "london",
+        "label": "Say nothing about the boycott, and send the butter to London",
+        "hint": "At a loss, with a clear conscience.",
+        "result": "The English have never seen butter arrive so soft, or with such a proud covering letter.",
+        "headline": "OUR BUTTER GOES WEST",
+        "body": "Free people may buy what they please, says the government, and hopes that they will."
+      },
+      {
+        "id": "eat",
+        "label": "Buy it up and give it to the schools",
+        "hint": "Bread and butter, literally.",
+        "result": "For three weeks every child in Rīga has butter on both sides of the bread."
+      }
+    ]
+  },
+  {
+    "id": "reform",
+    "title": "A stronger hand",
+    "place": "The Saeima",
+    "date": "November 1933",
+    "text": [
+      "The Farmers’ Union has brought in a new constitution: fewer deputies, a President elected by the people, and the power to send the Saeima home. Its supporters say that it will save parliament. Its opponents have read the last part."
+    ],
+    "voices": [
+      ["A Farmers’ Union elder", "Fifteen cabinets in fourteen years. Even my horse has noticed."],
+      ["A Social Democrat", "In Germany they also began with improvements."]
+    ],
+    "archive": "The Farmers’ Union submitted its reform in the autumn of 1933. It foresaw 50 deputies and a popularly elected President. By early May 1934 the Saeima had agreed in two readings to a popularly elected President, without giving him a free hand to dissolve parliament. The coup came before the final vote.",
+    "options": [
+      {
+        "id": "amend",
+        "label": "Take the good half, and amend the rest",
+        "hint": "Elected President, limited powers. Slow work.",
+        "result": "It goes to committee, clause by clause. For once a committee is exactly what is wanted.",
+        "headline": "REFORM GOES TO COMMITTEE",
+        "body": "The Saeima will consider how to be stronger, at its usual speed."
+      },
+      {
+        "id": "all",
+        "label": "Support the whole of it",
+        "hint": "Order now. The rest can be put right later.",
+        "result": "It passes the first reading. Afterwards an usher finds a deputy sitting alone in the chamber, looking at the ceiling.",
+        "headline": "REFORM PASSES FIRST READING",
+        "body": "A stronger President and a smaller Saeima, if it lives so long."
+      },
+      {
+        "id": "none",
+        "label": "Throw it out",
+        "hint": "The Saeima as it is, warts and all.",
+        "result": "The Saeima votes to go on as before. In the gallery there is some laughter, of the kind that is not amused."
+      }
+    ]
+  },
+  {
+    "id": "immunity",
+    "title": "Some empty seats",
+    "place": "The Saeima",
+    "date": "21–22 November 1933",
+    "text": [
+      "The prosecutor asks the Saeima to give up its Communist deputies. They are accused of taking orders from Moscow. It is very probably true. They were also elected."
+    ],
+    "voices": [
+      ["The prosecutor", "I have the receipts."],
+      ["A Social Democrat", "Today it is theirs. I am trying to remember how the rest of that sentence goes."]
+    ],
+    "archive": "On 21–22 November 1933 the Saeima lifted the immunity of the communist “Workers’ and Peasants’ Faction”, and its deputies were arrested.",
+    "options": [
+      {
+        "id": "give",
+        "label": "Hand them over",
+        "hint": "The law allows it. So do most of your colleagues.",
+        "result": "They are led out through the members’ entrance. One of them asks if he may keep the pen.",
+        "headline": "COMMUNIST DEPUTIES ARRESTED",
+        "body": "Their seats are empty. It is remarkable how quickly one gets used to it."
+      },
+      {
+        "id": "trial",
+        "label": "Let the courts convict them first, then vote",
+        "hint": "Slower, and nobody will thank you.",
+        "result": "You are called a friend of Moscow by eleven newspapers, and a friend of the law by one."
+      }
+    ]
+  },
+  {
+    "id": "gerpol34",
+    "title": "Ten years of not shooting",
+    "place": "Berlin",
+    "date": "26 January 1934",
+    "text": [
+      "Germany and Poland have promised not to use force against each other for ten years. Europe is surprised. So is your minister in Warsaw, who sends a newspaper cutting and his apologies.",
+      "Since 1920 these two could be relied upon to watch each other. Now both have time to look at something smaller."
+    ],
+    "voices": [
+      ["A clerk at the Foreign Ministry", "It is a declaration of peace. I have asked the archive why I am sweating."],
+      ["A Polish diplomat", "Nothing has changed between us. That is why it had to be signed."]
+    ],
+    "archive": "The declaration was signed in Berlin on 26 January 1934, for ten years, and surprised most of Europe. Three weeks later, on 17 February, Latvia and Estonia signed a treaty in Rīga that gave their alliance regular meetings and an open door for others. Lithuania came through it in September. Germany tore up its promise to Poland in April 1939.",
+    "options": [
+      {
+        "id": "alliance",
+        "label": "Write to Tallinn, and leave the door open for Kaunas",
+        "hint": "If the large can sign something, so can the small.",
+        "result": "Three weeks later a treaty is signed in Rīga. It says that the two allies will meet regularly. They had been meaning to since 1923.",
+        "headline": "THE ALLIANCE WILL MEET",
+        "body": "Rīga and Tallinn have agreed to agree more often. A third chair has been placed at the table."
+      },
+      {
+        "id": "berlin",
+        "label": "Ask Berlin for one like it",
+        "hint": "A signature costs them nothing. That is what is wrong with it.",
+        "result": "Berlin replies that it loves peace, and asks after the health of the German schools.",
+        "headline": "AN INQUIRY IN BERLIN",
+        "body": "The government has asked whether there is any peace left over. The left has asked what it costs."
+      },
+      {
+        "id": "masks",
+        "label": "Read it twice, and order gas masks",
+        "hint": "A quiet winter is a good time for counting.",
+        "result": "There are now enough for the General Staff, two regiments and one brass band. The band has asked to exchange them."
+      }
+    ]
+  },
+  {
+    "id": "estonia34",
+    "title": "Estonia, this time",
+    "place": "Tallinn",
+    "date": "12 March 1934",
+    "text": [
+      "Konstantin Päts has declared a state of emergency in Tallinn, a month before an election that his opponents were going to win. The meeting halls are shut and the leaders of the veterans’ movement have been arrested. He says that the nation was sick and needed rest.",
+      "You are now the last parliament on this side of the Baltic."
+    ],
+    "voices": [
+      ["Speaker of the Saeima", "Lithuania, Poland, Germany, Estonia. I have stopped sending condolences."],
+      ["A retired colonel", "I still speak in general terms."]
+    ],
+    "archive": "On 12 March 1934 Konstantin Päts, with General Laidoner, declared a state of emergency in Estonia, stopped the coming elections and arrested the leaders of the Vaps movement. Finland apart, Latvia was now the only parliamentary democracy left on the eastern shore of the Baltic.",
+    "options": [
+      {
+        "id": "speak",
+        "label": "Say in the Saeima that it must not happen here",
+        "hint": "You will be remembered for it, one way or the other.",
+        "result": "For eleven minutes there is no shouting at all. It is that which frightens you.",
+        "headline": "“NOT HERE”",
+        "body": "The house rose. Some of it only to leave."
+      },
+      {
+        "id": "count",
+        "public": {
+          "head": "A FAITHFUL READER",
+          "body": "A gentleman has been sitting opposite the barracks for a week, reading a newspaper. It is always the same number."
+        },
+        "label": "Find out quietly who has been visiting the barracks",
+        "hint": "You may not like the list.",
+        "result": "It is a short list. You know everybody on it, and you have danced with two of their wives."
+      },
+      {
+        "id": "admire",
+        "public": {
+          "head": "A REMARK",
+          "body": "It was made about Estonia, in company, by somebody well known. By the end of the evening it had been in several other companies."
+        },
+        "label": "Remark that he seems to have managed it very quietly",
+        "hint": "Somebody will repeat it.",
+        "result": "Somebody does, that same evening, to somebody."
+      }
+    ]
+  },
+  {
+    "id": "ulmanis",
+    "title": "Another cabinet",
+    "place": "The Castle",
+    "date": "17 March 1934",
+    "text": [
+      "The cabinet has fallen, over the price of something. The President has asked the Farmers’ Union to form the next one. It is the fourteenth year of the republic, and people have stopped learning the ministers’ names."
+    ],
+    "voices": [["The Castle’s doorman", "I have asked them to leave the umbrella stand where it is."]],
+    "archive": "Kārlis Ulmanis formed his last parliamentary cabinet on 17 March 1934, with General Jānis Balodis as minister of war. It governed with the Saeima for two months.",
+    "options": [
+      {
+        "id": "in",
+        "label": "Offer your party’s help",
+        "hint": "A seat at the table, whatever is served.",
+        "result": "You are given a ministry, a desk and a look that you do not quite understand.",
+        "headline": "ULMANIS FORMS A CABINET",
+        "body": "The Democratic Centre has a chair in it."
+      },
+      {
+        "id": "against",
+        "label": "Vote against it, and say why",
+        "hint": "Ulmanis will have his majority without you.",
+        "result": "You say that he has the look of a man who has stopped counting votes. It is put down to bitterness.",
+        "headline": "ULMANIS FORMS A CABINET",
+        "body": "The Social Democrats voted against it. They usually do."
+      },
+      {
+        "id": "lead",
+        "label": "Answer the call yourself",
+        "hint": "Your party has been asked. You are your party.",
+        "result": "You have formed a government before, or watched it done. This one is formed in a day. The war minister is the first to arrive and the last to leave.",
+        "headline": "FARMERS’ UNION FORMS A CABINET",
+        "body": "It has a majority, for the present."
+      },
+      {
+        "id": "elder",
+        "label": "Let an older colleague do it, and take a ministry",
+        "hint": "He has done it before. He says that this will be the last time.",
+        "result": "Kārlis Ulmanis takes the big desk and gives you a smaller one. He walks round the room once, slowly, like a man measuring it.",
+        "headline": "ULMANIS FORMS A CABINET",
+        "body": "His own party has wished him a long life, and the usual three months."
+      },
+      {
+        "id": "out",
+        "label": "Stay in opposition",
+        "hint": "You have seen this play. You would like to know how it ends.",
+        "result": "You watch them being sworn in. The general stands very straight.",
+        "headline": "FARMERS’ UNION FORMS A CABINET",
+        "body": "It has a majority, for the present."
+      }
+    ]
+  },
+  {
+    "id": "visitors",
+    "title": "Two visitors after dark",
+    "place": "Your flat, Rīga",
+    "date": "April 1934",
+    "text": [
+      "Your minister of war has come, and with him a commander of the Home Guard. They do not sit down. They say that the country is tired, that the left is arming, that the right is marching, and that the Saeima will talk until one of them is in this room instead.",
+      "It could be done in one night, they say. In May. They only need somebody to be the head of it, and they have come to you first."
+    ],
+    "voices": [
+      ["The minister of war", "Nobody will be hurt. People will wake up, and it will be quiet."],
+      ["The commander", "We are not asking you to begin it. We are asking whether you want to be in it."]
+    ],
+    "archive": "The coup of 15–16 May 1934 was prepared in secret by Kārlis Ulmanis, who was already head of government, with the war minister Jānis Balodis and officers of the army and the Aizsargi, the Home Guard. This visit is invented.",
+    "options": [
+      {
+        "id": "listen",
+        "public": {
+          "head": "A LATE EVENING",
+          "body": "There was a light in the flat of a well-known politician until three. It was the budget, we are told. There is no budget in April."
+        },
+        "label": "Ask them to sit down",
+        "hint": "You are only listening. That is what everyone says afterwards.",
+        "result": "They stay until three. When they have gone you find that you have been drawing small squares on the back of a budget. They are streets."
+      },
+      {
+        "id": "refuse",
+        "public": {
+          "head": "A SHORT VISIT",
+          "body": "The Minister of War has paid a call, and stayed for four minutes. His driver had just lit a cigarette."
+        },
+        "label": "Show them out, and say nothing",
+        "hint": "They will think again. So will you.",
+        "result": "The war minister salutes. It occurs to you later that he had not been asked for an answer. He had been asking for yours."
+      },
+      {
+        "id": "report",
+        "label": "Show them out, and go to the Speaker in the morning",
+        "hint": "No proof. Two very respected men.",
+        "result": "The Speaker listens, takes off his glasses and cleans them for a long time. “I will tell the watchman,” he says. “We have one.”",
+        "headline": "RUMOURS DENIED",
+        "body": "The War Ministry describes them as spring."
+      }
+    ]
+  },
+  {
+    "id": "plansd",
+    "title": "A plan with your name crossed out",
+    "place": "Your office, Rīga",
+    "date": "April 1934",
+    "text": [
+      "A typist at the War Ministry has brought you a sheet of carbon paper. If you hold it up to the window you can read a list of buildings, with times beside them. The Saeima is at eleven at night. Your own flat is at a quarter past."
+    ],
+    "voices": [["The typist", "I thought that you should have it. I do not vote for you."]],
+    "archive": "After the coup of May 1934 the Social Democrats were the first to be arrested, among them deputies taken from their homes on the same night. A Social Democrat as head of government in that spring, and this carbon paper, are invented.",
+    "options": [
+      {
+        "id": "move",
+        "label": "Dismiss the war minister tonight",
+        "hint": "He may not go. Then you will know.",
+        "win": {
+          "result": "He goes, white with anger, and hands over the keys. You do not know how many copies there are.",
+          "headline": "WAR MINISTER DISMISSED",
+          "body": "No reason has been given. The whole of Rīga knows it."
+        },
+        "lose": { "result": "He regrets that he is on manoeuvres, and that so is everybody else." }
+      },
+      {
+        "id": "club",
+        "public": {
+          "head": "GYMNASTICS",
+          "body": "Four hundred members of the Workers’ Sports Guard are spending their nights in the People’s House. It is a course, says the instructor. He was wearing boots."
+        },
+        "label": "Warn the Workers’ Sports Guard and the unions",
+        "hint": "They have batons, bicycles and good hearts.",
+        "result": "Four hundred men sleep in the People’s House for a week, and then go home, because it is hay time."
+      },
+      {
+        "id": "publish",
+        "label": "Publish it",
+        "hint": "Light is a kind of policeman.",
+        "result": "The War Ministry says that it is an exercise. The British legation asks for a clearer copy.",
+        "headline": "IS THIS A PLAN?",
+        "body": "We print it. Readers may judge for themselves, while they can."
+      }
+    ]
+  },
+  {
+    "id": "whispers",
+    "title": "What the cloakroom knows",
+    "place": "The Saeima",
+    "date": "April 1934",
+    "text": [
+      "The attendant in the cloakroom says that three generals have left their coats and gone up by the back stairs. She has worked here for twelve years. She has never seen a general use the back stairs.",
+      "You are nobody’s fool, and in nobody’s cabinet that matters. What do you do with it?"
+    ],
+    "voices": [["The attendant", "They tipped too much."]],
+    "archive": "Rumours of a coup went round Rīga in the spring of 1934 and were denied. Kārlis Ulmanis was head of government. The Saeima went on discussing the reform of the constitution until its last sitting on 15 May. The attendant is invented.",
+    "options": [
+      {
+        "id": "warn",
+        "public": {
+          "head": "NERVES",
+          "body": "It has been a long session. A physician advises deputies to sleep more, and to read less into staircases."
+        },
+        "label": "Tell the Speaker and anyone who will listen",
+        "hint": "Few will.",
+        "result": "You are thanked. You are asked whether you have been sleeping."
+      },
+      {
+        "id": "call",
+        "public": {
+          "head": "SEEN IN TOWN",
+          "body": "A politician, leaving a general’s house at a late hour. Both say that they are old friends. They say it in the same words."
+        },
+        "label": "Call on one of the generals, as an old friend",
+        "hint": "You will learn something. So will he.",
+        "result": "He pours you a brandy and says that whatever happens there will always be a need for capable people. He looks at you when he says it."
+      },
+      {
+        "id": "none",
+        "public": {
+          "head": "NO MORE CREAKING",
+          "body": "The back stairs of the Saeima have been oiled. The caretaker says that it was not he."
+        },
+        "label": "Keep it to yourself",
+        "hint": "It is only coats.",
+        "result": "In the evening the back stairs are being oiled."
+      }
+    ]
+  },
+  {
+    "id": "night_plan",
+    "title": "The night of the fifteenth",
+    "place": "Rīga, eleven at night",
+    "date": "15 May 1934",
+    "text": [
+      "The lorries are waiting with their lights off. In an hour soldiers and Home Guards will stand at the Saeima, the post office, the telegraph and the station. The Saeima will not meet again. Every party will be closed, your own as well. There is a list of people who are to be fetched from their beds, most of them Social Democrats, and some of them have sat across a table from you for fourteen years.",
+      "Those who planned it say that it is the only way to end the quarrelling. Those who will be arrested would say that the quarrelling was the point. The general is holding out a pen."
+    ],
+    "voices": [
+      ["The general", "It will be quiet by morning."],
+      ["Your secretary", "You swore an oath to that building. I typed it."]
+    ],
+    "archive": "In reality Kārlis Ulmanis, head of government since 17 March, dismissed the Saeima and suspended all parties, his own included, in the night of 15–16 May 1934. The army and the Aizsargi occupied the public buildings. Nobody was killed. About 2,000 Social Democrats were detained at first, and several hundred people were interned at Liepāja. President Kviesis stayed in office. No new constitution and no ruling party followed.",
+    "options": [
+      {
+        "id": "lead",
+        "label": "Sign, and lead it yourself",
+        "hint": "You will rule without parliament, parties or an end date.",
+        "win": {
+          "result": "By four in the morning it is done. Nobody has been hurt. At nine you speak on the wireless, and all over the country people stand still to listen. Some of them are relieved. Some of them are looking for a small suitcase.",
+          "headline": "STATE OF EMERGENCY",
+          "body": "The Saeima is suspended. All parties are closed. The population is asked to remain calm, and does."
+        },
+        "lose": {
+          "result": "One battalion does not come. Its colonel has telephoned the President instead. By dawn the lorries have gone home and you are sitting in your own office, with a policeman, who is very embarrassed.",
+          "headline": "ATTEMPT ON THE REPUBLIC",
+          "body": "The head of the government is under arrest. The Saeima meets at ten."
+        }
+      },
+      {
+        "id": "stop",
+        "label": "Put down the pen, and walk across to the Saeima",
+        "hint": "They may do it without you. You can at least be in the way.",
+        "win": {
+          "result": "You are on the steps when the first lorry comes. The lieutenant knows you. It takes twenty minutes, and nobody will ever agree on what was said. The lorry turns round.",
+          "headline": "THE SAEIMA SAT TODAY",
+          "body": "There was an attempt in the night. There is a sitting this morning. The order paper has not been changed."
+        },
+        "lose": {
+          "result": "You are on the steps when the first lorry comes. The lieutenant knows you. He asks you very politely to go home, and sends two men to make sure that you find it.",
+          "headline": "STATE OF EMERGENCY",
+          "body": "A new government has taken power in the night. The former head of the cabinet is said to be resting."
+        }
+      },
+      {
+        "id": "aside",
+        "label": "Let somebody else sign. Keep a ministry",
+        "hint": "You did not do it. You will only have been there.",
+        "result": "Somebody else speaks on the wireless. You listen to it in your new office, which has a very good view of the building that you used to work in.",
+        "headline": "STATE OF EMERGENCY",
+        "body": "The Saeima is suspended. Several ministers keep their posts."
+      }
+    ]
+  },
+  {
+    "id": "night_pm",
+    "title": "The night of the fifteenth",
+    "place": "Rīga, eleven at night",
+    "date": "15 May 1934",
+    "text": [
+      "The telephone is dead. Your driver says that there are lorries by the canal and soldiers in front of the post office, and that they saluted him. You refused to be the head of it. It has found itself another one.",
+      "They mean to close the Saeima tonight, and every party with it, and to arrest the Social Democrats in their beds. An officer is at your door. He says that there is still a place for you."
+    ],
+    "voices": [
+      ["The officer", "You need not do anything. That is the beauty of it."],
+      ["Your driver", "I can have you at the Saeima in four minutes. Three, on the pavement."]
+    ],
+    "archive": "In reality Kārlis Ulmanis, head of government since 17 March, dismissed the Saeima and suspended all parties, his own included, in the night of 15–16 May 1934. The army and the Aizsargi occupied the public buildings. Nobody was killed. About 2,000 Social Democrats were detained at first, and several hundred people were interned at Liepāja. President Kviesis stayed in office. No new constitution and no ruling party followed.",
+    "options": [
+      {
+        "id": "stop",
+        "label": "Go to the Saeima. Three minutes",
+        "hint": "Poor odds, and the only ones it has.",
+        "win": {
+          "result": "You are head of the government, in a hat, on the steps, at midnight. It is a surprisingly difficult thing to drive a lorry past. By one o’clock two battalions have asked for written orders, and there is nobody willing to sign them.",
+          "headline": "THE SAEIMA SAT TODAY",
+          "body": "There was an attempt in the night. There is a sitting this morning. The order paper has not been changed."
+        },
+        "lose": {
+          "result": "The pavement is blocked as well. You are taken home, with every courtesy, and find that somebody has already removed your name-plate.",
+          "headline": "STATE OF EMERGENCY",
+          "body": "The Saeima is suspended. A new government has been formed by those who suspended it."
+        }
+      },
+      {
+        "id": "join",
+        "label": "Take the place that is offered",
+        "hint": "Better inside than outside, you tell yourself, and it may even be true.",
+        "result": "In the morning you are a minister. The oath is shorter than the last one, and does not mention the Saeima.",
+        "headline": "STATE OF EMERGENCY",
+        "body": "The Saeima is suspended. The former head of the cabinet has accepted a ministry."
+      },
+      {
+        "id": "home",
+        "label": "Go to bed",
+        "hint": "You are very tired. So is the country, they say.",
+        "result": "You sleep badly. In the morning it is quiet, exactly as they promised.",
+        "headline": "STATE OF EMERGENCY",
+        "body": "The Saeima is suspended. The public is calm."
+      }
+    ]
+  },
+  {
+    "id": "night_sd",
+    "title": "A quarter past eleven",
+    "place": "Your flat, Rīga",
+    "date": "15 May 1934",
+    "text": [
+      "You are the lawful head of the government, and there are boots on the stairs. They will close the Saeima tonight, and all the parties, beginning with yours.",
+      "There is a back door. Beyond it are four hundred men of the Sports Guard with batons, one friendly regiment, perhaps, and the telephone exchange, where the night shift votes for you."
+    ],
+    "voices": [["Somebody who knows you well", "Your coat is by the back door. It has been there since Sunday."]],
+    "archive": "In reality Kārlis Ulmanis, head of government since 17 March, dismissed the Saeima and suspended all parties, his own included, in the night of 15–16 May 1934. The army and the Aizsargi occupied the public buildings. Nobody was killed. About 2,000 Social Democrats were detained at first, and several hundred people were interned at Liepāja. President Kviesis stayed in office. No new constitution and no ruling party followed.",
+    "options": [
+      {
+        "id": "fight",
+        "label": "The exchange first. Then every trade union in Rīga",
+        "hint": "A general strike by breakfast, if anybody wakes.",
+        "win": {
+          "result": "The night shift connects you to everyone. By six there are no trams, no light and no bread, and forty thousand people are standing between the lorries and the Saeima, in their working clothes, saying nothing at all. At nine the generals ask whom they should surrender to.",
+          "headline": "THE SAEIMA SAT TODAY",
+          "body": "There was an attempt in the night. There is a sitting this morning. The order paper has not been changed."
+        },
+        "lose": {
+          "result": "You reach the exchange. The night shift has been sent home. A very young lieutenant is sitting at the switchboard, and he has your photograph.",
+          "headline": "STATE OF EMERGENCY",
+          "body": "The Saeima is suspended. The former head of the cabinet has been taken to Liepāja."
+        }
+      },
+      {
+        "id": "order",
+        "label": "Open the front door, and order them to go home",
+        "hint": "You are their head of government. It is worth trying once.",
+        "win": {
+          "result": "“Whose order are you carrying?” you ask. The captain opens his mouth. It turns out that he does not know. It turns out that nobody down the whole length of the staircase knows.",
+          "headline": "THE SAEIMA SAT TODAY",
+          "body": "There was an attempt in the night. There is a sitting this morning. The order paper has not been changed."
+        },
+        "lose": {
+          "result": "The captain salutes, because you are the head of the government, and arrests you, because you were.",
+          "headline": "STATE OF EMERGENCY",
+          "body": "The Saeima is suspended. Social Democrat leaders are in custody."
+        }
+      },
+      {
+        "id": "away",
+        "label": "The back door, and a boat",
+        "hint": "Stockholm is two nights away. Somebody should be able to tell it.",
+        "result": "You leave in a fishing boat from Mērsrags with a briefcase, a cough and the seal of the government, which they will be looking for until 1935.",
+        "headline": "STATE OF EMERGENCY",
+        "body": "The Saeima is suspended. The former head of the cabinet cannot be found."
+      }
+    ]
+  },
+  {
+    "id": "night_min",
+    "title": "The night of the fifteenth",
+    "place": "Rīga, eleven at night",
+    "date": "15 May 1934",
+    "text": [
+      "The head of your cabinet has asked the ministers to come at eleven. Kārlis Ulmanis tells you what will happen at midnight. The Saeima will be closed. The parties will be closed. There will be arrests. There will be a government, and you may be in it.",
+      "He asks if anyone would like to say something. The general is standing by the door."
+    ],
+    "voices": [
+      ["A colleague", "Think of your ministry. Think of what you could do with nobody shouting."],
+      ["Your conscience, or possibly the stove", "Tick."]
+    ],
+    "archive": "In reality Kārlis Ulmanis, head of government since 17 March, dismissed the Saeima and suspended all parties, his own included, in the night of 15–16 May 1934. The army and the Aizsargi occupied the public buildings. Nobody was killed. About 2,000 Social Democrats were detained at first, and several hundred people were interned at Liepāja. President Kviesis stayed in office. No new constitution and no ruling party followed.",
+    "options": [
+      {
+        "id": "stay",
+        "label": "Stay, as a minister",
+        "hint": "You will be able to do a great deal. You will not be able to be asked about it.",
+        "result": "You sign nothing, because there is nothing to sign. In the morning your staff stand up when you come in. They always did, but not like that.",
+        "headline": "STATE OF EMERGENCY",
+        "body": "The Saeima is suspended. The cabinet remains, without it."
+      },
+      {
+        "id": "advise",
+        "label": "Give up the ministry, and offer to advise",
+        "hint": "Close enough to help. Far enough to say so later.",
+        "result": "He considers this, and nods. You are given a room with a good carpet, a telephone, and no name on the door.",
+        "headline": "STATE OF EMERGENCY",
+        "body": "The Saeima is suspended. One minister has left the cabinet, but not the building."
+      },
+      {
+        "id": "stop",
+        "label": "Say that you need some air. Run",
+        "hint": "To the Saeima, the newspapers, anybody.",
+        "win": {
+          "result": "You have not run since the Constitutional Assembly. You reach the Speaker’s flat with one shoe, and he rings the President, and the President, who is a judge, asks for it to be repeated slowly, and then puts on his chain of office and goes down to the street.",
+          "headline": "THE SAEIMA SAT TODAY",
+          "body": "There was an attempt in the night. There is a sitting this morning. The order paper has not been changed."
+        },
+        "lose": {
+          "result": "There is a sentry at the bottom of the stairs. He is very sorry. He walks you home.",
+          "headline": "STATE OF EMERGENCY",
+          "body": "The Saeima is suspended. A minister has resigned for reasons of health."
+        }
+      }
+    ]
+  },
+  {
+    "id": "night_opp",
+    "title": "The night of the fifteenth",
+    "place": "Your flat, Rīga",
+    "date": "15 May 1934",
+    "text": [
+      "A lorry goes past, and then five more. From the window you can see soldiers in front of the post office, stamping their feet. The wireless is playing a march that was not in the programme.",
+      "The Saeima is being closed, and your party with it. Then the telephone rings. It is a voice that you know, and it would like you to understand that nobody has forgotten you."
+    ],
+    "voices": [["The voice", "The country will need people who know where things are."]],
+    "archive": "In reality Kārlis Ulmanis, head of government since 17 March, dismissed the Saeima and suspended all parties, his own included, in the night of 15–16 May 1934. The army and the Aizsargi occupied the public buildings. Nobody was killed. About 2,000 Social Democrats were detained at first, and several hundred people were interned at Liepāja. President Kviesis stayed in office. No new constitution and no ruling party followed.",
+    "options": [
+      {
+        "id": "advise",
+        "label": "Say that you are at the country’s disposal",
+        "hint": "An adviser. It sounds like so little.",
+        "result": "A car comes at eight. The driver opens the door for you. Nobody has done that for a member of the opposition before.",
+        "headline": "STATE OF EMERGENCY",
+        "body": "The Saeima is suspended. Experienced persons of all former parties have offered their services."
+      },
+      {
+        "id": "stop",
+        "label": "Put on your coat, and go to the Saeima",
+        "hint": "You are nobody in particular. So is everyone who has ever stopped anything.",
+        "win": {
+          "result": "There are nine of you on the steps, then thirty, then the whole night shift from the trams. The lieutenant has orders for deputies, but not for tram drivers. He goes to ask. By the time he is back it is a crowd, and it is singing.",
+          "headline": "THE SAEIMA SAT TODAY",
+          "body": "There was an attempt in the night. There is a sitting this morning. The order paper has not been changed."
+        },
+        "lose": {
+          "result": "There are nine of you on the steps. It is not enough. You are asked for your names, and each of you spells it out, slowly.",
+          "headline": "STATE OF EMERGENCY",
+          "body": "The Saeima is suspended. There were no incidents worth mentioning."
+        }
+      },
+      {
+        "id": "home",
+        "label": "Draw the curtains",
+        "hint": "Whatever it is, it will still be there in the morning.",
+        "result": "It is.",
+        "headline": "STATE OF EMERGENCY",
+        "body": "The Saeima is suspended. The public is calm."
+      }
+    ]
+  },
+  {
+    "id": "night_left",
+    "title": "The night of the fifteenth",
+    "place": "The People’s House, Rīga",
+    "date": "15 May 1934",
+    "text": [
+      "They came for the People’s House first. You were not in it, because you had stopped for a beer, and that is how history is made. From the corner you can see them carrying out the typewriters.",
+      "The Saeima is closed. All parties are closed. Your comrades are being fetched from their beds, one address after another, in alphabetical order. That gives you about an hour."
+    ],
+    "voices": [["A tram conductor", "I can take you to the depot. After that I do not know anything."]],
+    "archive": "In reality Kārlis Ulmanis, head of government since 17 March, dismissed the Saeima and suspended all parties, his own included, in the night of 15–16 May 1934. The army and the Aizsargi occupied the public buildings. Nobody was killed. About 2,000 Social Democrats were detained at first, and several hundred people were interned at Liepāja. President Kviesis stayed in office. No new constitution and no ruling party followed.",
+    "options": [
+      {
+        "id": "strike",
+        "label": "The depot. Call out the trams, then everyone",
+        "hint": "It worked in 1905. It nearly worked in 1905.",
+        "win": {
+          "result": "At five in the morning no tram leaves the depot, and no light comes on. By seven the streets are full of people walking to work, and by eight they have stopped walking and are standing in front of the Saeima. The soldiers are their sons. By ten it is over, and nobody is quite sure who gave in.",
+          "headline": "THE SAEIMA SAT TODAY",
+          "body": "There was an attempt in the night. There is a sitting this morning. The order paper has not been changed."
+        },
+        "lose": {
+          "result": "Eleven trams stay in. Two hundred go out. At the gate they have reached your letter.",
+          "headline": "STATE OF EMERGENCY",
+          "body": "The Saeima is suspended. Socialist leaders have been taken to Liepāja for their own protection."
+        }
+      },
+      {
+        "id": "home",
+        "label": "Go home, and pack a small suitcase",
+        "hint": "With dignity. A warm jumper, and something long to read.",
+        "result": "They come at four. The young man at the door apologises for the hour. You have the kettle on.",
+        "headline": "STATE OF EMERGENCY",
+        "body": "The Saeima is suspended. Socialist leaders are in custody."
+      },
+      {
+        "id": "boat",
+        "label": "A fishing boat, tonight",
+        "hint": "Somebody ought to be able to write it down.",
+        "result": "You see the coast get smaller. From out here you cannot tell that anything has happened.",
+        "headline": "STATE OF EMERGENCY",
+        "body": "The Saeima is suspended. Some persons have left the country."
+      }
+    ]
+  },
+  {
+    "id": "ultimatum",
+    "title": "A word about {pretext}",
+    "place": "Your office",
+    "date": "",
+    "text": [
+      "A delegation from {bloc} is sitting on your sofa. It is about {pretext}. It is never about {pretext}.",
+      "They have been keeping a list. They have brought the list. If they leave the cabinet, they will take their seats with them."
+    ],
+    "voices": [["Party whip", "Give them {gift}, or your word, or the door. In that order of expense."]],
+    "options": [
+      {
+        "id": "give",
+        "public": [
+          {
+            "head": "A DELEGATION",
+            "body": "It went up to the cabinet office with long faces, and came down with something under its arm."
+          },
+          {
+            "head": "ON THE STAIRS OF THE CABINET OFFICE",
+            "body": "Five gentlemen were heard to say “thank you”. The doorkeeper has asked us to print the date."
+          }
+        ],
+        "label": "Give them {gift}",
+        "hint": "It costs a coin. It will be remembered until spring.",
+        "result": "They are surprised. They had prepared for a refusal, and have to be reminded to say thank you."
+      },
+      {
+        "id": "word",
+        "public": [
+          { "head": "THE GOVERNMENT WILL LOOK INTO IT", "body": "This was learned yesterday. It was not learned what." },
+          {
+            "head": "A PROMISE",
+            "body": "Somebody has been promised something. Both sides say that they are satisfied, and neither will say with what."
+          }
+        ],
+        "label": "Promise to look into it personally",
+        "hint": "Free, if they believe you.",
+        "win": { "result": "They believe you. You make a note of it. You make a second note, to find the first." },
+        "lose": { "result": "“You looked into it personally last year,” says the one with the list." }
+      },
+      {
+        "id": "door",
+        "label": "Show them the door",
+        "hint": "Your own people will enjoy it. They may not come back.",
+        "result": "They go down the stairs very slowly, in case you should call after them."
+      }
+    ]
+  },
+  {
+    "id": "f_moose",
+    "date": "",
+    "title": "A moose in the chamber",
+    "place": "The Saeima",
+    "text": [
+      "A moose has come in from the park through the members’ entrance and is standing in the chamber. The sitting has not been interrupted, because nobody wished to be the first to mention it."
+    ],
+    "voices": [["An usher", "It has been here since the second reading."]],
+    "options": [
+      { "id": "vote", "label": "Let it stay for the vote", "hint": "The numbers are very close.", "result": "It abstains." },
+      {
+        "id": "out",
+        "label": "Have it led out, with respect",
+        "hint": "Forester, rope, apples.",
+        "result": "It leaves by the main staircase. Several deputies stand up, from habit."
+      }
+    ]
+  },
+  {
+    "id": "f_bridge",
+    "date": "",
+    "title": "A bridge nobody ordered",
+    "place": "A river in Vidzeme",
+    "text": [
+      "The state has built an excellent bridge over a river near Smiltene. There is no road to it on either side. The engineer says that he was told to build a bridge, and nobody mentioned a road."
+    ],
+    "voices": [["The engineer", "It is a very good bridge."]],
+    "options": [
+      {
+        "id": "road",
+        "label": "Build the road",
+        "hint": "Now that you have the bridge.",
+        "result": "The road goes from nowhere to somewhere, by way of the bridge."
+      },
+      { "id": "move", "label": "Move the river", "hint": "He says that it can be done.", "result": "It cannot be done." },
+      {
+        "id": "open",
+        "label": "Open it with a band",
+        "hint": "A bridge is a bridge.",
+        "result": "You cut the ribbon, walk across, and walk back."
+      }
+    ]
+  },
+  {
+    "id": "f_cousin",
+    "date": "",
+    "title": "Your cousin has an idea",
+    "place": "Your sitting room",
+    "text": [
+      "Your cousin would like to import a machine from Dresden that peels potatoes by electricity. He needs only a small licence, a small credit, and a small word from you to the ministry."
+    ],
+    "voices": [["Your cousin", "You are always saying that you want industry."]],
+    "options": [
+      {
+        "id": "no",
+        "public": {
+          "head": "POTATOES",
+          "body": "They will go on being peeled by hand, a businessman regrets. He has a relative in politics, he says, but one would not know it."
+        },
+        "label": "Say no",
+        "hint": "Christmas will be difficult.",
+        "result": "He tells the whole family that power has changed you. It has: you used to say yes."
+      },
+      {
+        "id": "word",
+        "label": "Say a small word",
+        "hint": "What harm can it do?",
+        "win": { "result": "It works. He employs sixty people, and peels for the army." },
+        "lose": {
+          "result": "It is in the papers by Friday, with a drawing of you as a potato.",
+          "headline": "PEELED",
+          "body": "A relation of a well-known politician has received a licence."
+        }
+      }
+    ]
+  },
+  {
+    "id": "f_spirits",
+    "date": "",
+    "archive": "Finland banned alcohol from 1919 to 1932, and smuggling it across the Baltic became an industry in Estonia and Latvia. The coastguard’s boats are invented.",
+    "title": "The fastest boats in the Baltic",
+    "place": "The coast of Kurzeme",
+    "text": [
+      "Finland has prohibited alcohol. The fishermen of Kurzeme have accordingly given up fishing. Their new boats are faster than those of your coastguard, which knows because some of them used to be the coastguard’s."
+    ],
+    "voices": [["A fisherman", "I am exporting. You are always asking for exports."]],
+    "options": [
+      {
+        "id": "chase",
+        "label": "Buy faster boats",
+        "hint": "The Finns would be grateful.",
+        "result": "The new boats are excellent. Within a year three of them have changed hands."
+      },
+      {
+        "id": "tax",
+        "label": "Tax the harbour at night",
+        "hint": "Whatever it is, it pays.",
+        "result": "Lamps are now lit on the quay at two in the morning, for the convenience of the clerk."
+      },
+      {
+        "id": "blind",
+        "public": {
+          "head": "A BEAUTIFUL SUNSET",
+          "body": "It was admired along the whole coast of Kurzeme by the coastguard, which was facing it."
+        },
+        "label": "Look at the sunset",
+        "hint": "It is a fine coast.",
+        "result": "Three villages get new roofs."
+      }
+    ]
+  },
+  {
+    "id": "f_professor",
+    "date": "",
+    "title": "Perpetual motion",
+    "place": "The Patent Office",
+    "text": [
+      "A schoolmaster in Madona has built a machine that never stops. It has been going since Tuesday. The Patent Office says that it is impossible, and has asked for a second one."
+    ],
+    "voices": [["The schoolmaster", "I do not say that I understand it."]],
+    "options": [
+      {
+        "id": "buy",
+        "label": "Invite him to Rīga",
+        "hint": "You could do with something that never stops.",
+        "result": "It stops at the city boundary. He says that it was homesick."
+      },
+      {
+        "id": "school",
+        "label": "Give him a laboratory and forty children",
+        "hint": "He is plainly good with both.",
+        "result": "None of the children discovers perpetual motion. Two of them design aircraft."
+      }
+    ]
+  },
+  {
+    "id": "f_asleep",
+    "date": "",
+    "title": "The deputy who slept",
+    "place": "The Saeima",
+    "text": [
+      "A deputy for a very small party has been asleep in his seat since lunch. His is the deciding vote. Both sides have sent him a pillow."
+    ],
+    "voices": [["Speaker of the Saeima", "The rules say “present”. They do not say “awake”."]],
+    "options": [
+      {
+        "id": "wake",
+        "label": "Wake him, and make your case",
+        "hint": "He may be cross.",
+        "win": { "result": "He listens, nods, votes for you and is asleep again before it is announced." },
+        "lose": { "result": "He votes against you, on the ground that you woke him." }
+      },
+      {
+        "id": "rule",
+        "label": "Move that sleeping deputies be counted with the majority",
+        "hint": "There is a precedent, says the clerk. There is always a precedent.",
+        "result": "It is carried. Attendance improves."
+      }
+    ]
+  },
+  {
+    "id": "f_statue",
+    "date": "",
+    "archive": "The statue was put on a ship in 1915, which was sunk off the Estonian coast. In reality divers raised it in 1934 and Rīga bought it back in pieces. Here it surfaces early.",
+    "title": "What to do with Peter the Great",
+    "place": "A warehouse by the Daugava",
+    "text": [
+      "The Tsar’s bronze statue of Peter the Great, evacuated from Rīga in 1915, sank off Estonia and has been fished up by a salvage firm in Tallinn. The firm would like to know whether you want him back. He weighs as much as a tram."
+    ],
+    "voices": [["A sculptor", "I could make eleven Latvians out of him."]],
+    "options": [
+      {
+        "id": "buy",
+        "label": "Buy him, and store him",
+        "hint": "One does not melt history. One puts it in a shed.",
+        "result": "He lies on his side in a warehouse, looking at the wall in the direction of Petrograd."
+      },
+      {
+        "id": "leave",
+        "label": "Let Tallinn keep him",
+        "hint": "They have more room in the sea.",
+        "result": "A letter of thanks explains, at some length, what storage costs."
+      }
+    ]
+  },
+  {
+    "id": "f_bacon",
+    "date": "",
+    "title": "The wrong sort of pig",
+    "place": "The Ministry of Agriculture",
+    "text": ["The English want their bacon long and lean. The Latvian pig is short and cheerful. A Danish expert proposes to replace it."],
+    "voices": [["A farmer", "What does the pig say?"]],
+    "options": [
+      {
+        "id": "dane",
+        "label": "Bring in Danish boars",
+        "hint": "Progress, on four legs.",
+        "result": "Within three years the national pig is eleven centimetres longer."
+      },
+      {
+        "id": "home",
+        "label": "Defend the native pig",
+        "hint": "He has suffered enough under foreigners.",
+        "result": "He is put on a poster. The English go on buying from Denmark."
+      }
+    ]
+  },
+  {
+    "id": "f_jazz",
+    "date": "",
+    "title": "Saxophones",
+    "place": "The Esplanade, Rīga",
+    "text": ["Forty clergymen, a general and the Women’s League ask you to forbid jazz. The petition was signed at a dance."],
+    "voices": [["A bandleader", "It is only a clarinet with ideas."]],
+    "options": [
+      {
+        "id": "ban",
+        "label": "Forbid it after ten o’clock",
+        "hint": "A compromise. Everybody loses.",
+        "result": "It now begins at eight."
+      },
+      {
+        "id": "dance",
+        "label": "Go and dance",
+        "hint": "The Charleston. You have been practising.",
+        "result": "The photograph goes round the world. It is not a good photograph, but it is a very good likeness."
+      }
+    ]
+  },
+  {
+    "id": "f_census",
+    "date": "",
+    "title": "The parish that is not there",
+    "place": "The Statistical Office",
+    "text": [
+      "The census has found a parish in Zemgale with two hundred inhabitants, a school and a brass band that appears in no other register. It has paid no tax since 1914. The people there say that they thought somebody would come."
+    ],
+    "voices": [["Chief statistician", "We did look for it in 1920. They hid."]],
+    "options": [
+      {
+        "id": "tax",
+        "label": "Send the tax inspector",
+        "hint": "Every year of it, with interest.",
+        "result": "He is received with a brass band and comes home with forty jars of honey and no money at all."
+      },
+      {
+        "id": "school",
+        "label": "Send a teacher and a road",
+        "hint": "They seem to have managed the rest.",
+        "result": "The brass band wins the district competition. It turns out that it had no competition, either."
+      }
+    ]
+  },
+  {
+    "id": "f_office",
+    "date": "",
+    "title": "Two ministries, one building",
+    "place": "Rīga",
+    "text": [
+      "The Ministry of Agriculture and the Ministry of Justice have been given the same building. Neither will leave. They have divided the staircase with a chalk line, and there are pigs in the evidence room."
+    ],
+    "voices": [
+      ["Justice Minister", "They are exhibits."],
+      ["Agriculture Minister", "They are breeding stock."]
+    ],
+    "options": [
+      {
+        "id": "flip",
+        "public": {
+          "head": "AN EXHIBIT",
+          "body": "A coin is standing on its edge on the stairs of two ministries. Both have entered it in their inventories, and nobody may touch it."
+        },
+        "label": "Toss a coin",
+        "hint": "A lats, if you have one.",
+        "result": "It lands on its edge, against the chalk line."
+      },
+      {
+        "id": "build",
+        "label": "Build another one",
+        "hint": "It would solve this, and begin something else.",
+        "result": "The new building is so handsome that both of them want it."
+      }
+    ]
+  },
+  {
+    "id": "f_football",
+    "date": "",
+    "title": "Eleven against Estonia",
+    "place": "The Army Sports Club ground",
+    "text": [
+      "There is a football match against Estonia, and the referee is Finnish and strict. You have been asked to say a few words at half-time. It is nil all, and raining."
+    ],
+    "voices": [["The captain", "Say something short. We are cold."]],
+    "options": [
+      {
+        "id": "win",
+        "label": "Promise every player a watch if they win",
+        "hint": "A sporting gesture.",
+        "win": {
+          "result": "One–nil, in the last minute, off somebody’s ear.",
+          "headline": "ONE–NIL",
+          "body": "The scorer does not remember it."
+        },
+        "lose": { "result": "Estonia win by two. The watches are given to the referee, who returns them." }
+      },
+      {
+        "id": "draw",
+        "label": "Hope aloud for a draw between friends",
+        "hint": "Diplomatic. Nobody forgives it.",
+        "result": "It is a draw. You are blamed by both sides, and by the Finn."
+      }
+    ]
+  },
+  {
+    "id": "f_lamprey",
+    "date": "",
+    "title": "The lamprey concession",
+    "place": "Carnikava",
+    "text": [
+      "Two villages have fished for lampreys at the mouth of the Gauja since the Middle Ages, one on each bank. Each has now produced a charter from the same bishop granting the river to itself."
+    ],
+    "voices": [["An elder", "It is in Latin. It says that we are right."]],
+    "options": [
+      {
+        "id": "judge",
+        "label": "Read both charters aloud, in Latin",
+        "hint": "It will take all day. That may help.",
+        "result": "By evening they have agreed that you should go home, and it is the beginning of something."
+      },
+      {
+        "id": "half",
+        "label": "Give each of them every other day",
+        "hint": "Solomon would have thought of it.",
+        "result": "The lampreys are found to come mainly on Wednesdays."
+      }
+    ]
+  },
+  {
+    "id": "f_uniform",
+    "date": "",
+    "title": "New uniforms",
+    "place": "The War Ministry",
+    "text": [
+      "The army has eleven kinds of uniform, left behind by seven other armies. The general proposes a new one. He has brought drawings. There is a cape."
+    ],
+    "voices": [["The general", "The cape is for ceremonies."]],
+    "options": [
+      {
+        "id": "cape",
+        "label": "Approve it, cape and all",
+        "hint": "An army also marches on its tailor.",
+        "result": "They look magnificent. A farmer near Bauska surrenders to them by mistake."
+      },
+      {
+        "id": "dye",
+        "label": "Dye the old ones green",
+        "hint": "It has been done to better men.",
+        "result": "It rains at the parade. For some weeks the whole of the first battalion is slightly green."
+      }
+    ]
+  },
+  {
+    "id": "f_library",
+    "date": "",
+    "title": "The book that everybody borrowed",
+    "place": "A parish library, Kurzeme",
+    "text": [
+      "The parish library in Dundaga has 340 books, and all of them are out. The librarian writes that people have begun to read the railway timetable, and are arguing about the ending."
+    ],
+    "voices": [["The librarian", "Send anything. Send Hegel. It is a long winter."]],
+    "options": [
+      {
+        "id": "books",
+        "label": "Send a wagon of books",
+        "hint": "To every parish, while you are about it.",
+        "result": "Hegel is returned within the week, with corrections."
+      },
+      {
+        "id": "own",
+        "label": "Send your collected speeches",
+        "hint": "They are in stock.",
+        "result": "The timetable remains the more popular of the two."
+      }
+    ]
+  },
+  {
+    "id": "f_mint",
+    "date": "",
+    "archive": "The five-lats coin of 1929 was designed by Rihards Zariņš. The model for the girl, later known as Milda, was Zelma Brauere, a proofreader at the state printing works. Many families hid the coins through the years of occupation. Her mother’s letter is invented.",
+    "title": "The girl on the coin",
+    "place": "The Bank of Latvia",
+    "text": [
+      "The five-lats piece will have the head of a girl in national dress. The artist used a proofreader from the state printing works as his model. Now her mother has written to ask whether she is allowed to be spent."
+    ],
+    "voices": [["The proofreader", "They have made my nose better."]],
+    "options": [
+      {
+        "id": "yes",
+        "label": "Put her on every coin that you can",
+        "hint": "The best advertisement the republic has ever had.",
+        "result": "People begin to save the coins rather than spend them, which the Finance Minister calls love at first sight."
+      },
+      {
+        "id": "you",
+        "public": {
+          "head": "THE NEW COIN",
+          "body": "It will show a girl. There was another suggestion, says the Bank of Latvia, and it will not say whose head that was."
+        },
+        "label": "Suggest a head of government instead",
+        "hint": "It is done in other countries.",
+        "result": "There is a pause at the Bank of Latvia of a kind that you had not met before."
+      }
+    ]
+  },
+  {
+    "id": "f_wolf",
+    "date": "",
+    "title": "The wolf of Alūksne",
+    "place": "Vidzeme",
+    "text": [
+      "A wolf has eaten nineteen sheep, a postbag and, it is claimed, a voting register. The parish asks for soldiers. The parish next door asks for the wolf, as its register was the one with the mistakes."
+    ],
+    "voices": [["A shepherd", "It looked at me as if I were on a list."]],
+    "options": [
+      {
+        "id": "hunt",
+        "label": "Send a platoon",
+        "hint": "Forty men, one wolf.",
+        "result": "They come home with a fox, two colds and a proposal of marriage."
+      },
+      {
+        "id": "pay",
+        "label": "Pay for the sheep",
+        "hint": "And let the wolf have the register.",
+        "result": "Nineteen sheep become thirty-one by the time the forms have been filled in."
+      }
+    ]
+  },
+  {
+    "id": "f_strike",
+    "date": "",
+    "title": "The tram drivers would like a word",
+    "place": "The depot, Rīga",
+    "text": [
+      "Rīga’s tram drivers have stopped work. They want eight hours, a stove in the cab, and an apology from a councillor who called them “horses with buttons”."
+    ],
+    "voices": [["A tram driver", "The horses had stables."]],
+    "options": [
+      {
+        "id": "give",
+        "label": "Eight hours, stoves, and the apology",
+        "hint": "The apology is the expensive part.",
+        "result": "The councillor apologises to the horses."
+      },
+      {
+        "id": "talk",
+        "public": {
+          "head": "NIGHT TRAM",
+          "body": "One was seen in the suburbs at four in the morning, with a single passenger. The drivers had been on strike until half past three."
+        },
+        "label": "Sit down with them until somebody gives in",
+        "hint": "Bring sandwiches.",
+        "win": { "result": "At four in the morning they settle for the stoves, and drive you home." },
+        "lose": {
+          "result": "At four in the morning they eat your sandwiches and go on striking.",
+          "public": {
+            "head": "BREAKFAST",
+            "body": "The tram drivers are still on strike. Before sunrise they were seen eating sandwiches from the state chancellery."
+          }
+        }
+      },
+      {
+        "id": "army",
+        "label": "Put soldiers in the cabs",
+        "hint": "They have never driven a tram. How hard can it be?",
+        "result": "It is harder than that. The Number Six has still not been found."
+      }
+    ]
+  },
+  {
+    "id": "f_teacher",
+    "date": "",
+    "title": "The teacher at the end of the line",
+    "place": "A village near Zilupe",
+    "text": [
+      "A young teacher from Rīga has been sent to the last village before the Soviet border. She has sixty pupils, four languages and one stove. She has written to ask which of them she should put on the fire first."
+    ],
+    "voices": [["The teacher", "I am joking. I think."]],
+    "options": [
+      {
+        "id": "help",
+        "label": "Send wood, slates and a second teacher",
+        "hint": "And a bicycle.",
+        "result": "In June the sixty pupils send you a letter. It is in Latvian, and there are only four mistakes, all of them interesting."
+      },
+      {
+        "id": "medal",
+        "label": "Send a medal",
+        "hint": "They are cheaper than teachers.",
+        "result": "She hangs it over the hole in the window."
+      }
+    ]
+  },
+  {
+    "id": "f_quarrel",
+    "date": "",
+    "title": "Pistols at dawn",
+    "place": "Biķernieki forest",
+    "text": [
+      "Two deputies have challenged each other to a duel over a point of order. Duels are forbidden. Both have asked you to forbid it in particular, and as loudly as possible."
+    ],
+    "voices": [["A second", "They are both very bad shots. It is the spectators that I worry about."]],
+    "options": [
+      {
+        "id": "forbid",
+        "label": "Forbid it, loudly",
+        "hint": "They would be so grateful.",
+        "result": "Each lets it be known that he was held back."
+      },
+      {
+        "id": "chess",
+        "label": "Order them to settle it at chess",
+        "hint": "With the gallery open to the public.",
+        "result": "It lasts nine hours and ends in stalemate, like the bill."
+      }
+    ]
+  },
+  {
+    "id": "f_gold",
+    "date": "",
+    "title": "Gold in the Daugava",
+    "place": "Koknese",
+    "text": [
+      "A miller’s boy has found a gold coin in the river. By Sunday there are four thousand people standing in it. The water level has risen."
+    ],
+    "voices": [["The miller", "I sell them sieves."]],
+    "options": [
+      {
+        "id": "law",
+        "label": "Remind everyone whose river it is",
+        "hint": "The treasure trove law of 1868, in German.",
+        "result": "You are the owner of eleven coins, a bronze buckle and a great many wet people’s opinions."
+      },
+      {
+        "id": "leave",
+        "label": "Let them look",
+        "hint": "It is August.",
+        "result": "Nobody finds any more gold. Everyone agrees that it was the best summer in years."
+      }
+    ]
+  },
+  {
+    "id": "f_speech",
+    "date": "",
+    "title": "The wrong speech",
+    "place": "Valmiera",
+    "text": [
+      "You are on a platform in Valmiera in front of two thousand people. Your secretary has given you the speech for the brewers. These are the temperance societies."
+    ],
+    "voices": [["Your secretary", "I am so very sorry."]],
+    "options": [
+      {
+        "id": "read",
+        "public": {
+          "head": "A TRIUMPH AT VALMIERA",
+          "body": "The temperance societies have never applauded so long. The brewers were expecting a speaker on the same evening. They are still waiting."
+        },
+        "label": "Read it, and change one word",
+        "hint": "“Never”, in the right places.",
+        "win": { "result": "“Beer has never made this nation strong!” It is the greatest success of your career." },
+        "lose": {
+          "result": "You miss one. The brewers have it framed.",
+          "public": {
+            "head": "A SPEECH AT VALMIERA",
+            "body": "The temperance societies had not expected it. The brewers have asked for the text."
+          }
+        }
+      },
+      {
+        "id": "honest",
+        "label": "Tell them what has happened",
+        "hint": "They may laugh. That would be a first for them.",
+        "result": "They laugh. An old lady in the front row says that she could do with a drink."
+      }
+    ]
+  }
+]

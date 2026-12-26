@@ -32,6 +32,7 @@ npm test                 # data checks, rules, and several thousand automatic ca
 npm run balance          # chapter 1: plays 2,700 campaigns and prints how they end
 npm run balance:1920     # chapter 2: the same with 2,200
 npm run balance:1934     # chapter 3: 200 campaigns for each kind of player, both ways
+node tools/replay.mjs campaign.json   # plays a saved campaign again from its file, and compares
 npm run hooks            # once per clone: commits then stamp the version and time shown on the first screen
 ```
 
@@ -43,8 +44,8 @@ Opening `docs/index.html` directly from disk does not work, because browsers do 
 | --- | --- |
 | `docs/` | The game. GitHub Pages serves this folder as it is, so anything here is public. |
 | `docs/data/` | The list of chapters and the map. |
-| `docs/data/1918/`, `1920/`, `1934/` | Events, actions, countries, regions and news of each chapter, as JSON. Most changes to the game happen here. |
-| `docs/data/lang/en/1934/` | The wording of chapter 3, apart from its rules, so that it can be translated. In chapters 1 and 2 wording and rules share a file. |
+| `docs/data/1918/`, `1920/`, `1934/` | The rules of each chapter, as JSON: when a dispatch comes, what an answer does, what it costs, the odds. |
+| `docs/data/lang/en/1918/`, `1920/`, `1934/` | Everything that is said in it: the same files with the same ids, and no numbers. This is what a translator or an editor needs. |
 | `docs/js/engine/` | The rules. No browser code, so it also runs in Node. Chapter 2 is in `republic/`, chapter 3 in `thirties/`. |
 | `docs/js/ui/` | The map, panels and sheets, with the same two folders. |
 | `design/` | Notes on the game, the simulation model, the architecture and the history. |

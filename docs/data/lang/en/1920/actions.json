@@ -1,0 +1,139 @@
+[
+  { "id": "project", "label": "Take the next step", "desc": "" },
+  { "id": "work", "label": "Build", "desc": "" },
+  {
+    "id": "visit",
+    "label": "Spend a week there",
+    "desc": "Shake hands, open something, eat what you are given.",
+    "result": "You are met by a brass band, a choir and a list. The list is long. You take it with you."
+  },
+  { "id": "dinner", "label": "Invite them to dinner", "desc": "The republic is governed between the soup and the coffee." },
+  {
+    "id": "reshuffle",
+    "label": "Rebuild the coalition",
+    "desc": "Bring somebody in, let somebody go, or both. Those you drop will remember."
+  },
+  {
+    "id": "decree",
+    "label": "Govern by decree while the Saeima is away",
+    "desc": "Article 81 lets the cabinet make law between sessions. One extra decision now, and parliament thinks a little less of itself.",
+    "result": "The deputies return from their summer farms to find that things have been decided. One of them asks what he is for.",
+    "headline": "CABINET GOVERNS UNDER ARTICLE 81",
+    "body": "Lawful, convenient, and habit-forming."
+  },
+  {
+    "id": "speech",
+    "label": "Speak to the country",
+    "desc": "Explain what you are doing. From late 1925 there is even a wireless to do it on.",
+    "result": "You are clear, brief and honest. The papers wonder what you are hiding."
+  },
+  {
+    "id": "members",
+    "label": "Tend the party",
+    "desc": "Branches, subscriptions, a congress with a buffet.",
+    "result": "New members join in eleven parishes. In one of them, so does the opposition, by mistake."
+  },
+  {
+    "id": "defend",
+    "label": "Defend parliament in public",
+    "desc": "It is slow, loud and yours. Say so while others are saying the opposite.",
+    "result": "You tell a hall full of people that the alternative to talking is not silence. There is thoughtful applause."
+  },
+  {
+    "id": "guard",
+    "label": "Dine with the officers and the Home Guard",
+    "desc": "It is useful to be on first-name terms with people who own the machine-guns.",
+    "result": "Toasts are drunk to the flag, the republic and you, in an order you find encouraging."
+  },
+  {
+    "id": "resign",
+    "label": "Resign on a point of principle",
+    "desc": "Your party will love you for it. Somebody else will have the desk by Friday."
+  },
+  { "id": "motion", "label": "Move a vote of no confidence", "desc": "If it carries, the President will probably turn to you." },
+  {
+    "id": "tour",
+    "label": "Tour the country with a list of complaints",
+    "desc": "They will add to it at every stop.",
+    "result": "You come home hoarse, sunburnt and a seat or so better off."
+  },
+  {
+    "id": "gb-loan",
+    "label": "Raise a loan in the City",
+    "desc": "Three coins now. One coin a year in interest until it is paid off.",
+    "win": { "result": "The City lends. The document is forty pages long and polite throughout.", "headline": "LONDON LENDS TO LATVIA" },
+    "lose": { "result": "The bankers admire your forests and wish you every success with them." }
+  },
+  {
+    "id": "gb-butter",
+    "label": "Sell them butter and bacon",
+    "desc": "Inspectors, stamps, cold trains to the harbour. The English breakfast is a strategic opportunity.",
+    "result": "The first refrigerated ship sails for London. Your exports are eaten by people who will never know.",
+    "headline": "LATVIAN BUTTER ON LONDON TABLES",
+    "body": "It has passed inspection by a man in a bowler hat, who asked for more."
+  },
+  {
+    "id": "repay",
+    "label": "Pay off a loan",
+    "desc": "Three coins, and one fewer to find every year.",
+    "result": "The bank returns the document, stamped, with an invitation to do it all again."
+  },
+  {
+    "id": "ee-customs",
+    "label": "Sign a customs union",
+    "desc": "One tariff, one border fewer, and several hundred officials with nothing to do. They may object.",
+    "win": {
+      "result": "Against all expectation it is not only signed but carried out. A customs officer in Valka retires in tears.",
+      "headline": "ONE MARKET FROM NARVA TO LIEPĀJA"
+    },
+    "lose": {
+      "result": "It is signed with ceremony and put away with care. Nothing further is heard of it.",
+      "headline": "CUSTOMS UNION SIGNED, AND FILED"
+    }
+  },
+  {
+    "id": "lt-poland",
+    "label": "Offer to mediate over Vilnius",
+    "desc": "Nobody has ever been thanked for this.",
+    "win": {
+      "result": "The two sides agree to a railway timetable. It is the first thing they have agreed on since the fifteenth century.",
+      "headline": "RĪGA BRINGS POLES AND LITHUANIANS TO ONE TABLE"
+    },
+    "lose": { "result": "Both sides thank you, separately, for taking the other’s side." }
+  },
+  {
+    "id": "pl-pact",
+    "label": "Sign a pact with Warsaw",
+    "desc": "A serious army on your side, and a serious quarrel with Kaunas.",
+    "result": "Warsaw promises help in case of need. Kaunas recalls its ambassador for consultations, then for lunch, then for good.",
+    "headline": "PACT WITH POLAND"
+  },
+  {
+    "id": "de-treaty",
+    "label": "Conclude a trade treaty",
+    "desc": "Lower tariffs on butter and timber, against lower tariffs on everything else.",
+    "needs": "Relations with Berlin are too cold.",
+    "result": "German machines arrive in crates marked “Fragile”. So is the arrangement.",
+    "headline": "TRADE TREATY WITH GERMANY"
+  },
+  {
+    "id": "se-phones",
+    "label": "Buy telephones and turbines",
+    "desc": "The Swedes will install them, explain them, and leave you the manual, in Swedish.",
+    "result": "A farm in Kurzeme can now speak to the ministry. The ministry has asked for it to be made optional."
+  },
+  {
+    "id": "fi-notes",
+    "label": "Copy their land register",
+    "desc": "It works. Nobody needs to know where it came from.",
+    "result": "It is translated in a month. Two forests in Vidzeme turn out to have been owned by nobody for ninety years."
+  },
+  {
+    "id": "ru-return",
+    "label": "Demand the evacuated factories back",
+    "desc": "Machines, rolling stock and archives went east in 1915. The peace treaty says they are coming home.",
+    "needs": "There is no treaty to refer to.",
+    "win": { "result": "Eleven wagons of machinery arrive, some of it from Latvia.", "headline": "MACHINES RETURN FROM THE EAST" },
+    "lose": { "result": "Moscow replies that the machines have been working, unlike some people." }
+  }
+]

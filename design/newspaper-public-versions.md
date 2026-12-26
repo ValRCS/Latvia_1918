@@ -51,7 +51,7 @@ Valdis, 26 December 2026: when something private happens, the newspaper should b
 
 `tests/press.test.mjs` insists that no public text says “you” or shares six words in a row with the confidential one, that both kinds of press exist where one of them does, and that the rules for printing hold in whole campaigns.
 
-To add one: write a `public` beside the option, in `docs/data/1920/events.json`, or for chapter 3 in `docs/data/lang/en/1934/events.json`, and run `npm test`.
+To add one: write a `public` beside the option, in `docs/data/lang/en/<chapter>/events.json`, and run `npm test`.
 
 ## Should it have consequences?
 

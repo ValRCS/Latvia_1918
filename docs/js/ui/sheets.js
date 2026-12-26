@@ -169,6 +169,7 @@ export function menuSheet(s, on) {
       h('button', { type: 'button', onclick: on.closeModal }, s ? 'Continue' : 'Back'), h('button', { type: 'button', onclick: () => on.modal('help') }, 'How to play'), h('button', { type: 'button', onclick: () => on.modal('sources') }, 'History and sources'),
       numbers(s).length > 0 && h('button', { type: 'button', 'data-action': 'papers', onclick: () => on.oldPaper(numbers(s).at(-1).no) }, 'Past numbers of the newspaper'),
       s && on.saves('Save this campaign'),
+      s?.begun?.offered && !s.over && s.begun.offered !== s.rules && h('button', { type: 'button', onclick: () => on.modal('rules') }, 'Change to the new rules of the game'),
       s && h('button', { type: 'button', 'data-action': 'report', onclick: () => on.modal('report') }, 'Report something odd'),
       s && h('button', { type: 'button', onclick: on.leave }, 'Back to the first screen (your campaign is kept)'),
       on.openDrive() && h('button', { type: 'button', onclick: on.openDrive() }, 'Open a campaign from Google Drive'),
@@ -178,6 +179,13 @@ export function menuSheet(s, on) {
 export function restartSheet(on) {
   return h('article', { class: 'doc menu' }, h('h1', { id: 'sheet-title' }, 'Start again?'), h('p', {}, 'The present campaign is set aside. The first screen can bring it back, until you replace another one. The other chapters are not touched.'),
     h('div', { class: 'sheet-actions' }, h('button', { type: 'button', onclick: on.closeModal }, 'Keep playing'), h('button', { type: 'button', class: 'primary', onclick: on.newGame }, 'Start a new campaign')));
+}
+/** A campaign from an older version of the game, whose rules have changed since. */
+export function rulesSheet(s, on) {
+  return h('article', { class: 'doc menu' }, h('h1', { id: 'sheet-title' }, 'The game has new rules'),
+    h('p', {}, `This campaign was begun in version ${s.build}. Dispatches, decisions or odds have changed since, and it still has the old ones.`),
+    h('p', {}, 'You can finish it as you began it. Or it can take up the new rules from this turn on, and then new dispatches may come in it too. What has been decided stays, and the change is noted in the record of the campaign.'),
+    h('div', { class: 'sheet-actions' }, h('button', { type: 'button', 'data-action': 'new-rules', onclick: on.newRules }, 'Change to the new rules'), h('button', { type: 'button', class: 'primary', 'data-action': 'keep-rules', onclick: on.keepRules }, 'Keep the old ones')));
 }
 /** On the first screen, when a new campaign would take the place of one that is not finished. */
 export function againSheet(own, on, keep) {

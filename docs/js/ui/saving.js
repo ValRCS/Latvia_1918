@@ -53,8 +53,9 @@ export function makeSaving(app, put) {
     if (forMs) clock = setTimeout(() => say(where, null), forMs);
   }
 
-  function toFile() {
-    Save.exportFile(current(), app.c);
+  async function toFile() {
+    const s = current();
+    Save.exportFile(s, app.s ? app.c : await app.contentOf(s));
     if (view.modal === 'where') { target('file'); view.modal = null; app.render(); }
     say('file', 'Saved', 2000);
   }
@@ -73,7 +74,8 @@ export function makeSaving(app, put) {
     if (sending) return;
     const s = current();
     // The campaign as it is at this click, whatever the player does while Google thinks.
-    const file = { ...Save.card(s, app.c), text: Save.fileText(s, app.c) };
+    const c = app.s ? app.c : await app.contentOf(s);
+    const file = { ...Save.card(s, c), text: Save.fileText(s, c) };
     const snapshot = JSON.parse(JSON.stringify(s));
     const mine = ++run;
     say('drive', 'Asking Google…');
@@ -174,7 +176,7 @@ export function makeSaving(app, put) {
       h('p', {}, 'The campaign here has decisions that the other one does not. It will be set aside, and the first screen can bring it back until another one is replaced.'),
       h('div', { class: 'sheet-actions' }, back('Keep it'), keep(own), primary('Replace it', () => { Save.setAside(Save.chapterOf(own), own); return put(s); })));
   }
-  async function keepOwn(own) { Save.exportFile(own, await app.content(Save.chapterOf(own))); say('file', 'Saved'); }
+  async function keepOwn(own) { Save.exportFile(own, await app.contentOf(own)); say('file', 'Saved'); }
 
   /** For other sheets that are about to replace a campaign. */
   const keep = (own) => h('button', { type: 'button', 'data-save': 'file', 'data-words': 'Save it to a file first', onclick: () => keepOwn(own) }, 'Save it to a file first');

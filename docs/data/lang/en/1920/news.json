@@ -1,0 +1,383 @@
+{
+  "title": "Republikas Diena",
+  "tagline": "Formerly the Morning. Independent when possible",
+  "note": "Republikas Diena is an invented newspaper reporting your campaign. “From abroad” and “What the record shows” are real history.",
+  "politics": {
+    "walkout": [
+      {
+        "head": "{BLOC} WALK OUT",
+        "body": "It was about a bridge. By the time that everybody had finished explaining, it was about everything."
+      },
+      { "head": "A PARTNER LEAVES THE CABINET", "body": "“We wish them well,” say {bloc}, in the tone in which one wishes a person well." },
+      {
+        "head": "FEWER CHAIRS AT THE CABINET TABLE",
+        "body": "The ministers from {bloc} have cleared their desks. One of them took the desk."
+      }
+    ],
+    "fallen": [
+      {
+        "head": "THE CABINET HAS FALLEN",
+        "body": "It fell in the third hour of a debate about something else. {leader} was seen leaving with a briefcase and a pot plant."
+      },
+      { "head": "{LEADER} OUT", "body": "The Saeima has withdrawn its confidence. It was not aware until then of having had any." },
+      { "head": "CABINET VOTED DOWN BEFORE LUNCH", "body": "Lunch was then served to both sides, at the same tables, as usual." }
+    ],
+    "rivalfell": [
+      { "head": "ANOTHER CABINET GONE", "body": "The President has begun to receive party leaders. He keeps the same chairs out." },
+      { "head": "GOVERNMENT RESIGNS", "body": "The reasons will be published as soon as the parties have agreed on them." },
+      {
+        "head": "A MAJORITY OF ONE, UNTIL THE ONE WENT HOME",
+        "body": "A deputy missed the vote because of a train. The train has declined to comment."
+      }
+    ]
+  },
+  "front": [
+    {
+      "id": "f0",
+      "head": "A QUIET JANUARY",
+      "body": "In the lobby of the Saeima two gentlemen were heard agreeing with each other. Both have denied it."
+    },
+    {
+      "id": "f1",
+      "head": "SAEIMA MEETS, TALKS, GOES HOME",
+      "body": "The public gallery was empty but for a man who had come in to get warm. He left before the vote."
+    },
+    { "id": "f2", "head": "CABINET STILL THERE", "body": "Several readers have written to ask whether this is a mistake." },
+    { "id": "f3", "head": "NOTHING HAPPENED", "body": "This newspaper has checked twice. We congratulate everybody concerned." },
+    {
+      "id": "f4",
+      "head": "“WE SHALL MANAGE”",
+      "body": "The remark was made by a widow in Limbaži to a man who had come about the taxes. It has since been claimed by three parties."
+    },
+    {
+      "id": "f5",
+      "head": "BUTTER!",
+      "body": "The harbour is full of it. There is a queue of ships, and the gulls have become particular."
+    },
+    {
+      "id": "f6",
+      "head": "FARMERS MARCH ON RĪGA, STOP FOR LUNCH",
+      "body": "The petition was handed over at three o’clock. It has gravy on it."
+    },
+    {
+      "id": "f7",
+      "head": "MORE STUDENTS THAN CHAIRS",
+      "body": "The rector has asked the young people of Latvia to be a little less interested in everything."
+    },
+    { "id": "f8", "head": "SCHOOL CLOSES FOR WANT OF FIREWOOD", "body": "The children brought their own next day, which was a Sunday." },
+    {
+      "id": "f9",
+      "head": "THE CRANES ARE TURNING",
+      "body": "All seven of them, on the same day. Older residents came down to the river to look."
+    },
+    { "id": "f10", "head": "HARBOUR QUIET", "body": "One ship came in this week. It had the wrong address." },
+    {
+      "id": "f11",
+      "head": "A FAMILY OF NINE, AND ONE ROOM",
+      "body": "Our reporter was offered the chair. We print the name of the landlord on page four."
+    },
+    {
+      "id": "f12",
+      "head": "FIRST TRAM TO THE NEW HOUSES",
+      "body": "The driver was given flowers at every stop, and arrived looking like a wedding."
+    },
+    {
+      "id": "f13",
+      "head": "ARMY ON MANOEUVRES, FINDS ITSELF",
+      "body": "The Blue side and the Red side met by accident in a bakery in Daugavpils."
+    },
+    {
+      "id": "f14",
+      "head": "LATVIA IN THE FOREIGN PRESS",
+      "body": "A Paris newspaper has mentioned us, and put us in the right place on the map."
+    },
+    {
+      "id": "f15",
+      "head": "THE PRESIDENT TAKES A WALK",
+      "body": "He went as far as the bridge and came back. It was considered a statement."
+    },
+    {
+      "id": "f16",
+      "head": "DEPUTY SPEAKS FOR FIVE HOURS",
+      "body": "He was against. It is not certain what it was, since it had been withdrawn in the second hour."
+    }
+  ],
+  "prices": [
+    { "head": "BREAD UP AGAIN", "body": "The baker has stopped writing the price on the window, to save chalk." },
+    { "head": "PAPER ROUBLES WEIGHED, NOT COUNTED", "body": "A shop in Avotu Street has put a second pair of scales on the counter." },
+    { "head": "WAGES PAID TWICE A WEEK", "body": "By Thursday, workers say, Monday’s are of historical interest." }
+  ],
+  "empty": [
+    {
+      "head": "THE RESERVE IS EMPTY",
+      "body": "The Finance Minister opened the door himself, so that nobody could say that he had not looked."
+    },
+    { "head": "STATE PAYS IN PROMISES", "body": "They are printed on good paper." }
+  ],
+  "slump": [
+    { "head": "THREE MORE SHOPS CLOSE IN BRĪVĪBAS STREET", "body": "In the window of one of them is a card: “Back when you are.”" },
+    { "head": "TIMBER YARDS SILENT", "body": "The logs have been told that it is only for the season. So have the men." },
+    {
+      "head": "SOUP KITCHEN OPENS IN THE BALLROOM",
+      "body": "The chandeliers were left up. It was felt that people would rather see where they were going."
+    }
+  ],
+  "pretexts": [
+    ["a bridge at Krustpils", "the bridge"],
+    ["the export price of eels", "their price"],
+    ["a railway carriage without a stove", "a stove"],
+    ["the seating at the Opera", "the front row"],
+    ["a schoolhouse with no roof", "a roof"],
+    ["the duty on galoshes", "the duty"],
+    ["the post of veterinary inspector in Madona", "the inspector"],
+    ["a road that stops at a bog", "the rest of the road"],
+    ["the hour at which the Rēzekne train arrives", "another train"],
+    ["a photograph in which they were cut off", "a new photograph, and a harbour crane"],
+    ["the spelling of a street", "the street"],
+    ["beet", "a beet commission"],
+    ["a lighthouse that shines the wrong way", "the lighthouse"],
+    ["the state distillery", "a share in it"],
+    ["a bell that Moscow has not returned", "a new bell"],
+    ["the brass band of the Home Guard", "eleven trombones"],
+    ["who invented the folk song", "a chair of folklore"],
+    ["a harbour with no boats", "some boats"],
+    ["the price of a hunting licence", "the licence"],
+    ["a deputy minister who whistles", "his replacement"],
+    ["drainage", "a ditch, and then another"],
+    ["the clock on the Riflemen’s barracks", "the clock"],
+    ["two villages with the same name", "a second name"],
+    ["butter", "butter"]
+  ],
+  "dinners": [
+    "The leader of {bloc} takes a second helping, and then a softer line.",
+    "{bloc} talk until midnight about their grandchildren. Nothing is agreed, and everything is easier.",
+    "You lose at cards to {bloc}, on purpose. They know, and appreciate it.",
+    "The pike is excellent. By the bones, {bloc} are calling you by your first name.",
+    "You find that the leader of {bloc} and you were in the same prison in 1906, a year apart. You compare the soup.",
+    "{bloc} explain their programme between the herring and the coffee. It is shorter than you had feared.",
+    "It rains, the ferry stops, and {bloc} have to stay the night. In the morning everybody is very reasonable.",
+    "A toast to the republic, a toast to {bloc}, and a toast whose object nobody can remember.",
+    "{bloc} admire your bookcase. You lend them the book that they are standing in front of. They may even read it.",
+    "You talk to {bloc} about mushrooms. Each side reveals the general direction of a place where it finds them. This is real trust.",
+    "The soup is cold and the wine is worse, and {bloc} have not enjoyed themselves so much in years.",
+    "{bloc} arrive with a list. By the pudding they have put it back into the pocket."
+  ],
+  "local": [
+    { "id": "l0", "head": "LOST", "body": "On the tram, a speech. The finder may keep it." },
+    { "id": "l1", "head": "NEW MOTOR ROAD OPENED", "body": "It runs from Rīga to the point at which the money did." },
+    { "id": "l2", "head": "COW COMES FIRST IN ALL-LATVIA MILK TRIALS", "body": "Her owner made a short speech. She did not." },
+    { "id": "l3", "head": "TELEPHONE REACHES RŪJIENA", "body": "The first call was to ask whether it worked. The second was a complaint." },
+    { "id": "l4", "head": "WEATHER", "body": "Rain, clearing towards the elections." },
+    { "id": "l5", "head": "THEATRE", "body": "The new comedy about a minister has been withdrawn. The minister recognised the furniture." },
+    {
+      "id": "l6",
+      "head": "FARMHOUSE NAMES ITSELF “HOPE”",
+      "body": "It is the fourteenth in the district. The postman has asked for a law."
+    },
+    {
+      "id": "l7",
+      "head": "CHESS",
+      "body": "The champion of Cēsis has been playing against himself since Sunday. He is not expected to win."
+    },
+    { "id": "l8", "head": "TWO DEPUTIES SHAKE HANDS", "body": "A photograph is available on request." },
+    { "id": "l9", "head": "FOR SALE", "body": "Dinner jacket, worn by three foreign ministers. Some speeches in the pockets." },
+    {
+      "id": "l10",
+      "head": "STORK RETURNS TO THE MINISTRY OF FINANCE",
+      "body": "It has nested on the chimney. The heating has been switched off until August."
+    },
+    {
+      "id": "l11",
+      "head": "FIRST TRAFFIC POLICEMAN",
+      "body": "He stood at the corner of Brīvības Street with a white baton all morning. In the afternoon there was a motor car."
+    },
+    { "id": "l12", "head": "THE NEW SPELLING", "body": "A reader complains that he can no longer tell whether he is being insulted." },
+    { "id": "l13", "head": "MATCHES NOW SOLD IN ONE COLOUR", "body": "The Swedes say that it is the best colour." },
+    { "id": "l14", "head": "WIRELESS", "body": "A listener in Talsi writes that the evening concert was good, and that he answered it." },
+    { "id": "l15", "head": "BEAR SEEN NEAR ALŪKSNE", "body": "It is thought to be on a visit." },
+    {
+      "id": "l16",
+      "head": "STATE LOTTERY",
+      "body": "First prize was won by a syndicate of eleven tax inspectors. There has been no comment."
+    },
+    { "id": "l17", "head": "NEW BARN, OLD QUARREL", "body": "It stands exactly on the boundary. Both farmers have painted their half." },
+    {
+      "id": "l18",
+      "head": "BOOKS",
+      "body": "There are now more poets in Rīga than cab-drivers. The cab-drivers have asked for a subsidy."
+    },
+    { "id": "l19", "head": "UNEMPLOYED PIANIST TUNES PEAT-CUTTING MACHINE", "body": "It now runs in G." },
+    {
+      "id": "l20",
+      "head": "EIGHTY CANDIDATES FOR ONE POST",
+      "body": "The post is for a lamplighter. Three of the candidates hold doctorates, and one of them has a ladder."
+    },
+    {
+      "id": "l21",
+      "head": "A LADY OF 103",
+      "body": "She puts it down to never having read the newspapers. We congratulate her all the same."
+    },
+    { "id": "l22", "head": "SEALS", "body": "The fishermen of Salacgrīva have complained about the seals. The seals were not available." },
+    {
+      "id": "l23",
+      "head": "LIGHT",
+      "body": "In Ogre the electric light was on for the whole of Sunday. People went out to look at it from the outside."
+    },
+    {
+      "id": "l24",
+      "head": "BUTTER",
+      "body": "Our butter took second prize in London. First prize went to butter from here, sold as Danish."
+    },
+    { "id": "l25", "head": "THE DAM", "body": "The village that has to move has chosen a hill. It has also chosen a brass band." },
+    { "id": "l26", "head": "AIRSHIP SHED ARRIVES BY RAIL", "body": "It came in 1,900 pieces. The label on one says “This way up”." },
+    { "id": "l27", "head": "SPORT", "body": "The Latvian cyclist came forty-first in Paris, and first among those who had ridden there." },
+    { "id": "l28", "head": "SEEN IN THE SAEIMA", "body": "A thermos flask, three novels, and in the second row some knitting." },
+    {
+      "id": "l29",
+      "head": "THUNDER",
+      "body": "Young men in grey shirts sang outside a shop in Marijas Street. The shopkeeper, who had been a rifleman in 1916, corrected the words."
+    },
+    { "id": "l30", "head": "NARROW GAUGE", "body": "The train to Ainaži has been overtaken by a dog. The dog waited at the next station." },
+    { "id": "l31", "head": "FOUND", "body": "In the Saeima’s cloakroom, one glove. Its owner is asked to come with the other hand." },
+    { "id": "l32", "head": "MARKET DAY", "body": "Somebody in Bauska has sold the same horse twice. It came home both times." },
+    { "id": "l33", "head": "WEDDING", "body": "In Kuldīga the bells rang for the wrong couple. They have decided to keep the date." },
+    {
+      "id": "l34",
+      "head": "NEW SIGN",
+      "body": "The shop at the corner is now called “The New Shop”. The old one opposite is now called “The Old Shop”, and is full."
+    },
+    { "id": "l35", "head": "FIRE BRIGADE", "body": "It arrived within four minutes. The fire is expected on Thursday." },
+    { "id": "l36", "head": "SCHOOL PLAY", "body": "The part of the wolf was taken by the inspector. He had not been asked." },
+    {
+      "id": "l37",
+      "head": "COMPETITION",
+      "body": "There were two hundred entries for the best recipe for grey peas. They were all the same."
+    },
+    {
+      "id": "l38",
+      "head": "CLOCK REPAIRED",
+      "body": "The clock on the town hall of Cēsis is going again. People had got used to its being twenty past four."
+    },
+    {
+      "id": "l39",
+      "head": "LETTER FROM AMERICA",
+      "body": "It took five weeks, and says that everything there is larger. It was opened by the whole street."
+    },
+    {
+      "id": "l40",
+      "head": "A NEW TENOR",
+      "body": "He has been heard at the Opera, in the street outside, and, when the wind is right, in Pārdaugava."
+    },
+    { "id": "l41", "head": "BICYCLE RACE", "body": "It was won by a baker’s boy who had not entered. He had rolls to deliver." },
+    { "id": "l42", "head": "CONCERT", "body": "The quartet stopped after the second movement, because somebody was snoring in tune." },
+    { "id": "l43", "head": "MISSING", "body": "A goose, grey, answers to “Minister”. The owner asks readers not to draw conclusions." }
+  ],
+  "voices": [
+    {
+      "id": "v0",
+      "from": "The opposition press",
+      "text": "“The government has a plan. We have seen it. It is a list of the people who are to blame.”"
+    },
+    {
+      "id": "v1",
+      "from": "The opposition press",
+      "text": "“The head of the government said yesterday that things were moving. We understand that it was the furniture.”"
+    },
+    {
+      "id": "v2",
+      "from": "The government press",
+      "text": "“The opposition demands new ideas. It was offered several, and did not recognise them.”"
+    },
+    {
+      "id": "v3",
+      "from": "A Moscow newspaper",
+      "text": "“In bourgeois Rīga there are twenty-five parties. In Moscow one is enough, and there is still a queue for it.”"
+    },
+    {
+      "id": "v4",
+      "from": "A German visitor",
+      "text": "“Everything is clean, everybody is reading, and one is overcharged in four languages.”"
+    },
+    {
+      "id": "v5",
+      "from": "An English traveller",
+      "text": "“The Letts are a serious people. They told me several jokes in order to prove it.”"
+    },
+    { "id": "v6", "from": "A farmers’ calendar", "text": "“Plant beans when the government changes. You will have three crops.”" },
+    { "id": "v7", "from": "A Berlin financial paper", "text": "“The lats is as good as gold, and rather harder to come by.”" },
+    {
+      "id": "v8",
+      "from": "An Estonian newspaper",
+      "text": "“We have the greatest respect for our southern neighbours, and have counted Valka again.”"
+    },
+    { "id": "v9", "from": "A school essay, Ventspils", "text": "“The Saeima is where they send the men who talk at weddings.”" },
+    { "id": "v10", "from": "A letter from a reader", "text": "“Sir, I voted for the Party of Peace and Order. When will it begin?”" },
+    {
+      "id": "v11",
+      "from": "A Swedish engineer",
+      "text": "“They asked how long it would take. I said six years. They asked how long it would take if there were no elections.”"
+    },
+    {
+      "id": "v12",
+      "from": "A Kaunas newspaper",
+      "text": "“Latvia is our sister. One does not always tell one’s sister everything about Vilnius.”"
+    },
+    {
+      "id": "v13",
+      "from": "A pamphlet, no printer named",
+      "text": "“One people, one will, one hand.” Somebody has written underneath: “One brain?”"
+    },
+    {
+      "id": "v14",
+      "from": "A cloakroom attendant at the Saeima",
+      "text": "“I can tell you when a cabinet will fall. They stop leaving their umbrellas.”"
+    },
+    {
+      "id": "v15",
+      "from": "A Geneva correspondent",
+      "text": "“The three Baltic delegates agree on everything except which of them they are.”"
+    }
+  ],
+  "world": {
+    "1920-09": "The Red Army has been beaten back from Warsaw, and Poland and Soviet Russia are ready to talk.",
+    "1920-11": "Warren G. Harding has been elected President of the United States. In Geneva the League of Nations meets for the first time.",
+    "1921-03": "Sailors at Kronstadt, once the pride of the revolution, have risen against it and been crushed. Lenin announces a New Economic Policy.",
+    "1921-07": "Famine on the Volga. Russia asks the capitalist world for bread, and gets it.",
+    "1921-12": "London and Irish leaders have signed a treaty that creates an Irish Free State.",
+    "1922-04": "Germany and Soviet Russia have signed a treaty at Rapallo, to the surprise of everyone who had invited them to something else.",
+    "1922-10": "Benito Mussolini’s Blackshirts march on Rome. The King asks him to form a government.",
+    "1922-12": "The Union of Soviet Socialist Republics is founded in Moscow.",
+    "1923-01": "French and Belgian troops march into the Ruhr. In Memel, Lithuanian volunteers take over the town.",
+    "1923-11": "In Munich an attempted coup by a Herr Hitler ends after a day in front of the Feldherrnhalle. In Berlin a loaf costs 200 billion marks.",
+    "1924-01": "Lenin is dead. Petrograd is to be called Leningrad.",
+    "1924-02": "Britain has its first Labour government, and recognises the Soviet Union.",
+    "1924-08": "The Dawes Plan is agreed. American money will help Germany to pay France, which will pay America.",
+    "1925-04": "Field Marshal von Hindenburg has been elected President of Germany.",
+    "1925-10": "At Locarno the western powers guarantee one another’s frontiers. Nobody guarantees the eastern ones.",
+    "1926-05": "A general strike in Britain. In Warsaw, Marshal Piłsudski takes power.",
+    "1926-09": "Germany joins the League of Nations.",
+    "1926-12": "Officers in Kaunas have dissolved the Lithuanian parliament.",
+    "1927-05": "Charles Lindbergh has flown alone from New York to Paris in thirty-three and a half hours.",
+    "1927-11": "Trotsky has been expelled from the Communist Party.",
+    "1928-05": "An Italian airship with General Nobile on board has crashed on the ice near the North Pole.",
+    "1928-08": "Fifteen powers have signed a pact in Paris to renounce war as an instrument of policy.",
+    "1929-02": "Trotsky has been put on a boat to Turkey.",
+    "1929-10": "Prices on the New York stock exchange have collapsed. Bankers describe the position as fundamentally sound.",
+    "1930-03": "Mahatma Gandhi is walking to the sea to make salt.",
+    "1930-09": "Herr Hitler’s party has gone from 12 seats to 107 in the German parliament.",
+    "1931-04": "Spain has become a republic. The King has left by car.",
+    "1931-05": "The largest bank in Austria, the Creditanstalt, has failed.",
+    "1931-09": "Britain has left the gold standard. Japanese troops have occupied Mukden.",
+    "1932-05": "The French President, Paul Doumer, has been shot dead at a book fair.",
+    "1932-11": "Franklin D. Roosevelt has been elected President of the United States.",
+    "1933-01": "Adolf Hitler has been appointed Chancellor of Germany.",
+    "1933-03": "The German parliament has voted away its own powers.",
+    "1933-10": "Germany is leaving the League of Nations.",
+    "1933-12": "The United States has ended prohibition.",
+    "1934-01": "Germany and Poland have signed a declaration of non-aggression.",
+    "1934-02": "Four days of civil war in Vienna. The Social Democrats have been banned.",
+    "1934-03": "A state of emergency in Estonia. The elections are off.",
+    "1934-04": "Greece, Yugoslavia, Romania and Turkey are trying out a pact of their own.",
+    "1934-05": "Dust from the prairies has blown as far as New York."
+  }
+}

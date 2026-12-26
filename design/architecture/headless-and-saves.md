@@ -298,8 +298,8 @@ Each step is useful alone. “Proof” is how we know that nothing else has chan
 
 | | Step | Size | Proof |
 | --- | --- | --- | --- |
-| 1 | `begun` and `rules` in the save | Small | A continued campaign is replayed from its file alone. Old files load |
-| 2 | Dice of its own for the newspaper, and for the test player of chapter 1 | Small | The trial of section 3. Balance stays in range. Replays of older campaigns end here once, so do it together with step 1 |
+| 1 | **Done in 0.8.0** ([how](state.md#7-rules-and-replay)). `begun` and `rules` in the save | Small | A continued campaign is replayed from its file alone. Old files load |
+| 2 | **Done in 0.8.0.** Dice of its own for the newspaper, and for the test player of chapter 1 | Small | The trial of section 3. Balance stays in range. Replays of older campaigns end here once, so do it together with step 1 |
 | 3 | `game.js`, with commands that check first. The opening of chapter 3 and the file format move out of `ui/` | Medium | The same campaigns through the old and the new door, identical |
 | 4 | `tools/play.mjs`, and one automatic player instead of three for random play | Medium | – |
 | 5 | Lists of regions into the data. No new region yet | Small | 450 campaigns identical, as in section 5 |

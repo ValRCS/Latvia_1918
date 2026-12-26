@@ -1,13 +1,13 @@
 // Entry point: the first screen, the menu, and whichever chapter is being played.
 // Each chapter brings its own rules, header, desk and sheets (ui/play-1918.js, ui/republic/play.js, ui/thirties/play.js).
-import { loadContent } from './engine/content.js';
 import { label } from './engine/calendar.js';
 import { openingFrom, resultOf } from './engine/chapters.js';
 import { h, $ } from './ui/dom.js';
 import { mountMap, cropMap } from './ui/map.js';
-import { againSheet, menuSheet, numbers, oldPaperSheet, restartSheet } from './ui/sheets.js';
+import { againSheet, menuSheet, numbers, oldPaperSheet, restartSheet, rulesSheet } from './ui/sheets.js';
 import { moment } from './ui/format.js';
 import { makeSaving } from './ui/saving.js';
+import { content, contentOf } from './ui/library.js';
 import { BUILD, COMMITTED } from './engine/version.js';
 import { play as play1918 } from './ui/play-1918.js';
 import { play as play1920 } from './ui/republic/play.js';
@@ -18,11 +18,9 @@ import { watchForNewer } from './ui/newer.js';
 import * as Save from './ui/save.js';
 
 const BOOKS = { 1918: play1918, 1920: play1920, 1934: play1934 };
-const loaded = {};
 const fresh = () => ({ panel: { type: 'tab', id: 'situation' }, note: null, outcome: null, modal: null, confirmEnd: false });
 const view = { ...fresh(), party: 'lzs', from: 'history' };
-const content = async (id) => loaded[id] ??= await loadContent(id);
-const app = { s: null, c: null, view, on: {}, commit, render, content };
+const app = { s: null, c: null, view, on: {}, commit, render, contentOf };
 const saving = app.saving = makeSaving(app, resume);
 let book = null;
 const dialog = () => $('#sheet');
@@ -31,10 +29,10 @@ const selected = () => (view.panel.type === 'tab' ? null : view.panel.id);
 let asked = null; // a new campaign that waits for an answer, because there is an old one
 const reset = () => Object.assign(view, fresh(), { picks: null, lines: null });
 
-/** Loads a chapter and puts its map, rules and screens in place. */
-async function open(id) {
-  if (app.c?.chapter.id === id) return;
-  const c = await content(id);
+/** Loads a chapter and puts its map, rules and screens in place. c: its content, if a campaign has rules of its own. */
+async function open(id, c = null) {
+  c ??= await content(id);
+  if (app.c === c) return;
   app.c = c;
   reset();
   book = BOOKS[id](app);
@@ -63,10 +61,13 @@ const common = {
   /** Opens an old number of the newspaper. */
   oldPaper: (no) => { view.modal = 'papers'; view.number = no; render(); },
   closeModal: () => { view.modal = null; render(); },
-  leave: () => { app.s = null; reset(); render(); scrollTo(0, 0); },
+  leave: async () => { app.s = null; await open(app.c.chapter.id); reset(); render(); scrollTo(0, 0); }, // a new campaign has the rules of the day
   newGame() { const { id } = app.c.chapter; Save.setAside(id, app.s ?? undefined); Save.clear(id); common.leave(); },
   /** The campaign that a newer one took the place of, and the newer one in its stead. */
   async bringBack() { const s = Save.bringBack(app.c.chapter.id); if (s) await resume(s); else render(); },
+  /** A campaign with older rules: it keeps them, or changes to those of the day. */
+  async keepRules() { app.s.begun.offered = (await content(app.c.chapter.id)).print; view.modal = null; commit(); },
+  async newRules() { const { s } = app; await open(app.c.chapter.id); app.s = book.resume(s); view.modal = null; commit(); },
   saves: saving.both,
   openDrive: saving.open,
   async importSave(ev) {
@@ -114,16 +115,21 @@ const common = {
 
 /** Goes on with a campaign, from this browser, a file or Google Drive. */
 async function resume(s) {
-  if (!await chapter(Save.chapterOf(s))) return;
+  const id = Save.chapterOf(s);
+  let c;
+  try { c = await contentOf(s); } catch (err) { failed(err); return; }
+  if (!await chapter(id, c)) return;
   reset();
   app.s = book.resume(s);
+  const { print } = await content(id);
+  if (c.print !== print && !s.over && s.begun?.offered !== print) view.modal = 'rules';
   commit();
   scrollTo(0, 0);
 }
 
 /** Opens a chapter, or explains why it cannot. */
-async function chapter(id) {
-  try { await open(id); return true; } catch (err) { failed(err); return false; }
+async function chapter(id, c) {
+  try { await open(id, c); return true; } catch (err) { failed(err); return false; }
 }
 
 function commit() {
@@ -210,6 +216,7 @@ function sheet() {
   if (view.modal === 'sources') return ['sources', book.sources()];
   if (view.modal === 'papers' && numbers(app.s).length) return [`papers-${view.number}`, oldPaperSheet(app.s, app.c, app.on, view.number)];
   if (view.modal === 'report' && app.s) return ['report', reportSheet(app.s, app.c, app.on)];
+  if (view.modal === 'rules' && app.s) return ['rules', rulesSheet(app.s, app.on)];
   if (view.modal === 'restart') return ['restart', restartSheet(app.on)];
   if (view.modal === 'again' && asked) return ['again', againSheet(asked.own, app.on, saving.keep)];
   const keeping = saving.sheet();

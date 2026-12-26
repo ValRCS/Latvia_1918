@@ -1,141 +1,64 @@
 {
-  "title": "Republikas Rīts",
-  "tagline": "Independent when possible",
-  "battles": {
-    "walkover": {
-      "RED.latgale": [{ "head": "RED ARMY TAKES DAUGAVPILS", "body": "The Germans left the town before the Red Army reached it. The two are said to have missed each other by one train." }],
-      "RED.vidzeme": [{ "head": "VALKA AND CĒSIS FALL", "body": "The Red Army is advancing along the railway with little to stop it. German garrisons are selling their horses and going home." }],
-      "RED.zemgale": [{ "head": "JELGAVA LOST", "body": "The Red Army has entered Jelgava. The German units there had other plans, all of them further west." }],
-      "RED.riga": [{ "head": "THE RED FLAG OVER RĪGA", "body": "The capital has fallen without a battle. A Soviet government is moving into the Castle." }],
-      "any": [{ "head": "RED ARMY ENTERS {TOWN}", "body": "German troops have withdrawn from {region} and the Red Army has moved in behind them." }]
-    },
-    "lost": {
-      "RED.riga": [{ "head": "RĪGA HAS FALLEN", "body": "After fighting in the eastern suburbs the Red Army has taken the capital. The barricades held longer than anyone had a right to ask." }],
-      "RED.kurzeme": [{ "head": "THE COAST IS LOST", "body": "The Red Army has reached the sea at Liepāja. Those who could find a ship have sailed." }],
-      "RED": [{ "head": "RED ARMY BREAKS THROUGH IN {REGION}", "body": "Our line has given way and {town} is lost. The army has withdrawn in order, where there was room for order." }, { "head": "{TOWN} TAKEN BY RED ARMY", "body": "The enemy brought up fresh regiments and we had none." }],
-      "WRA.riga": [{ "head": "BERMONDT IN RĪGA", "body": "The river line has been forced and Bermondt’s army is in the capital. The government has left the city by the Pskov road." }],
-      "WRA": [{ "head": "BERMONDT TAKES {TOWN}", "body": "His columns have overrun {region}. The colonel has issued a proclamation in which he is described as a liberator." }],
-      "any": [{ "head": "{TOWN} IS LOST", "body": "The enemy has taken {region}." }]
-    },
-    "held": {
-      "RED.kurzeme": [{ "head": "THE LINE ON THE VENTA HOLDS", "body": "The Red Army came at the river three times and is still on the far side of it." }, { "head": "ATTACK IN KURZEME BEATEN OFF", "body": "Our outposts report quiet, and a good many abandoned overcoats." }],
-      "RED.riga": [{ "head": "RĪGA HOLDS!", "body": "Against every expectation, including the government’s, the Red Army has been stopped at the edge of the capital." }],
-      "WRA.riga": [{ "head": "BERMONDT STOPPED AT THE DAUGAVA", "body": "He reached the river and got no further. His artillery is breaking windows, which the city can spare." }],
-      "WRA.kurzeme": [{ "head": "LIEPĀJA BEATS OFF BERMONDT", "body": "The attack reached the outer forts and stayed there. The port is working." }],
-      "RED": [{ "head": "RED ATTACK FAILS IN {REGION}", "body": "The enemy probed our line near {town}, found it, and went away." }, { "head": "QUIET RESTORED NEAR {TOWN}", "body": "After a week of raids and shelling the front is where it was, minus several barns." }, { "head": "OUR LINE STANDS IN {REGION}", "body": "The enemy attacked before dawn. By noon he had gone back to his breakfast." }],
-      "WRA": [{ "head": "BERMONDT HELD IN {REGION}", "body": "His men advanced with a band. The band has been captured." }],
-      "any": [{ "head": "ATTACK ON {TOWN} FAILS", "body": "The line in {region} is unbroken." }]
-    },
-    "gained": {
-      "RED.riga": [{ "head": "RĪGA IS FREE", "body": "The Red Army has been driven from the capital after a dash for the bridges. The bells are ringing, and people are eating in the streets because the soldiers have bread." }],
-      "RED.zemgale": [{ "head": "JELGAVA RETAKEN", "body": "The Red Army is falling back across the Lielupe. The old palace is burnt but standing." }],
-      "RED.vidzeme": [{ "head": "VIDZEME IS FREE", "body": "Cēsis, Valmiera and a hundred villages have been cleared in a few weeks. Flags have come out from under floorboards." }],
-      "RED.latgale": [{ "head": "LATGALE LIBERATED", "body": "Through snow up to the horses’ chests the army has reached Rēzekne and the eastern border. The country is whole." }],
-      "WRA.zemgale": [{ "head": "BERMONDT DRIVEN OUT", "body": "Pārdaugava is free, then Jelgava. The enemy set fire to the palace as he left. His army is running for the German frontier and shedding uniforms as it goes." }],
-      "GER.zemgale": [{ "head": "GERMANS PUSHED OUT OF JELGAVA", "body": "The garrison that would not go home has gone." }],
-      "RED": [{ "head": "{TOWN} LIBERATED", "body": "The Red Army has been driven out of {region}." }],
-      "WRA": [{ "head": "{TOWN} FREED FROM BERMONDT", "body": "His men have been cleared out of {region}." }],
-      "any": [{ "head": "{TOWN} IS FREE", "body": "The enemy has been driven from {region}." }]
-    },
-    "repulsed": {
-      "RED": [{ "head": "OFFENSIVE HALTED BEFORE {TOWN}", "body": "The attack in {region} gained some ground and gave it back. The wounded are arriving by train." }],
-      "WRA": [{ "head": "ATTACK ON BERMONDT FAILS", "body": "The advance on {town} ran into machine guns and mud. It will be tried again." }],
-      "GER": [{ "head": "GERMANS HOLD {TOWN}", "body": "Our attack in {region} has failed. The general has sent his compliments, which is worse." }],
-      "any": [{ "head": "ATTACK FAILS IN {REGION}", "body": "The line has not moved." }]
-    },
-    "flags": {
-      "LV": "The Latvian flag is flying over {town}.",
-      "GER": "German troops hold {town}, and have not said for how long.",
-      "EST": "Estonian troops hold {town} for the present.",
-      "north": "The North Latvian Brigade marched in with the Estonians and raised our flag.",
-      "withEstonians": "Our regiments and the Estonians met on the road and exchanged cigarettes.",
-      "polish": "Polish troops fought beside ours, and lost many men."
-    }
-  },
-  "politics": {
-    "fallen": [{ "head": "THE GOVERNMENT HAS FALLEN", "body": "The People’s Council has withdrawn its confidence and a rival cabinet takes office tonight. The outgoing leader was seen carrying a lamp and a box of papers." }],
-    "survived": [{ "head": "CABINET SURVIVES BY ONE VOTE", "body": "The deciding vote was cast by a member who had come in to ask about the heating." }],
-    "called": [{ "head": "CABINET FALLS; OPPOSITION LEADER SENT FOR", "body": "The government collapsed under its own arguments. The leader of the opposition was called to the Castle, and arrived with a list already in hand." }],
-    "reshuffle": [{ "head": "ONE CABINET OUT, ANOTHER IN", "body": "The new ministers are the old ministers in a different order." }],
-    "warning": [{ "head": "MURMURS IN THE COUNCIL", "body": "Members are asking in corridors whether the government has a majority. The government is asking the same thing." }, { "head": "CABINET’S FRIENDS GROW QUIETER", "body": "Three supporters were absent from yesterday’s vote. All three had colds." }]
-  },
-  "seat": {
-    "liepaja": { "head": "GOVERNMENT AT WORK IN LIEPĀJA", "body": "The republic is now run from a port at the edge of the sea. Ministers share desks, and one coat-stand." },
-    "jelgava": { "head": "GOVERNMENT MOVES TO JELGAVA", "body": "Ministries are being unpacked in school buildings." },
-    "cesis": { "head": "CABINET MEETS IN CĒSIS", "body": "The government has set up beside the old castle. It has thick walls, and they are appreciated." },
-    "rezekne": { "head": "GOVERNMENT IN RĒZEKNE", "body": "Ministers are working from the railway station and sleeping there too." },
-    "saratov": { "head": "GOVERNMENT PUTS TO SEA", "body": "With no safe town left to govern from, the cabinet has gone aboard the steamship Saratov." },
-    "riga": { "head": "THE GOVERNMENT IS BACK IN RĪGA", "body": "The capital is the capital again. The first decree concerns glaziers." }
-  },
-  "hungry": [{ "head": "BREAD RATION CUT AGAIN", "body": "The loaf now contains rye, oats, chaff and optimism." }, { "head": "QUEUES FROM FOUR IN THE MORNING", "body": "Those at the back are asked to keep up their spirits. Those at the front are asked to leave some." }],
-  "famine": [{ "head": "HUNGER IN THE TOWNS", "body": "Doctors report deaths from starvation. There is no lighter way to put it." }],
-  "unpaid": [{ "head": "ARMY NOT PAID", "body": "The treasury has opened its safe and found a receipt. Some soldiers have gone home to see if there is money there." }],
   "local": [
-    { "head": "LOST", "body": "Between the Castle and the station, one crate of ministry seals. The finder is asked not to govern." },
-    { "head": "WEATHER", "body": "Snow, followed by opinions about snow.", "if": { "any": [["date","in",["1918-12","1919-01","1919-02","1919-12","1920-01","1920-02"]]] } },
-    { "head": "HORSE RETURNS", "body": "A horse taken by four armies in turn has walked home to Tukums. Its owner says it now understands five languages and obeys none." },
-    { "head": "NEW STAMPS PRINTED ON OLD MAPS", "body": "Paper being short, the first postage stamps have been printed on the backs of German military maps. Collectors are piecing together Kurzeme.", "if": ["date","in",["1918-12","1919-01","1919-02"]] },
-    { "head": "CHOIR AND BATTALION SHARE HALL", "body": "Rehearsals alternate. The battalion’s tenors are improving." },
-    { "head": "SPELLING REFORM ADVANCES", "body": "Readers who have mastered the new letters are asked to be patient with our typesetters, who have not." },
-    { "head": "TRAM SERVICE RESUMES", "body": "On line 3, on Tuesdays, downhill.", "if": ["region.riga","==","LV"] },
-    { "head": "MAN CLAIMS TO HAVE LIVED UNDER SEVEN GOVERNMENTS", "body": "And paid taxes to three. Neighbours dispute the second figure." },
-    { "head": "FOR SALE", "body": "German field kitchen, one careful owner. Will exchange for boots." },
-    { "head": "THEATRE NEWS", "body": "Tonight’s performance will go ahead. Patrons may bring their own firewood, and will be seated according to its quality.", "if": ["region.riga","==","LV"] },
-    { "head": "SCHOOL REPORT", "body": "Asked to draw the borders of Latvia, the class produced thirty-one countries. The teacher accepted four." },
-    { "head": "ON THE LANGUAGE QUESTION", "body": "The ministry now replies to letters in the language they were written in. A letter in Esperanto is receiving attention." },
-    { "head": "PETS", "body": "The cat of the Finance Ministry has caught its hundredth mouse. It is the only department to have met its target." },
-    { "head": "SMUGGLER RETIRES", "body": "Citing the uncertainty over where the border is." },
-    { "head": "LETTER TO THE EDITOR", "body": "“Sir, your last issue stated that the crisis was over. Which one?”" },
-    { "head": "ICE LEAVES THE DAUGAVA", "body": "The river has opened. Bets were settled in four currencies.", "if": ["date","in",["1919-03","1919-04","1920-03"]] },
-    { "head": "MIDSUMMER", "body": "Jāņi will be celebrated as usual. The authorities ask that bonfires be lit away from ammunition.", "if": ["date","in",["1919-06","1920-04","1920-06"]] },
-    { "head": "MUSHROOMS PLENTIFUL", "body": "Gatherers near the front are reminded that not everything round and brown is a mushroom.", "if": ["date","in",["1919-08","1919-09"]] },
-    { "head": "BARON WRITES MEMOIRS", "body": "Volume one covers his cellar.", "if": ["date",">=","1919-05"] },
-    { "head": "INVENTOR OFFERS ARMY A FLYING BICYCLE", "body": "The army has asked to see it fly. The inventor has asked to see the army." },
-    { "head": "FOUND", "body": "One glass eye, tram line 5. The owner is asked to look for it at this office." },
-    { "head": "CORRECTION", "body": "Yesterday we reported that the minister was in good health and high spirits. He was in Jelgava." }
+    { "id": "l0" },
+    { "id": "l1", "if": { "any": [["date", "in", ["1918-12", "1919-01", "1919-02", "1919-12", "1920-01", "1920-02"]]] } },
+    { "id": "l2" },
+    { "id": "l3", "if": ["date", "in", ["1918-12", "1919-01", "1919-02"]] },
+    { "id": "l4" },
+    { "id": "l5" },
+    { "id": "l6", "if": ["region.riga", "==", "LV"] },
+    { "id": "l7" },
+    { "id": "l8" },
+    { "id": "l9", "if": ["region.riga", "==", "LV"] },
+    { "id": "l10" },
+    { "id": "l11" },
+    { "id": "l12" },
+    { "id": "l13" },
+    { "id": "l14" },
+    { "id": "l15", "if": ["date", "in", ["1919-03", "1919-04", "1920-03"]] },
+    { "id": "l16", "if": ["date", "in", ["1919-06", "1920-04", "1920-06"]] },
+    { "id": "l17", "if": ["date", "in", ["1919-08", "1919-09"]] },
+    { "id": "l18", "if": ["date", ">=", "1919-05"] },
+    { "id": "l19" },
+    { "id": "l20" },
+    { "id": "l21" }
   ],
   "voices": [
-    { "from": "A Soviet leaflet", "text": "“The so-called government of Latvia now rules a hotel corridor and part of a staircase.”", "if": ["held","<=",1] },
-    { "from": "A Soviet leaflet", "text": "“Workers! The bourgeois government has fled so fast that it forgot its own programme. We have read it. It was no loss.”", "if": ["region.riga","==","RED"] },
-    { "from": "A German officers’ paper", "text": "“The climate is healthy, the soil excellent. One regrets only the inhabitants, who have formed a state.”", "if": ["stance","==","ally"] },
-    { "from": "A German officers’ paper", "text": "“The cabinet’s decision to reside on a ship is understandable. It is the only part of Latvia that can leave.”", "if": ["seat","==","saratov"] },
-    { "from": "A Soviet leaflet", "text": "“Red Riflemen! The landlords’ army is hungry, barefoot and badly led. Do not ask why we are retreating from it.”", "if": [["date",">=","1919-03"],["date","<=","1919-12"]] },
-    { "from": "Colonel Bermondt’s proclamation", "text": "“Residents of Rīga have nothing to fear. The shells are aimed at the government, and any that miss are regretted.”", "if": ["force.wra",">",1] },
-    { "from": "Colonel Bermondt’s proclamation", "text": "“My army is Russian. That its songs, pay-books and sausages are German is a coincidence.”", "if": ["force.wra",">",1] },
-    { "from": "A Berlin newspaper", "text": "“The government knows of no German troops in the Baltic, and has ordered them home for the fourth time.”", "if": [["date",">=","1919-08"],["date","<=","1919-12"]] },
-    { "from": "A Tallinn newspaper", "text": "“Our southern neighbours are excellent people. We hope they enjoy their half of Valka, whichever is the smaller.”", "if": ["date",">=","1919-07"] },
-    { "from": "A London newspaper", "text": "“Latvia, which readers will confuse with Lithuania, has once again changed hands, or possibly has not.”", "if": ["recog","<",35] },
-    { "from": "A London newspaper", "text": "“The Letts appear to be in earnest. This is inconvenient.”", "if": ["recog",">=",35] },
-    { "from": "The opposition press", "text": "“The Minister President’s speech lasted two hours. The programme it described would take slightly less.”", "if": ["office","==","pm"] },
-    { "from": "The government gazette", "text": "“The leader of the opposition says that he could do better. The government reminds readers that he does not have to.”", "if": ["office","==","opposition"] },
-    { "from": "The opposition press", "text": "“We are told that the treasury is full. We ask only: of what?”", "if": ["treasury","<",8] },
-    { "from": "A Soviet newspaper", "text": "“The proletariat of Latgale greets the spring. It has asked when the flour will join it.”", "if": [["region.latgale","==","RED"],["date",">=","1919-04"]] },
-    { "from": "A Moscow newspaper", "text": "“Peace with the small nations proves the strength of Soviet power. Anyone who thinks that it proves something else should ask the Poles, later.”", "if": ["date",">=","1920-02"] },
-    { "from": "A Kaunas newspaper", "text": "“Our Latvian brothers have chosen Polish company. We wish them warm gloves and a good lawyer.”", "if": ["flag.polishPact","==",true] },
-    { "from": "A Stockholm trade journal", "text": "“Rouble (Latvian): quoted. Buyers: none. Forecast: interesting.”", "if": ["date",">=","1919-05"] }
-  ],
-  "world": {
-    "1918-11": "The Armistice in the west was signed on 11 November. The Kaiser has gone to Holland.",
-    "1918-12": "President Wilson has landed in France on his way to the peace conference.",
-    "1919-01": "The peace conference opened in Paris on 18 January. The Baltic states were not invited to the table.",
-    "1919-02": "A draft Covenant for a League of Nations was presented in Paris on 14 February.",
-    "1919-03": "The Communist International was founded in Moscow at the beginning of March.",
-    "1919-04": "The Paris conference adopted the League’s Covenant on 28 April and chose Geneva as its seat.",
-    "1919-05": "On 29 May astronomers photographed a total eclipse to test Professor Einstein’s theory. Results are awaited.",
-    "1919-06": "Alcock and Brown flew the Atlantic without a stop on 14–15 June. Germany signed the Treaty of Versailles on 28 June.",
-    "1919-07": "The British airship R34 has crossed the Atlantic and come back again.",
-    "1919-08": "Germany’s new republican constitution was signed on 11 August.",
-    "1919-09": "Austria signed its peace treaty at Saint-Germain on 10 September.",
-    "1919-10": "General Yudenich’s White army reached the outskirts of Petrograd in October and was thrown back.",
-    "1919-11": "London astronomers announced on 6 November that the eclipse had borne out Einstein. Light bends.",
-    "1919-12": "Lady Astor took her seat in the House of Commons on 1 December, the first woman to do so.",
-    "1920-01": "The Treaty of Versailles came into force on 10 January. A week later America went dry.",
-    "1920-02": "Estonia and Soviet Russia signed peace at Tartu on 2 February.",
-    "1920-03": "Freikorps troops seized Berlin on 13 March and gave it up after four days and a general strike.",
-    "1920-04": "Poland and the Ukrainian People’s Republic signed an alliance in Warsaw in April.",
-    "1920-05": "Polish troops entered Kyiv on 7 May. They were gone again by the middle of June.",
-    "1920-06": "Hungary signed the Treaty of Trianon on 4 June.",
-    "1920-07": "Lithuania signed peace with Soviet Russia in Moscow on 12 July.",
-    "1920-08": "The Red Army was thrown back from Warsaw in the middle of August."
-  }
+    { "id": "v0", "if": ["held", "<=", 1] },
+    { "id": "v1", "if": ["region.riga", "==", "RED"] },
+    { "id": "v2", "if": ["stance", "==", "ally"] },
+    { "id": "v3", "if": ["seat", "==", "saratov"] },
+    {
+      "id": "v4",
+      "if": [
+        ["date", ">=", "1919-03"],
+        ["date", "<=", "1919-12"]
+      ]
+    },
+    { "id": "v5", "if": ["force.wra", ">", 1] },
+    { "id": "v6", "if": ["force.wra", ">", 1] },
+    {
+      "id": "v7",
+      "if": [
+        ["date", ">=", "1919-08"],
+        ["date", "<=", "1919-12"]
+      ]
+    },
+    { "id": "v8", "if": ["date", ">=", "1919-07"] },
+    { "id": "v9", "if": ["recog", "<", 35] },
+    { "id": "v10", "if": ["recog", ">=", 35] },
+    { "id": "v11", "if": ["office", "==", "pm"] },
+    { "id": "v12", "if": ["office", "==", "opposition"] },
+    { "id": "v13", "if": ["treasury", "<", 8] },
+    {
+      "id": "v14",
+      "if": [
+        ["region.latgale", "==", "RED"],
+        ["date", ">=", "1919-04"]
+      ]
+    },
+    { "id": "v15", "if": ["date", ">=", "1920-02"] },
+    { "id": "v16", "if": ["flag.polishPact", "==", true] },
+    { "id": "v17", "if": ["date", ">=", "1919-05"] }
+  ]
 }

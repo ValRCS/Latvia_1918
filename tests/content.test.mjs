@@ -1,7 +1,7 @@
 // The data files must only refer to things that exist.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readContent } from '../tools/content-node.mjs';
+import { readContent, readData } from '../tools/content-node.mjs';
 import { STATS, isRegistered } from '../docs/js/engine/dsl.js';
 import '../docs/js/engine/special.js';
 import { parseMonth, monthKey } from '../docs/js/engine/calendar.js';
@@ -95,4 +95,24 @@ test('every month has its history, and the map has every place', () => {
   for (const k of Object.keys(c.countries)) if (k !== 'britain') assert.ok(c.map.countries[k], k);
   c.news.local.forEach((x) => checkCond(x.if, x.head));
   c.news.voices.forEach((x) => checkCond(x.if, x.from));
+});
+
+test('rules and wording are kept apart in every chapter, and each has its half of everything', () => {
+  for (const chapter of ['1918', '1920', '1934']) {
+    // Nothing that a translator has to change is among the rules.
+    const walk = (x, f) => { if (typeof x === 'string') assert.ok(!/[ \u0080-\uffff]/.test(x), `${chapter}/${f}: “${x}” is wording and belongs in data/lang`); else if (x && typeof x === 'object') Object.values(x).forEach((y) => walk(y, f)); };
+    for (const f of ['scenario', 'regions', 'countries', 'actions', 'events', 'news', 'endings']) walk(readData(`${chapter}/${f}.json`), f);
+    for (const f of ['events', 'actions']) {
+      const rules = readData(`${chapter}/${f}.json`); const words = new Map(readData(`lang/en/${chapter}/${f}.json`).map((x) => [x.id, x]));
+      assert.deepEqual([...words.keys()].sort(), rules.map((x) => x.id).sort(), `${chapter}/${f}`);
+      for (const r of rules) for (const part of ['options', 'variants']) {
+        const said = new Set((words.get(r.id)[part] ?? []).map((x) => x.id)); const there = new Set((r[part] ?? []).map((x) => x.id));
+        for (const id of said) assert.ok(there.has(id), `${chapter}/${r.id}: wording for ${part} “${id}”, which has no rule`);
+        if (part === 'options') for (const id of there) assert.ok(said.has(id), `${chapter}/${r.id}: “${id}” has no wording`);
+      }
+    }
+    // Small stories are remembered by their ids.
+    const N = readContent(chapter).news; const seen = new Set();
+    for (const list of ['local', 'voices', 'front', 'wartime', 'neighbours']) for (const x of N[list] ?? []) { assert.ok(x.id && !seen.has(x.id), `${chapter}: ${list} ${x.id ?? x.head}`); seen.add(x.id); assert.ok(x.head ?? x.text, `${chapter}: ${x.id} has no wording`); }
+  }
 });

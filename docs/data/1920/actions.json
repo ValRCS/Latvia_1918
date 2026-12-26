@@ -1,34 +1,18 @@
 [
-  { "id": "project", "group": "project", "office": ["pm", "minister", "opposition"], "special": "project", "label": "Take the next step", "desc": "" },
-  { "id": "work", "group": "region", "office": "pm", "special": "work", "label": "Build", "desc": "" },
+  { "id": "project", "group": "project", "office": ["pm", "minister", "opposition"], "special": "project" },
+  { "id": "work", "group": "region", "office": "pm", "special": "work" },
   {
     "id": "visit",
     "group": "region",
     "office": "any",
     "cool": 12,
-    "label": "Spend a week there",
-    "desc": "Shake hands, open something, eat what you are given.",
-    "effects": [["party", 0.9], ["people", 1.5]],
-    "result": "You are met by a brass band, a choir and a list. The list is long. You take it with you."
+    "effects": [
+      ["party", 0.9],
+      ["people", 1.5]
+    ]
   },
-  {
-    "id": "dinner",
-    "group": "bloc",
-    "office": "any",
-    "special": "dinner",
-    "cool": 6,
-    "label": "Invite them to dinner",
-    "desc": "The republic is governed between the soup and the coffee."
-  },
-  {
-    "id": "reshuffle",
-    "group": "parliament",
-    "office": "pm",
-    "special": "reshuffle",
-    "cool": 6,
-    "label": "Rebuild the coalition",
-    "desc": "Bring somebody in, let somebody go, or both. Those you drop will remember."
-  },
+  { "id": "dinner", "group": "bloc", "office": "any", "special": "dinner", "cool": 6 },
+  { "id": "reshuffle", "group": "parliament", "office": "pm", "special": "reshuffle", "cool": 6 },
   {
     "id": "decree",
     "group": "parliament",
@@ -36,12 +20,11 @@
     "ap": 0,
     "cool": 18,
     "from": "1922-11",
-    "label": "Govern by decree while the Saeima is away",
-    "desc": "Article 81 lets the cabinet make law between sessions. One extra decision now, and parliament thinks a little less of itself.",
-    "effects": [["trust", -6], ["mood.left", -4], ["fn", "extraDecision"]],
-    "result": "The deputies return from their summer farms to find that things have been decided. One of them asks what he is for.",
-    "headline": "CABINET GOVERNS UNDER ARTICLE 81",
-    "body": "Lawful, convenient, and habit-forming.",
+    "effects": [
+      ["trust", -6],
+      ["mood.left", -4],
+      ["fn", "extraDecision"]
+    ],
     "weight": 46
   },
   {
@@ -49,70 +32,45 @@
     "group": "parliament",
     "office": ["pm", "minister"],
     "cool": 12,
-    "label": "Speak to the country",
-    "desc": "Explain what you are doing. From late 1925 there is even a wireless to do it on.",
-    "effects": [["people", 5], ["trust", 1.5]],
-    "result": "You are clear, brief and honest. The papers wonder what you are hiding."
+    "effects": [
+      ["people", 5],
+      ["trust", 1.5]
+    ]
   },
-  {
-    "id": "members",
-    "group": "parliament",
-    "office": "any",
-    "cool": 6,
-    "label": "Tend the party",
-    "desc": "Branches, subscriptions, a congress with a buffet.",
-    "effects": [["party", 1.1]],
-    "result": "New members join in eleven parishes. In one of them, so does the opposition, by mistake."
-  },
+  { "id": "members", "group": "parliament", "office": "any", "cool": 6, "effects": [["party", 1.1]] },
   {
     "id": "defend",
     "group": "parliament",
     "office": "any",
     "cool": 12,
     "from": "1926-07",
-    "label": "Defend parliament in public",
-    "desc": "It is slow, loud and yours. Say so while others are saying the opposite.",
-    "effects": [["trust", 5], ["people", -1]],
-    "result": "You tell a hall full of people that the alternative to talking is not silence. There is thoughtful applause."
+    "effects": [
+      ["trust", 5],
+      ["people", -1]
+    ]
   },
   {
     "id": "guard",
     "group": "parliament",
     "office": ["pm", "minister"],
     "cool": 12,
-    "label": "Dine with the officers and the Home Guard",
-    "desc": "It is useful to be on first-name terms with people who own the machine-guns.",
-    "effects": [["army", 3], ["flag.loyal", 9], ["mood.right", 2]],
-    "result": "Toasts are drunk to the flag, the republic and you, in an order you find encouraging."
+    "effects": [
+      ["army", 3],
+      ["flag.loyal", 9],
+      ["mood.right", 2]
+    ]
   },
-  {
-    "id": "resign",
-    "group": "parliament",
-    "office": ["pm", "minister"],
-    "label": "Resign on a point of principle",
-    "desc": "Your party will love you for it. Somebody else will have the desk by Friday.",
-    "special": "resign",
-    "show": ["date", "<", "1934-03"]
-  },
-  {
-    "id": "motion",
-    "group": "parliament",
-    "office": "opposition",
-    "special": "motion",
-    "cool": 6,
-    "label": "Move a vote of no confidence",
-    "desc": "If it carries, the President will probably turn to you.",
-    "show": ["date", "<", "1934-03"]
-  },
+  { "id": "resign", "group": "parliament", "office": ["pm", "minister"], "special": "resign", "show": ["date", "<", "1934-03"] },
+  { "id": "motion", "group": "parliament", "office": "opposition", "special": "motion", "cool": 6, "show": ["date", "<", "1934-03"] },
   {
     "id": "tour",
     "group": "parliament",
     "office": "opposition",
     "cool": 6,
-    "label": "Tour the country with a list of complaints",
-    "desc": "They will add to it at every stop.",
-    "effects": [["party", 1.4], ["strength", -4]],
-    "result": "You come home hoarse, sunburnt and a seat or so better off."
+    "effects": [
+      ["party", 1.4],
+      ["strength", -4]
+    ]
   },
   {
     "id": "gb-loan",
@@ -120,16 +78,22 @@
     "office": "pm",
     "from": "1922-07",
     "cool": 36,
-    "label": "Raise a loan in the City",
-    "desc": "Three coins now. One coin a year in interest until it is paid off.",
-    "odds": { "base": 0.45, "mods": [["recog", 0.006, 45], ["flag.lats", 0.2], ["rel.britain", 0.002, 40]] },
+    "odds": {
+      "base": 0.45,
+      "mods": [
+        ["recog", 0.006, 45],
+        ["flag.lats", 0.2],
+        ["rel.britain", 0.002, 40]
+      ]
+    },
     "win": {
-      "effects": [["money", 3], ["flag.debt", 1]],
-      "result": "The City lends. The document is forty pages long and polite throughout.",
-      "headline": "LONDON LENDS TO LATVIA",
+      "effects": [
+        ["money", 3],
+        ["flag.debt", 1]
+      ],
       "weight": 48
     },
-    "lose": { "effects": [["recog", -2]], "result": "The bankers admire your forests and wish you every success with them." }
+    "lose": { "effects": [["recog", -2]] }
   },
   {
     "id": "gb-butter",
@@ -137,13 +101,12 @@
     "office": ["pm", "minister"],
     "once": true,
     "from": "1923-01",
-    "label": "Sell them butter and bacon",
-    "desc": "Inspectors, stamps, cold trains to the harbour. The English breakfast is a strategic opportunity.",
     "cost": 1,
-    "effects": [["farms", 5], ["trade", 4], ["rel.britain", 5]],
-    "result": "The first refrigerated ship sails for London. Your exports are eaten by people who will never know.",
-    "headline": "LATVIAN BUTTER ON LONDON TABLES",
-    "body": "It has passed inspection by a man in a bowler hat, who asked for more.",
+    "effects": [
+      ["farms", 5],
+      ["trade", 4],
+      ["rel.britain", 5]
+    ],
     "weight": 52
   },
   {
@@ -151,11 +114,11 @@
     "group": "country:britain",
     "office": "pm",
     "show": ["flag.debt", ">=", 1],
-    "label": "Pay off a loan",
-    "desc": "Three coins, and one fewer to find every year.",
     "cost": 3,
-    "effects": [["flag.debt", -1], ["recog", 3]],
-    "result": "The bank returns the document, stamped, with an invitation to do it all again."
+    "effects": [
+      ["flag.debt", -1],
+      ["recog", 3]
+    ]
   },
   {
     "id": "ee-customs",
@@ -163,21 +126,22 @@
     "office": ["pm", "minister"],
     "once": true,
     "from": "1926-01",
-    "label": "Sign a customs union",
-    "desc": "One tariff, one border fewer, and several hundred officials with nothing to do. They may object.",
-    "odds": { "base": 0.3, "mods": [["rel.estonia", 0.005, 40], ["project.baltic", 0.05]] },
+    "odds": {
+      "base": 0.3,
+      "mods": [
+        ["rel.estonia", 0.005, 40],
+        ["project.baltic", 0.05]
+      ]
+    },
     "win": {
-      "effects": [["trade", 7], ["rel.estonia", 10], ["recog", 4]],
-      "result": "Against all expectation it is not only signed but carried out. A customs officer in Valka retires in tears.",
-      "headline": "ONE MARKET FROM NARVA TO LIEPĀJA",
+      "effects": [
+        ["trade", 7],
+        ["rel.estonia", 10],
+        ["recog", 4]
+      ],
       "weight": 62
     },
-    "lose": {
-      "effects": [["rel.estonia", 3]],
-      "result": "It is signed with ceremony and put away with care. Nothing further is heard of it.",
-      "headline": "CUSTOMS UNION SIGNED, AND FILED",
-      "weight": 44
-    }
+    "lose": { "effects": [["rel.estonia", 3]], "weight": 44 }
   },
   {
     "id": "lt-poland",
@@ -185,18 +149,27 @@
     "office": ["pm", "minister"],
     "once": true,
     "from": "1922-01",
-    "label": "Offer to mediate over Vilnius",
-    "desc": "Nobody has ever been thanked for this.",
-    "odds": { "base": 0.12, "mods": [["recog", 0.005, 45], ["rel.poland", 0.002, 10]] },
+    "odds": {
+      "base": 0.12,
+      "mods": [
+        ["recog", 0.005, 45],
+        ["rel.poland", 0.002, 10]
+      ]
+    },
     "win": {
-      "effects": [["recog", 12], ["rel.lithuania", 15], ["rel.poland", 10]],
-      "result": "The two sides agree to a railway timetable. It is the first thing they have agreed on since the fifteenth century.",
-      "headline": "RĪGA BRINGS POLES AND LITHUANIANS TO ONE TABLE",
+      "effects": [
+        ["recog", 12],
+        ["rel.lithuania", 15],
+        ["rel.poland", 10]
+      ],
       "weight": 66
     },
     "lose": {
-      "effects": [["rel.lithuania", -5], ["rel.poland", -3], ["recog", 1]],
-      "result": "Both sides thank you, separately, for taking the other’s side."
+      "effects": [
+        ["rel.lithuania", -5],
+        ["rel.poland", -3],
+        ["recog", 1]
+      ]
     }
   },
   {
@@ -205,11 +178,13 @@
     "office": ["pm", "minister"],
     "once": true,
     "from": "1922-01",
-    "label": "Sign a pact with Warsaw",
-    "desc": "A serious army on your side, and a serious quarrel with Kaunas.",
-    "effects": [["army", 5], ["recog", 4], ["rel.poland", 18], ["rel.lithuania", -22], ["rel.russia", -8]],
-    "result": "Warsaw promises help in case of need. Kaunas recalls its ambassador for consultations, then for lunch, then for good.",
-    "headline": "PACT WITH POLAND",
+    "effects": [
+      ["army", 5],
+      ["recog", 4],
+      ["rel.poland", 18],
+      ["rel.lithuania", -22],
+      ["rel.russia", -8]
+    ],
     "weight": 58
   },
   {
@@ -218,13 +193,13 @@
     "office": ["pm", "minister"],
     "once": true,
     "from": "1925-01",
-    "label": "Conclude a trade treaty",
-    "desc": "Lower tariffs on butter and timber, against lower tariffs on everything else.",
     "if": ["rel.germany", ">=", -15],
-    "needs": "Relations with Berlin are too cold.",
-    "effects": [["trade", 6], ["farms", 2], ["rel.germany", 10], ["rel.britain", -3]],
-    "result": "German machines arrive in crates marked “Fragile”. So is the arrangement.",
-    "headline": "TRADE TREATY WITH GERMANY",
+    "effects": [
+      ["trade", 6],
+      ["farms", 2],
+      ["rel.germany", 10],
+      ["rel.britain", -3]
+    ],
     "weight": 54
   },
   {
@@ -234,10 +209,11 @@
     "once": true,
     "from": "1923-01",
     "cost": 1,
-    "label": "Buy telephones and turbines",
-    "desc": "The Swedes will install them, explain them, and leave you the manual, in Swedish.",
-    "effects": [["trade", 4], ["towns", 3], ["rel.sweden", 8]],
-    "result": "A farm in Kurzeme can now speak to the ministry. The ministry has asked for it to be made optional."
+    "effects": [
+      ["trade", 4],
+      ["towns", 3],
+      ["rel.sweden", 8]
+    ]
   },
   {
     "id": "fi-notes",
@@ -245,27 +221,32 @@
     "office": ["pm", "minister"],
     "once": true,
     "from": "1922-01",
-    "label": "Copy their land register",
-    "desc": "It works. Nobody needs to know where it came from.",
-    "effects": [["trust", 3], ["farms", 3], ["rel.finland", 8]],
-    "result": "It is translated in a month. Two forests in Vidzeme turn out to have been owned by nobody for ninety years."
+    "effects": [
+      ["trust", 3],
+      ["farms", 3],
+      ["rel.finland", 8]
+    ]
   },
   {
     "id": "ru-return",
     "group": "country:russia",
     "office": ["pm", "minister"],
     "cool": 24,
-    "label": "Demand the evacuated factories back",
-    "desc": "Machines, rolling stock and archives went east in 1915. The peace treaty says they are coming home.",
     "if": ["flag.treaty", "==", true],
-    "needs": "There is no treaty to refer to.",
-    "odds": { "base": 0.22, "mods": [["rel.russia", 0.005, 0], ["recog", 0.002, 45]] },
+    "odds": {
+      "base": 0.22,
+      "mods": [
+        ["rel.russia", 0.005, 0],
+        ["recog", 0.002, 45]
+      ]
+    },
     "win": {
-      "effects": [["trade", 4], ["money", 1]],
-      "result": "Eleven wagons of machinery arrive, some of it from Latvia.",
-      "headline": "MACHINES RETURN FROM THE EAST",
+      "effects": [
+        ["trade", 4],
+        ["money", 1]
+      ],
       "weight": 50
     },
-    "lose": { "effects": [["rel.russia", -3]], "result": "Moscow replies that the machines have been working, unlike some people." }
+    "lose": { "effects": [["rel.russia", -3]] }
   }
 ]

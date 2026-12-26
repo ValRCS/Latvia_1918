@@ -5,7 +5,8 @@
 import * as lang from './lang.js';
 import { WORDS, makeCycle, merge, pickFresh } from '../cycle.js';
 import { hashSeed, rand, pick } from '../rng.js';
-import { label, monthOf, overlaps, parseMonth, yearOf } from '../calendar.js';
+import { label, monthOf, parseMonth, yearOf } from '../calendar.js';
+import { comes, mayCome } from '../arrivals.js';
 import { LINES, ceiling, clampAll, defaultBudget, driftParty, income, runSeason, setBudget } from './economy.js';
 import * as P from './parliament.js';
 import { cabinetLeaning, chooseProject } from './ai.js';
@@ -15,9 +16,11 @@ import { buildPaper } from './news.js';
 import { finalReport, tally } from './endings.js';
 import { record } from '../log.js';
 import { bind } from '../press.js';
+import { dress } from '../wording.js';
 import { BUILD } from '../version.js';
+import { begun, goOn } from '../begun.js';
 
-const { apply: applyEffects, cabinetSeats, clamp, majority, test } = lang;
+const { apply: applyEffects, cabinetSeats, chance, clamp, majority, test } = lang;
 export { pickFresh };
 export const SAVE_VERSION = 1;
 /** How many national projects can move forward in one turn. */
@@ -25,12 +28,14 @@ export const BILLS = 2;
 export const DEFAULT_LINES = { farms: 2, schools: 2, army: 2, towns: 2, trade: 2 };
 const T = parseMonth;
 const apply = (s, c, effects, more = {}) => applyEffects(s, effects, { c, ...more });
+/** Anything with variants, as it is worded in the present situation. */
+export const dressed = (s, item) => dress(item, (v) => test(s, v.if));
 
 /** Begins from a result: the player's own chapter 1, or the historical one with a party chosen. */
 export function newGame(c, { from, seed = String(Date.now()) }) {
   const S = c.scenario;
   const s = {
-    v: SAVE_VERSION, chapter: '1920', build: BUILD, seed: String(seed), rng: hashSeed(seed),
+    v: SAVE_VERSION, chapter: '1920', build: BUILD, ...begun(c, { from: structuredClone(from) }), seed: String(seed), rng: hashSeed(seed),
     t: T(S.start), span: spanAt(T(S.start)), turn: 1, phase: 'event',
     party: from.party, bloc: S.parties[from.party].bloc, leader: from.leader, office: 'opposition', out: 0,
     ap: 0, stats: {}, rel: {}, regions: {}, blocs: {}, chamber: null, cabinet: null, talks: null, fell: null,
@@ -71,15 +76,14 @@ export function beginTurn(s, c) {
   }
   s.budgetDue = monthOf(s.t) === 1 && s.budget.year !== yearOf(s.t);
 
-  const here = (e) => overlaps(s.t, s.span, e.window[0], e.window[1]);
-  const due = c.events.filter((e) => !s.done[e.id] && !e.filler && !e.dynamic && here(e));
-  const queue = due.filter((e) => e.chance === undefined || rand(s) < e.chance)
+  const due = c.events.filter((e) => !e.filler && !e.dynamic && mayCome(s, e));
+  const queue = due.filter((e) => comes(s, e, chance))
     .sort((a, b) => (b.priority ?? 50) - (a.priority ?? 50)).map((e) => e.id);
   const angry = unhappyPartner(s);
   if (angry && s.t < T('1934-03') && rand(s) < 0.75) { s.extra.ultimatum = { bloc: angry, pretext: pickFresh(s, c.news.pretexts.length, 'pretexts') }; queue.push('ultimatum'); }
   const live = queue.filter((id) => test(s, c.eventById[id].if)).length;
   if (live < 2 && s.t < T('1934-03')) {
-    const fillers = c.events.filter((e) => e.filler && !s.done[e.id] && here(e) && test(s, e.if));
+    const fillers = c.events.filter((e) => e.filler && mayCome(s, e) && test(s, e.if));
     const n = live === 0 ? 1 : rand(s) < 0.55 ? 1 : 0;
     for (let i = 0; i < n && fillers.length; i++) queue.push(fillers.splice(Math.floor(rand(s) * fillers.length), 1)[0].id);
   }
@@ -113,7 +117,8 @@ function fit(lines, most) {
 export const mine = (s, e) => s.office === 'pm' || !!e.personal || (s.office === 'minister' && !!e.ministry && e.ministry === s.cabinet.ministry);
 
 /** Fills the places in an event that depend on this campaign. */
-function fill(s, c, e) {
+function fill(s, c, plain) {
+  const e = dressed(s, plain);
   if (!e.dynamic && !e.regional) return e;
   let text = JSON.stringify(e);
   if (e.regional) {
@@ -140,11 +145,12 @@ export function stance(s, { stance: way, bad, swayed }) {
   }[way];
 }
 
-const cycle = makeCycle({ lang, clampAll, maxActions, mine: (s, e) => mine(s, e), first, fill, subject, lean: cabinetLeaning, lobbyChance, stance, why: special, odds: oddsOf, cost: costOf, perform, words: WORDS });
+const cycle = makeCycle({ lang, clampAll, maxActions, mine: (s, e) => mine(s, e), first, fill, subject, lean: cabinetLeaning, lobbyChance, stance, why: special, odds: oddsOf, cost: costOf, perform, dress: dressed, words: WORDS });
 export const { currentEvent, eventOptions, decide, respond, listActions, act } = cycle;
 const { settle } = cycle;
 /** Picks up a saved campaign. Before version 0.7.1 a dispatch could carry a project past its last step. */
 export function resume(s, c) {
+  goOn(s, c);
   for (const [id, n] of Object.entries(s.projects)) s.projects[id] = Math.min(n, c.scenario.projects[id]?.steps ?? n);
   return cycle.resume(s, c);
 }

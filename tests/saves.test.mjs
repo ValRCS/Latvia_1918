@@ -67,7 +67,7 @@ test('a file holds the whole campaign, at every moment of the game', () => {
   };
   for (const [i, party] of PARTIES.entries()) for (const bot of ['sensible', 'random']) { play1(party, i + 1, bot, check(c1)); play2(party, i + 1, bot, check(c2)); for (const way of WAYS) play3(way, party, i + 1, bot, check(c3)); }
   for (const p of ['1918 event', '1918 act', '1918 paper', '1918 over', '1920 talks', '1920 budget', '1920 event', '1920 act', '1920 paper', '1920 over', '1934 talks', '1934 budget', '1934 event', '1934 act', '1934 paper', '1934 over']) assert.ok(phases.has(p), p);
-  assert.ok(widest < 150_000, `${widest} characters`);
+  assert.ok(widest < 260_000, `${widest} characters`); // about 100,000 of them are the rules
 });
 
 test('a campaign goes on from a file exactly as it would have without it', () => {

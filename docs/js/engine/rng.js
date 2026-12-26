@@ -19,6 +19,13 @@ export function rand(s) {
   return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 }
 
+/**
+ * Dice for something that must not disturb the campaign, such as the choice of small stories in the newspaper.
+ * They come from the seed, the turn and a word, so they need no place in the save, and another story in the
+ * paper never changes what happens in the country.
+ */
+export const ownDice = (s, what) => ({ rng: hashSeed(`${s.seed}/${what}/${s.turn}`) });
+
 export const between = (s, lo, hi) => lo + (hi - lo) * rand(s);
 export const pick = (s, list) => list[Math.floor(rand(s) * list.length)];
 
