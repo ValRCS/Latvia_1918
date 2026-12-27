@@ -9,6 +9,7 @@ import { renderPanel } from './panels.js';
 import { belt } from './belt.js';
 import { eventSheet, outcomeSheet, paperSheet, endingSheet, helpSheet, sourcesSheet } from './sheets.js';
 import { men, signed } from './format.js';
+import { count, tr } from '../engine/language.js';
 import * as Save from './save.js';
 
 export function gauge(name, value, fraction, title, tone, trend) {
@@ -17,19 +18,21 @@ export function gauge(name, value, fraction, title, tone, trend) {
 /** Your position, under the date on a telephone. There is room for one half of a long one. */
 export const position = (role) => h('span', { class: 'role', title: role }, role.length > 34 ? role.split(',')[0] : role);
 export function tokens(s, most) {
-  return h('div', { class: 'tokens', role: 'img', 'aria-label': `${s.ap} decisions left`, title: 'Shared by everything you do, at home and abroad' }, Array.from({ length: Math.max(most, s.ap) }, (_, i) => h('i', { class: i < s.ap ? 'full' : '' })), h('span', {}, `${s.ap} ${s.ap === 1 ? 'decision' : 'decisions'} left`));
+  return h('div', { class: 'tokens', role: 'img', 'aria-label': count('left', s.ap), title: tr('war.sharedByEverythingYou') }, Array.from({ length: Math.max(most, s.ap) }, (_, i) => h('i', { class: i < s.ap ? 'full' : '' })), h('span', {}, count('left', s.ap)));
 }
 
-export const menuButtons = (app) => h('div', { class: 'menu-btns' }, app.saving.main({ class: 'menu-btn' }), h('button', { type: 'button', class: 'menu-btn', onclick: () => app.on.modal('menu') }, 'Menu'));
+export const menuButtons = (app) => h('div', { class: 'menu-btns' }, app.saving.main({ class: 'menu-btn' }), h('button', { type: 'button', class: 'menu-btn', onclick: () => app.on.modal('menu') }, tr('war.menu')));
 
 /** app: { s, c, view, commit(), render() }, shared with the shell in main.js. */
 export function play(app) {
   const { view } = app;
   const situation = { type: 'tab', id: 'situation' };
+  /** What came of a decision, as it stands at the top of the desk. */
+  const noteOf = (out) => ({ title: out.action.label, text: out.text, deltas: out.deltas, won: out.won });
   const on = {
     act(id, region) {
       const out = G.act(app.s, app.c, id, region);
-      view.note = { title: out.action.label, text: out.text, deltas: out.deltas, won: out.won };
+      view.note = noteOf(out);
       view.confirmEnd = false;
       app.commit();
       $('#panel .panel-body')?.scrollTo({ top: 0 });
@@ -55,23 +58,23 @@ export function play(app) {
     const st = s.stats; const b = monthlyBalance(s, c);
     const low = (x, bad = 25) => (x < bad ? 'low' : '');
     const pm = s.office === 'pm';
-    const role = pm ? `Minister President, ${s.seat === 'saratov' ? 'aboard the Saratov' : `in ${c.seats[s.seat].name}`}` : 'Leader of the opposition';
+    const role = pm ? (s.seat === 'saratov' ? tr('war.ministerPresidentAboardThe') : tr('war.ministerPresidentIn', { town: c.seats[s.seat].name })) : tr('war.leaderOfTheOpposition');
     return [
       h('div', { class: 'top' },
-        h('div', { class: 'date' }, h('strong', {}, label(s.t, s.span)), h('span', { class: G.inCrisis(s) ? 'crisis' : 'calm' }, G.inCrisis(s) ? 'Crisis: monthly turns' : 'Calm: quarterly turns'), position(role)),
+        h('div', { class: 'date' }, h('strong', {}, label(s.t, s.span, 'head')), h('span', { class: G.inCrisis(s) ? 'crisis' : 'calm' }, G.inCrisis(s) ? tr('war.crisisMonthlyTurns') : tr('war.calmQuarterlyTurns')), position(role)),
         h('div', { class: 'office' }, h('strong', {}, `${s.leader}, ${c.scenario.parties[s.party].abbr}`), h('span', {}, role)),
         tokens(s, G.maxActions(s)),
         menuButtons(app)),
       h('div', { class: 'gauges' },
-        gauge('Army', men(st.men), st.men / 40, 'Men under arms'),
-        gauge('Rifles', men(st.arms), st.arms / Math.max(st.men, 1), 'Men who can be armed', st.arms < st.men * 0.75 ? 'low' : ''),
-        gauge('Morale', Math.round(st.morale), st.morale / 100, 'Fighting spirit', low(st.morale, 30)),
-        gauge('Treasury', `${st.treasury.toFixed(0)} m`, st.treasury / 50, 'Million roubles', st.treasury + b.net < 0 ? 'low' : '', signed(b.net, 1)),
-        gauge('Food', Math.round(st.food), st.food / 100, 'Stores of grain and flour', low(st.food, 22), signed(b.food, 1)),
-        gauge('Public mood', Math.round(st.people), st.people / 100, 'How the country feels about its government', low(st.people, 28)),
-        gauge(pm ? 'Council' : 'Cabinet’s majority', Math.round(st.conf), st.conf / 100, pm ? 'The People’s Council’s confidence in you' : 'The People’s Council’s confidence in the cabinet', pm ? low(st.conf, 32) : ''),
-        gauge('Your party', Math.round(st.party), st.party / 60, 'Support for your party', low(st.party, 10)),
-        gauge('Standing', Math.round(st.recog), st.recog / 100, 'How seriously other countries take Latvia')),
+        gauge(tr('war.army'), men(st.men), st.men / 40, tr('war.menUnderArms')),
+        gauge(tr('war.rifles'), men(st.arms), st.arms / Math.max(st.men, 1), tr('war.menWhoCanBe'), st.arms < st.men * 0.75 ? 'low' : ''),
+        gauge(tr('war.morale'), Math.round(st.morale), st.morale / 100, tr('war.fightingSpirit'), low(st.morale, 30)),
+        gauge(tr('war.treasury'), tr('war.millions', { n: st.treasury.toFixed(0) }), st.treasury / 50, tr('war.millionRoubles'), st.treasury + b.net < 0 ? 'low' : '', signed(b.net, 1)),
+        gauge(tr('war.food'), Math.round(st.food), st.food / 100, tr('war.storesOfGrainAnd'), low(st.food, 22), signed(b.food, 1)),
+        gauge(tr('war.publicMood'), Math.round(st.people), st.people / 100, tr('war.howTheCountryFeels'), low(st.people, 28)),
+        gauge(pm ? tr('war.council') : tr('war.cabinetsMajority'), Math.round(st.conf), st.conf / 100, pm ? tr('war.thePeoplesCouncilsConfidence') : tr('war.thePeoplesCouncilsConfidence2'), pm ? low(st.conf, 32) : ''),
+        gauge(tr('war.yourParty'), Math.round(st.party), st.party / 60, tr('war.supportForYourParty'), low(st.party, 10)),
+        gauge(tr('war.standing'), Math.round(st.recog), st.recog / 100, tr('war.howSeriouslyOtherCountries'))),
     ];
   }
 
@@ -79,7 +82,7 @@ export function play(app) {
     const { s, c } = app;
     const total = parseMonth('1920-03') - parseMonth(c.scenario.start) + 2;
     return [belt(s, total, undefined, app.on), h('button', { type: 'button', id: 'end-turn', class: `primary end ${view.confirmEnd ? 'confirm' : ''}`, disabled: s.phase !== 'act', onclick: on.endTurn },
-      view.confirmEnd ? `End with ${s.ap} unused?` : s.span > 1 ? 'End quarter' : 'End month')];
+      view.confirmEnd ? tr('war.endWithUnused', { ap: s.ap }) : s.span > 1 ? tr('war.endQuarter') : tr('war.endMonth'))];
   }
 
   function sheet() {
@@ -92,7 +95,7 @@ export function play(app) {
   }
 
   return {
-    on, header, footer, sheet,
+    on, header, footer, sheet, noteOf,
     panel: () => renderPanel(app.s, app.c, view, app.on),
     draw: (selected) => drawMap(app.s, app.c, selected),
     help: () => helpSheet(app.on), sources: () => sourcesSheet(app.on),
@@ -100,7 +103,7 @@ export function play(app) {
     resume: (s) => G.resume(s, app.c),
     keep() { if (app.s.over && continuation(app.s, app.c).ok) Save.keepResult(resultOf(app.s, app.c)); },
     title: 'Latvia 1918',
-    blurb: 'You have a flag, a borrowed theatre and a few hundred men. Every army in the region is passing through. Last until the peace treaty.',
-    foot: 'November 1918 to August 1920, about 18 turns, 30 to 45 minutes.',
+    blurb: tr('war.youHaveAFlag'),
+    foot: tr('war.november1918ToAugust'),
   };
 }

@@ -1,6 +1,8 @@
 // Wording is kept apart from rules, so that it can be translated, or improved, without touching a number.
 // data/<chapter>/ holds the rules. data/lang/<language>/<chapter>/ holds every sentence, in the same shape.
 
+import { fill } from './language.js';
+
 const isObject = (x) => !!x && typeof x === 'object';
 
 /**
@@ -45,6 +47,6 @@ export function speaker(words) {
   return (key, map = {}) => {
     const text = key.split('.').reduce((x, k) => x?.[k], words);
     if (typeof text !== 'string') throw new Error(`No wording for ${key}`);
-    return text.replace(/\{(\w+)\}/g, (all, k) => (k in map ? String(map[k]) : all));
+    return fill(text, map);
   };
 }

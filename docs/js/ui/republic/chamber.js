@@ -1,5 +1,6 @@
 // The Saeima as a half-circle of seats, one dot for each deputy.
 import { h, svg } from '../dom.js';
+import { tr } from '../../engine/language.js';
 
 /** Seat positions for n deputies: concentric half-circles, filled from left to right. */
 function places(n) {
@@ -38,11 +39,11 @@ export function results(s, c) {
   const E = c.scenario.elections[s.chamber.no - 1];
   const real = E.invented ? null : E.base; // an election that never took place has nothing to be compared with
   const seats = Object.fromEntries(Object.entries(s.blocs).map(([k, b]) => [k, b.seats]));
-  return h('section', { class: 'results' }, hemicycle(c, seats, { centre: String(s.chamber.size), under: `turnout ${s.chamber.turnout}%`, own: s.bloc }),
-    h('table', {}, h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, ''), h('th', { scope: 'col' }, 'Seats'), h('th', { scope: 'col' }, 'Change'), real && h('th', { scope: 'col' }, 'In reality'))),
+  return h('section', { class: 'results' }, hemicycle(c, seats, { centre: String(s.chamber.size), under: tr('peace.turnout', { turnout: s.chamber.turnout }), own: s.bloc }),
+    h('table', {}, h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, ''), h('th', { scope: 'col' }, tr('peace.seats')), h('th', { scope: 'col' }, tr('peace.change')), real && h('th', { scope: 'col' }, tr('peace.inReality')))),
       h('tbody', {}, c.scenario.order.filter((id) => seats[id] || real?.[id]).sort((a, b) => seats[b] - seats[a]).map((id) => {
         const d = seats[id] - (s.chamber.before?.[id] ?? 0);
         return h('tr', { class: id === s.bloc ? 'mine' : '' }, h('th', { scope: 'row' }, swatch(id), c.scenario.blocs[id].short), h('td', {}, String(seats[id])), h('td', { class: d > 0 ? 'up' : d < 0 ? 'down' : '' }, d > 0 ? `+${d}` : d < 0 ? `−${-d}` : '0'), real && h('td', {}, String(real[id])));
       }))),
-    s.chamber.no === 1 && h('p', { class: 'small-print' }, 'Change is measured against the Constitutional Assembly, in per cent of its seats.'));
+    s.chamber.no === 1 && h('p', { class: 'small-print' }, tr('peace.changeIsMeasuredAgainst')));
 }

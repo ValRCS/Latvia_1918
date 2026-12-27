@@ -1,6 +1,7 @@
 // The score is counted on 14 May 1934, before the last choice, so that neither answer is the one that pays.
 import { clamp, heldBy } from './lang.js';
 import { monthKey } from '../calendar.js';
+import { tr } from '../language.js';
 
 const part = (x, most, lo = 25, hi = 88) => Math.round(clamp((x - lo) / (hi - lo), 0, 1) * most);
 
@@ -11,16 +12,16 @@ export function tally(s, c) {
   const works = Object.values(s.regions).filter((r) => r.owner === 'LV' && r.works >= 3).length;
   const held = heldBy(s, 'LV').length;
   const rows = [
-    ['Farms', part(st.farms, 11), 11],
-    ['Schools', part(st.schools, 11), 11],
-    ['Towns and work', part(st.towns, 9, 20, 75), 9],
-    ['Trade and money', part(st.trade, 6, 15, 70) + Math.round(clamp(st.money, 0, 6) * 0.5), 9],
-    ['Things built and finished', Math.min(16, Math.round(done * 1.15 + works * 0.95)), 16],
-    ['Standing abroad', part(st.recog, 8), 8],
-    ['Minorities treated fairly', part(st.fair, 8), 8],
-    ['Health of parliament', part(st.trust, 11, 20, 80), 11],
-    ['Territory', Math.round((held / 5) * 8) + (s.flags.regained ? 2 : 0), 10],
-    ['Your party', Math.round(clamp(st.party / (c.scenario.elections[3].base[s.bloc] * 1.5), 0, 1) * 7), 7],
+    [tr('score.farms'), part(st.farms, 11), 11],
+    [tr('score.schools'), part(st.schools, 11), 11],
+    [tr('score.townsAndWork'), part(st.towns, 9, 20, 75), 9],
+    [tr('score.tradeAndMoney'), part(st.trade, 6, 15, 70) + Math.round(clamp(st.money, 0, 6) * 0.5), 9],
+    [tr('score.thingsBuiltAndFinished'), Math.min(16, Math.round(done * 1.15 + works * 0.95)), 16],
+    [tr('score.standingAbroad'), part(st.recog, 8), 8],
+    [tr('score.minoritiesTreatedFairly'), part(st.fair, 8), 8],
+    [tr('score.healthOfParliament'), part(st.trust, 11, 20, 80), 11],
+    [tr('score.territory'), Math.round((held / 5) * 8) + (s.flags.regained ? 2 : 0), 10],
+    [tr('score.yourParty'), Math.round(clamp(st.party / (c.scenario.elections[3].base[s.bloc] * 1.5), 0, 1) * 7), 7],
   ];
   return { rows, total: Math.min(100, rows.reduce((a, r) => a + r[1], 0)) };
 }

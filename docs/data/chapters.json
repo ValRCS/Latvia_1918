@@ -1,15 +1,5 @@
 [
-  {
-    "id": "1918", "title": "The War of Independence", "years": "1918–1920", "status": "playable", "next": "1920",
-    "blurb": "From a borrowed theatre to a peace treaty.",
-    "continueIf": { "must": ["riga"], "regions": 3, "ceasefire": true }
-  },
-  {
-    "id": "1920", "title": "The Parliamentary Republic", "years": "1920–1934", "status": "playable", "next": "1934",
-    "blurb": "A hundred seats, two dozen parties and one budget."
-  },
-  {
-    "id": "1934", "title": "Between Two Neighbours", "years": "1934–1940", "status": "playable", "next": null,
-    "blurb": "Six years’ warning. With a parliament, or without."
-  }
+  {"id": "1918", "years": "1918–1920", "status": "playable", "next": "1920", "continueIf": {"must": ["riga"], "regions": 3, "ceasefire": true}},
+  {"id": "1920", "years": "1920–1934", "status": "playable", "next": "1934"},
+  {"id": "1934", "years": "1934–1940", "status": "playable", "next": null}
 ]

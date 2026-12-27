@@ -4,6 +4,7 @@ import { label, monthKey } from '../calendar.js';
 import { test } from './lang.js';
 import { report } from './reports.js';
 import { among, backPage, isOpen, onePublic } from '../press.js';
+import { fillAll } from '../language.js';
 
 /** The most stories in one number, without the leading article. */
 const MOST = 5;
@@ -28,8 +29,8 @@ export function buildPaper(s, c, { before, season, battles }) {
   for (const b of battles) {
     const r = c.regions[b.region]; const all = N.battles[b.held ? 'held' : 'lost'];
     const t = tell(all.filter((x) => (b.region === 'riga' ? x.riga : !x.riga)));
-    const put = (x) => x.replaceAll('{REGION}', r.name.toUpperCase()).replaceAll('{region}', r.name).replaceAll('{TOWN}', r.town.toUpperCase()).replaceAll('{town}', r.town).replaceAll('{dead}', String(Math.round(b.dead * 10) * 100));
-    items.push({ kind: 'war', w: (b.held ? 86 : 90) + (b.region === 'riga' ? 8 : 0), head: put(t.head), body: put(t.body) });
+    const said = fillAll({ head: t.head, body: t.body }, { REGION: r.name.toUpperCase(), region: r.name, TOWN: r.town.toUpperCase(), town: r.town, dead: Math.round(b.dead * 10) * 100 });
+    items.push({ kind: 'war', w: (b.held ? 86 : 90) + (b.region === 'riga' ? 8 : 0), ...said });
   }
   if (!lastNumber) {
     // An empty reserve is news once a year. The Finance Minister mentions it more often.

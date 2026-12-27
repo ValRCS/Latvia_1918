@@ -10,6 +10,7 @@ import { swatch } from '../republic/chamber.js';
 import { listing } from '../republic/words.js';
 import { chanceText, chanceWord, list, speaker } from './words.js';
 import { course } from './panels.js';
+import { thousands, tr } from '../../engine/language.js';
 
 /** The chances of an option: of the gamble itself, and of what matters afterwards. */
 export const oddsLines = (c) => (x) => {
@@ -21,7 +22,7 @@ export const oddsLines = (c) => (x) => {
 export function rollCall(s, c) {
   const t = speaker(c); const S = c.scenario;
   if (!s.flags.roll) return null;
-  return h('table', { class: 'change roll' }, h('caption', {}, t('ending.vote')), h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, h('span', { class: 'unseen' }, 'Party')), h('th', { scope: 'col' }, t('ending.no')), h('th', { scope: 'col' }, t('ending.yes')))),
+  return h('table', { class: 'change roll' }, h('caption', {}, t('ending.vote')), h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, h('span', { class: 'unseen' }, tr('last.party'))), h('th', { scope: 'col' }, t('ending.no')), h('th', { scope: 'col' }, t('ending.yes')))),
     h('tbody', {}, s.flags.roll.filter(([id]) => id).map(([id, seats, no]) => h('tr', {}, h('th', { scope: 'row' }, swatch(id), S.blocs[id].short), h('td', {}, String(no)), h('td', {}, String(seats - no)))),
       h('tr', { class: 'mine' }, h('th', { scope: 'row' }, ''), h('td', {}, String(s.flags.roll.reduce((a, r) => a + r[2], 0))), h('td', {}, String(s.flags.roll.reduce((a, r) => a + r[1] - r[2], 0))))));
 }
@@ -56,9 +57,9 @@ export function endingSheet(s, c, on) {
     h('table', { class: 'change' }, h('tbody', {}, o.rows.map(([id, v, m]) => h('tr', {}, h('th', { scope: 'row' }, t(`score.${id}`)), h('td', {}, `${v} / ${m}`))))),
     o.free && h('p', { class: 'small-print' }, t('ending.free')),
     playback(s, c), rollCall(s, c), toldChart(s, c),
-    h('section', {}, h('h3', {}, t('ending.saved')), h('p', { class: 'end-text' }, `${built.length ? `${listing(built)}.` : t('ending.built')} ${o.dead ? t('ending.dead', { n: (Math.round(o.dead * 10) * 100).toLocaleString('en-GB') }) : ''}`)),
+    h('section', {}, h('h3', {}, t('ending.saved')), h('p', { class: 'end-text' }, `${built.length ? `${listing(built)}.` : t('ending.built')} ${o.dead ? t('ending.dead', { n: thousands(Math.round(o.dead * 10) * 100) }) : ''}`)),
     course(s, c, { print: true }), h('h3', {}, t('ending.fronts')), frontPages(s, on),
-    h('div', { class: 'sheet-actions' }, picture(s, c), on.saves('Save'), h('button', { type: 'button', class: 'primary', onclick: on.newGame }, t('ending.again'))));
+    h('div', { class: 'sheet-actions' }, picture(s, c), on.saves(tr('last.save')), h('button', { type: 'button', class: 'primary', onclick: on.newGame }, t('ending.again'))));
 }
 
 /** **bold** in a sentence of the wording files. */
@@ -67,7 +68,7 @@ export function helpSheet(c, on) {
   const t = speaker(c); const H = list(c, 'help');
   return h('article', { class: 'doc' }, h('h1', { id: 'sheet-title' }, H.title), h('p', {}, H.intro),
     H.parts.map(([title, ps, key], i) => [h('h2', {}, title), ps.map((p) => h('p', {}, rich(p), i === H.parts.length - 1 && on.openDrive() && H.drive)), key && signKey(key)]),
-    h('h2', {}, H.beltTitle), h('ul', {}, Object.values(list(c, 'belt')).map((m) => h('li', {}, m))),
+    h('h2', {}, H.beltTitle), h('ul', {}, Object.values(list(c, 'belt')).map((m) => h('li', {}, m.join(': ')))),
     h('div', { class: 'sheet-actions' }, h('button', { type: 'button', class: 'primary', onclick: on.closeModal }, t('help.back'))));
 }
 export function sourcesSheet(c, on) {

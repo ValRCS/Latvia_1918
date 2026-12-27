@@ -4,9 +4,9 @@ import { ownDice, pick, rand } from './rng.js';
 import { label, monthKey, yearOf, monthOf } from './calendar.js';
 import { test, heldBy } from './dsl.js';
 import { among, backPage, isOpen, onePublic } from './press.js';
+import { fill, thousands, tr } from './language.js';
 
-const fill = (text, map) => text.replace(/\{(\w+)\}/g, (m, k) => map[k] ?? m);
-const round = (men) => (men * 1000 < 60 ? 'a few dozen' : men < 1 ? `some ${Math.round(men * 20) * 50}` : `about ${(Math.round(men * 10) * 100).toLocaleString('en-GB')}`);
+const round = (men) => (men * 1000 < 60 ? tr('losses.few') : men < 1 ? tr('losses.some', { n: Math.round(men * 20) * 50 }) : tr('losses.about', { n: thousands(Math.round(men * 10) * 100) }));
 
 function battleItem(d, c, r) {
   const N = c.news.battles;
@@ -15,13 +15,13 @@ function battleItem(d, c, r) {
   const table = N[key];
   const specific = table[`${r.side}.${r.region}`] ?? table[r.side] ?? table.any;
   const t = pick(d, specific);
-  const map = { region: region.name, town: region.town, TOWN: region.town.toUpperCase(), REGION: region.name.toUpperCase(), side: c.sides[r.side].plural, Side: c.sides[r.side].plural.replace(/^the /, 'The '), lost: round(r.casualties ?? 0) };
+  const map = { region: region.name, town: region.town, TOWN: region.town.toUpperCase(), REGION: region.name.toUpperCase(), side: c.sides[r.side].plural, Side: c.sides[r.side].plural.replace(/^./, (x) => x.toUpperCase()), lost: round(r.casualties ?? 0) };
   let body = fill(t.body, map);
   if (r.type === 'gained') {
     const who = r.to === 'GER' ? N.flags.GER : r.to === 'EST' ? N.flags.EST : r.mine && r.polish ? N.flags.polish : r.mine && r.estonian ? N.flags.withEstonians : r.mine ? N.flags.LV : r.estonian ? N.flags.north : '';
     body = `${body} ${fill(who, map)}`.trim();
   }
-  if (r.casualties > 0.02 && ['held', 'lost', 'repulsed', 'gained'].includes(r.type)) body += ` Our losses: ${round(r.casualties)} killed, wounded and missing.`;
+  if (r.casualties > 0.02 && ['held', 'lost', 'repulsed', 'gained'].includes(r.type)) body += ` ${tr('losses.ours', { n: round(r.casualties) })}`;
   const weight = { lost: 88, held: 74, gained: 90, repulsed: 66, walkover: 76 }[key] + (r.region === 'riga' ? 9 : 0);
   return { w: weight, kind: 'war', head: fill(t.head, map), body };
 }

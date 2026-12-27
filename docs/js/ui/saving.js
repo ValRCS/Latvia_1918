@@ -5,25 +5,13 @@ import { h } from './dom.js';
 import { moment } from './format.js';
 import { DriveError, makeDrive, validClient } from './drive.js';
 import * as Save from './save.js';
+import { table, tr } from '../engine/language.js';
 
 const TARGET = 'latvia.save'; // where the Save button saves in this browser: 'drive' or 'file'
 const target = (to) => { try { if (to) localStorage.setItem(TARGET, to); return localStorage.getItem(TARGET); } catch { return null; } };
 
-const TROUBLE = {
-  popup: 'The browser blocked Google’s window. Allow pop-ups for this page, then try again.',
-  closed: 'Google’s window was closed before it had finished.',
-  denied: 'Google did not give the game permission to keep files there.',
-  script: 'Google’s sign-in could not be loaded. Check your connection. A content blocker can also cause this.',
-  offline: 'Google Drive did not answer. Check your connection.',
-  again: 'Google wants you to sign in again.',
-  busy: 'Google Drive is busy. Try again in a minute.',
-  full: 'This Google Drive is full.',
-  policy: 'The organisation behind this account does not let the game use Google Drive. Try another account.',
-  gone: 'That file is no longer in Google Drive.',
-  disabled: 'The game’s owner still has to switch on the Google Drive API for it.',
-  unreadable: 'That file is not a campaign this version can open.',
-};
-const explain = (e) => (e instanceof DriveError ? TROUBLE[e.code] ?? `Google Drive refused: ${e.message}` : `Something went wrong: ${e.message}`);
+const TROUBLE = table('saving.trouble');
+const explain = (e) => (e instanceof DriveError ? TROUBLE[e.code] ?? tr('saving.googleDriveRefused', { message: e.message }) : tr('saving.somethingWentWrong', { message: e.message }));
 const SHOWN = 40;
 
 /** app: { s, c, view, render }. put(s) makes a loaded campaign the present one. */
@@ -57,7 +45,7 @@ export function makeSaving(app, put) {
     const s = current();
     Save.exportFile(s, app.s ? app.c : await app.contentOf(s));
     if (view.modal === 'where') { target('file'); view.modal = null; app.render(); }
-    say('file', 'Saved', 2000);
+    say('file', tr('saving.saved'), 2000);
   }
 
   /** Signs in, then works; once more if Google has forgotten the sign-in in the meantime. False if something newer took over. */
@@ -78,7 +66,7 @@ export function makeSaving(app, put) {
     const file = { ...Save.card(s, c), text: Save.fileText(s, c) };
     const snapshot = JSON.parse(JSON.stringify(s));
     const mine = ++run;
-    say('drive', 'Asking Google…');
+    say('drive', tr('saving.askingGoogle'));
     try {
       const done = await withDrive(mine, async () => {
         sending = true;
@@ -88,13 +76,13 @@ export function makeSaving(app, put) {
       });
       if (!done) return;
       target('drive');
-      say('drive', 'Saved', 2500);
+      say('drive', tr('saving.saved'), 2500);
       if (view.modal === 'where' || (view.modal === 'drive' && sheet.saving)) view.modal = null;
       app.render();
     } catch (e) {
       if (e.code === 'superseded') return;
       say('drive', null);
-      show({ stage: 'failed', saving: true, error: explain(e) });
+      show({ stage: 'failed', saving: true, error: e });
     }
   }
 
@@ -106,7 +94,7 @@ export function makeSaving(app, put) {
     show({ stage, retry });
     try { await withDrive(mine, () => work(mine), choose); } catch (e) {
       if (e.code === 'superseded' || mine !== run || view.modal !== 'drive') return;
-      show({ stage: 'failed', error: explain(e), retry });
+      show({ stage: 'failed', error: e, retry });
     }
   }
   const open = ({ choose = false } = {}) => ask('asking', async (mine) => {
@@ -136,50 +124,50 @@ export function makeSaving(app, put) {
   // ---------------------------------------------------------- sheets
 
   const paper = (title, ...body) => h('article', { class: 'doc menu' }, h('h1', { id: 'sheet-title' }, title), body);
-  const back = (words = 'Back') => h('button', { type: 'button', onclick: app.on.closeModal }, words);
+  const back = (words = tr('saving.back')) => h('button', { type: 'button', onclick: app.on.closeModal }, words);
   const primary = (words, onclick) => h('button', { type: 'button', class: 'primary', onclick }, words);
 
   /** The first time Save is pressed in a browser. */
-  const whereSheet = () => paper('Where to save?',
-    h('p', {}, 'The Save button will use the same place from now on. The other one stays in the menu.'),
+  const whereSheet = () => paper(tr('saving.whereToSave'),
+    h('p', {}, tr('saving.theSaveButtonWill')),
     h('div', { class: 'menu-list' },
-      button('drive', 'Google Drive'),
-      h('p', { class: 'under' }, 'You can go on from any computer where you are signed in to Google. Google asks for your permission the first time. The game sees only the files it makes itself.'),
-      button('file', 'A file on this computer'),
-      h('p', { class: 'under' }, 'It goes to your downloads. You carry it to the other computer yourself.')),
+      button('drive', tr('saving.googleDrive')),
+      h('p', { class: 'under' }, tr('saving.youCanGoOn')),
+      button('file', tr('saving.aFileOnThis')),
+      h('p', { class: 'under' }, tr('saving.itGoesToYour'))),
     h('div', { class: 'sheet-actions' }, back()));
 
   const entry = (f) => h('li', {}, h('button', { type: 'button', 'data-file': f.id, onclick: () => read(f, sheet.files) },
-    h('strong', {}, f.about.who ?? f.name), h('span', {}, [f.about.when, f.about.over === '1' ? null : f.about.turn && `turn ${f.about.turn}`].filter(Boolean).join(', ')),
-    h('small', {}, `${f.about.years ? `Chapter ${f.about.years}. ` : ''}Saved ${moment(f.saved)}`)));
+    h('strong', {}, f.about.who ?? f.name), h('span', {}, [Save.reachedBy(f.about), f.about.over === '1' ? null : f.about.turn && tr('saving.turn', { turn: f.about.turn })].filter(Boolean).join(', ')),
+    h('small', {}, tr('saving.saved2', { x: f.about.years ? tr('saving.chapter', { years: f.about.years }) : '', when: moment(f.saved) }))));
 
   function driveSheet() {
     const { stage, files, folder, error, retry, saving } = sheet;
-    if (stage === 'asking') return paper('Google Drive', h('p', {}, 'Google opens a small window to ask which account to use and whether the game may keep files there. If you do not see one, the browser may have blocked it.'), h('div', { class: 'sheet-actions' }, back(), h('button', { type: 'button', onclick: retry }, 'Open the window again')));
-    if (stage === 'reading' || stage === 'opening') return paper('Google Drive', h('p', { role: 'status' }, stage === 'reading' ? 'Looking for your campaigns…' : 'Opening the campaign…'), h('div', { class: 'sheet-actions' }, back()));
-    if (stage === 'failed') return paper(saving ? 'Not saved to Google Drive' : 'Google Drive', h('p', { role: 'alert' }, error), saving && h('p', {}, Save.storageWorks ? 'Your campaign is still kept in this browser.' : 'This browser is not keeping campaigns either, so save yours to a file.'),
-      h('div', { class: 'sheet-actions' }, back(), saving && button('file', 'Save to a file instead'), saving ? button('drive', 'Try again', { class: 'primary' }) : primary('Try again', retry)));
+    if (stage === 'asking') return paper(tr('saving.googleDrive'), h('p', {}, tr('saving.googleOpensASmall')), h('div', { class: 'sheet-actions' }, back(), h('button', { type: 'button', onclick: retry }, tr('saving.openTheWindowAgain'))));
+    if (stage === 'reading' || stage === 'opening') return paper(tr('saving.googleDrive'), h('p', { role: 'status' }, stage === 'reading' ? tr('saving.lookingForYourCampaigns') : tr('saving.openingTheCampaign')), h('div', { class: 'sheet-actions' }, back()));
+    if (stage === 'failed') return paper(saving ? tr('saving.notSavedToGoogle') : tr('saving.googleDrive'), h('p', { role: 'alert' }, explain(error)), saving && h('p', {}, Save.storageWorks ? tr('saving.yourCampaignIsStill') : tr('saving.thisBrowserIsNot')),
+      h('div', { class: 'sheet-actions' }, back(), saving && button('file', tr('saving.saveToAFile')), saving ? button('drive', tr('saving.tryAgain'), { class: 'primary' }) : primary(tr('saving.tryAgain'), retry)));
     const account = drive.account();
-    return paper('Open from Google Drive',
-      files.length ? h('ul', { class: 'campaigns' }, files.slice(0, SHOWN).map(entry)) : h('p', {}, 'There are no campaigns here yet. Save one to Google Drive, and it will be here on every computer where you sign in to the same account.'),
-      files.length > SHOWN && h('p', {}, `These are the newest ${SHOWN} of ${files.length}. The rest are in the folder.`),
-      h('p', { class: 'small-print' }, account ? `The Google Drive of ${account}. ` : '', folder && h('a', { href: folder, target: '_blank', rel: 'noopener' }, 'Open the folder'), folder && '. You may rename it or move it inside your other folders, and the game will still find it. ', 'The game sees only the files it made itself. ', h('a', { href: 'privacy.html', target: '_blank', rel: 'noopener' }, 'What the game keeps, and where'), '.'),
-      h('div', { class: 'sheet-actions' }, h('button', { type: 'button', onclick: () => open({ choose: true }) }, 'Another account'), h('button', { type: 'button', onclick: stop }, 'Stop using Drive here'), back()));
+    return paper(tr('saving.openFromGoogleDrive'),
+      files.length ? h('ul', { class: 'campaigns' }, files.slice(0, SHOWN).map(entry)) : h('p', {}, tr('saving.thereAreNoCampaigns')),
+      files.length > SHOWN && h('p', {}, tr('saving.theseAreTheNewest', { SHOWN, length: files.length })),
+      h('p', { class: 'small-print' }, account ? tr('saving.theGoogleDriveOf', { account }) : '', folder && h('a', { href: folder, target: '_blank', rel: 'noopener' }, tr('saving.openTheFolder')), folder && tr('saving.youMayRenameIt'), tr('saving.theGameSeesOnly'), h('a', { href: 'privacy.html', target: '_blank', rel: 'noopener' }, tr('saving.whatTheGameKeeps')), '.'),
+      h('div', { class: 'sheet-actions' }, h('button', { type: 'button', onclick: () => open({ choose: true }) }, tr('saving.anotherAccount')), h('button', { type: 'button', onclick: stop }, tr('saving.stopUsingDriveHere')), back()));
   }
   function stop() { drive.forget(); target('file'); view.modal = 'menu'; app.render(); }
 
   function replaceSheet() {
     const { own, s } = next;
     const what = (x) => `${x.leader}, ${Save.reached(x)}`;
-    return paper('Replace the campaign in this browser?',
-      h('p', {}, h('strong', {}, 'Here now: '), what(own)), h('p', {}, h('strong', {}, 'To be opened: '), what(s)),
-      h('p', {}, 'The campaign here has decisions that the other one does not. It will be set aside, and the first screen can bring it back until another one is replaced.'),
-      h('div', { class: 'sheet-actions' }, back('Keep it'), keep(own), primary('Replace it', () => { Save.setAside(Save.chapterOf(own), own); return put(s); })));
+    return paper(tr('saving.replaceTheCampaignIn'),
+      h('p', {}, h('strong', {}, tr('saving.hereNow')), what(own)), h('p', {}, h('strong', {}, tr('saving.toBeOpened')), what(s)),
+      h('p', {}, tr('saving.theCampaignHereHas')),
+      h('div', { class: 'sheet-actions' }, back(tr('saving.keepIt')), keep(own), primary(tr('saving.replaceIt'), () => { Save.setAside(Save.chapterOf(own), own); return put(s); })));
   }
-  async function keepOwn(own) { Save.exportFile(own, await app.contentOf(own)); say('file', 'Saved'); }
+  async function keepOwn(own) { Save.exportFile(own, await app.contentOf(own)); say('file', tr('saving.saved')); }
 
   /** For other sheets that are about to replace a campaign. */
-  const keep = (own) => h('button', { type: 'button', 'data-save': 'file', 'data-words': 'Save it to a file first', onclick: () => keepOwn(own) }, 'Save it to a file first');
+  const keep = (own) => h('button', { type: 'button', 'data-save': 'file', 'data-words': 'Save it to a file first', onclick: () => keepOwn(own) }, tr('saving.saveItToA'));
 
   return {
     keep,
@@ -195,12 +183,12 @@ export function makeSaving(app, put) {
     /** The Save button at the top and below dispatches. */
     main(props, long = false) {
       const to = drive ? target() : 'file';
-      if (to === 'drive') return button('drive', 'Save to Drive', { ...props, title: 'Save the whole campaign to Google Drive' });
-      if (to) return button('file', long ? 'Save to a file' : 'Save', { ...props, title: 'Write the whole campaign to a file, for another browser or computer' });
-      return h('button', { type: 'button', ...props, onclick: () => { view.modal = 'where'; app.render(); } }, 'Save');
+      if (to === 'drive') return button('drive', tr('saving.saveToDrive'), { ...props, title: tr('saving.saveTheWholeCampaign') });
+      if (to) return button('file', long ? tr('saving.saveToAFile2') : tr('saving.save'), { ...props, title: tr('saving.writeTheWholeCampaign') });
+      return h('button', { type: 'button', ...props, onclick: () => { view.modal = 'where'; app.render(); } }, tr('saving.save'));
     },
     /** Both places, spelled out. */
-    both: (words, props) => [drive && button('drive', `${words} to Google Drive`, props), button('file', `${words} to a file`, props)],
+    both: (words, props) => [drive && button('drive', tr('saving.toGoogleDrive', { words }), props), button('file', tr('saving.toAFile', { words }), props)],
     /** Null when Drive is not set up. */
     open: () => (drive ? () => open() : null),
     take,

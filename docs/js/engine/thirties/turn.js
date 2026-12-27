@@ -4,6 +4,7 @@
 
 import * as lang from './lang.js';
 import { WORDS, makeCycle, merge, pickFresh } from '../cycle.js';
+import { fill as filled, fillAll } from '../language.js';
 import { hashSeed, rand, pick } from '../rng.js';
 import { label, monthOf, parseMonth, yearOf } from '../calendar.js';
 import { comes, mayCome } from '../arrivals.js';
@@ -150,13 +151,12 @@ function fill(s, c, plain) {
   if (!e.dynamic) return e;
   const x = s.extra[e.id];
   if (!x) return null;
-  let out = JSON.stringify(e);
-  const put = (key, value) => { out = out.replaceAll(`{${key}}`, value); };
-  if (x.bloc) { const [pretext, gift] = c.news.pretexts[x.pretext].words; out = out.replaceAll('@bloc', x.bloc); put('bloc', c.scenario.blocs[x.bloc].name); put('pretext', pretext); put('gift', gift); }
-  if (x.chair) { const r = c.news.refusals[x.over]; put('name', c.name(x.name)); put('chair', c.scenario.chairs[x.chair].name); put('matter', r.matter); put('reason', r.reason); out = out.replaceAll('@chair', x.chair); }
-  if (x.round) put('round', c.say(`engine.round${x.round}`));
-  if ('yes' in x) { put('yes', String(x.yes)); put('no', String(x.no)); }
-  return JSON.parse(out);
+  let out = JSON.stringify(e); const map = {};
+  if (x.bloc) { const [pretext, gift] = c.news.pretexts[x.pretext].words; out = out.replaceAll('@bloc', x.bloc); Object.assign(map, { bloc: c.scenario.blocs[x.bloc].name, pretext, gift }); }
+  if (x.chair) { const r = c.news.refusals[x.over]; out = out.replaceAll('@chair', x.chair); Object.assign(map, { name: c.name(x.name), chair: c.scenario.chairs[x.chair].name, matter: r.matter, reason: r.reason }); }
+  if (x.round) map.round = c.say(`engine.round${x.round}`);
+  if ('yes' in x) Object.assign(map, { yes: x.yes, no: x.no });
+  return fillAll(JSON.parse(out), map);
 }
 
 export const lobbyChance = (s, c) => clamp((s.office === 'minister' ? 0.55 : 0.3) + (s.stats.party - P.baseline(s, c)) * 0.015 + (50 - (s.cabinet?.strength ?? 50)) * 0.005, 0.1, 0.85);
@@ -297,7 +297,7 @@ function perform(s, c, a, target, chances) {
     const name = (leader || target === 'army' ? c.scenario.pillars : c.scenario.blocs)[target].name;
     const list = leader ? c.news.audiences : c.news.dinners;
     const path = leader || target === 'army' ? `mood.${target}` : `bloc.${target}`;
-    return { ...sure, deltas: apply(s, c, [[path, leader ? 11 : s.office === 'pm' && s.cabinet.in.includes(target) ? 13 : 9], ...(leader ? [['candour', 0.8]] : [])]), text: list[pickFresh(s, list.length, 'dinners')].text.replaceAll('{who}', name).replace(/^./, (x) => x.toUpperCase()), title: text(c, leader ? 'audience' : 'dinner', { who: name }) };
+    return { ...sure, deltas: apply(s, c, [[path, leader ? 11 : s.office === 'pm' && s.cabinet.in.includes(target) ? 13 : 9], ...(leader ? [['candour', 0.8]] : [])]), text: filled(list[pickFresh(s, list.length, 'dinners')].text, { who: name }), title: text(c, leader ? 'audience' : 'dinner', { who: name }) };
   }
   if (a.special === 'appoint') {
     const [chair, kind] = target.split(':');
@@ -484,8 +484,8 @@ function toldNow(s, c) { const [lo, hi] = spread(s, c, (v) => v.stats.people); r
 function politicsNote(s, c, e) {
   const x = pick(s, c.news.politics[e.type]);
   const name = e.bloc ? c.scenario.blocs[e.bloc].name : '';
-  const put = (t) => t.replaceAll('{BLOC}', name.toUpperCase()).replaceAll('{bloc}', name).replaceAll('{leader}', s.leader).replaceAll('{LEADER}', s.leader.toUpperCase());
-  return { w: { walkout: 74, fallen: 92, rivalfell: 80 }[e.type], kind: 'politics', head: put(x.head), body: put(x.body) };
+  const said = fillAll({ head: x.head, body: x.body }, { BLOC: name.toUpperCase(), bloc: name, leader: s.leader, LEADER: s.leader.toUpperCase() });
+  return { w: { walkout: 74, fallen: 92, rivalfell: 80 }[e.type], kind: 'politics', ...said };
 }
 const rounded = (st) => Object.fromEntries(Object.entries(st).map(([k, v]) => [k, Math.round(v * 10) / 10]));
 const motif = (s) => ['cross', 'star', 'chevron', 'zigzag'].find((k) => s.marks.includes(k)) ?? 'jumis';

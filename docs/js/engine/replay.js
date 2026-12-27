@@ -37,8 +37,8 @@ export function command(G, s, c, x) {
 /** What happens between commands: the end of a turn, and folding the newspaper. */
 const onward = (G, s, c) => { if (s.phase === 'paper') G.closePaper(s, c); else if (s.phase === 'act') G.endTurn(s, c); else throw new Error(`The record does not fit: turn ${s.turn}, ${s.phase}`); };
 
-/** saved: a campaign. contentFor(print): the content with those rules. Returns the campaign as it comes out. */
-export function replay(saved, contentFor) {
+/** saved: a campaign. contentFor(print): the content with those rules. told(x, out): hears what came of each command. Returns the campaign as it comes out. */
+export function replay(saved, contentFor, told = () => {}) {
   const problem = whyNot(saved);
   if (problem) throw new Error(problem);
   const G = turnsOf(saved);
@@ -47,7 +47,7 @@ export function replay(saved, contentFor) {
   const s = G.newGame(c, { ...structuredClone(opening), seed: saved.seed });
   for (const x of saved.log) {
     while (s.turn < x.turn || s.phase === 'paper') onward(G, s, c);
-    if (x.do === 'rules') { c = contentFor(x.to); G.resume(s, c); } else command(G, s, c, x);
+    if (x.do === 'rules') { c = contentFor(x.to); G.resume(s, c); } else told(x, command(G, s, c, x));
   }
   for (let guard = 0; s.turn < saved.turn || s.phase !== saved.phase; guard++) { if (guard > 60) throw new Error('The record does not lead to where the campaign is'); onward(G, s, c); }
   return s;
@@ -56,10 +56,27 @@ export function replay(saved, contentFor) {
 const short = (x) => hashSeed(JSON.stringify(x)).toString(36);
 /** What happened in a campaign, without a word of how it was told: one print for each turn, and one for the end. */
 export function facts(s) {
-  const { rumours, ...flags } = s.flags; // headlines
-  const { t, turn, phase, office, rng, stats, rel, regions, done, cool, blocs, pillars, projects, chairs, forces, cabinet } = s;
+  const { rumours, metAbroad, ...flags } = s.flags; // headlines, and a note of the screen
+  const { t, turn, phase, office, rng, stats, rel, regions, done, cool, blocs, pillars, projects, chairs, forces } = s;
+  const promises = s.cabinet?.promises && Object.fromEntries(Object.entries(s.cabinet.promises).map(([id, list]) => [id, list.map(({ label, ...p }) => p)]));
+  const cabinet = promises ? { ...s.cabinet, promises } : s.cabinet;
   return {
     turns: s.history.map((x) => short([x.t, x.office, x.motif, x.stats])),
     end: short({ t, turn, phase, office, rng, stats, rel, regions, done, cool, blocs, pillars, projects, chairs, forces, cabinet, flags, score: s.over?.score ?? null }),
   };
+}
+
+/**
+ * The same campaign in other words. A campaign is full of finished sentences: newspapers, headlines, results. In another language it is played
+ * again in silence, and comes out the same in every figure. contentFor(print): the content with those rules, in the language wanted.
+ * Returns { s, acted, answered }: the campaign, and what came of the last decision and of the last answer to a dispatch.
+ * Returns null if it cannot be told again: then it goes on as it is, and what was printed stays as it was printed.
+ */
+export function retell(saved, contentFor) {
+  if (whyNot(saved)) return null;
+  const last = {}; let s;
+  try { s = replay(saved, contentFor, (x, out) => { last[x.do === 'act' ? 'acted' : ['decide', 'respond'].includes(x.do) ? 'answered' : 'other'] = { x, out }; }); } catch { return null; }
+  if (JSON.stringify(facts(s)) !== JSON.stringify(facts(saved))) return null;
+  if (saved.flags.metAbroad) s.flags.metAbroad = true;
+  return { s: Object.assign(s, { build: saved.build, begun: saved.begun }), acted: last.acted, answered: last.answered };
 }

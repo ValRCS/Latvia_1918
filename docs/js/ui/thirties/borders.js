@@ -4,6 +4,7 @@ import { drawPeace, layer, showForces, warArrow } from '../map.js';
 import { forces1934 } from '../../engine/thirties/forces.js';
 import { parseMonth as T } from '../../engine/calendar.js';
 import { chanceText, list } from './words.js';
+import { tr, words } from '../../engine/language.js';
 import { isGone, standing } from '../../engine/thirties/situation.js';
 
 // Pieces of a country that change hands: the outline of the old owner, seen through a rough window. Approximate, like all outer borders here.
@@ -46,7 +47,7 @@ export function drawThirties(s, c, selected) {
 
   const g = layer('.overlay');
   const guests = s.flags.guests || (s.flags.oldBases ? 1 : 0);
-  if (guests && !s.flags.fallen) for (const [name, dx, dy] of HARBOURS.kurzeme.slice(0, guests === 1 ? 1 : 2)) { const [x, y] = c.map.cities[name]; g.append(anchor(x + dx, y + dy, `Soviet base, ${name}`)); }
+  if (guests && !s.flags.fallen) for (const [name, dx, dy] of HARBOURS.kurzeme.slice(0, guests === 1 ? 1 : 2)) { const [x, y] = c.map.cities[name]; g.append(anchor(x + dx, y + dy, tr('map.base', { town: words('towns')[name] ?? name }))); }
   if (s.phase !== 'act') return;
   const F = forces1934(s, c);
   for (const { region } of F.fronts) g.append(warArrow(s, c, region));

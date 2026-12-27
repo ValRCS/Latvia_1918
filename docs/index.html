@@ -9,25 +9,28 @@
   <meta property="og:title" content="Latvia 1918–1940">
   <meta property="og:description" content="A flag, a borrowed theatre and a few hundred men. Then a hundred deputies and one budget. Then two large neighbours.">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="lv" href="https://valrcs.github.io/Latvia_1918/lv/">
+  <link rel="alternate" hreflang="en" href="https://valrcs.github.io/Latvia_1918/">
   <link rel="preload" href="assets/fonts/league-gothic-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/republic.css">
   <link rel="stylesheet" href="css/thirties.css">
 </head>
 <body>
-  <main id="start"><p class="loading">Loading…</p></main>
+  <main id="start"><p class="loading" data-words="page.loading">Loading…</p></main>
   <div id="game" hidden>
     <header id="header"></header>
     <main id="board">
-      <div id="map"><p id="cue" hidden>Every country and region on the map can be selected</p></div>
-      <nav id="neighbours" aria-label="Neighbouring countries"></nav>
-      <aside id="panel" aria-label="Your desk"></aside>
+      <div id="map"><p id="cue" data-words="page.cue" hidden>Every country and region on the map can be selected</p></div>
+      <nav id="neighbours" data-label="page.neighbours" aria-label="Neighbouring countries"></nav>
+      <aside id="panel" data-label="page.desk" aria-label="Your desk"></aside>
     </main>
     <footer id="footer"></footer>
   </div>
   <p id="newer" role="status" hidden></p>
+  <p id="notice" role="status" hidden></p>
   <dialog id="sheet" aria-labelledby="sheet-title" tabindex="-1"></dialog>
-  <noscript><p class="loading">This game needs JavaScript.</p></noscript>
+  <noscript><p class="loading">This game needs JavaScript. <span lang="lv">Šai spēlei vajag JavaScript.</span></p></noscript>
   <script type="module" src="js/main.js"></script>
 </body>
 </html>

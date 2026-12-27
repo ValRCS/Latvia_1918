@@ -834,11 +834,11 @@
       "of": "out of 100"
     },
     "belt": {
-      "star": "Auseklis, the morning star: something finished",
-      "chevron": "Chevron: a change in politics",
-      "zigzag": "Zigzag: a line that held, or a partner that left",
-      "jumis": "Jumis, the double ear: a quiet turn",
-      "cross": "Crossed threads: something lost"
+      "star": ["Auseklis, the morning star", "something finished"],
+      "chevron": ["Chevron", "a change in politics"],
+      "zigzag": ["Zigzag", "a line that held, or a partner that left"],
+      "jumis": ["Jumis, the double ear", "a quiet turn"],
+      "cross": ["Crossed threads", "something lost"]
     },
     "help": {
       "title": "How to play",

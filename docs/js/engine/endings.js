@@ -1,4 +1,5 @@
 import { heldBy, clamp } from './dsl.js';
+import { tr } from './language.js';
 
 const VALUE = { riga: 16, kurzeme: 9, zemgale: 9, vidzeme: 9, latgale: 9 };
 
@@ -6,12 +7,12 @@ export function score(s) {
   const st = s.stats;
   const land = heldBy(s, 'LV').reduce((a, r) => a + VALUE[r], 0);
   const rows = [
-    ['Territory held', Math.round(land), 52],
-    ['Peace treaty signed', Math.round((s.flags.treaty ? 12 : s.flags.armistice ? 4 : 0) * (land / 52)), 12],
-    ['Constitutional Assembly elected', s.flags.elected ? 8 : 0, 8],
-    ['Standing abroad', Math.round(clamp(st.recog, 0, 100) * 0.07), 7],
-    ['Public mood', Math.round(clamp(st.people, 0, 100) * 0.07), 7],
-    ['Your party', Math.round((s.office === 'pm' ? 6 : 0) + clamp(st.party / 60, 0, 1) * 8), 14],
+    [tr('score.territoryHeld'), Math.round(land), 52],
+    [tr('score.peaceTreatySigned'), Math.round((s.flags.treaty ? 12 : s.flags.armistice ? 4 : 0) * (land / 52)), 12],
+    [tr('score.constitutionalAssemblyElected'), s.flags.elected ? 8 : 0, 8],
+    [tr('score.standingAbroad'), Math.round(clamp(st.recog, 0, 100) * 0.07), 7],
+    [tr('score.publicMood'), Math.round(clamp(st.people, 0, 100) * 0.07), 7],
+    [tr('score.yourParty'), Math.round((s.office === 'pm' ? 6 : 0) + clamp(st.party / 60, 0, 1) * 8), 14],
   ];
   return { rows, total: rows.reduce((a, r) => a + r[1], 0) };
 }

@@ -4,8 +4,9 @@
 import { register, heldBy, clamp, soften } from './dsl.js';
 import { parseMonth } from './calendar.js';
 import { between, noise } from './rng.js';
+import { tr } from './language.js';
 
-const RIVAL_HEAD = { lzs: 'a Democratic–Radical cabinet', lsdsp: 'the Farmers’ Union cabinet', dem: 'the Farmers’ Union cabinet' };
+const rivals = (party) => tr(party === 'lzs' ? 'turn.aDemocraticRadicalCabinet' : 'turn.theFarmersUnionCabinet');
 
 /** Volunteers: more territory and more goodwill mean more men. */
 register('recruit', (s, ctx, scale = 1) => {
@@ -76,7 +77,7 @@ register('leaveOffice', (s) => {
   s.stats.conf = 52;
   s.flags.outSince = s.t;
   s.flags.timesOut = (s.flags.timesOut ?? 0) + 1;
-  s.cabinetName = RIVAL_HEAD[s.party];
+  s.cabinetName = rivals(s.party);
 });
 
 register('takeOffice', (s) => {

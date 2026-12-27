@@ -4,6 +4,7 @@
 
 import * as lang from './lang.js';
 import { WORDS, makeCycle, merge, pickFresh } from '../cycle.js';
+import { fill as filled, fillAll, tr, words } from '../language.js';
 import { hashSeed, rand, pick } from '../rng.js';
 import { label, monthOf, parseMonth, yearOf } from '../calendar.js';
 import { comes, mayCome } from '../arrivals.js';
@@ -122,18 +123,14 @@ export const mine = (s, e) => s.office === 'pm' || !!e.personal || (s.office ===
 function fill(s, c, plain) {
   const e = dressed(s, plain);
   if (!e.dynamic && !e.regional) return e;
-  let text = JSON.stringify(e);
   if (e.regional) {
-    const r = c.regions[s.lost]?.name ?? 'Latgale';
-    text = text.replaceAll('{REGION}', r.toUpperCase()).replaceAll('{region}', r);
+    const r = c.regions[s.lost ?? 'latgale'].name;
+    return fillAll(e, { REGION: r.toUpperCase(), region: r });
   }
-  if (e.dynamic) {
-    const x = s.extra[e.id];
-    if (!x) return null;
-    const p = c.news.pretexts[x.pretext];
-    text = text.replaceAll('@bloc', x.bloc).replaceAll('{bloc}', c.scenario.blocs[x.bloc].name).replaceAll('{pretext}', p[0]).replaceAll('{gift}', p[1]);
-  }
-  return JSON.parse(text);
+  const x = s.extra[e.id];
+  if (!x) return null;
+  const [pretext, gift] = c.news.pretexts[x.pretext];
+  return fillAll(JSON.parse(JSON.stringify(e).replaceAll('@bloc', x.bloc)), { bloc: c.scenario.blocs[x.bloc].name, pretext, gift });
 }
 
 export const lobbyChance = (s, c) => clamp((s.office === 'minister' ? 0.5 : 0.25) + (s.stats.party - P.baseline(s, c)) * 0.015 + (50 - (s.cabinet?.strength ?? 50)) * 0.005, 0.1, 0.85);
@@ -164,13 +161,11 @@ export function form(s, c, picks) {
   P.formCabinet(s, c, picks);
   record(s, 'form', { picks: Object.fromEntries(Object.entries(picks).map(([id, chosen]) => [id, [...chosen]])) });
   if (before !== 'pm' && s.apTurn === s.turn) s.ap = Math.min(s.ap + 1, 3);
-  if (before !== 'pm') s.notes.push({ w: 78, kind: 'politics', head: `${s.leader.toUpperCase()} FORMS A CABINET`, body: cabinetLine(s, c) });
+  if (before !== 'pm') s.notes.push({ w: 78, kind: 'politics', head: tr('notes.forms', { LEADER: s.leader.toUpperCase() }), body: tr(s.cabinet.in.length === 1 ? 'notes.behindOne' : 'notes.behind', { n: words('numbers')[s.cabinet.in.length], seats: cabinetSeats(s), size: s.chamber.size }) });
   settle(s, c);
 }
-const cabinetLine = (s, c) => `${s.cabinet.in.length === 1 ? 'One party sits' : `${words(s.cabinet.in.length)} parties sit`} in it, with ${cabinetSeats(s)} seats of ${s.chamber.size} behind them.`;
-const words = (n) => ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight'][n] ?? n;
 export function declineLead(s, c) { const { why } = s.talks ?? {}; P.declineLead(s, c); record(s, 'decline', { why }); settle(s, c); }
-export function acceptPost(s, c, m) { P.acceptPost(s, c, m); record(s, 'accept', { ministry: m }); s.notes.push({ w: 60, kind: 'politics', head: `${s.leader.toUpperCase()} JOINS THE CABINET`, body: `The new ${c.scenario.ministries[m].title} says the country comes before party. The party is told separately.` }); settle(s, c); }
+export function acceptPost(s, c, m) { P.acceptPost(s, c, m); record(s, 'accept', { ministry: m }); s.notes.push({ w: 60, kind: 'politics', head: tr('notes.joinsTheCabinet', { toUpperCase: s.leader.toUpperCase() }), body: tr('notes.theNewSaysThe', { title: c.scenario.ministries[m].title }) }); settle(s, c); }
 export function declinePost(s, c) { P.declinePost(s, c); record(s, 'refuse'); settle(s, c); }
 
 /** The yearly settlement: coins on lines, and promises kept or broken. */
@@ -187,7 +182,7 @@ export function budget(s, c, lines) {
     verdicts.push({ bloc: id, kept: p.kept });
   }
   const broken = verdicts.filter((v) => !v.kept);
-  s.notes.push({ w: broken.length ? 58 : 44, kind: 'home', head: broken.length ? 'BUDGET PASSES, FRIENDSHIPS SUFFER' : 'BUDGET PASSES', body: broken.length ? `${c.scenario.blocs[broken[0].bloc].name} remember being promised something else.` : 'The Finance Minister describes it as balanced. So was the acrobat, until February.' });
+  s.notes.push({ w: broken.length ? 58 : 44, kind: 'home', head: broken.length ? tr('notes.budgetPassesFriendshipsSuffer') : tr('notes.budgetPasses'), body: broken.length ? tr('notes.rememberBeingPromisedSomething', { bloc: c.scenario.blocs[broken[0].bloc].name }) : tr('notes.theFinanceMinisterDescribes') });
   settle(s, c);
   return verdicts;
 }
@@ -212,21 +207,21 @@ const isDone = (s, c, id) => (s.projects[id] ?? 0) >= c.scenario.projects[id].st
 /** Reasons that only this chapter knows. */
 function special(s, c, a, target) {
   if (a.special === 'project') {
-    if (isDone(s, c, target)) return 'Finished.';
+    if (isDone(s, c, target)) return tr('notes.finished');
     const p = c.scenario.projects[target];
-    if (p.from && s.t + s.span - 1 < T(p.from)) return `Not before ${label(T(p.from))}.`;
+    if (p.from && s.t + s.span - 1 < T(p.from)) return WORDS.notBefore(label(T(p.from)));
     if (!test(s, p.if)) return p.needs;
-    if (s.flags.workedThisTurn[target]) return s.span > 1 ? 'Enough for this half-year.' : 'Enough for this month.';
-    if (Object.keys(s.flags.workedThisTurn).filter((x) => x in c.scenario.projects).length >= BILLS) return 'The Saeima cannot digest more than two bills in one sitting.';
-    if ((p.cost ?? 0) > s.stats.money) return `Needs ${p.cost} in the reserve.`;
+    if (s.flags.workedThisTurn[target]) return s.span > 1 ? tr('notes.enoughForThisHalf') : tr('notes.enoughForThisMonth');
+    if (Object.keys(s.flags.workedThisTurn).filter((x) => x in c.scenario.projects).length >= BILLS) return tr('notes.theSaeimaCannotDigest');
+    if ((p.cost ?? 0) > s.stats.money) return WORDS.needsReserve(p.cost);
   }
   if (a.special === 'work') {
     const r = s.regions[target];
-    if (r.owner !== 'LV') return 'You do not hold it.';
-    if (r.works >= 3) return 'Finished.';
-    if (s.flags.workedThisTurn[target]) return 'Enough for this half-year.';
-    if (s.stats.money < 1) return 'Needs 1 in the reserve.';
-    if (s.t < T(c.regions[target].work.from)) return `Not before ${label(T(c.regions[target].work.from))}.`;
+    if (r.owner !== 'LV') return tr('notes.youDoNotHold');
+    if (r.works >= 3) return tr('notes.finished');
+    if (s.flags.workedThisTurn[target]) return tr('notes.enoughForThisHalf');
+    if (s.stats.money < 1) return WORDS.needsReserve(1);
+    if (s.t < T(c.regions[target].work.from)) return WORDS.notBefore(label(T(c.regions[target].work.from)));
   }
   return null;
 }
@@ -282,21 +277,21 @@ function perform(s, c, a, target, chances) {
     const odds = chances();
     const won = odds === null || rand(s) < odds;
     out = won ? { won: true, risky: odds !== null, ...stepProject(s, c, target) }
-      : { won: false, risky: true, deltas: apply(s, c, [['party', 0.4]]), text: 'The bill is sent to a committee. The committee is sent on holiday.' };
+      : { won: false, risky: true, deltas: apply(s, c, [['party', 0.4]]), text: tr('notes.theBillIsSent') };
     out.title = c.scenario.projects[target].name;
   } else if (a.special === 'work') { out = { won: true, risky: false, ...stepWork(s, c, target) }; out.title = c.regions[target].work.name; }
   else if (a.special === 'dinner') {
     const name = c.scenario.blocs[target].name;
-    out = { won: true, risky: false, deltas: apply(s, c, [[`mood.${target}`, s.office === 'pm' && s.cabinet.in.includes(target) ? 13 : 9]]), text: c.news.dinners[pickFresh(s, c.news.dinners.length, 'dinners')].replace('{bloc}', name), title: `Dinner with ${name}` };
+    out = { won: true, risky: false, deltas: apply(s, c, [[`mood.${target}`, s.office === 'pm' && s.cabinet.in.includes(target) ? 13 : 9]]), text: filled(c.news.dinners[pickFresh(s, c.news.dinners.length, 'dinners')], { bloc: name }), title: tr('notes.dinnerWith', { name }) };
   } else if (a.special === 'reshuffle') { s.talks = { kind: 'lead', why: 'reshuffle' }; s.phase = 'talks'; out = { won: true, risky: false, deltas: [], text: '', silent: true }; }
   else if (a.special === 'motion') {
     const won = rand(s) < motionChance(s);
-    out = { won, risky: true, deltas: apply(s, c, won ? [['party', 0.6], ['trust', -2]] : [['party', -0.8], ['strength', 8]]), headline: won ? 'CABINET FALLS ON VOTE OF NO CONFIDENCE' : 'CABINET SURVIVES A VOTE', weight: won ? 85 : 52, ...(won ? {} : { body: 'It failed. The cabinet’s friends are said to have enjoyed the debate more than its author did.' }),
-      text: won ? 'The motion carries by a handful of votes. The ministers clear their desks with practised hands.' : 'The motion fails. The cabinet’s friends enjoy your speech more than you did.' };
+    out = { won, risky: true, deltas: apply(s, c, won ? [['party', 0.6], ['trust', -2]] : [['party', -0.8], ['strength', 8]]), headline: won ? tr('notes.cabinetFallsOnVote') : tr('notes.cabinetSurvivesAVote'), weight: won ? 85 : 52, ...(won ? {} : { body: tr('notes.itFailedTheCabinets') }),
+      text: won ? tr('notes.theMotionCarriesBy') : tr('notes.theMotionFailsThe') };
     if (won) { s.marks.push('chevron'); P.lookForCabinet(s, c, 'motion'); settleAfterFall(s, c); }
   } else if (a.special === 'resign') {
     const wasPm = s.office === 'pm';
-    out = { won: true, risky: false, deltas: apply(s, c, [['party', 1.2], ...(wasPm ? [['trust', 1]] : [])]), headline: wasPm ? 'HEAD OF GOVERNMENT RESIGNS' : 'MINISTER WALKS OUT', weight: 80, text: 'You leave with your papers, your hat and, for the moment, your reputation.', body: `${s.leader} left with some papers, a hat and, for the moment, a reputation.` };
+    out = { won: true, risky: false, deltas: apply(s, c, [['party', 1.2], ...(wasPm ? [['trust', 1]] : [])]), headline: wasPm ? tr('notes.headOfGovernmentResigns') : tr('notes.ministerWalksOut'), weight: 80, text: tr('notes.youLeaveWithYour'), body: tr('notes.leftWithSomePapers', { leader: s.leader }) };
     s.marks.push('chevron');
     if (wasPm) { s.cabinet = null; s.office = 'opposition'; P.rivalForms(s, c, { asked: false }); }
     else {
@@ -367,8 +362,8 @@ function politicsNote(s, c, e) {
   const N = c.news.politics;
   const x = pick(s, N[e.type]);
   const name = e.bloc ? c.scenario.blocs[e.bloc].name : '';
-  const fill = (t) => t.replaceAll('{BLOC}', name.toUpperCase()).replaceAll('{bloc}', name).replaceAll('{leader}', s.leader).replaceAll('{LEADER}', s.leader.toUpperCase());
-  return { w: { walkout: 74, fallen: 92, rivalfell: 80 }[e.type], kind: 'politics', head: fill(x.head), body: fill(x.body) };
+  const said = fillAll({ head: x.head, body: x.body }, { BLOC: name.toUpperCase(), bloc: name, leader: s.leader, LEADER: s.leader.toUpperCase() });
+  return { w: { walkout: 74, fallen: 92, rivalfell: 80 }[e.type], kind: 'politics', ...said };
 }
 const rounded = (st) => Object.fromEntries(Object.entries(st).map(([k, v]) => [k, Math.round(v * 10) / 10]));
 

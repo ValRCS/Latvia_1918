@@ -1,5 +1,6 @@
 // How it has gone: a small line for each figure, from the first turn until now. Everything needed is in s.history.
 import { h, svg } from './dom.js';
+import { decimal, tr } from '../engine/language.js';
 
 const W = 320; const H = 34;
 /** The least that the scale of a line covers, so that a change of two points does not look like a landslide. */
@@ -28,10 +29,10 @@ export function trends(s, rows, w, { print = false } = {}) {
     const last = pts.at(-1); const all = pts.flatMap((p) => [p.lo, p.hi]); let low = Math.min(...all); let high = Math.max(...all);
     const spare = Math.max(0, LEAST * (digits ? 0.25 : 1) - (high - low)) / 2; low -= spare; high += spare;
     const y = (v) => H - 4 - ((v - low) / (high - low || 1)) * (H - 8);
-    const say = (p) => (p.lo === p.hi ? p.lo.toFixed(digits) : `${Math.round(p.lo)}–${Math.round(p.hi)}`);
+    const say = (p) => (p.lo === p.hi ? decimal(p.lo, digits) : `${Math.round(p.lo)}–${Math.round(p.hi)}`);
     const line = (k) => pts.map((p) => `${f(x(p.t))} ${f(y(p[k]))}`);
     return h('li', {}, h('span', {}, name),
-      svg('svg', { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'none', role: 'img', 'aria-label': `${name}: at first ${say(pts[0])}, now ${say(last)}. Lowest ${Math.min(...all).toFixed(digits)}, highest ${Math.max(...all).toFixed(digits)}` },
+      svg('svg', { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'none', role: 'img', 'aria-label': tr('trends.atFirstNowLowest', { name, say: say(pts[0]), say2: say(last), n: decimal(Math.min(...all), digits), n2: decimal(Math.max(...all), digits) }) },
         bands.map((b) => svg('rect', { x: f(x(b.t)), width: f(x(Math.min(b.end, to)) - x(b.t)), height: H, class: `in-${b.office}` })),
         mark && svg('path', { d: `M${f(x(mark.at))} 0V${H}`, class: 'mark' }),
         of ? svg('polygon', { points: [...line('hi'), ...line('lo').reverse()].join(' '), class: 'range' }) : svg('polyline', { points: line('lo').join(' '), class: 'line' })),

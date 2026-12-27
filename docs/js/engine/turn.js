@@ -15,6 +15,7 @@ import { bind, keepPrivate } from './press.js';
 import { dress, retold } from './wording.js';
 import { comes, mayCome } from './arrivals.js';
 import { BUILD } from './version.js';
+import { tr } from './language.js';
 import { begun, goOn } from './begun.js';
 
 export const SAVE_VERSION = 1;
@@ -39,7 +40,7 @@ export function newGame(c, { party = 'lzs', leader = '', seed = String(Date.now(
     flags: { plot: 8, gerFactor: 1 }, done: {}, cool: {}, queue: [], leanings: {}, plan: [],
     notes: [], paper: null, history: [], log: [], election: null, cabinetName: null, over: null,
   };
-  if (P.office !== 'pm') s.cabinetName = 'the Farmers’ Union cabinet';
+  if (P.office !== 'pm') s.cabinetName = tr('turn.theFarmersUnionCabinet');
   apply(s, c, P.effects);
   clampAll(s);
   beginTurn(s, c);
@@ -174,23 +175,23 @@ export function respond(s, c, stance, optionId) {
 
 function why(s, c, a, region) {
   const st = s.stats;
-  if (a.office !== 'any' && a.office !== s.office) return a.office === 'pm' ? 'Only a head of government can do this.' : 'Only for a party out of office.';
-  if (a.from && s.t + s.span - 1 < parseMonth(a.from)) return `Not before ${label(parseMonth(a.from))}.`;
-  if (a.to && s.t > parseMonth(a.to)) return 'The moment has passed.';
-  if (a.once && s.flags[`did_${a.id}`]) return 'Already done.';
-  if ((s.cool[a.id] ?? 0) > s.t) return `Again from ${label(s.cool[a.id])}.`;
-  if (!test(s, a.if)) return a.needs ?? 'Conditions are not right.';
+  if (a.office !== 'any' && a.office !== s.office) return tr(a.office === 'pm' ? 'reasons.onlyHead' : 'reasons.onlyOut');
+  if (a.from && s.t + s.span - 1 < parseMonth(a.from)) return tr('reasons.notBefore', { when: label(parseMonth(a.from)) });
+  if (a.to && s.t > parseMonth(a.to)) return tr('reasons.passed');
+  if (a.once && s.flags[`did_${a.id}`]) return tr('reasons.done');
+  if ((s.cool[a.id] ?? 0) > s.t) return tr('reasons.again', { when: label(s.cool[a.id]) });
+  if (!test(s, a.if)) return a.needs ?? tr('reasons.conditions');
   if (a.special === 'offensive') {
-    if (!reachable(s, c, region)) return 'No friendly ground next to it to attack from.';
-    if (s.orders.offensive) return 'One offensive at a time.';
-    if (st.men < 0.4) return 'There is no army to speak of yet.';
+    if (!reachable(s, c, region)) return tr('turn.noFriendlyGroundNext');
+    if (s.orders.offensive) return tr('turn.oneOffensiveAtA');
+    if (st.men < 0.4) return tr('turn.thereIsNoArmy');
   }
   if (a.special === 'fortify') {
-    if (s.regions[region].owner !== 'LV') return 'You do not hold it.';
-    if (s.regions[region].fort >= 3) return 'Dug in as deep as it will go.';
+    if (s.regions[region].owner !== 'LV') return tr('turn.youDoNotHold');
+    if (s.regions[region].fort >= 3) return tr('turn.dugInAsDeep');
   }
-  if ((a.cost ?? 0) > st.treasury) return `Needs ${a.cost} million roubles.`;
-  if ((a.ap ?? 1) > s.ap) return s.ap === 0 ? 'No decisions left this turn.' : `Needs ${a.ap} decisions.`;
+  if ((a.cost ?? 0) > st.treasury) return tr('turn.needsMillionRoubles', { cost: a.cost });
+  if ((a.ap ?? 1) > s.ap) return s.ap === 0 ? tr('reasons.noneLeft') : tr('reasons.needsDecisions', { n: a.ap });
   return null;
 }
 
@@ -207,7 +208,7 @@ const visibleNow = (s, a) => {
 export function listActions(s, c, group, region = null) {
   return c.actions.filter((a) => a.group === group && visibleNow(s, a)).map((plain) => {
     const a = dressed(s, plain);
-    const reason = s.phase === 'act' ? why(s, c, a, region) : 'Deal with the dispatches first.';
+    const reason = s.phase === 'act' ? why(s, c, a, region) : tr('turn.dealWithTheDispatches');
     let odds = a.odds ? chance(s, a.odds) : null;
     if (a.special === 'offensive' && !reason) odds = offensiveOdds(s, c, region);
     if (a.special === 'motion') odds = motionChance(s, c);
@@ -233,13 +234,13 @@ function perform(s, c, a, region) {
       apply(s, c, [['rel.germany', -30], ['rel.britain', s.stance === 'ally' ? -10 : -5]]);
       s.stance = 'hostile';
     }
-    out = { won: true, risky: false, text: `Orders have gone out. The army will strike at ${c.regions[region].name} when the turn ends.`, deltas: [] };
+    out = { won: true, risky: false, text: tr('turn.ordersHaveGoneOut', { region: c.regions[region].name }), deltas: [] };
   } else if (a.special === 'motion') {
     const won = rand(s) < motionChance(s, c);
     const deltas = apply(s, c, won ? [['fn', 'takeOffice'], ['people', 2]] : [['party', -3], ['conf', 5]]);
-    out = { won, risky: true, deltas, headline: won ? 'CABINET FALLS ON MOTION OF NO CONFIDENCE' : 'MOTION OF NO CONFIDENCE DEFEATED', weight: won ? 85 : 55,
-      body: won ? 'The motion was carried. By evening the council had asked the mover to form a government.' : 'It failed. The cabinet’s friends are said to have enjoyed the debate more than its author did.',
-      text: won ? 'The motion carries. By evening the council has asked you to form a government.' : 'The motion fails. The cabinet’s friends enjoy your speech more than you did.' };
+    out = { won, risky: true, deltas, headline: won ? tr('turn.cabinetFallsOnMotion') : tr('turn.motionOfNoConfidence'), weight: won ? 85 : 55,
+      body: won ? tr('turn.theMotionWasCarried') : tr('turn.itFailedTheCabinets'),
+      text: won ? tr('turn.theMotionCarriesBy') : tr('turn.theMotionFailsThe') };
   } else {
     const told = retold(a, times(s, (x) => x.do === 'act' && x.id === a.id));
     out = resolve(s, { ...told, effects: (told.effects ?? []).map((e) => (e[0] === 'fort' ? [`fort.${region}`, e[1]] : e)) }, { c });
@@ -250,7 +251,7 @@ function perform(s, c, a, region) {
 
 export function act(s, c, actionId, region = null) {
   const a = dressed(s, c.actionById[actionId]);
-  const reason = s.phase === 'act' ? why(s, c, a, region) : 'Not now.';
+  const reason = s.phase === 'act' ? why(s, c, a, region) : tr('turn.notNow');
   if (reason) throw new Error(`${actionId}: ${reason}`);
   s.ap -= a.ap ?? 1;
   if (a.group.startsWith('country:')) s.flags.lastAbroad = s.t;

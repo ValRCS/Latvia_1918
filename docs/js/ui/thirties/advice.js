@@ -10,7 +10,7 @@ import { unity } from '../../engine/thirties/lang.js';
 import { monthOf, parseMonth as T } from '../../engine/calendar.js';
 import { chanceText, list } from './words.js';
 import { sumIsOpen } from './sum.js';
-import { listing } from '../republic/words.js';
+import { count, fill, listing } from '../../engine/language.js';
 
 export function objective(s, c) {
   const all = list(c, 'objective');
@@ -27,7 +27,6 @@ const canStep = (s, c, id) => doable(s, c, 'project', 'project', id);
 /** What the advisers say, most urgent first: { w, who, text, links: [[text, target]] }. */
 export function advice(s, c) {
   const st = s.stats; const S = c.scenario; const F = s.flags; const out = []; const A = list(c, 'advice');
-  const fill = (t, map) => t.replace(/\{(\w+)\}/g, (m, k) => map[k] ?? m);
   /** targets: where the links of this advice lead; null leaves one out. */
   const add = (w, id, map = {}, ...to) => { const [who, first, ...links] = A[id]; const texts = [first, ...(A.more[id] ?? [])]; const text = texts[s.turn % texts.length]; out.push({ w, id, who, text: cap(fill(text, map)), links: links.map((l, i) => [fill(l, map), to[i]]).filter(([, x]) => x) }); };
   const leader = s.way === 'leader'; const pm = s.office === 'pm';
@@ -46,7 +45,7 @@ export function advice(s, c) {
   } else {
     if (pm && s.cabinet && !P.lastSpring(s)) {
       const p = P.risk(s, c); const short = majority(s) - cabinetSeats(s);
-      if (short > 0) add(92, 'majority', { n: `${short} ${short === 1 ? 'seat' : 'seats'}` }, 'parliament'); else if (p > 0.22) add(78, 'risk', { p: chanceText(p) }, 'parliament');
+      if (short > 0) add(92, 'majority', { n: count('seats', short) }, 'parliament'); else if (p > 0.22) add(78, 'risk', { p: chanceText(p) }, 'parliament');
       const cold = s.cabinet.in.filter((id) => id !== s.bloc && s.blocs[id].mood < 36 && doable(s, c, 'bloc', 'dine', id)).sort((a, b) => s.blocs[a].mood - s.blocs[b].mood)[0];
       if (cold) add(88, 'cold', { who: S.blocs[cold].name }, 'parliament');
       for (const [id, l] of Object.entries(s.cabinet.promises)) for (const q of l) if (q.type === 'project' && (F.movedAt?.[q.project] ?? -99) < s.t - (monthOf(s.t) === 7 ? 6 : 0) && canStep(s, c, q.project)) add(monthOf(s.t) === 7 ? 84 : 54, 'promised', { who: S.blocs[id].name, project: S.projects[q.project].name }, 'projects');

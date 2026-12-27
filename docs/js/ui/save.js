@@ -8,6 +8,7 @@ import { printOf } from '../engine/begun.js';
 import { validate as validate1920 } from '../engine/republic/validate.js';
 import { validate as validate1934 } from '../engine/thirties/validate.js';
 import { officeName, story } from './story.js';
+import { tr } from '../engine/language.js';
 
 const KEYS = { 1918: 'latvia1918.save', 1920: 'latvia1920.save', 1934: 'latvia1934.save' };
 export const chapterOf = (s) => (['1920', '1934'].includes(s?.chapter) ? s.chapter : '1918');
@@ -123,8 +124,8 @@ export function pretty(x, pad = '', lead = 0) {
 export function fileText(s, c, now = new Date()) {
   meet(c.ruleset, c.print);
   const text = pretty({
-    file: 'Latvia 1918–1940: a saved campaign',
-    use: 'Open the game on any computer, choose “Load a file” and pick this file. The game reads back “state” and “rules”. The rest is for people.',
+    file: tr('save.latvia19181940A'),
+    use: tr('save.openTheGameOn'),
     about: {
       saved: `${now.toLocaleString('sv-SE')}, ${Intl.DateTimeFormat().resolvedOptions().timeZone}`, game: BUILD, begunIn: s.build ?? null,
       chapter: `${c.chapter.title}, ${c.chapter.years}`, player: s.way === 'leader' ? s.leader : `${s.leader}, ${c.scenario.parties[s.party].name}`,
@@ -152,7 +153,10 @@ export function goesOnFrom(s, id, mark) {
   return campaignId(s) === id && n <= (s.log?.length ?? 0) && trail(s, n) === mark;
 }
 
-export const reached = (s) => (s.over ? `Finished with ${s.over.score} points` : label(s.t, s.span));
+export const reached = (s) => (s.over ? tr('save.finishedWithPoints', { score: s.over.score }) : label(s.t, s.span));
+
+/** The same from what Google Drive was told, in the language of the moment. Files from before version 0.9 have only the words. */
+export const reachedBy = (about) => (about.score !== undefined ? tr('save.finishedWithPoints', { score: about.score }) : about.at !== undefined ? label(Number(about.at), Number(about.span)) : about.when);
 
 /** What Google Drive is told about a campaign, so that a list can be shown without opening the files. */
 export function card(s, c) {
@@ -160,9 +164,9 @@ export function card(s, c) {
   const when = reached(s);
   const plain = s.leader.replace(/[\\/:*?"<>|]/g, ' ').trim();
   return {
-    name: `Latvia ${c.chapter.years}, ${plain}, ${s.over ? 'finished' : `${monthKey(s.t)}, turn ${s.turn}`}.json`,
-    description: `${who}. ${when}${s.over ? '' : `, turn ${s.turn}. ${officeName(s, c)}`}. A saved campaign of the game Latvia 1918–1940.`,
-    about: { campaign: campaignId(s), trail: trail(s), turn: s.turn, over: s.over ? 1 : 0, who, when, years: c.chapter.years },
+    name: `${tr(s.over ? 'save.nameFinished' : 'save.name', { years: c.chapter.years, who: plain, when: monthKey(s.t), n: s.turn })}.json`,
+    description: tr('save.aSavedCampaignOf', { who, when, x: s.over ? '' : tr('save.turn', { turn: s.turn, officeName: officeName(s, c) }) }),
+    about: { campaign: campaignId(s), trail: trail(s), turn: s.turn, over: s.over ? 1 : 0, who, when, years: c.chapter.years, ...(s.over ? { score: s.over.score } : { at: s.t, span: s.span }) },
   };
 }
 

@@ -17,10 +17,16 @@ import { NAMES } from './words.js';
 import { resultOf1920 } from '../../engine/republic/endings.js';
 import { wayOf } from '../../engine/thirties/start.js';
 import * as Save from '../save.js';
+import { tr } from '../../engine/language.js';
+
+/** The head of a government, and of how many parties. */
+export const roleOf = (s) => (s.cabinet.in.length === 1 ? tr('peace.headAlone') : tr('peace.headOf', { n: s.cabinet.in.length }));
 
 export function play(app) {
   const { view } = app;
   const situation = { type: 'tab', id: 'situation' };
+  /** What came of a decision, as it stands at the top of the desk. */
+  const noteOf = (out, { id, target }) => (out.silent ? null : { title: out.title ?? out.action.label, text: out.text, deltas: out.deltas, won: out.won, record: id === 'project' && out.finish ? app.c.scenario.projects[target].record ?? tr('peace.thisReformIsInvented') : null });
   Object.assign(view, { picks: null, lines: null });
 
   /** Fresh talks start from the partners you have, or from nobody. */
@@ -37,8 +43,7 @@ export function play(app) {
   const on = {
     act(id, target) {
       const out = G.act(app.s, app.c, id, target);
-      const project = id === 'project' && out.finish ? app.c.scenario.projects[target].record ?? 'This reform is invented for the game.' : null;
-      view.note = out.silent ? null : { title: out.title ?? out.action.label, text: out.text, deltas: out.deltas, won: out.won, record: project };
+      view.note = noteOf(out, { id, target });
       view.confirmEnd = false;
       view.picks = null;
       app.commit();
@@ -67,33 +72,33 @@ export function play(app) {
   function header() {
     const { s, c } = app; const st = s.stats; const S = c.scenario;
     const end = s.phase === 'over' ? s.history.at(-1) : s; // the calendar stops with the campaign
-    const line = (k, title) => { const d = lineEffect(st[k], s.budget.lines[k]); return gauge(S.lines[k].gauge, Math.round(st[k]), st[k] / 100, `${title}. The arrow shows what the budget does to it in half a year.`, st[k] < 30 ? 'low' : '', Math.abs(d) >= 0.5 ? signed(d, 1) : null); };
+    const line = (k, title) => { const d = lineEffect(st[k], s.budget.lines[k]); return gauge(S.lines[k].gauge, Math.round(st[k]), st[k] / 100, tr('peace.theArrowShowsWhat', { title }), st[k] < 30 ? 'low' : '', Math.abs(d) >= 0.5 ? signed(d, 1) : null); };
     const seat = s.cabinet ? cabinetSeats(s) : 0;
-    const role = !s.cabinet ? 'Between cabinets' : s.office === 'pm' ? `Head of government, ${s.cabinet.in.length === 1 ? 'alone' : `${s.cabinet.in.length} parties`}` : s.office === 'minister' ? S.ministries[s.cabinet.ministry].title : 'Leader of the opposition';
+    const role = !s.cabinet ? tr('peace.betweenCabinets') : s.office === 'pm' ? roleOf(s) : s.office === 'minister' ? S.ministries[s.cabinet.ministry].title : tr('peace.leaderOfTheOpposition');
     const p = s.office === 'pm' && s.cabinet ? P.risk(s, c) : null;
     return [
       h('div', { class: 'top' },
-        h('div', { class: 'date' }, h('strong', {}, label(end.t, end.span)), h('span', { class: s.t >= 1930 * 12 + 6 && s.t < 1933 * 12 + 6 ? 'crisis' : 'calm' }, s.t >= 1934 * 12 + 2 ? 'The last spring: monthly turns' : s.t >= 1930 * 12 + 6 && s.t < 1933 * 12 + 6 ? 'World crisis' : s.chamber.no ? `${['First', 'Second', 'Third', 'Fourth'][s.chamber.no - 1]} Saeima` : 'Constitutional Assembly'), position(role)),
+        h('div', { class: 'date' }, h('strong', {}, label(end.t, end.span, 'head')), h('span', { class: s.t >= 1930 * 12 + 6 && s.t < 1933 * 12 + 6 ? 'crisis' : 'calm' }, s.t >= 1934 * 12 + 2 ? tr('peace.theLastSpringMonthly') : s.t >= 1930 * 12 + 6 && s.t < 1933 * 12 + 6 ? tr('peace.worldCrisis') : s.chamber.no ? tr(`peace.saeimas.${s.chamber.no}`) : tr('peace.saeimas.0')), position(role)),
         h('div', { class: 'office' }, h('strong', {}, `${s.leader}, ${S.parties[s.party].abbr}`), h('span', {}, role)),
         tokens({ ap: s.apTurn === s.turn || s.over ? s.ap : G.maxActions(s) }, G.maxActions(s)), // counted out once your position is settled
         menuButtons(app)),
       h('div', { class: 'gauges' },
-        gauge(s.office === 'pm' ? 'Your majority' : 'Cabinet seats', s.cabinet ? `${seat}/${s.chamber.size}` : '–', s.cabinet ? seat / s.chamber.size : 0, !p ? 'Seats behind the cabinet' : `Seats behind you. Chance of losing office this turn: ${percent(p)}`, s.cabinet && seat < majority(s) ? 'low' : p > 0.3 ? 'low' : '', !p ? null : `${percent(p)} risk`),
-        gauge('Reserve', Math.floor(st.money), st.money / 10, 'Coins put aside. They pay for projects, building and bad years.', st.money < 1 ? 'low' : ''),
-        line('farms', 'How the countryside is doing'), line('schools', 'Schools, university, books'), line('towns', 'Work, housing and health in the towns'), line('trade', 'Harbours, railways, factories, exports'), line('army', 'The army and the Home Guard'),
-        gauge('Public mood', Math.round(st.people), st.people / 100, 'How people feel about the way things are going', st.people < 32 ? 'low' : ''),
-        gauge('Your party', Math.round(st.party), st.party / 46, 'Seats out of a hundred, if there were an election today', '')),
+        gauge(s.office === 'pm' ? tr('peace.yourMajority') : tr('peace.cabinetSeats'), s.cabinet ? `${seat}/${s.chamber.size}` : '–', s.cabinet ? seat / s.chamber.size : 0, !p ? tr('peace.seatsBehindTheCabinet') : tr('peace.seatsBehindYouChance', { p: percent(p) }), s.cabinet && seat < majority(s) ? 'low' : p > 0.3 ? 'low' : '', !p ? null : tr('peace.risk', { p: percent(p) })),
+        gauge(tr('peace.reserve'), Math.floor(st.money), st.money / 10, tr('peace.coinsPutAsideThey'), st.money < 1 ? 'low' : ''),
+        line('farms', tr('peace.howTheCountrysideIs')), line('schools', tr('peace.schoolsUniversityBooks')), line('towns', tr('peace.workHousingAndHealth')), line('trade', tr('peace.harboursRailwaysFactoriesExports')), line('army', tr('peace.theArmyAndThe')),
+        gauge(tr('peace.publicMood'), Math.round(st.people), st.people / 100, tr('peace.howPeopleFeelAbout'), st.people < 32 ? 'low' : ''),
+        gauge(tr('peace.yourParty'), Math.round(st.party), st.party / 46, tr('peace.seatsOutOfA'), '')),
     ];
   }
 
   function footer() {
     const { s } = app;
     return [belt(s, 31, MEANING_1920, app.on), h('button', { type: 'button', id: 'end-turn', class: `primary end ${view.confirmEnd ? 'confirm' : ''}`, disabled: s.phase !== 'act', onclick: on.endTurn },
-      view.confirmEnd ? `End with ${s.ap} unused?` : s.span >= 4 ? 'End half-year' : s.span === 2 ? 'End winter' : 'End month')];
+      view.confirmEnd ? tr('peace.endWithUnused', { ap: s.ap }) : s.span >= 4 ? tr('peace.endHalfYear') : s.span === 2 ? tr('peace.endWinter') : tr('peace.endMonth'))];
   }
 
   const n = (x) => x.toFixed(0);
-  const paper = { rows: ['money', 'farms', 'schools', 'towns', 'trade', 'army', 'people', 'trust'].map((k) => [k, k === 'money' ? (x) => String(Math.floor(x)) : n]), names: NAMES, during: 'in these months', plain: true };
+  const paper = { rows: ['money', 'farms', 'schools', 'towns', 'trade', 'army', 'people', 'trust'].map((k) => [k, k === 'money' ? (x) => String(Math.floor(x)) : n]), names: NAMES, long: true, plain: true };
   function sheet() {
     const { s, c } = app;
     if (view.outcome) return [`outcome-${view.outcome.event.id}-${s.turn}`, outcomeSheet(s, c, view.outcome, app.on, { chips: chips(view.outcome.deltas, c), extra: view.outcome.event.election ? results(s, c) : null })];
@@ -106,7 +111,7 @@ export function play(app) {
   }
 
   return {
-    on, header, footer, sheet,
+    on, header, footer, sheet, noteOf,
     panel: () => renderPanel(app.s, app.c, view, app.on),
     draw: (selected) => drawPeace(app.s, app.c, selected),
     help: () => helpSheet(app.on), sources: () => sourcesSheet(app.on),
@@ -115,7 +120,7 @@ export function play(app) {
     keep() { if (app.s.over && wayOf(resultOf1920(app.s))) Save.keepResult(resultOf1920(app.s)); },
     result: (s) => resultOf1920(s),
     title: 'Latvia 1920',
-    blurb: 'You have won a country. Now a hundred deputies, two dozen parties and one budget would like a word. Govern until May 1934, if they let you.',
-    foot: 'September 1920 to May 1934 in 31 turns, about an hour. Your chapter 1 campaign is saved separately and is not touched.',
+    blurb: tr('peace.youHaveWonA'),
+    foot: tr('peace.september1920ToMay'),
   };
 }

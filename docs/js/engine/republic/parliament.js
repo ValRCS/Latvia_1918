@@ -3,6 +3,7 @@
 import { apply, cabinetSeats, clamp, heldBy, majority, seatsOf, test } from './lang.js';
 import { rand, noise, pick } from '../rng.js';
 import { parseMonth } from '../calendar.js';
+import { tr } from '../language.js';
 
 const blocIds = (c) => c.scenario.order;
 const B = (c, id) => c.scenario.blocs[id];
@@ -90,15 +91,15 @@ export const floorSeats = (s) => Math.ceil(s.chamber.size * 0.4);
 export function whyNot(s, c, picks) {
   const ids = Object.keys(picks);
   const q = quarrels(c, ids);
-  if (q.length) return `${B(c, q[0][0]).name} and ${B(c, q[0][1]).name} will not sit in the same room.`;
+  if (q.length) return tr('talks.andWillNotSit', { name: B(c, q[0][0]).name, name2: B(c, q[0][1]).name });
   const list = offers(s, c);
   for (const id of ids) {
     const o = list.find((x) => x.id === id);
-    if (!o || o.will === 'no' || o.will === 'never') return `${B(c, id).name} will not join you.`;
+    if (!o || o.will === 'no' || o.will === 'never') return tr('talks.willNotJoinYou', { name: B(c, id).name });
     if (o.will === 'in') continue;
-    if (picks[id].length < (o.will === 'both' ? 2 : 1)) return `${B(c, id).name}: ${o.will === 'both' ? 'they want both.' : 'agree on a price first.'}`;
+    if (picks[id].length < (o.will === 'both' ? 2 : 1)) return tr(o.will === 'both' ? 'talks.wantBoth' : 'talks.priceFirst', { bloc: B(c, id).name });
   }
-  if (seatsOf(s, [s.bloc, ...ids]) < floorSeats(s)) return `The President wants to see at least ${floorSeats(s)} seats behind you.`;
+  if (seatsOf(s, [s.bloc, ...ids]) < floorSeats(s)) return tr('talks.thePresidentWantsTo', { floorSeats: floorSeats(s) });
   return null;
 }
 
@@ -252,14 +253,14 @@ export function riskParts(s, c) {
   const halfYears = (s.t - s.cabinet.since) / 6;
   const friends = blocIds(c).filter((id) => !s.cabinet.in.includes(id) && s.blocs[id].mood >= 58).reduce((a, id) => a + s.blocs[id].seats, 0) / size * 100;
   const E = c.scenario.economy;
-  const rows = [['A hundred people in one room', 0.035]];
-  if (over < 0) rows.push([`${majority(s) - cabinetSeats(s)} seats short of a majority`, 0.09 + -over * 0.021]);
-  else if (over < 4) rows.push(['A majority that fits in one tram', 0.045 - over * 0.01]);
-  if (partners > 1) rows.push([`${partners} partners, each with a list`, (partners - 1) * 0.02]);
-  if (halfYears >= 3) rows.push(['The Saeima is getting used to you', Math.min((halfYears - 2) * 0.03, 0.2)]);
-  if (s.stats.people < 48) rows.push(['The public mood', (48 - s.stats.people) * 0.006]);
-  if (s.t >= parseMonth(E.slumpFrom) && s.t < parseMonth(E.slumpTo)) rows.push(['The crisis', 0.045]);
-  if (over < 0 && friends > 0) rows.push(['Friends outside the cabinet', -Math.min(friends, 20) * 0.009]);
+  const rows = [[tr('talks.aHundredPeopleIn'), 0.035]];
+  if (over < 0) rows.push([tr('talks.seatsShortOfA', { x: majority(s) - cabinetSeats(s) }), 0.09 + -over * 0.021]);
+  else if (over < 4) rows.push([tr('talks.aMajorityThatFits'), 0.045 - over * 0.01]);
+  if (partners > 1) rows.push([tr('talks.partnersEachWithA', { partners }), (partners - 1) * 0.02]);
+  if (halfYears >= 3) rows.push([tr('talks.theSaeimaIsGetting'), Math.min((halfYears - 2) * 0.03, 0.2)]);
+  if (s.stats.people < 48) rows.push([tr('talks.thePublicMood'), (48 - s.stats.people) * 0.006]);
+  if (s.t >= parseMonth(E.slumpFrom) && s.t < parseMonth(E.slumpTo)) rows.push([tr('talks.theCrisis'), 0.045]);
+  if (over < 0 && friends > 0) rows.push([tr('talks.friendsOutsideTheCabinet'), -Math.min(friends, 20) * 0.009]);
   for (const [text, x, cond] of c.scenario.risks ?? []) if (test(s, cond)) rows.push([text, x]);
   return rows;
 }

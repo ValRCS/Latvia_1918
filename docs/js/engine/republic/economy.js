@@ -7,6 +7,7 @@
 import { clamp, heldBy, test } from './lang.js';
 import { yearOf, monthKey, parseMonth } from '../calendar.js';
 import { ministriesGiven } from './parliament.js';
+import { tr } from '../language.js';
 
 export const LINES = ['farms', 'schools', 'army', 'towns', 'trade'];
 
@@ -22,17 +23,17 @@ const finished = (s, c, id) => id in c.scenario.projects && (s.projects[id] ?? 0
 export function income(s, c) {
   const st = s.stats;
   const E = c.scenario.economy;
-  const rows = [['Customs, taxes and timber', Math.round(clamp(E.base + st.trade * E.perTrade + st.farms * E.perFarms, 4, 15))]];
+  const rows = [[tr('income.customsTaxesAndTimber'), Math.round(clamp(E.base + st.trade * E.perTrade + st.farms * E.perFarms, 4, 15))]];
   const missing = Object.keys(s.regions).length - heldBy(s, 'LV').length;
-  if (missing) rows.push(['Regions that pay nobody, or somebody else', -missing]);
+  if (missing) rows.push([tr('income.regionsThatPayNobody'), -missing]);
   const built = Object.values(s.regions).filter((r) => r.owner === 'LV' && r.works >= 3).length;
-  if (built >= 2) rows.push(['Public works that have begun to pay', Math.floor(built / 2)]);
-  if (finished(s, c, 'dam')) rows.push(['Electricity from the Daugava', 1]);
-  if (s.flags.sovietTrade && s.t < parseMonth(E.slumpFrom)) rows.push(['Soviet orders', 1]);
-  if (s.flags.debt) rows.push(['Interest on what you borrowed', -s.flags.debt]);
+  if (built >= 2) rows.push([tr('income.publicWorksThatHave'), Math.floor(built / 2)]);
+  if (finished(s, c, 'dam')) rows.push([tr('income.electricityFromTheDaugava'), 1]);
+  if (s.flags.sovietTrade && s.t < parseMonth(E.slumpFrom)) rows.push([tr('income.sovietOrders'), 1]);
+  if (s.flags.debt) rows.push([tr('income.interestOnWhatYou'), -s.flags.debt]);
   for (const [text, x, cond] of E.rows ?? []) if (test(s, cond)) rows.push([text, x]);
   const jobs = ministriesGiven(s);
-  if (jobs) rows.push(['Ministries given to friends', -jobs]);
+  if (jobs) rows.push([tr('income.ministriesGivenToFriends'), -jobs]);
   return { rows, total: Math.max(3, rows.reduce((a, r) => a + r[1], 0)) };
 }
 

@@ -1,7 +1,8 @@
 // Time is an absolute month index: year * 12 + (month - 1).
 
-export const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
-  'August', 'September', 'October', 'November', 'December'];
+import { fill, words } from './language.js';
+
+const month = (t) => words('months')[monthOf(t) - 1];
 
 export function parseMonth(text) {
   const [y, m] = text.split('-').map(Number);
@@ -11,10 +12,10 @@ export const yearOf = (t) => Math.floor(t / 12);
 export const monthOf = (t) => (t % 12) + 1;
 export const monthKey = (t) => `${yearOf(t)}-${String(monthOf(t)).padStart(2, '0')}`;
 
-export function label(t, span = 1) {
-  if (span === 1) return `${MONTHS[monthOf(t) - 1]} ${yearOf(t)}`;
+/** “July 1920”, “July–December 1920”. style 'head' is for places with little room. */
+export function label(t, span = 1, style = 'date') {
   const e = t + span - 1;
-  return `${MONTHS[monthOf(t) - 1]}–${MONTHS[monthOf(e) - 1]} ${yearOf(e)}`;
+  return fill(words(style)[span === 1 ? 'one' : 'span'], { month: month(t), last: month(e), year: yearOf(e) });
 }
 
 /** Months left in the calendar quarter that contains t, counting t itself. */

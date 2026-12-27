@@ -1,6 +1,7 @@
 // Armies as signs, in the manner of the picture statistics of the 1930s: every sign is worth the same, and more is
 // shown by more signs, never by bigger ones. What there is to show comes from engine/forces.js.
 import { h, svg } from './dom.js';
+import { fill, table } from '../engine/language.js';
 
 // Every shape stands on a base line at y = 0, looks to the right and is about 34 wide.
 const SHAPE = {
@@ -36,13 +37,9 @@ export function rowOf(row, { across = LINE, left = false, marks = {}, most = MOS
 
 // ------------------------------------------------------------ in words, for whoever does not see them
 
-export const WORDS = {
-  hold: 'hold {p}', attack: 'attack {p}', main: 'Main front', them: 'Against you', us: 'For you', unsure: 'Not certain', and: ' and ',
-  kinds: { rifle: ['rifle', 'rifles'], tank: ['tank', 'tanks'], trench: ['line of trenches', 'lines of trenches'], train: ['armoured train', 'armoured trains'], ship: ['warships', 'warships'], river: ['the river', 'the river'], forest: ['the ground', 'the ground'] },
-  sides: { EST: 'Estonian', GER: 'German', POL: 'Polish', LIT: 'Lithuanian', FIN: 'Finnish', GB: 'British' },
-};
+export const WORDS = table('signs');
 function inWords(row, W) {
-  const one = (x) => { const what = W.kinds[x.kind][x.n === 1 ? 0 : 1]; const whose = W.sides[x.side]; return ['river', 'forest'].includes(x.kind) ? what : x.kind === 'ship' ? `${whose} ${what}` : `${x.n} ${whose ? `${whose} ` : ''}${what}`; };
+  const one = (x) => { const what = fill(`{n:${W.kinds[x.kind].join(',')}}`, { n: x.n }); const whose = W.sides[x.side]; return ['river', 'forest'].includes(x.kind) ? what : x.kind === 'ship' ? `${whose} ${what}` : `${x.n} ${whose ? `${whose} ` : ''}${what}`; };
   const sure = row.filter((x) => !x.unsure).map(one); const not = row.filter((x) => x.unsure).map(one);
   return `${sure.join(', ')}.${not.length ? ` ${W.unsure}: ${not.join(', ')}.` : ''}`;
 }

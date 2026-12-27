@@ -6,6 +6,7 @@
 
 import { heldBy } from './dsl.js';
 import { monthKey, parseMonth } from './calendar.js';
+import { tr } from './language.js';
 
 export const RESULT_VERSION = 1;
 const OWNERS = ['LV', 'RED', 'GER', 'WRA', 'EST'];
@@ -15,13 +16,13 @@ const REGIONS = ['kurzeme', 'zemgale', 'riga', 'vidzeme', 'latgale'];
 export function continuation(s, c) {
   const rule = c.chapter.continueIf;
   const missing = [];
-  if (!s.over || !rule) return { ok: false, missing: ['a finished campaign'] };
+  if (!s.over || !rule) return { ok: false, missing: [tr('chapter.aFinishedCampaign')] };
   const held = heldBy(s, 'LV');
   for (const r of rule.must) if (!held.includes(r)) missing.push(c.regions[r].name);
-  if (held.length < rule.regions) missing.push(`at least ${rule.regions} of the five regions (you hold ${held.length})`);
-  if (rule.ceasefire && !s.flags.armistice) missing.push('a ceasefire with Soviet Russia');
-  if (s.over.id === 'forgotten') missing.push('a party to lead');
-  else if (s.over.lost && !missing.length) missing.push('a government');
+  if (held.length < rule.regions) missing.push(tr('chapter.atLeastOfThe', { regions: rule.regions, length: held.length }));
+  if (rule.ceasefire && !s.flags.armistice) missing.push(tr('chapter.aCeasefireWithSoviet'));
+  if (s.over.id === 'forgotten') missing.push(tr('chapter.aPartyToLead'));
+  else if (s.over.lost && !missing.length) missing.push(tr('chapter.aGovernment'));
   return { ok: missing.length === 0, missing };
 }
 

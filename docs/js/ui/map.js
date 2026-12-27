@@ -4,11 +4,15 @@ import { forces1918 } from '../engine/forces.js';
 import { percent, relWord } from './format.js';
 import { drawForces } from './signs.js';
 import { parseMonth } from '../engine/calendar.js';
+import { tr, words } from '../engine/language.js';
 
 const SEAT_CITY = { riga: 'Rīga', jelgava: 'Jelgava', liepaja: 'Liepāja', cesis: 'Cēsis', rezekne: 'Rēzekne' };
 const REGION_LABEL = { kurzeme: [391, 432], zemgale: [604, 530], riga: [574, 474], vidzeme: [668, 372], latgale: [806, 470] };
 // Name, text anchor, and offset from the dot. Border towns are labelled inwards.
 const CITY_DOTS = [['Liepāja', 'start', 7, 4], ['Jelgava', 'start', 7, 4], ['Cēsis', 'start', 7, 4], ['Valka', 'end', -7, 8], ['Daugavpils', 'start', 7, -9], ['Rēzekne', 'end', -7, 4], ['Ventspils', 'start', 7, 4]];
+/** Towns are known by these names in map.json, whatever the language of the labels. */
+const TOWN_IN = { 'Liepāja': 'kurzeme', Ventspils: 'kurzeme', Jelgava: 'zemgale', 'Cēsis': 'vidzeme', Valka: 'vidzeme', Daugavpils: 'latgale', 'Rēzekne': 'latgale' };
+const town = (name) => words('towns')[name] ?? name;
 const FOREIGN = [['Tallinn', 'start'], ['Pskov', 'start'], ['Petrograd', 'end'], ['Kaunas', 'start'], ['Vilnius', 'start'], ['Königsberg', 'start'], ['Stockholm', 'end'], ['Helsinki', 'start']];
 // Where arrows leave and arrive, chosen to keep the names readable. The odds stand on the plates of signs.js.
 const FROM = { kurzeme: [402, 488], zemgale: [592, 548], riga: [590, 425], vidzeme: [690, 330], latgale: [762, 528] };
@@ -24,7 +28,7 @@ let layers = {};
 export function mountMap(host, c, on) {
   const M = c.map;
   act = on;
-  root = svg('svg', { viewBox: M.viewBox.join(' '), class: 'map', preserveAspectRatio: 'xMidYMid meet', role: 'group', 'aria-label': 'Map of Latvia and its neighbours' });
+  root = svg('svg', { viewBox: M.viewBox.join(' '), class: 'map', preserveAspectRatio: 'xMidYMid meet', role: 'group', 'aria-label': tr('map.mapOfLatviaAnd') });
   const defs = svg('defs', {},
     hatch('h-RED', 'var(--red)', 'rgba(255,214,190,.24)', 45), hatch('h-GER', 'var(--grey)', 'rgba(230,240,230,.2)', 135),
     hatch('h-WRA', 'var(--ochre)', 'rgba(20,12,0,.34)', 90), hatch('h-EST', 'var(--est)', 'rgba(255,255,255,.18)', 0),
@@ -48,7 +52,7 @@ export function mountMap(host, c, on) {
 
   for (const [name, anchor] of FOREIGN) {
     const [x, y] = M.cities[name];
-    layers.labels.append(svg('circle', { cx: x, cy: y, r: 2.6, class: 'dot foreign' }), svg('text', { x: anchor === 'end' ? x - 6 : x + 6, y: y + 4, class: 'city foreign', 'text-anchor': anchor, 'data-city': name }, name));
+    layers.labels.append(svg('circle', { cx: x, cy: y, r: 2.6, class: 'dot foreign' }), svg('text', { x: anchor === 'end' ? x - 6 : x + 6, y: y + 4, class: 'city foreign', 'text-anchor': anchor, 'data-city': name }, town(name)));
   }
   for (const [id, k] of Object.entries(c.countries)) {
     const [one, ...rest] = k.name.split(' ');
@@ -59,7 +63,7 @@ export function mountMap(host, c, on) {
   // Britain has no land here: its ships are the way in.
   const [bx, by] = c.countries.britain.label;
   const ships = hit(svg('g', { class: 'ships', 'data-country': 'britain', transform: `translate(${bx} ${by - 48})` },
-    svg('rect', { x: -112, y: -28, width: 224, height: 104, class: 'ship-hit' }), shipShape(-42, 0, 1), shipShape(38, 9, 0.8)), 'Britain and the Allies', () => on.country('britain'));
+    svg('rect', { x: -112, y: -28, width: 224, height: 104, class: 'ship-hit' }), shipShape(-42, 0, 1), shipShape(38, 9, 0.8)), tr('map.britainAndTheAllies'), () => on.country('britain'));
 
   root.append(defs, coast, lands, ships, regions, river, outline, layers.labels, layers.overlay);
   host.querySelector('svg.map')?.remove();
@@ -131,8 +135,8 @@ function drawLand(s, c, selected) {
     const id = p.dataset.region;
     const o = s.regions[id].owner;
     p.setAttribute('class', `region ${o}${selected === id ? ' selected' : ''}`);
-    p.setAttribute('aria-label', `${c.regions[id].name}, held by ${c.sides[o].name}`);
-    p.querySelector('title').textContent = `${c.regions[id].name}, held by ${c.sides[o].name}`;
+    p.setAttribute('aria-label', tr('map.held', { region: c.regions[id].name, side: c.sides[o].name }));
+    p.querySelector('title').textContent = tr('map.held', { region: c.regions[id].name, side: c.sides[o].name });
   }
   for (const p of root.querySelectorAll('[data-country]')) p.classList.toggle('selected', selected === p.dataset.country);
   for (const t of root.querySelectorAll('[data-rel]')) {
@@ -145,9 +149,8 @@ function drawLand(s, c, selected) {
 function drawTowns(g, s, c) {
   for (const [name, anchor, dx, dy] of CITY_DOTS) {
     const [x, y] = c.map.cities[name];
-    const id = Object.keys(c.regions).find((r) => c.regions[r].town === name) ?? { Valka: 'vidzeme', Ventspils: 'kurzeme', 'Rēzekne': 'latgale' }[name];
-    const light = s.regions[id].owner === 'LV';
-    g.append(svg('circle', { cx: x, cy: y, r: 3, class: `dot ${light ? 'on-light' : ''}` }), svg('text', { x: x + dx, y: y + dy, class: `city ${light ? 'on-light' : ''}`, 'text-anchor': anchor }, name));
+    const light = s.regions[TOWN_IN[name]].owner === 'LV';
+    g.append(svg('circle', { cx: x, cy: y, r: 3, class: `dot ${light ? 'on-light' : ''}` }), svg('text', { x: x + dx, y: y + dy, class: `city ${light ? 'on-light' : ''}`, 'text-anchor': anchor }, town(name)));
   }
 }
 
@@ -232,7 +235,7 @@ export function drawPeace(s, c, selected) {
   if (!root) return;
   drawLand(s, c, selected);
   root.querySelector('.ships').classList.toggle('present', false);
-  root.querySelector('[data-city="Petrograd"]').textContent = s.t >= 1924 * 12 + 1 ? 'Leningrad' : 'Petrograd';
+  root.querySelector('[data-city="Petrograd"]').textContent = town(s.t >= 1924 * 12 + 1 ? 'Leningrad' : 'Petrograd');
   const g = layers.overlay;
   g.replaceChildren();
   drawTowns(g, s, c);
@@ -247,7 +250,7 @@ export function drawPeace(s, c, selected) {
   }
   const P = c.scenario.projects;
   for (const [id, [places, d, how]] of Object.entries(FINISHED[c.chapter.id] ?? {})) {
-    const name = id === 'radio' ? s.done.radio && 'Rīga Radio' : (s.projects[id] ?? 0) >= P[id]?.steps && P[id].name;
+    const name = id === 'radio' ? s.done.radio && tr('map.rigaRadio') : (s.projects[id] ?? 0) >= P[id]?.steps && P[id].name;
     if (!name) continue;
     for (const [x, y] of places) if (at(s, c, x, y)) g.append(svg('g', { class: `finished ${how ?? ''}`, transform: `translate(${x} ${y})`, 'data-finished': id }, svg('title', {}, name), svg('path', { d })));
   }

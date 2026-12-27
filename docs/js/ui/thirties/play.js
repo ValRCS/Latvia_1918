@@ -19,10 +19,14 @@ import { effect, renderPanel, tabsOf } from './panels.js';
 import { bothSides, moscowSpread, sumIsOpen } from './sum.js';
 import { beginChoices, endingSheet, helpSheet, oddsLines, openingOf, rollCall, sourcesSheet } from './sheets.js';
 import { chanceText, chips, figure, list, span, speaker } from './words.js';
+import { roleOf } from '../republic/play.js';
+import { tr } from '../../engine/language.js';
 
 export function play(app) {
   const { view } = app;
   const situation = { type: 'tab', id: 'situation' };
+  /** What came of a decision, as it stands at the top of the desk. */
+  const noteOf = (out, { id, target }) => (out.silent ? null : { title: out.title ?? out.action.label, text: out.text, deltas: out.deltas, won: out.won, record: id === 'project' && out.finish ? app.c.scenario.projects[target].record : null });
   Object.assign(view, { picks: null, lines: null, open: new Set() });
   const t = speaker(app.c);
 
@@ -37,8 +41,7 @@ export function play(app) {
   const on = {
     act(id, target) {
       const out = G.act(app.s, app.c, id, target);
-      const project = id === 'project' && out.finish ? app.c.scenario.projects[target].record : null;
-      view.note = out.silent ? null : { title: out.title ?? out.action.label, text: out.text, deltas: out.deltas, won: out.won, record: project };
+      view.note = noteOf(out, { id, target });
       view.confirmEnd = false;
       view.picks = null;
       app.commit();
@@ -73,20 +76,20 @@ export function play(app) {
     const when = s.war ? 'war' : s.flags.peace && s.t < T('1940-07') ? 'peace' : s.t < T('1938-01') ? 'quiet' : s.t < T('1939-07') ? 'map' : s.t >= T('1940-07') && !s.flags.fallen ? 'after' : 'demand';
     const line = (k) => { const d = effect(s, c, k, s.budget.lines[k]); return gauge(N[k], Math.round(st[k]), st[k] / 100, S.lines[k].name, st[k] < 30 ? 'low' : '', Math.abs(d) >= 0.5 ? signed(d, 1) : null); };
     const seen = (k, title) => { const r = report(s, c, k); return ranged(N[k], figure(s, c, k), r.lo, r.hi, r.exact ? title : `${title} ${t('gauges.range')}`, r.hi < 32 ? 'low' : ''); };
-    const role = leader ? t(s.flags.saeima ? 'role.restored' : s.done.castle === 'both' ? 'role.both' : 'role.leader') : !s.cabinet ? 'Between cabinets' : s.office === 'pm' ? `Head of government, ${s.cabinet.in.length === 1 ? 'alone' : `${s.cabinet.in.length} parties`}` : s.office === 'minister' ? S.ministries[s.cabinet.ministry].title : 'Leader of the opposition';
+    const role = leader ? t(s.flags.saeima ? 'role.restored' : s.done.castle === 'both' ? 'role.both' : 'role.leader') : !s.cabinet ? tr('last.betweenCabinets') : s.office === 'pm' ? roleOf(s) : s.office === 'minister' ? S.ministries[s.cabinet.ministry].title : tr('last.leaderOfTheOpposition');
     const seat = leader ? 0 : cabinetSeats(s); const p = leader ? palaceRisk(s, c) : s.office === 'pm' && s.cabinet ? P.risk(s, c) : null;
     const first = leader ? gauge(t('gauges.chair'), p < 0.005 ? t('gauges.safe') : t('gauges.risk', { p: chanceText(p) }), 1 - p * 4, t('gauges.chairTitle'), p > 0.1 ? 'low' : '')
-      : gauge(t(s.office === 'pm' ? 'gauges.majority' : 'gauges.cabinet'), s.cabinet ? `${seat}/${s.chamber.size}` : '–', s.cabinet ? seat / s.chamber.size : 0, t('gauges.cabinet'), s.cabinet && (seat < majority(s) || p > 0.3) ? 'low' : '', !p ? null : `${percent(p)} risk`);
+      : gauge(t(s.office === 'pm' ? 'gauges.majority' : 'gauges.cabinet'), s.cabinet ? `${seat}/${s.chamber.size}` : '–', s.cabinet ? seat / s.chamber.size : 0, t('gauges.cabinet'), s.cabinet && (seat < majority(s) || p > 0.3) ? 'low' : '', !p ? null : tr('last.risk', { p: percent(p) }));
     // What draws them, and what it would cost: two figures that move every turn, long before the chance does.
     const moscow = () => { const [d, k] = bothSides(s, c); const [lo, hi] = moscowSpread(s, c); const [x, y] = [k[0], k[1]].map((v) => (v / Math.max(d[1], 1)) * 100); return ranged(t('gauges.moscow'), `${span(...d)} : ${span(...k)}`, y - x < 1 ? 0 : x, y, t('gauges.moscowTitle', { p: chanceText(lo, hi) }), lo > 0.65 ? 'low' : ''); };
     return [
       h('div', { class: 'top' },
-        h('div', { class: 'date' }, h('strong', {}, label(end.t, end.span)), h('span', { class: ['war', 'demand'].includes(when) ? 'crisis' : 'calm' }, leader || when !== 'quiet' ? t(`when.${when}`) : list(c, 'saeima.short')[s.chamber.no - 1]), position(role)),
+        h('div', { class: 'date' }, h('strong', {}, label(end.t, end.span, 'head')), h('span', { class: ['war', 'demand'].includes(when) ? 'crisis' : 'calm' }, leader || when !== 'quiet' ? t(`when.${when}`) : list(c, 'saeima.short')[s.chamber.no - 1]), position(role)),
         h('div', { class: 'office' }, h('strong', {}, leader ? s.leader : `${s.leader}, ${S.parties[s.party].abbr}`), h('span', {}, role)),
         tokens({ ap: s.apTurn === s.turn || s.over ? s.ap : G.maxActions(s) }, G.maxActions(s)), menuButtons(app)),
       h('div', { class: 'gauges' }, first,
-        gauge(N.money, Math.floor(st.money), st.money / 10, 'Coins put aside. They pay for projects, building and guns.', st.money < 1 ? 'low' : ''),
-        line('farms'), sumIsOpen(s) ? moscow() : line('schools'), line('towns'), line('trade'), seen('army', t('gauges.army')), seen('people', 'How people feel.'),
+        gauge(N.money, Math.floor(st.money), st.money / 10, tr('last.coinsPutAsideThey'), st.money < 1 ? 'low' : ''),
+        line('farms'), sumIsOpen(s) ? moscow() : line('schools'), line('towns'), line('trade'), seen('army', t('gauges.army')), seen('people', tr('last.howPeopleFeel')),
         leader ? gauge(t('gauges.told'), Math.round(st.candour), st.candour / 100, t('gauges.toldTitle'), st.candour < 30 ? 'low' : '') : gauge(N.party, Math.round(st.party), st.party / 46, t('gauges.partyTitle'), '')),
     ];
   }
@@ -101,7 +104,7 @@ export function play(app) {
   function paper(s, c) {
     const N = list(c, 'names'); const leader = s.way === 'leader'; const told = s.paper.told;
     // What a leader is told about mood and army stands at the end of the table, as it was reported.
-    return { rows: ['money', 'farms', 'schools', 'towns', 'trade', ...(leader ? ['law', 'candour'] : ['army', 'people', 'trust', 'law'])].map((k) => [k, k === 'money' ? (x) => String(Math.floor(x)) : n]), names: N, during: s.paper.after && s.history.at(-1).span > 1 ? 'in these months' : 'this month', plain: true,
+    return { rows: ['money', 'farms', 'schools', 'towns', 'trade', ...(leader ? ['law', 'candour'] : ['army', 'people', 'trust', 'law'])].map((k) => [k, k === 'money' ? (x) => String(Math.floor(x)) : n]), names: N, long: !!s.paper.after && s.history.at(-1).span > 1, plain: true,
       more: told && [h('tr', { class: 'told-head' }, h('th', { colspan: 3 }, t('paper.told'))), ...['army', 'people'].map((k) => h('tr', {}, h('th', { scope: 'row' }, N[k]), h('td', { colspan: 2 }, span(...told[k]))))] };
   }
   function sheet() {
@@ -119,7 +122,7 @@ export function play(app) {
   }
 
   return {
-    on, header, footer, sheet,
+    on, header, footer, sheet, noteOf,
     panel: () => { if (view.panel.type === 'tab' && !tabsOf(app.s).includes(view.panel.id)) view.panel = situation; return renderPanel(app.s, app.c, view, app.on); },
     mounted: () => mountBorders(app.c),
     draw: (selected) => drawThirties(app.s, app.c, selected),

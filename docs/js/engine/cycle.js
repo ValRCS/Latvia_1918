@@ -7,6 +7,7 @@ import { retold } from './wording.js';
 import { keepPrivate } from './press.js';
 import { rand, pick } from './rng.js';
 import { label, parseMonth } from './calendar.js';
+import { tr } from './language.js';
 
 /** Joins two lists of changes: later values replace earlier ones for the same figure. */
 export function merge(into, more) {
@@ -165,13 +166,13 @@ export function makeCycle(H) {
     return c.actions.filter((a) => a.group === group && visibleNow(s, a)).map((plain) => {
       const a = dress(s, plain);
       const reason = s.phase === 'act' ? why(s, c, a, target) : W.first;
-      return { action: a, target, enabled: !reason, reason, odds: oddsOf(s, c, a, target), cost: H.cost?.(s, c, a, target) ?? a.cost ?? 0, ...(H.view ? H.view(s, c, a) : {}) };
+      return { action: a, target, enabled: !reason, reason, resting: s.phase === 'act' && (s.cool[target ? `${a.id}:${target}` : a.id] ?? 0) > s.t, odds: oddsOf(s, c, a, target), cost: H.cost?.(s, c, a, target) ?? a.cost ?? 0, ...(H.view ? H.view(s, c, a) : {}) };
     });
   }
 
   function act(s, c, actionId, target = null) {
     const a = dress(s, c.actionById[actionId]);
-    const reason = s.phase === 'act' ? why(s, c, a, target) : 'Not now.';
+    const reason = s.phase === 'act' ? why(s, c, a, target) : tr('reasons.notNow');
     if (reason) throw new Error(`${actionId}: ${reason}`);
     s.ap -= a.ap ?? 1;
     if (a.group.startsWith('country:')) s.flags.lastAbroad = s.t;
@@ -189,9 +190,9 @@ export function makeCycle(H) {
   return { settle, resume, currentEvent, eventOptions, decide, respond, why, listActions, act };
 }
 
-/** The usual reasons, in English. A chapter can bring its own. */
+/** The usual reasons, in the language of the moment. A chapter can bring its own. */
 export const WORDS = {
-  wrongSeat: 'Not from where you are sitting.', passed: 'The moment has passed.', done: 'Already done.', conditions: 'Conditions are not right.',
-  first: 'Deal with what is on your desk first.', noneLeft: 'No decisions left this turn.',
-  notBefore: (when) => `Not before ${when}.`, again: (when) => `Again from ${when}.`, needsReserve: (n) => `Needs ${n} in the reserve.`, needsDecisions: (n) => `Needs ${n} decisions.`,
+  get wrongSeat() { return tr('reasons.wrongSeat'); }, get passed() { return tr('reasons.passed'); }, get done() { return tr('reasons.done'); }, get conditions() { return tr('reasons.conditions'); },
+  get first() { return tr('reasons.deskFirst'); }, get noneLeft() { return tr('reasons.noneLeft'); },
+  notBefore: (when) => tr('reasons.notBefore', { when }), again: (when) => tr('reasons.again', { when }), needsReserve: (n) => tr('reasons.needsReserve', { n }), needsDecisions: (n) => tr('reasons.needsDecisions', { n }),
 };

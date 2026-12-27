@@ -280,3 +280,19 @@ dialog .link { color: var(--carmine); } dialog h3 { color: inherit; } dialog :fo
 @media (hover: hover) and (pointer: fine) { .options { counter-reset: answer; } .options > button { counter-increment: answer; position: relative; padding-right: 42px; } .options > button::after { content: counter(answer); position: absolute; right: 12px; top: 12px; min-width: 20px; text-align: center; font: 600 12px/18px var(--body); color: #5d7378; border: 1px solid #a9bbbb; border-radius: 3px; } }
 #newer { position: fixed; left: 50%; bottom: 74px; transform: translateX(-50%); z-index: 5; background: var(--form); color: var(--form-ink); padding: 10px 16px; border-radius: 3px; box-shadow: 0 8px 30px rgba(0, 0, 0, .45); font-size: 14px; max-width: calc(100vw - 24px); } #newer .link { color: var(--carmine); font-weight: 600; margin-left: 12px; }
 #report-text { width: 100%; font: 14px/1.5 ui-monospace, Consolas, monospace; color: inherit; background: #f7faf8; border: 1px solid #8da5a5; border-radius: 3px; padding: 12px 14px; margin-top: 12px; resize: vertical; }
+
+/* ---------- two languages ---------- */
+.tongues { display: inline-flex; flex: none; border: 1px solid var(--line); border-radius: 3px; overflow: hidden; background: var(--night); } .top .tongues { margin-left: -20px; } .start-title .tongues { float: right; margin: 8px 0 8px 16px; }
+.tongues button { display: flex; align-items: center; gap: 7px; height: 40px; padding: 3px 10px 0; font: 600 13px var(--body); color: var(--mist); border-bottom: 3px solid transparent; } .tongues button:hover { color: var(--linen); } .tongues [aria-pressed='true'] { color: var(--linen); background: var(--desk-2); border-color: var(--amber); }
+.flag-of { width: 24px; height: 14px; display: block; } .tongues button:not([aria-pressed='true']):not(:hover) .flag-of { opacity: .66; }
+.tongues.afloat { position: fixed; top: 11px; right: 20px; z-index: 3; }
+#notice { position: fixed; left: 50%; bottom: 74px; transform: translateX(-50%); z-index: 6; background: var(--form); color: var(--form-ink); padding: 10px 16px; border-radius: 3px; box-shadow: 0 8px 30px rgba(0, 0, 0, .45); font-size: 14px; max-width: calc(100vw - 24px); }
+:lang(lv) q { quotes: '„' '”'; }
+.tabs { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: auto; } .tabs button { white-space: nowrap; min-width: 0; }
+@media (max-width: 1270px) { dialog:is(.paper, .ending, .wide) { top: 60px; max-height: calc(100dvh - 72px); } }
+@media (max-width: 940px) { dialog { top: 60px; max-height: calc(100dvh - 72px); } .top .tongues { margin-left: 0; } }
+@media (max-width: 600px) {
+  .tongues [aria-pressed='true'], .tongues span { display: none; } .tongues button { width: 42px; padding: 3px 0 0; justify-content: center; } .tongues button .flag-of { opacity: 1 !important; } .top .tongues { margin-left: -5px; } .tongues.afloat { top: 9px; right: 12px; } .start-title .tongues { margin-top: 2px; }
+  .tokens { gap: 4px; } .tokens i { width: 12px; height: 12px; } .top { gap: 9px; } .menu-btn { padding-inline: 9px; font-size: 14px; } .tabs { overflow-x: auto; scrollbar-width: none; } .tabs::-webkit-scrollbar { display: none; }
+}
+@media (max-width: 380px) { .date strong { font-size: 20px; white-space: nowrap; } }
