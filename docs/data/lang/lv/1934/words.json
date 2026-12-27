@@ -435,8 +435,8 @@
       "finished": "Pabeigts",
       "built": "Uzbūvēts novados",
       "promised": "Apsolīts partnerim. ",
-      "pleases": "Priecājas {who}. ",
-      "annoys": "Rūc {who}.",
+      "pleases": "Priecājas: {who}. ",
+      "annoys": "Rūc: {who}.",
       "lost": "zaudēta"
     },
     "budget": {
@@ -469,6 +469,7 @@
     },
     "objective": [
       {
+        "to": "1934-06",
         "leader": [
           "Pirmais rīts",
           "Ir izdarīts, un tas bija viegli. Tagad viss, kas notiek, ir jūsu vaina, un neviens jums to nepateiks. Paskatieties, kas atstāts uz jūsu galda."
@@ -479,6 +480,7 @@
         ]
       },
       {
+        "to": "1937-12",
         "leader": [
           "Izmantojiet klusos gadus",
           "Daudz to nav. Kas prasa gadus, tas jāsāk tagad: Satversme, kopīgs štābs ar Igauniju, fabrikas, uzticēšanās. Ļaudis gribēs sviestu. Viņiem arī ir taisnība."
@@ -489,6 +491,7 @@
         ]
       },
       {
+        "to": "1938-09",
         "leader": [
           "Karte sākusi kustēties",
           "Austrijas vairs nav, un nākamā ir Čehoslovākija. Lielgabali pēc pasūtījuma nāk divus gājienus. Tajā pašā rindā stāv visa Eiropa."
@@ -499,6 +502,7 @@
         ]
       },
       {
+        "to": "1939-08",
         "leader": [
           "Lasiet viņu lapu",
           "Sadaļā „Aizsardzība” redzams, ko Maskava saskaitītu, ja līdz tam nonāktu. Ar vienu rindu nepietiek nekad. Draugi, lielgabali, likums un ļaudis, kam vēl nav vienalga: skaitās viss stabiņš."
@@ -509,14 +513,17 @@
         ]
       },
       {
+        "to": "1939-09",
         "leader": ["Ir sācies", "Polija tiek dalīta. Tallinai kaut kas prasīts, un pēc tam būs jūsu kārta. Jūra ir ciet."],
         "saeima": ["Ir sācies", "Polija tiek dalīta. Tallinai kaut kas prasīts, un pēc tam būs jūsu kārta. Jūra ir ciet."]
       },
       {
+        "fallen": true,
         "leader": ["Viss ir galā", "Pie šī galda vairs nav, ko lemt."],
         "saeima": ["Viss ir galā", "Pie šī galda vairs nav, ko lemt."]
       },
       {
+        "war": true,
         "leader": [
           "Noturiet Rīgu līdz martam",
           "Martā nokūst sniegs, somi slēdz mieru, un kāds gribēs runāt. Izraugiet galveno fronti, rociet un atņemiet, ko var. Viss pārējais pagaidīs."
@@ -527,6 +534,8 @@
         ]
       },
       {
+        "peace": true,
+        "to": "1940-05",
         "leader": [
           "Pēc kara",
           "Ir līgums, un par to ir samaksāts. Šovasar vēl vienu uzbrukumu štābs negaida. Tas gaida notas. Nākamais jautājums būs rudenī, un, ko viņi toreiz skaitīs, teikts sadaļā „Aizsardzība”: arī to, ko līdz tam viņiem atdosiet, un to, ko atteiksiet."
@@ -537,6 +546,7 @@
         ]
       },
       {
+        "to": "1939-11",
         "leader": [
           "Pirms sniega",
           "Lai ko nolēma oktobrī, pēdējā reize tā nebija. Nākamais jautājums būs vasarā, kad dienas ir garas un neviens neskatās. Ar to, ko darīsiet līdz maijam, aprēķinu vēl var pabīdīt."
@@ -547,6 +557,7 @@
         ]
       },
       {
+        "to": "1940-02",
         "leader": [
           "Ziema",
           "Lai ko nolēma oktobrī, pēdējā reize tā nebija. Nākamais jautājums būs vasarā, kad dienas ir garas un neviens neskatās. Ar to, ko darīsiet līdz maijam, aprēķinu vēl var pabīdīt."
@@ -557,6 +568,7 @@
         ]
       },
       {
+        "to": "1940-04",
         "leader": [
           "Atkusnis",
           "Sniegs iet prom un līdz ar to vienīgais ģenerālis, kam uzticējās visi. Nākamais jautājums būs vasarā, kad dienas ir garas un neviens neskatās. Ar to, ko darīsiet līdz maijam, aprēķinu vēl var pabīdīt."
@@ -567,6 +579,7 @@
         ]
       },
       {
+        "to": "1940-05",
         "leader": [
           "Garās dienas",
           "Tumšs vairs gandrīz nekļūst. Lai ko nolēma oktobrī, pēdējā reize tā nebija. Šis ir pēdējais mēnesis, kad aprēķinu vēl var pabīdīt."
@@ -577,6 +590,7 @@
         ]
       },
       {
+        "to": "1940-09",
         "leader": [
           "Pēdējais gaišais logs",
           "Pārējo vairs nav. Jūs joprojām esat šeit, un to redz visi, abās pusēs. Novembrī par jums runās Berlīnē."
@@ -587,6 +601,7 @@
         ]
       },
       {
+        "to": "1940-12",
         "leader": [
           "Līdz Vecgada vakaram",
           "Divi lieli kaimiņi skatās viens uz otru jums pāri galvai. Ērta vieta tā nav. Bet vieta tā ir."
@@ -600,16 +615,16 @@
     "first": {
       "title": "Jūsu pirmās nedēļas",
       "leader": [
-        "Līdz jūnija beigām jums ir {n} {n:lēmums,lēmumi,lēmumu}. Tērējiet tos, kur vēlaties: ",
-        " ministriem un balstiem, kas ir sadaļā ",
-        " citām valstīm sadaļā ",
+        "Līdz jūnija beigām jums ir {n} {n:lēmums,lēmumi,lēmumu}. Būvēt var sadaļā ",
+        " ministrus un balstus pieskatīt sadaļā ",
+        " ar citām valstīm runāt sadaļā ",
         " vai izvēlieties kartē novadu. Armijai ir sava lapa, ",
         ". Naudu skaita monētās un izdala katru janvāri."
       ],
       "saeima": [
-        "Līdz jūnija beigām jums ir {n} {n:lēmums,lēmumi,lēmumu}. Tērējiet tos, kur vēlaties: ",
-        " partneriem, kas ir sadaļā ",
-        " citām valstīm sadaļā ",
+        "Līdz jūnija beigām jums ir {n} {n:lēmums,lēmumi,lēmumu}. Būvēt var sadaļā ",
+        " partnerus pieskatīt sadaļā ",
+        " ar citām valstīm runāt sadaļā ",
         " vai izvēlieties kartē novadu. Armijai ir sava lapa, ",
         ". Naudu skaita monētās un izdala katru janvāri."
       ]
@@ -848,15 +863,15 @@
             "Zīme nozīmē spēku, nevis galvas. Visas sver vienādi, tāpēc vienādas rindas nozīmē vienādas izredzes."
           ],
           [
-            ["šautene", "LV", "Jūsu armija, tik stipra, cik valsts aiz tās"],
-            ["šautene", "LV", "Vienos ziņojumos ir, citos nav. Saeima to zina labāk", ],
-            ["šautene", "EST", "Igaunija, ja tā stāv jums līdzās"],
-            ["šautene", "FIN", "Divīzijas, kurām darbu dod somi"],
+            ["rifle", "LV", "Jūsu armija, tik stipra, cik valsts aiz tās"],
+            ["rifle", "LV", "Vienos ziņojumos ir, citos nav. Saeima to zina labāk", true],
+            ["rifle", "EST", "Igaunija, ja tā stāv jums līdzās"],
+            ["rifle", "FIN", "Divīzijas, kurām darbu dod somi"],
             ["trench", "LV", "Ierakumi. Pilnībā tie skaitās tikai tad, ja plāni skatās uz austrumiem"],
             ["river", "LAND", "Daugava"],
             ["forest", "LAND", "Apvidus, ko vieglāk aizstāvēt nekā ieņemt"],
-            ["šautene", "RED", "Sarkanā armija"],
-            ["tanks", "RED", "Tās tanki. Latvijai ir mazāk par trīsdesmit, un ar to zīmei nepietiek"]
+            ["rifle", "RED", "Sarkanā armija"],
+            ["tank", "RED", "Tās tanki. Latvijai ir mazāk par trīsdesmit, un ar to zīmei nepietiek"]
           ]
         ],
         [
@@ -888,16 +903,23 @@
         "Šajā nodaļā Latvija 1940. gadu var pārdzīvot. Vairums vēsturnieku domā, ka tas nebija iespējams vai gandrīz nebija. Tā ir spēle par to, cik vērta ir gatavošanās, nevis pārmetums tiem, kam bija jāizlemj dažās stundās, nezinot to, ko zināt jūs."
       ],
       "links": [
-        [, "1934. gada 15. maija apvērsums"],
-        [, "Latvijas saimniecība un finanses, 1920–1940 (angliski)"],
-        [, "Latvijas Vēstnesis: Ķeguma spēkstacija"],
-        [, "1939. gada 5. oktobra pakts"],
-        [, "Baltijas valstu okupācija, 1940"],
-        [, "Ziemas karš"],
-        [, "1940. gada 23. jūlija Vellesa deklarācija"],
-        [, "ASV Valsts departamenta dokumenti: Baltijas valstis, 1940"]
+        ["https://en.wikipedia.org/wiki/1934_Latvian_coup_d%27%C3%A9tat", "1934. gada 15. maija apvērsums"],
+        [
+          "https://bank.lv/images/stories/pielikumi/publikacijas/citaspublikacijas/Karnups_EN.pdf",
+          "Latvijas saimniecība un finanses, 1920–1940 (angliski)"
+        ],
+        ["https://www.vestnesis.lv/ta/id/31932", "Latvijas Vēstnesis: Ķeguma spēkstacija"],
+        ["https://en.wikipedia.org/wiki/Soviet%E2%80%93Latvian_Mutual_Assistance_Treaty", "1939. gada 5. oktobra pakts"],
+        ["https://en.wikipedia.org/wiki/Soviet_occupation_of_the_Baltic_states_(1940)", "Baltijas valstu okupācija, 1940"],
+        ["https://en.wikipedia.org/wiki/Winter_War", "Ziemas karš"],
+        ["https://en.wikipedia.org/wiki/Welles_Declaration", "1940. gada 23. jūlija Vellesa deklarācija"],
+        [
+          "https://history.state.gov/historicaldocuments/frus1940v01/ch3",
+          "ASV Valsts departamenta dokumenti: Baltijas valstis, 1940"
+        ]
       ],
       "more": "Pilnais saraksts un tas, kas vēl nav skaidrs, atrodams projekta piezīmēs GitHub lapā.",
+      "moreLink": "https://github.com/ValRCS/Latvia_1918/blob/main/design/chapter-3-1934-1940.md#sources",
       "mapTitle": "Karte",
       "map": "Krasta līnijas ņemtas no „Natural Earth” (brīvi lietojami dati). Ārējās robežas un 1939. un 1940. gada pārmaiņas ir aptuvenas.",
       "back": "Atpakaļ"

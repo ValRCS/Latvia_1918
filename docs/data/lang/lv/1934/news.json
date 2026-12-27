@@ -8,7 +8,7 @@
     "1": { "matter": "jūsu dzimšanas dienu skolas kalendārā", "reason": "bērniem jau ir Ziemassvētki" },
     "2": { "matter": "nodokli tukšiem dzīvokļiem", "reason": "četri no tiem pieder kolēģiem pie šī galda" },
     "3": { "matter": "ledus eksportu uz Norvēģiju", "reason": "viņš ir paskatījies kartē" },
-    "4": { "matter": "tautasdejām kā ierēdņu pienākumu", "reason": "viņš ir redzējis ierēdņus" },
+    "4": { "matter": "tautas dejām kā ierēdņu pienākumu", "reason": "viņš ir redzējis ierēdņus" },
     "5": { "matter": "likumu, ka par ražu jāziņo iepriekš", "reason": "raža tam nav piekritusi" },
     "6": { "matter": "mēnešu pārdēvēšanu", "reason": "kalendārs viņam jau ir samaksāts" },
     "7": { "matter": "otru Pili blakus pirmajai", "reason": "vēl neviens nav izkurinājis pirmo" },
@@ -76,37 +76,37 @@
       {
         "id": "b1",
         "head": "{REGION} TURAS",
-        "body": "Trīs reizes viņi nāca, un trīs reizes aizgāja. Kaujā {town.near} krituši {dead} {dead:cilvēks,cilvēki,cilvēku}. Sarakstu vakaros nolasa pagasta namā."
+        "body": "Trīs reizes viņi nāca, un trīs reizes aizgāja. Kaujā {town.near} krita {dead} {dead:cilvēks,cilvēki,cilvēku}. Sarakstu vakaros nolasa pagasta namā."
       },
       {
         "id": "b2",
         "head": "APTURĒTI {TOWN.near}",
-        "body": "Tiltu tur skolotājs, krustceles maiznieks, un armija ir tur, kur solīja būt. Krituši {dead} {dead:cilvēks,cilvēki,cilvēku}."
+        "body": "Tiltu tur skolotājs, krustceles maiznieks, un armija ir tur, kur solīja būt. Krita {dead} {dead:cilvēks,cilvēki,cilvēku}."
       },
       {
         "id": "b3",
         "head": "LĪNIJA IR, KUR BIJA",
-        "body": "Īss teikums par garu nedēļu {region.loc}. Par to samaksājuši {dead} {dead:cilvēks,cilvēki,cilvēku}."
+        "body": "Īss teikums par garu nedēļu {region.loc}. Par to samaksāja {dead} {dead:cilvēks,cilvēki,cilvēku}."
       },
       {
         "id": "b4",
         "head": "VIŅI NĀCA RĪTAUSMĀ",
-        "body": "Līdz pusdienlaikam viņi bija prom. Lauki {region.loc} ir melni un pilni ar lietām, ko kādam būs jāsavāc. Krituši {dead} {dead:cilvēks,cilvēki,cilvēku}."
+        "body": "Līdz pusdienlaikam viņi bija prom. Lauki {region.loc} ir melni un pilni ar lietām, ko kādam būs jāsavāc. Krita {dead} {dead:cilvēks,cilvēki,cilvēku}."
       },
       {
         "id": "b5",
         "head": "{REGION}: BEZ PĀRMAIŅĀM",
-        "body": "Tas ir viss oficiālais ziņojums. Garāku saņems ģimenes. Krituši {dead} {dead:cilvēks,cilvēki,cilvēku}."
+        "body": "Tas ir viss oficiālais ziņojums. Garāku saņems ģimenes. Krita {dead} {dead:cilvēks,cilvēki,cilvēku}."
       },
       {
         "id": "b6",
         "head": "TILTS VĒL STĀV",
-        "body": "Tam pāri iets četras reizes, divas uz katru pusi. Tas ir {region.loc}, četrdesmit metru garš. Tā dēļ krituši {dead} {dead:cilvēks,cilvēki,cilvēku}."
+        "body": "Tam pāri iets četras reizes, divas uz katru pusi. Tas ir {region.loc}, četrdesmit metru garš. Tā dēļ krita {dead} {dead:cilvēks,cilvēki,cilvēku}."
       },
       {
         "id": "b7",
         "head": "{TOWN.near} KLUSUMS",
-        "body": "Klusums ir kopš otrdienas. Līdz tam nebija. Krituši {dead} {dead:cilvēks,cilvēki,cilvēku}."
+        "body": "Klusums ir kopš otrdienas. Līdz tam nebija. Krita {dead} {dead:cilvēks,cilvēki,cilvēku}."
       },
       {
         "id": "b8",
@@ -116,29 +116,29 @@
       {
         "id": "b9",
         "head": "RĪGA TURAS",
-        "body": "Viņi tika līdz pēdējai tramvaja pieturai. Sestais atkal iet un tagad griežas vienu pieturu agrāk. Krituši {dead} {dead:cilvēks,cilvēki,cilvēku}."
+        "body": "Viņi tika līdz pēdējai tramvaja pieturai. Sestais atkal iet un tagad griežas vienu pieturu agrāk. Krita {dead} {dead:cilvēks,cilvēki,cilvēku}."
       },
       {
         "id": "b10",
         "head": "PILSĒTA JOPROJĀM MŪSU",
-        "body": "No Pētera torņa viņus var redzēt bez tālskata. Var arī redzēt, ka tuvāk viņi nenāk. Krituši {dead} {dead:cilvēks,cilvēki,cilvēku}."
+        "body": "No Pētera torņa viņus var redzēt bez tālskata. Var arī redzēt, ka tuvāk viņi nenāk. Krita {dead} {dead:cilvēks,cilvēki,cilvēku}."
       },
       {
         "id": "b11",
         "head": "PIE JUGLAS TILTA",
-        "body": "To noturēja papīrfabrika un divi pulki. Krituši {dead} {dead:cilvēks,cilvēki,cilvēku}. Pirmdien fabrika sāka darbu laikā. Uz tās papīra ir šī avīze."
+        "body": "To noturēja papīrfabrika un divi pulki. Krita {dead} {dead:cilvēks,cilvēki,cilvēku}. Pirmdien fabrika sāka darbu laikā. Uz tās papīra ir šī avīze."
       }
     ],
     "lost": [
       {
         "id": "b12",
         "head": "{REGION} IR ZAUDĒTA",
-        "body": "Pēdējais vilciens no {town.gen} aizgāja četros no rīta ar vaļējām durvīm. Neatnāca {dead} {dead:cilvēks,cilvēki,cilvēku}. Stacijas pulksteni apturēja kāds, kurš tur strādāja."
+        "body": "{town.loc} pēdējais vilciens aizgāja četros no rīta ar vaļējām durvīm. Neatnāca {dead} {dead:cilvēks,cilvēki,cilvēku}. Stacijas pulksteni apturēja kāds, kurš tur strādāja."
       },
       {
         "id": "b13",
         "head": "{TOWN.acc} ESAM ZAUDĒJUŠI",
-        "body": "Turējāmies ilgāk, nekā plāns atļāva. Krituši {dead} {dead:cilvēks,cilvēki,cilvēku}. Ceļi ir pilni ar ļaudīm un govīm."
+        "body": "Turējāmies ilgāk, nekā plāns atļāva. Krita {dead} {dead:cilvēks,cilvēki,cilvēku}. Ceļi ir pilni ar ļaudīm un govīm."
       },
       {
         "id": "b14",
@@ -148,7 +148,7 @@
       {
         "id": "b15",
         "head": "UZ {REGION.acc} VĒSTULES VAIRS NESŪTA",
-        "body": "Pasts tās atdod ar zīmogu. Zīmogs taisīts steigā, un tajā ir kļūda. Krituši {dead} {dead:cilvēks,cilvēki,cilvēku}."
+        "body": "Pasts tās atdod ar zīmogu. Zīmogs taisīts steigā, un tajā ir kļūda. Krita {dead} {dead:cilvēks,cilvēki,cilvēku}."
       },
       {
         "id": "b16",
@@ -158,17 +158,17 @@
       {
         "id": "b17",
         "head": "JAUNA LĪNIJA",
-        "body": "{region} tagad ir tās otrā pusē. Līdz ceturtdienai bija šajā. Starp abām krituši {dead} {dead:cilvēks,cilvēki,cilvēku}."
+        "body": "{region} tagad ir tās otrā pusē. Līdz ceturtdienai bija šajā. Starp abām krita {dead} {dead:cilvēks,cilvēki,cilvēku}."
       },
       {
         "id": "b18",
         "head": "TAM, KAS TO LASA",
-        "body": "Šī lappuse salikta sveces gaismā. Burtliču telpā viņus var dzirdēt. Šodien krituši {dead} {dead:cilvēks,cilvēki,cilvēku}. Vai būs vēl kāds numurs, mēs nezinām. Vēlam lasītājiem labu rītu."
+        "body": "Šī lappuse salikta sveces gaismā. Burtliču telpā viņus var dzirdēt. Šodien krita {dead} {dead:cilvēks,cilvēki,cilvēku}. Vai būs vēl kāds numurs, mēs nezinām. Vēlam lasītājiem labu rītu."
       },
       {
         "id": "b19",
         "head": "RĪGA",
-        "body": "Karogu no Pils torņa bez divdesmit piecos noņēma kāds, kurš to salocīja, iebāza mētelī un aizgāja mājās. Šodien krituši {dead} {dead:cilvēks,cilvēki,cilvēku}."
+        "body": "Karogu no Pils torņa bez divdesmit piecos noņēma kāds, kurš to salocīja, iebāza mētelī un aizgāja mājās. Šodien krita {dead} {dead:cilvēks,cilvēki,cilvēku}."
       }
     ]
   },
@@ -291,7 +291,7 @@
     { "id": "w5", "head": "ATRASTS", "body": "Rīgas stacijā bērna kurpe. Priekšnieks to nospodrinājis un nolicis logā." },
     { "id": "w6", "head": "ASINIS", "body": "Sarkanais Krusts lūdza četrdesmit cilvēku. Vakarā rinda divreiz apliecās ap Domu." },
     { "id": "w7", "head": "SARAKSTI", "body": "No astoņiem rītā tie ir pie pasta. Kas nevienu neatrod, to lūdz aiziet klusu." },
-    { "id": "w8", "head": "PIENS", "body": "To izvadā kā agrāk. Zirgs ceļu zina arī tumsā. Pienvedis turas pie astes." },
+    { "id": "w8", "head": "PIENS", "body": "To izvadā kā agrāk. Zirgs ceļu zina arī tumsā. Pienvedējs turas pie astes." },
     { "id": "w9", "head": "MALKA", "body": "Iesaukti Esplanādes soli." },
     { "id": "w10", "head": "FRONTEI VAJAG", "body": "Slēpes, baltus palagus un suņus, kas nerej." },
     { "id": "w11", "head": "GRĀMATAS KARAVĪRIEM", "body": "Tās pieņem katrā bibliotēkā. Armija lūdz vēsturi vairs nenest." },

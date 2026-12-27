@@ -135,7 +135,7 @@ function situation(s, c, on) {
   const threats = s.phase === 'act' ? G.threats(s, c) : [];
   return [
     h('section', { class: 'objective' }, h('h2', {}, title), h('p', {}, text)),
-    s.turn === 1 && s.phase === 'act' && h('section', { class: 'first' }, h('h3', {}, tr('war.yourFirstMonth')), h('p', {}, tr('war.youHaveToSpend', { n: count('decisions', s.ap) }), inline(tr('war.army'), 'army', ',', c, on), tr('war.negotiateUnder'), inline(tr('war.abroad'), 'abroad', ',', c, on), tr('war.governUnder'), goLink('Home', 'home', c, on), tr('war.and'), inline(tr('war.politics'), 'council', ',', c, on), tr('war.orSelectAnyRegion'))),
+    s.turn === 1 && s.phase === 'act' && h('section', { class: 'first' }, h('h3', {}, tr('war.yourFirstMonth')), h('p', {}, tr('war.youHaveToSpend', { n: count('decisions', s.ap) }), inline(tr('war.army'), 'army', ',', c, on), tr('war.negotiateUnder'), inline(tr('war.abroad'), 'abroad', ',', c, on), tr('war.governUnder'), goLink(tr('war.tabs.home'), 'home', c, on), tr('war.and'), inline(tr('war.politics'), 'council', ',', c, on), tr('war.orSelectAnyRegion'))),
     threats.length ? h('section', {}, h('h3', {}, tr('war.expectedAttacks')), h('ul', { class: 'threats' }, threats.map((x) => h('li', {},
       h('button', { type: 'button', class: 'link', onclick: () => on.region(x.region) }, tr('war.against', { side: c.sides[x.side].name, region: c.regions[x.region].name })),
       h('span', { class: x.hold >= 0.65 ? 'good' : x.hold >= 0.4 ? 'warn' : 'bad' }, tr('war.toHold', { p: percent(x.hold) })))))) : null,
@@ -164,7 +164,7 @@ function army(s, c, on) {
   const armed = Math.min(1, st.arms / Math.max(st.men, 0.01));
   return [
     h('section', {}, h('h2', {}, tr('war.theArmy')), h('p', { class: 'lede' }, tr(armed >= 1 ? 'war.armyArmed' : 'war.armyPartly', { n: men(st.men), p: percent(armed), mood: moodWord(st.morale) })),
-      h('p', { class: 'small' }, tr('war.selectARegionOn'), inline('abroad', 'abroad', '.', c, on))),
+      h('p', { class: 'small' }, tr('war.selectARegionOn'), inline(tr('war.abroadMidSentence'), 'abroad', '.', c, on))),
     s.orders.offensive && h('div', { class: 'order' }, h('span', {}, tr('war.offensiveOrderedChance', { region: c.regions[s.orders.offensive].name, p: percent(offensiveOdds(s, c, s.orders.offensive)) })), !s.flags.ordered && s.office === 'pm' && h('button', { type: 'button', class: 'link', onclick: on.cancelOffensive }, tr('war.callItOff'))),
     s.office === 'pm' ? actions(G.listActions(s, c, 'army'), on) : h('p', { class: 'small' }, tr('war.theArmyAnswersTo')),
   ];

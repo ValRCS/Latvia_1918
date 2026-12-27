@@ -35,18 +35,26 @@ export const table = (key) => new Proxy({}, {
 
 // ------------------------------------------------------------ blanks
 
-const CASES = ['gen', 'dat', 'acc', 'loc', 'near'];
+const CASES = ['gen', 'dat', 'acc', 'loc', 'near', 'to'];
+const first = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+/** Names that were asked for in a case for which there are no forms. The tests look at it. */
+export const formless = new Set();
 const upper = (t) => t.length > 1 && t === t.toUpperCase() && t !== t.toLowerCase();
 /** A name in the case that a sentence asks for. The forms are in the table `forms`: word by word, so that lists and dates work as well. */
 export function inCase(text, which) {
-  const at = CASES.indexOf(which);
-  const one = (word) => { const f = forms.get(word.toLowerCase())?.[at]; return f === undefined ? null : upper(word) ? f.toUpperCase() : /^\p{Lu}/u.test(word) ? f[0].toUpperCase() + f.slice(1) : f; };
-  return one(text) ?? text.replace(/\p{L}+/gu, (w) => one(w) ?? w);
+  if (which === 'low') return upper(text) ? text : text.charAt(0).toLowerCase() + text.slice(1);
+  const at = CASES.indexOf(which); // “near” begins with a small word of its own: pie Cēsīm. “to” is the accusative, except for names in the plural: uz Cēsīm
+  const one = (word) => { const list = forms.get(word.toLowerCase()); const f = list?.[at] ?? (which === 'to' ? list?.[CASES.indexOf('acc')] : undefined); return f === undefined ? null : upper(word) ? f.toUpperCase() : /^\p{Lu}/u.test(word) && which !== 'near' ? first(f) : f; };
+  const whole = one(text); if (whole !== null) return whole;
+  let known = 0; const said = text.replace(/\p{L}+/gu, (w) => { const f = one(w); known += f !== null; return f ?? w; });
+  if (!known) formless.add(`${text}, ${which}`);
+  return said;
 }
-const first = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+/** After a full stop a capital, but not after an abbreviation such as “g.”. */
+const opens = (before) => /[.!?] $/.test(before) && !/(^|[^\p{L}])\p{L}{1,2}\. $/u.test(before);
 
 /**
- * Fills the blanks of a sentence. {region} is the name as it is, {region.loc} the name in a case (gen, dat, acc, loc, near),
+ * Fills the blanks of a sentence. {region} is the name as it is, {region.loc} the name in a case (gen, dat, acc, loc, near, to), {title.low} with a small letter,
  * {n:seat,seats} the word that goes with a number: one, several and, in Latvian, none. What is not in the map is left alone.
  * A blank at the beginning of a sentence gets a capital letter.
  */
@@ -57,7 +65,7 @@ export function fill(text, map = {}) {
     if (value === undefined) return all;
     if (list !== undefined) { const [one, other, zero = other] = list.split(','); return { one, zero }[plural.select(Number(value))] ?? other; }
     const said = which ? inCase(String(value), which) : String(value);
-    return (at === 0 && sentence) || /[.!?] $/.test(text.slice(0, at)) ? first(said) : said;
+    return (at === 0 && sentence) || opens(text.slice(0, at)) ? first(said) : said;
   });
 }
 /** Fills the blanks in everything that is written in a thing: a dispatch with its answers, for example. */

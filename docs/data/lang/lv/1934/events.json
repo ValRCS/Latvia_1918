@@ -356,6 +356,7 @@
     "id": "easternpact",
     "title": "Pakts visiem austrumiem",
     "place": "Ārlietu ministrija",
+    "date": "1935",
     "text": [
       "Parīze un Maskava gribētu, lai visi, kas ir starp tām, apsola palīdzēt visiem pārējiem. Berlīne neparakstīs. Varšava neparakstīs neko, ko paraksta Maskava. Jums jautā, ko domājat, un klausās abas puses."
     ],
@@ -534,6 +535,7 @@
     "title": "Ko darīt ar viduslaikiem",
     "picture": "Pilsētas makets uz galda. Ļoti liela roka no tā izceļ kādu vecu namu. Namu vietā ir tukšs laukums un viena ēka ar balkonu.",
     "place": "Vecrīga",
+    "date": "1936",
     "text": [
       "Vecpilsēta ir tumša, mitra un vāciska. Kāds arhitekts uztaisījis tās maketu bez vecpilsētas. Tur ir laukums ar vietu sešdesmit tūkstošiem cilvēku un vienam balkonam."
     ],
@@ -3974,6 +3976,7 @@
     "id": "riga_falls",
     "title": "Pēdējais vilciens",
     "place": "Rīga",
+    "date": "",
     "text": [
       "Armija ir upes šajā pusē, un otras puses vairs nav. Tiltus uzspridzināja četros. Pa logu redz dūmus un tiem priekšā, pavisam skaidri, trīs zvaigznes.",
       "Viņi cīnījās ilgāk, nekā kāds bija teicis, ka viņi varētu. To uzrakstīs. Šonakt tas nepalīdz."
@@ -4078,6 +4081,8 @@
   {
     "id": "letter",
     "title": "Viena vēstule",
+    "place": "",
+    "date": "",
     "text": ["Drīkstat uzrakstīt vienu vēstuli. Kas vēl to lasīs, kad tā nonāks galā un vai vispār nonāks, to jūs nezināt."],
     "voices": [],
     "archive": "Pirmajā padomju varas gadā Latvijā apcietināja tūkstošiem cilvēku, un 1941. gada 14. jūnijā izsūtīja ap 15 400, daudzus no tiem bērnus. Savienotās Valstis un vairums rietumvalstu aneksiju nekad neatzina. Neatkarību Latvija atguva 1991. gada 21. augustā.",
@@ -4629,8 +4634,10 @@
   },
   {
     "id": "e_bust",
+    "archive": null,
     "title": "Atvests krūšutēls",
     "place": "Pils halle",
+    "date": "",
     "text": [
       "To dāvina pateicīgās kopmoderniecības. Tas sver deviņdesmit kilogramu. Tas ir no bronzas, un tēlnieka rokās kļuvis jaunāks, slaidāks un par pavisam citu cilvēku.",
       "Delegācija stāv blakus, cepures noņēmusi. Visi gaida, kad jūs sevi pazīsiet."
@@ -4664,8 +4671,10 @@
   },
   {
     "id": "e_attendance",
+    "archive": null,
     "title": "Simt četri procenti",
     "place": "Sabiedrisko lietu ministrija",
+    "date": "",
     "text": [
       "Visi pagasti atsūtījuši skaitļus par pļaujas svētkiem. Apmeklējums bija labs. Aknīstē deviņdesmit seši procenti, Ērgļos deviņdesmit deviņi, un kādā pagastā, kas bija lasījis pārējos ziņojumus, simt četri."
     ],
@@ -4704,8 +4713,10 @@
   },
   {
     "id": "e_street",
+    "archive": null,
     "title": "Sava iela",
     "place": "Rīga",
+    "date": "",
     "text": [
       "Pilsētas valde vienbalsīgi nolēmusi nosaukt jūsu vārdā ielu. Garāku meklēt nebija laika. Šajā ir sešas mājas, līmes fabrika un galā siena.",
       "Kāds puika norādījis, kas rakstīts uz plāksnes. Tur ir jūsu vārds un zem tā, važoņiem: „Caurbraukšanas nav.”"
@@ -4742,8 +4753,10 @@
   },
   {
     "id": "e_joke",
+    "archive": null,
     "title": "Par jums ir anekdote",
     "place": "Pils",
+    "date": "",
     "text": [
       "To zina visi. Finanšu ministrs to zina un, kad jautājāt, nosarka. Sargs to zina. Ķēkša to zina kopš Ziemassvētkiem. Jūs esat uzzinājuši, ka tā ir par jums, ka tajā ir cūka un ka tā esot ļoti laba.",
       "Izstāstīt jums to neviens negrib."
@@ -4779,8 +4792,10 @@
   },
   {
     "id": "e_twice",
+    "archive": null,
     "title": "Ministrs, kurš piekrita divreiz",
     "place": "Kabinets",
+    "date": "",
     "text": [
       "Pirmdien jūs ierosinājāt samazināt muitu citroniem. Finanšu ministrs to nosauca par tālredzīgu. Otrdien jums kļūdas dēļ iedeva pagājušā gada mapi, un jūs ierosinājāt to palielināt. Finanšu ministrs to nosauca par sen nokavētu.",
       "Kopš trešdienas spēkā ir abi. Muitā katru citronu sver divreiz."
@@ -4810,8 +4825,10 @@
   },
   {
     "id": "e_echo",
+    "archive": null,
     "title": "Raža vienmēr ir laba",
     "place": "Kāda paraugsaimniecība pie Jelgavas",
+    "date": "",
     "text": [
       "Jums rāda paraugsaimniecību. Šķūnis ir jauns, bērni ir tīri, un rindā stāv divdesmit četras govis. Tā šomēnes ir trešā. Visu pēcpusdienu kaut kas nedod mieru, un automobilī jūs saprotat, kas.",
       "Tās bija tās pašas govis."
@@ -4840,8 +4857,10 @@
   },
   {
     "id": "e_letterbox",
+    "archive": null,
     "title": "Vēstule nepareizajā kastītē",
     "place": "Jūsu kabinets",
+    "date": "",
     "text": [
       "Katru rītu uz jūsu galda ir četrdesmit vēstuļu, un visas ir laimīgas. Šorīt bija četrdesmit viena. Pēdējā bija ieslīdējusi starp divām laimīgām. To raksta kāds skolotājs Alsungā, un tā sākas: „Tā kā šī vēstule jūs nesasniegs, varu teikt, ko domāju.”",
       "Tajā ir sešas lapas."
@@ -4874,8 +4893,10 @@
   },
   {
     "id": "e_tulips",
+    "archive": null,
     "title": "Pulkveža tulpes",
     "place": "Kāda villa Mežaparkā",
+    "date": "",
     "text": [
       "Kāds no maija virsniekiem, atvaļināts ar pensiju, pievērsies dārzkopībai. Iekšlietu ministrs ziņo, ka ceturtdienās pie viņa nākot arī citi dārzkopji, naktī un ar kartēm.",
       "Viņš licis pateikt, ka audzējot tulpes un ka jūs esat laipni gaidīti tās apskatīt."
@@ -4914,8 +4935,10 @@
   },
   {
     "id": "e_filibuster",
+    "archive": null,
     "title": "Runa par siļķēm",
     "place": "Saeima",
+    "date": "",
     "text": [
       "Kāds zvejnieku deputāts otrdien divos sāka runāt. Ir trešdiena, bez ceturkšņa pieci no rīta. Viņš ticis līdz hercogam Jēkabam. Viņš ir pret Tirdzniecības ministrijas budžetu un apsolījis paskaidrot, kāpēc."
     ],
@@ -4946,8 +4969,10 @@
   },
   {
     "id": "e_visitor",
+    "archive": null,
     "title": "Kāds kungs no kārtīgas valsts",
     "place": "Saeimas balkons",
+    "date": "",
     "text": [
       "Viesis no kaimiņvalsts, kur tāda vairs nav, lūdzis parādīt parlamentu. Stundu viņš sēdēja balkonā. Divi deputāti nosauca viens otru par rāceni, valdība gandrīz krita komata dēļ, un kāds svieda cimdu.",
       "Ārā viņš iznāca ar asarām acīs. Viņš jautā, vai rīt drīkst nākt atkal."
@@ -4970,8 +4995,10 @@
   },
   {
     "id": "e_scales",
+    "archive": null,
     "title": "Vienas balss vairākums",
     "place": "Saeima",
+    "date": "",
     "text": [
       "Likums par mēriem un svariem pieņemts ar piecdesmit balsīm pret četrdesmit deviņām. Simtais deputāts bija atejā. Tagad viņš ir atpakaļ un saka, ka būtu bijis pret un ka durvis iesprūdušas."
     ],
@@ -5002,8 +5029,10 @@
   },
   {
     "id": "e_list",
+    "archive": null,
     "title": "Tas, kurš pārrakstīja sarakstu",
     "place": "Partijas birojs",
+    "date": "",
     "text": [
       "Jūsu uzgaidāmajā telpā sēž jauns cilvēks ļoti tīrā apkaklītē. 1934. gada maijā viņš dažiem virsniekiem mašīnrakstā pārrakstīja apcietināmo sarakstu. Viņš uzrakstīja jūsu vārdu, tad savas dzīvokļa saimnieces vārdu, un tajā vietā kādam piezvanīja.",
       "Vietu viņš zaudējis un nācis jautāt, vai partijai nevajag mašīnrakstītāju."
@@ -5112,6 +5141,7 @@
     "archive": "Valtera Capa konstruēto „Minox” Rīgā, VEF fabrikā, sāka ražot 1938. gada aprīlī. Tas svēra 125 gramus un kļuva par slavenāko spiegu fotoaparātu pasaulē.",
     "title": "Fotoaparāts cigāra lielumā",
     "place": "Valsts elektrotehniskā fabrika",
+    "date": "1938",
     "text": [
       "Kāds izgudrotājs jums uz galda kaut ko nolicis. Jūs to jau gribējāt aizsmēķēt. Tas esot fotoaparāts, saka fabrika, un tajā esot piecdesmit uzņēmumu. Viņš gribējis tādu, ko neviens neatstātu mājās.",
       "Visi istabā skatās cits cita kabatās."
@@ -5140,8 +5170,10 @@
   },
   {
     "id": "e_schoolgirl",
+    "archive": null,
     "title": "Skolniecei ir jautājums",
     "place": "Kāda lauku skola",
+    "date": "",
     "text": [
       "Klase ir noskaitījusi dzejoli. Koris ir nodziedājis. Pārzine jautā, vai kādam ir jautājumi, tādā balsī, kādā to parasti jautā, un pēdējā rindā roku paceļ deviņgadīga meitene.",
       "„Ko mēs darām,” viņa saka, „ja viņi nāk?”"
@@ -5174,8 +5206,10 @@
   },
   {
     "id": "e_poster",
+    "archive": null,
     "title": "Zemnieks no plakāta",
     "place": "Kāda pansija Rīgā",
+    "date": "",
     "text": [
       "Viņš ir pie katras sienas: žoklis, sirpis, saullēkts. Zem viņa rakstīts: „Zeme ir mūsu spēks.” Kāds žurnālists viņu atradis. Māju viņš pārdeva pirms diviem gadiem un tagad slauka grīdu kinoteātrī.",
       "Tur esot silti, viņš saka, un rādot filmas."
@@ -5207,8 +5241,10 @@
   },
   {
     "id": "e_bear",
+    "archive": null,
     "title": "Nelegāla ieceļotāja",
     "place": "Austrumu robeža",
+    "date": "",
     "text": [
       "No Padomju Savienības robežu pārgājusi lācene. Viņu redzēja divi sargi un uzsauca, lai stāj. Maskava atsūtījusi notu: lācene ir padomju īpašums un atdodama, kopā ar medu.",
       "Pa to laiku viņai piedzimuši divi lācēni. Latvijā."
@@ -5242,6 +5278,7 @@
   },
   {
     "id": "e_festival",
+    "archive": null,
     "title": "Pļaujas svētki un lietus",
     "place": "Jelgava",
     "date": "Septembris",
@@ -5268,8 +5305,10 @@
   },
   {
     "id": "e_zoo",
+    "archive": null,
     "title": "Lauva prasa algas pielikumu",
     "place": "Rīgas Zooloģiskais dārzs",
+    "date": "",
     "text": [
       "Raksta Zooloģiskais dārzs. Gaļa sadārdzinājusies par trešdaļu, un lauvam to neviens nav teicis. Viņš dienā apēd septiņus kilogramus. Kāds ministrijas inspektors ierosina pāriet uz zivīm, to mums pietiek."
     ],
@@ -5293,8 +5332,10 @@
   },
   {
     "id": "e_phrase",
+    "archive": null,
     "title": "Sarunvārdnīca tūristiem",
     "place": "Tirdzniecības ministrija",
+    "date": "",
     "text": [
       "Vasaras sezonai to iespieda četrās valodās. Autors ir komisija. Nodaļā „Viesnīcā” iemāca teikt: „Manā vannā ir zirgs.” Nodaļā „Uz robežas”: „Man nav nekā, un pārējais ir brālim.”",
       "Gatavi desmit tūkstoši eksemplāru."
@@ -5319,8 +5360,9 @@
     "id": "refusal",
     "title": "{name} saka „nē”",
     "place": "Kabinets",
+    "date": "",
     "text": [
-      "Atsakās {name}, {chair}. Runa ir par {matter}. Jūs to jau bijāt izziņojuši. To nevarot, saka {name}, jo {reason}.",
+      "Atsakās {name}, {chair.low}. Runa ir par {matter}. Jūs to jau bijāt izziņojuši. To nevarot, saka {name}, jo {reason}.",
       "Pārējie pēta paklāja rakstu. Tā notiek reizi gadā, un šodien ir tā diena."
     ],
     "voices": [
@@ -5329,6 +5371,7 @@
         "Atlūgums man ir te, katram gadījumam. To iesniedza kopā ar atteikumu. To vienmēr iesniedz kopā ar atteikumu."
       ]
     ],
+    "archive": null,
     "options": [
       {
         "id": "yield",
@@ -5370,11 +5413,13 @@
     "id": "ultimatum",
     "title": "Vārds par {pretext}",
     "place": "Jūsu kabinets",
+    "date": "",
     "text": [
       "Jūsu uzgaidāmajā telpā sēž delegācija. Atsūtīja {bloc}. Runa ir par {pretext}. Jūs viņus pazīstat gadiem un zināt, ka runa ir par ko citu un ka viņi paši nezina, par ko.",
       "Ja viņi aizies, savas vietas viņi paņems līdzi, un jūs būsiet avīzē."
     ],
     "voices": [["Frakcijas vecākais", "Dodiet viņiem {gift}. Vai dodiet goda vārdu. Vai dodiet mēteļus."]],
+    "archive": null,
     "options": [
       {
         "id": "give",

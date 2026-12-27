@@ -1,5 +1,5 @@
 {
-  "envoy": "Sūtīt sūtni uz {capital.acc}",
+  "envoy": "Sūtīt sūtni uz {capital.to}",
   "title": "Brīvības cīņas",
   "seats": {
     "riga": { "name": "Rīga", "dateline": "RĪGA" },

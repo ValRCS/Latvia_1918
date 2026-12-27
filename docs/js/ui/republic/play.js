@@ -119,7 +119,7 @@ export function play(app) {
     resume: (s) => G.resume(s, app.c),
     keep() { if (app.s.over && wayOf(resultOf1920(app.s))) Save.keepResult(resultOf1920(app.s)); },
     result: (s) => resultOf1920(s),
-    title: 'Latvia 1920',
+    title: tr('peace.title'),
     blurb: tr('peace.youHaveWonA'),
     foot: tr('peace.september1920ToMay'),
   };

@@ -140,7 +140,7 @@
         }
       ],
       "WRA": [
-        { "head": "UZBRUKUMS BERMONTAM IZGĀZIES", "body": "Ceļš uz {town.acc} ieskrēja ložmetējos un dubļos. Mēģinās vēlreiz." }
+        { "head": "UZBRUKUMS BERMONTAM IZGĀZIES", "body": "Ceļš uz {town.to} ieskrēja ložmetējos un dubļos. Mēģinās vēlreiz." }
       ],
       "GER": [
         {

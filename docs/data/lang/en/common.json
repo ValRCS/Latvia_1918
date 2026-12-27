@@ -386,6 +386,8 @@
     "friendsOutsideTheCabinet": "Friends outside the cabinet"
   },
   "war": {
+    "title": "Latvia 1918",
+    "abroadMidSentence": "abroad",
     "names": {
       "men": "Army",
       "arms": "Rifles",
@@ -737,6 +739,7 @@
     "beginANewOne": "Begin a new one"
   },
   "peace": {
+    "title": "Latvia 1920",
     "names": {
       "money": "Reserve",
       "farms": "Farms",

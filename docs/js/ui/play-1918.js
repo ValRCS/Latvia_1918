@@ -102,7 +102,7 @@ export function play(app) {
     begin: (data) => G.newGame(app.c, data),
     resume: (s) => G.resume(s, app.c),
     keep() { if (app.s.over && continuation(app.s, app.c).ok) Save.keepResult(resultOf(app.s, app.c)); },
-    title: 'Latvia 1918',
+    title: tr('war.title'),
     blurb: tr('war.youHaveAFlag'),
     foot: tr('war.november1918ToAugust'),
   };

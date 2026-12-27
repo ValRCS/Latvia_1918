@@ -1,5 +1,5 @@
 {
-  "envoy": "Sūtīt sūtni uz {capital.acc}",
+  "envoy": "Sūtīt sūtni uz {capital.to}",
   "title": "Latvija 1920",
   "blurb": "Valsti jūs esat izcīnījuši. Tagad ar jums grib parunāt simt deputātu, divi duči partiju un viens budžets. Valdiet līdz 1934. gada maijam, ja vien jums ļaus.",
   "parties": {
@@ -116,7 +116,7 @@
       "record": "1920. gada 16. septembra likums muižas nodeva Valsts zemes fondā. Reforma radīja 54 243 jaunsaimniecības, vidēji pa 17,1 hektāram, un oficiāli to pabeidza 1937. gadā."
     },
     "lats": {
-      "name": "Nauda, kurai var ticēt",
+      "name": "Uzticama nauda",
       "desc": "Nolikt malā kara laika papīra rubļus un dot vietā naudu ar zelta segumu. Vajag disciplīnu, tāpēc sāciet laikus.",
       "texts": [
         "Naudas mašīnas izslēdz. Dažiem bija jāparāda, kur ir slēdzis.",
@@ -165,7 +165,7 @@
       "record": "Soli pa solim valdības gāja uz to, lai visas valsts lietas kārtotu latviski. Cik tālu un cik ātri, par to strīdējās visus šos gadus."
     },
     "university": {
-      "name": "Skola, līdz kurai var aiziet",
+      "name": "Skola pie mājām",
       "desc": "Seši skolas gadi katram, skolotāji, kas tur stāv priekšā, un laboratorijas universitātei.",
       "texts": [
         "Sāk celt četrdesmit skolu. Krāsns ir trīsdesmit deviņās.",
