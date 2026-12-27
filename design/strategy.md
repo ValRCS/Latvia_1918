@@ -132,3 +132,4 @@ The [architecture](architecture/README.md) was analysed on 25 December 2026. Wha
 7. ~~Version 0.9: the whole game in Latvian and English.~~ Done on 27 December 2026. [Plan and results](version-0.9-plan.md#results).
 8. Going on: Valdis plays 0.9 in Latvian. His first notes, on 27 December 2026, led to the [plan for 0.9.1](version-0.9.1-plan.md), agreed the same day. It is built after he has finished chapter 2 and added his notes.
 9. Next: he plays the rest in both languages and notes what can be said better. A historian reads May 1934 and June 1940, now also in Latvian. “One door to the engine” waits for a later version.
+10. After 0.9.1, a version of its own: the strategy guide and a switch for hints ([D4 and D5](version-0.9.1-plan.md#d-what-a-choice-costs-and-what-it-is-good-for)).

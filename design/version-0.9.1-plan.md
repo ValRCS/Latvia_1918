@@ -1,6 +1,6 @@
 # Plan for version 0.9.1: numbers that explain themselves
 
-Status: **agreed by Valdis on 27 December 2026, not begun.** Questions 1–7 are answered. Section D and questions 8–10 came later and are open. He first plays chapter 2 to its end in 0.9.0. His notes from it are added here, and then 0.9.1 is built in one package. Nothing in the game has been changed yet. The plan is based on version 0.9.0 (`c0cf01c`) and follows from [his notes](playtests/2026-12-27-valdis-0.9.md).
+Status: **agreed by Valdis on 27 December 2026, not begun.** All ten questions are answered. He first plays chapter 2 to its end in 0.9.0. His notes from it are added here, and then 0.9.1 is built in one package. Nothing in the game has been changed yet. The plan is based on version 0.9.0 (`c0cf01c`) and follows from [his notes](playtests/2026-12-27-valdis-0.9.md).
 
 ## In short
 
@@ -157,7 +157,7 @@ By the second election nobody can tell how the war was won. In his own game the 
 
 ## D. What a choice costs, and what it is good for
 
-Added on 27 December 2026 at 15:52, **for discussion.** Valdis noticed that some decisions cost money without saying so, and that a newcomer cannot tell what the regional projects bring. The theme of the game is that nobody can do everything. That only works if one knows what is being chosen.
+Added on 27 December 2026 at 15:52, **agreed at 16:15.** D1–D3 belong to 0.9.1, D4 and D5 to a later version. Valdis noticed that some decisions cost money without saying so, and that a newcomer cannot tell what the regional projects bring. The theme of the game is that nobody can do everything. That only works if one knows what is being chosen.
 
 ### Prices that are not shown
 
@@ -209,7 +209,7 @@ His finding from chapter 1 is correct. One decision brings:
 
 ## Order of work
 
-1. C, and the explanations (A1–A4, A6, A7, B1, B2, B5), and D1–D3 if agreed. No odds change.
+1. C, and the explanations (A1–A4, A6, A7, B1, B2, B5), and D1–D3. No odds change.
 2. The new weights (A5, B3, B4), measured again with the full balance runs.
 
 **Campaigns under way keep their rules.** The new weights go into the data files, and where they are missing the old ones apply. So old saves can still be replayed and still change language.
@@ -233,9 +233,9 @@ His finding from chapter 1 is correct. One decision brings:
 | **5** | How long should a party live on its war record? | **Answered:** half of the lead, fading until 1931 (B4) | |
 | **6** | Roubles into coins: a real exchange rate? | **Answered:** no. The page says that the reserve is counted anew | |
 | **7** | When should 0.9.1 be built? | **Answered:** after he has finished chapter 2 in 0.9.0 and added his notes, all in one package | |
-| **8** | How much should a choice tell in advance? | The exact price, and in words what it is good for. No figures for gains, or it becomes a cheat sheet | Figures for gains as well |
-| **9** | Strategy guide: when, and how open? | A version of its own after 0.9.1, with spoilers folded away. Your own chapter 2 will show what belongs in it | A short page already in 0.9.1 |
-| **10** | Hints on or off? | Together with the guide, switched on at first. In 0.9.1 the nudges are simply there | A switch already in 0.9.1 |
+| **8** | How much should a choice tell in advance? | **Answered:** the exact price, and gains in words only. Exact gains would be a cheat sheet, and no fun | |
+| **9** | Strategy guide: when, and how open? | **Answered:** a version of its own after 0.9.1, with spoilers folded away, and with different goals and ways to play | |
+| **10** | Hints on or off? | **Answered:** a switch in time, together with the guide. In 0.9.1 the hints are simply on | |
 
 ## How this was measured
 
