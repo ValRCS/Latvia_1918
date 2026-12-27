@@ -61,6 +61,8 @@ These figures come from two popular articles, and not all of them are dated. A h
 
 ### Proposal
 
+**Agreed by Valdis on 27 December 2026:** explain and soften, with points 6 and 7 added at his request.
+
 1. **“How these odds are made”** under every offensive and every threatened region: who can attack, who must stay behind, morale, allies, what stands there, reserves. One line each, in thousands, from the same function that rolls the dice.
 2. **One number for the enemy,** the same on the map and on the desk: “in Latgale 16,000 with reserves, 14,000 in the whole country without them”.
 3. **What would help,** in one sentence: more men, the Poles, or waiting until December.
@@ -77,6 +79,17 @@ These figures come from two popular articles, and not all of them are dated. A h
 In his own September the recommended weights would give about 18% instead of 3%, the curve alone 10%. In December 73% instead of 78%.
 
 600 campaigns for each figure. Differences of 2 to 4 points are chance. The last line shows why the floor is not simply raised for everybody: the Red Army would profit most.
+
+6. **A nudge that it may be too early.** When the odds are poor, an adviser says beside the order that this may not be the moment, and why: “The Soviet reserves are close, and half the army is before Rīga.” It never forbids. Attacking early stays possible and can succeed. It does not give the Poles away either: a new player only hears that an ally or a quieter front would change the picture. Today the only such line is the foreign minister’s “Latgale is too much for us alone”, on the desk, and only while a pact can be proposed to Poland.
+7. **Where the army stands.** The desk shows one figure for the whole army, and the split has to be guessed from rifles on the map. It becomes a short list under the army figure: each front, its strength, its odds of holding, and which is the main one. Ordering an offensive shows at once what is taken from the others. His own autumn, in fighting strength (men, rifles and morale together, in thousands):
+
+| 1919 | Whole army | Without an attack on Latgale | With one |
+| --- | --- | --- | --- |
+| September | 17.2 | Vidzeme 17.2 | Vidzeme 3.6, Latgale 13.6 |
+| **October** | 20.0 | **Rīga 17.8,** Vidzeme 2.1 | Rīga 12.1, Latgale 6.4, Vidzeme 1.4 |
+| December | 23.9 | | Latgale 13.3, Rīga 7.2, Vidzeme 3.5 |
+
+In October Rīga was the main theatre, and an attack on Latgale would have taken a third of its defenders. Nothing said so. Of what is sent to attack, 65% counts.
 
 ## B. From chapter 1 to chapter 2
 
@@ -143,7 +156,7 @@ By the second election nobody can tell how the war was won. In his own game the 
 
 ## Order of work
 
-1. C, and the two explanations (A1–A4, B1, B2, B5). No odds change.
+1. C, and the explanations (A1–A4, A6, A7, B1, B2, B5). No odds change.
 2. The new weights (A5, B3, B4), measured again with the full balance runs.
 
 **Campaigns under way keep their rules.** The new weights go into the data files, and where they are missing the old ones apply. So old saves can still be replayed and still change language.
@@ -162,7 +175,7 @@ By the second election nobody can tell how the war was won. In his own game the 
 | --- | --- | --- | --- |
 | **1** | Your notes go from “first” to “third”. What was the second? | **Answered:** the flags, now C4 | |
 | **2** | Can you send the finished chapter 1? | **Answered:** found in Google Drive, see “His own campaign” | |
-| **3** | Odds in Latgale: explain only, or soften too? | Both: about 18% instead of 3% in your September | Explain only. History can defend strong Soviet reserves |
+| **3** | Odds in Latgale: explain only, or soften too? | **Answered:** both, with a nudge when it is too early (A6) and the split of the army (A7) | |
 | **4** | Should more of chapter 1 count? | Yes, the three facts in B3. The other 38 answers belong to a later version, as dispatches that remember | The page only |
 | **5** | How long should a party live on its war record? | Half of the lead, fading until 1931 | As now, forgotten by 1925 |
 | **6** | Roubles into coins: a real exchange rate? | No. The page says that the reserve is counted anew. A real rate would leave everybody with nothing | Change what a coin is worth |
