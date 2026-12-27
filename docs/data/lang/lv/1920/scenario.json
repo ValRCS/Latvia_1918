@@ -1,0 +1,232 @@
+{
+  "envoy": "Sūtīt sūtni uz {capital.acc}",
+  "title": "Latvija 1920",
+  "blurb": "Valsti jūs esat izcīnījuši. Tagad ar jums grib parunāt simt deputātu, divi duči partiju un viens budžets. Valdiet līdz 1934. gada maijam, ja vien jums ļaus.",
+  "parties": {
+    "lzs": {
+      "name": "Latviešu Zemnieku savienība",
+      "native": "Latviešu Zemnieku savienība",
+      "abbr": "LZS",
+      "defaultLeader": "J. Kalniņš",
+      "difficulty": "Ieteicama sākumam",
+      "blurb": "Sākat valdības galvas krēslā, un katrs sestais deputāts ir jūsējais. Lai kaut ko izdarītu, vajag draugus, un draugiem ir cenas."
+    },
+    "dem": {
+      "name": "Demokrātiskais centrs",
+      "native": "Demokrātiskais centrs",
+      "abbr": "DC",
+      "defaultLeader": "A. Ozola",
+      "difficulty": "Maza, un visur gaidīta",
+      "blurb": "Ducis vietu un neviena ienaidnieka. Kopā ar jums sēdēs gandrīz visi, zem jums ilgi nesēdēs neviens. Pārtikt nāksies no attapības."
+    },
+    "lsdsp": {
+      "name": "Sociāldemokrātiskā strādnieku partija",
+      "native": "Latvijas Sociāldemokrātiskā strādnieku partija",
+      "abbr": "LSDSP",
+      "defaultLeader": "R. Liepiņa",
+      "difficulty": "Lielākā partija, vismazāk draugu",
+      "blurb": "Vietu vairāk nekā jebkuram, un pusei zāles ir cieta apņemšanās, ka jūs tās nekad neizmantosiet. Sākat opozīcijā."
+    }
+  },
+  "sides": { "LV": { "name": "Latvijas Republika" }, "RED": { "name": "Padomju Krievija" } },
+  "blocs": {
+    "red": {
+      "name": "komunistu saraksti",
+      "short": "Komunisti",
+      "about": "Kabinetos viņi nesēž. Viņi sēž zālē un šad tad cietumā."
+    },
+    "left": {
+      "name": "sociāldemokrāti",
+      "short": "Sociāldemokrāti",
+      "about": "Pilsētas strādnieku partija, disciplinēta un aizdomīga. Kopā ar labējiem nesēdēs.",
+      "prices": [{ "label": "Vismaz 3 monētas gadā pilsētām" }, { "label": "Katru gadu solis uz priekšu slimokasēm" }],
+      "alt": { "label": "Labklājības ministrija" }
+    },
+    "latgale": {
+      "name": "Latgales saraksti",
+      "short": "Latgale",
+      "about": "Katoļu zemnieki un viņu prāvesti, kam apnicis, ka ceļu pie viņiem vienmēr uzbūvē pēdējiem.",
+      "prices": [{ "label": "Vismaz 3 monētas gadā skolām" }, { "label": "Ministra biedrs un vilcienu saraksts" }]
+    },
+    "minor": {
+      "name": "minoritāšu saraksti",
+      "short": "Minoritātes",
+      "about": "Vācieši, ebreji, krievi un poļi vairākos sarakstos. Par skolām viņi ir vienisprātis, par citu gandrīz nekad. Kopā ar labējiem nesēdēs.",
+      "prices": [{ "label": "Katru gadu solis uz priekšu minoritāšu skolām" }, { "label": "Vismaz 3 monētas gadā tirdzniecībai" }],
+      "alt": { "label": "Valsts kontroliera amats" }
+    },
+    "centre": {
+      "name": "Demokrātiskais centrs",
+      "short": "Demokrātiskais centrs",
+      "about": "Advokāti, skolotāji un redaktori. Viņu ir maz, bet kompromiss vienmēr atradīsies.",
+      "prices": [{ "label": "Vismaz 3 monētas gadā tirdzniecībai" }, { "label": "Finanšu ministrija" }]
+    },
+    "small": {
+      "name": "jaunsaimnieki",
+      "short": "Jaunsaimnieki",
+      "about": "Ļaudis, kas pērn dabūja zemi un šogad gribētu govi. Līdzi viņiem ceļo mazie saraksti.",
+      "prices": [{ "label": "Katru gadu solis uz priekšu agrārajai reformai" }, { "label": "Vismaz 3 monētas gadā laukiem" }],
+      "alt": { "label": "Valsts zemes banka" }
+    },
+    "farmers": {
+      "name": "Zemnieku savienība",
+      "short": "Zemnieku savienība",
+      "about": "Vecsaimnieku partija, un gandrīz visu kabinetu partija arī. Valdību tā uzskata par mājlopu.",
+      "prices": [{ "label": "Vismaz 3 monētas gadā laukiem" }, { "label": "Zemkopības ministrija" }]
+    },
+    "right": {
+      "name": "labējie",
+      "short": "Labējie",
+      "about": "Virsnieki, mācītāji un namsaimnieki, kam liekas, ka valsts jau tā ir bijusi pārāk pieklājīga. Kopā ar sociāldemokrātiem un minoritātēm nesēdēs.",
+      "prices": [
+        { "label": "Vismaz 3 monētas gadā armijai" },
+        { "label": "Katru gadu solis uz priekšu latviešu valodai iestādēs" }
+      ],
+      "alt": { "label": "Iekšlietu ministrija" }
+    }
+  },
+  "ministries": {
+    "agriculture": { "title": "Zemkopības ministrs", "name": "Zemkopība" },
+    "education": { "title": "Izglītības ministrs", "name": "Izglītība" },
+    "war": { "title": "Kara ministrs", "name": "Karš" },
+    "welfare": { "title": "Labklājības ministrs", "name": "Labklājība" },
+    "finance": { "title": "Finanšu ministrs", "name": "Finanses" },
+    "foreign": { "title": "Ārlietu ministrs", "name": "Ārlietas" }
+  },
+  "lines": {
+    "farms": { "name": "Zeme un lauki", "gauge": "Lauki", "hint": "Govis, kredīti, grāvji, sviests" },
+    "schools": { "name": "Skolas", "gauge": "Skolas", "hint": "Skolotāji, universitāte un vieta, kur nolikt grāmatas" },
+    "army": { "name": "Armija un robeža", "gauge": "Armija", "hint": "Karavīri, aizsargi un zābaki abiem" },
+    "towns": { "name": "Pilsētas un darbs", "gauge": "Pilsētas", "hint": "Dzīvokļi, slimnīcas, slimokases, sabiedriskie darbi" },
+    "trade": { "name": "Dzelzceļi un rūpniecība", "gauge": "Tirdzniecība", "hint": "Ostas, sliedes, eksporta kredīts" }
+  },
+  "projects": {
+    "land": {
+      "name": "Agrārā reforma",
+      "desc": "Sadalīt lielās muižas un nosēdināt tur ļaudis. Likums ir pieņemts. Mērniekiem ir viena mērlente.",
+      "texts": [
+        "Pirmās muižas ir izmērītas. Vairākās vietās muiža izrādās lielāka par karti.",
+        "Lozes velk šķūnī. Vīru, kas izvilcis purvu, apsveic ar skaisto ūdens tuvumu.",
+        "Gar jauniem, taisniem ceļiem rodas jaunsaimniecības, katrā aka, parāds un skats uz nākamo.",
+        "Zemes banka aizdod naudu govīm. Govs ir drošāka ķīla nekā vairums aizņēmēju.",
+        "Pēdējā lielā muiža ierakstīta grāmatās kā četrdesmit mazu."
+      ],
+      "headline": "AGRĀRĀ REFORMA PABEIGTA",
+      "body": "Desmitiem tūkstošu ģimeņu strādā zemi, kas piederēja dažiem simtiem. Mērnieki lūdz otru mērlenti, piemiņai.",
+      "record": "1920. gada 16. septembra likums muižas nodeva Valsts zemes fondā. Reforma radīja 54 243 jaunsaimniecības, vidēji pa 17,1 hektāram, un oficiāli to pabeidza 1937. gadā."
+    },
+    "lats": {
+      "name": "Nauda, kurai var ticēt",
+      "desc": "Nolikt malā kara laika papīra rubļus un dot vietā naudu ar zelta segumu. Vajag disciplīnu, tāpēc sāciet laikus.",
+      "texts": [
+        "Naudas mašīnas izslēdz. Dažiem bija jāparāda, kur ir slēdzis.",
+        "Zeltu pārskaita divreiz, un to dara cilvēki, kas viens otru necieš.",
+        "Apgrozībā laiž pirmos latus, piecdesmit rubļu par katru. Veikalnieki tos tur pret gaismu un pēc tam pie auss."
+      ],
+      "headline": "PIECDESMIT RUBĻU IR VIENS LATS",
+      "body": "Latvijas Banka ir vaļā, un cenas vairs nekustas. Vecākiem pircējiem no tāda klusuma ir neomulīgi.",
+      "record": "Pēc 1922. gada 3. augusta noteikumiem viens lats bija 50 rubļu un turējās zelta paritātē. Latvijas Banka darbu sāka 1922. gada 1. novembrī."
+    },
+    "insurance": {
+      "name": "Slimokases",
+      "desc": "Ārsti un slimības nauda strādniekiem. Maksās visi, vainos jūs.",
+      "texts": [
+        "Ieceļ komisiju, kas noteiks, ko nozīmē „slims”.",
+        "Slimokases ir vaļā. Pēc pirmā rīta rindas spriežot, valstī jau sen ir epidēmija, tikai neviens to nezināja.",
+        "Pievieno apdrošināšanu pret nelaimes gadījumiem. Pēc nelaimes gadījuma.",
+        "Tagad apdrošināti arī laukstrādnieki. Saimnieki ziņo, ka agrāk viņi neesot slimojuši."
+      ],
+      "headline": "SLIMĪBAS NAUDA KATRAM STRĀDNIEKAM",
+      "body": "Darba devēji pareģo postu. Ārsti pareģo darbu. Abi lūdz termiņa pagarinājumu.",
+      "record": "Vispirms slimokases bija pilsētās. Likumu par lauku iedzīvotāju ārstēšanu izsludināja 1928. gada 5. jūnijā."
+    },
+    "minority": {
+      "name": "Minoritāšu skolas",
+      "desc": "Vācu, ebreju, krievu, poļu un baltkrievu skolas ar pašu pārvaldi un par valsts naudu.",
+      "texts": [
+        "Katrai minoritātei ir sava skolu valde. Sēdes notiek piecās valodās, un četrās cits citu nesaprot.",
+        "Pirmā valsts ģimnāzija ar jidiša valodu pasūta tos pašus neērtos solus, kādi ir visiem.",
+        "Brauc ārzemju delegācijas skatīties, kā to dara. Viņām parāda labo skolu."
+      ],
+      "headline": "PIECAS SKOLU VALDES, VIENS BUDŽETS",
+      "body": "Ženēva to sauc par priekšzīmi. Izglītības ministrija to sauc par ceturtdienu.",
+      "record": "1919. gada decembra likums minoritātēm deva tiesības uz skolām savā valodā, un tās vadīja pašu pārvaldes Izglītības ministrijā."
+    },
+    "language": {
+      "name": "Latviešu valoda iestādēs",
+      "desc": "Viena valoda pie katra lodziņa, no dzelzceļa līdz zemesgrāmatai. Patīk tiem, kas to runā.",
+      "texts": [
+        "Katrs pasts dabū vārdnīcu. Daugavpils ierēdnis savējo atsūta atpakaļ, izlabotu.",
+        "Mēra veikalu izkārtnes. Latviešu burtiem jābūt lielākiem, par cik, to spriež komisija.",
+        "No zemesgrāmatas izņemta pēdējā vācu veidlapa, tā arī neaizpildīta."
+      ],
+      "headline": "VIENA VALODA PIE KATRA LODZIŅA",
+      "body": "Ierēdņi lepojas. Daži apmeklētāji iemācījušies rādīt ar pirkstu.",
+      "record": "Soli pa solim valdības gāja uz to, lai visas valsts lietas kārtotu latviski. Cik tālu un cik ātri, par to strīdējās visus šos gadus."
+    },
+    "university": {
+      "name": "Skola, līdz kurai var aiziet",
+      "desc": "Seši skolas gadi katram, skolotāji, kas tur stāv priekšā, un laboratorijas universitātei.",
+      "texts": [
+        "Sāk celt četrdesmit skolu. Krāsns ir trīsdesmit deviņās.",
+        "Skolotājus sagatavo simtiem. Viņi tūlīt nodibina biedrību.",
+        "Universitāte dabū laboratorijas, un Rīga dabū pirmo interesanto sprādzienu kopš kara.",
+        "Nevienam bērnam līdz skolai vairs nav tālāk par stundu. Bērni nebija sūdzējušies."
+      ],
+      "headline": "KATRAM BĒRNAM SAVA SKOLA",
+      "body": "Uz vienu iedzīvotāju te tagad iespiež gandrīz visvairāk grāmatu Eiropā, un krietnu daļu no tām arī izlasa.",
+      "record": "Latvijas Universitāti atklāja 1919. gadā. Starpkaru gados pēc studentu un izdoto grāmatu skaita uz iedzīvotāju Latvija bija starp pirmajām Eiropā."
+    },
+    "civil": {
+      "name": "Godīgi ierēdņi",
+      "desc": "Pārbaudījumi, revidenti un punkts brālēnu iekārtošanai. Visas partijas ir par, ja to piemēro pārējām.",
+      "texts": [
+        "Valsts kontrolieris prasa kvītis. Iestājas ilgs klusums.",
+        "Amatos liek pēc pārbaudījuma. Ministra brāļadēls izkrīt ar izcilību.",
+        "Revidenti revidē revidentus un atrod vienpadsmit santīmu."
+      ],
+      "headline": "IERĒDŅUS LIKS PĒC SPĒJĀM",
+      "body": "To paziņoja nodaļa, kurā līdz ar to atbrīvojās divas vietas."
+    },
+    "baltic": {
+      "name": "Baltijas savienība",
+      "desc": "Igaunija, Lietuva, Latvija un labās dienās arī Somija un Polija. Katra atsevišķi tās ir mazas valstis. Kopā tās ir viesības.",
+      "texts": [
+        "Lietpratēji satiekas Tallinā un vienojas, kad satiksies nākamreiz.",
+        "Ar Igauniju parakstīta aizsardzības savienība. Abas puses sola nākt, ja sauks, un cer, ka nevienam nav telefona.",
+        "Lietuva nāktu ar prieku, ja nebūtu Viļņas. Lietuvā viss notiktu ar prieku, ja nebūtu Viļņas.",
+        "Trīs ārlietu ministri paraksta vienu līgumu ar vienu pildspalvu, un pēc tam to vairs nevar atrast."
+      ],
+      "headline": "TRĪS BALTIJAS VALSTIS PARAKSTA",
+      "body": "Turpmāk tās apspriedīsies, pirms būs pārsteigtas.",
+      "record": "Latvija un Igaunija aizsardzības savienību parakstīja 1923. gada 1. novembrī. Visu trīs valstu Baltijas Antante sekoja 1934. gada 12. septembrī."
+    },
+    "moscow": {
+      "name": "Tirdzniecības līgums ar Maskavu",
+      "desc": "Padomju pasūtījumi tukšajām Rīgas fabrikām. Pretī tranzīts, draudzīga seja un šad tad novērstas acis.",
+      "texts": [
+        "Atbrauc tirdzniecības delegācija, četrdesmit cilvēku. Sešus no viņiem interesē tirdzniecība.",
+        "Preču saraksts ir saskaņots. Ilgāk skaņo, kā abas puses viena otru sauks.",
+        "Līgums parakstīts. Fabrikas, kas pēdējo pasūtījumu redzējušas 1915. gadā, kurina katlus."
+      ],
+      "headline": "RĪGA STRĀDĀS MASKAVAI",
+      "body": "Solīti četrdesmit miljoni latu gadā. Piesardzīgie ievērojuši vārdu „solīti”.",
+      "record": "Līgumu parakstīja 1927. gada 2. jūnijā un ratificēja 27. oktobrī. Tajā bija paredzēti pasūtījumi līdz 40 miljoniem latu gadā. Īstenībā to bija mazāk."
+    },
+    "dam": {
+      "name": "Aizsprosts Daugavā",
+      "desc": "Gaisma visai zemei no pašas upes. To solījis katrs kabinets. Vajag sešus soļus un sešas monētas, un tik ilgi vēl neviens nav noturējies.",
+      "texts": [
+        "Gar upi staigā inženieri ar blašķi un teodolītu.",
+        "Rasējumu ir pilna istaba. Elektrības istabā nav.",
+        "Jāpārceļas veselam ciemam. Tas pamatoti jautā, kāpēc nevar pārcelties upe.",
+        "Lej betonu. Pirmoreiz vēsturē Daugava ir lūgta pagaidīt.",
+        "No Zviedrijas pa jūru atved turbīnas un vienu vīru, kas tās izskaidros.",
+        "Prezidenta priekšā kāds pagriež slēdzi. Brīdis bažu, un Latvija iedegas."
+      ],
+      "headline": "DAUGAVA DOD GAISMU",
+      "body": "Teica, ka neviens Latvijas kabinets līdz tam nenodzīvos. Vairāki arī nenodzīvoja.",
+      "record": "Par spēkstaciju pie Doles 20. gadu sākumā daudz sprieda, bet to tā arī nesāka celt. Ķeguma aizsprostu būvēja no 1936. gada augusta un atklāja 1939. gadā. Ja kāds aizsprosts gatavs jau pirms 1934. gada, tā ir jūsu vēsture, ne Latvijas."
+    }
+  }
+}

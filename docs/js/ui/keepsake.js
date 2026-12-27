@@ -85,7 +85,7 @@ async function send(s, c) {
   const canvas = await draw(s, c);
   const blob = await new Promise((done) => { canvas.toBlob(done, 'image/png'); });
   const file = new File([blob], `latvia-${c.chapter.id}-${s.over.score}.png`, { type: 'image/png' });
-  if (matchMedia(tr('keepsake.pointerCoarse')).matches && navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file], title: s.over.title }); return; } catch (err) { if (err.name === 'AbortError') return; } }
+  if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file], title: s.over.title }); return; } catch (err) { if (err.name === 'AbortError') return; } }
   const url = URL.createObjectURL(blob); h('a', { href: url, download: file.name }).click(); setTimeout(() => URL.revokeObjectURL(url), 10000);
 }
 export const picture = (s, c) => h('button', { type: 'button', 'data-action': 'picture', onclick: () => send(s, c) }, tr('keepsake.aPictureToSend'));

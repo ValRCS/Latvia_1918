@@ -1,0 +1,303 @@
+[
+  {
+    "id": "volunteers",
+    "label": "Saukt brīvprātīgos",
+    "desc": "Plakāti, pūtēji un seržants pie galda. Jo vairāk zemes un labas slavas, jo garāka rinda.",
+    "result": "Nāk zemnieku zābakos, daži ar savu šauteni, viens ar savu zirgu.",
+    "headline": "BRĪVPRĀTĪGIE ATSAUCAS",
+    "body": "Vervētāji ziņo: rindas garas, zābaku trūkst, padomu netrūkst."
+  },
+  {
+    "id": "conscription",
+    "label": "Iesaukt vienu gadagājumu",
+    "needs": "Vajag vismaz divus novadus, kuros valdāt paši.",
+    "desc": "Beidzot īsti skaitļi. Mātes jums paldies neteiks, un katram vīram vajag šauteni.",
+    "result": "Sarakstus izliek pie baznīcu durvīm. Lielākā daļa no tajos rakstītajiem atnāk.",
+    "headline": "VALDĪBA IESAUC JAUNU GADAGĀJUMU",
+    "body": "Apriņķu komandanti ziņo, ka vairums ir ieradušies."
+  },
+  {
+    "id": "drill",
+    "label": "Ierinda, zābaki un karsta zupa",
+    "needs": "Pagaidām nav, ko mācīt.",
+    "desc": "No pūļa ar šautenēm iztaisīt armiju.",
+    "result": "Par ierindu vīri kurn, par zupu vairs ne. Virsnieki to sauc par disciplīnu."
+  },
+  {
+    "id": "salvage",
+    "label": "Savākt pamestos ieročus",
+    "desc": "Četros gados te cauri izgājušas trīs armijas, un neviena nav aiz sevis sakopusi.",
+    "win": { "result": "Šķūņi, akas un vienas baznīcas ērģeles atdod tik daudz šauteņu, ka ir vērts skaitīt." },
+    "lose": { "result": "Pārsvarā durkļi, un viens lauka lielgabals, kuram cauri izaudzis koks." }
+  },
+  {
+    "id": "fortify",
+    "label": "Ierakties",
+    "desc": "Ierakumi, dzeloņdrātis un ložmetēju ligzdas. Ar katru kārtu novadu paņemt ir grūtāk.",
+    "result": "Zeme ir sasalusi, tad applūdusi, tad tomēr izrakta."
+  },
+  {
+    "id": "offensive",
+    "label": "Doties uzbrukumā",
+    "desc": "Gājiena beigās armija iet šo novadu ņemt. Ja tur sit arī sabiedrotie, sitīsiet kopā."
+  },
+  {
+    "id": "notes",
+    "label": "Drukāt valsts kases zīmes",
+    "desc": "Ātrākais veids, kā samaksāt armijai. Katra jauna kaudze nopērk mazāk, un cenām ir laba atmiņa.",
+    "result": "Līdz rītam krāsa ir nožuvusi, līdz vakaram atrasts pirmais viltojums.",
+    "headline": "APGROZĪBĀ JAUNAS VALSTS KASES ZĪMES",
+    "body": "Veikalnieki naudaszīmes pēta ar interesi, dažs arī ar zobiem."
+  },
+  {
+    "id": "ration",
+    "label": "Rekvizēt labību",
+    "needs": "Jums nav neviena novada, kur būtu klētis.",
+    "desc": "Ņemt no klētīm, lai pabarotu pilsētas un armiju. Zemnieki to pamanīs.",
+    "result": "Vezumi pienāk pilni. Pasts ar sūdzībām arī."
+  },
+  {
+    "id": "kitchens",
+    "label": "Atvērt tautas virtuves",
+    "needs": "Noliktavās nav tik daudz, lai dalītu.",
+    "desc": "Silts ēdiens pilsētām. Maksā pārtiku un naudu, atnes pateicību.",
+    "result": "Zupa ir plāna, bet karsta, un neviens neprasa, par ko jūs balsojat."
+  },
+  {
+    "id": "land",
+    "label": "Solīt zemi bezzemniekiem",
+    "desc": "Pateikt skaļi, ka lielās muižas sadalīs un ka pirmie rindā būs karavīri. Baroni to sapratīs kā kara pieteikumu.",
+    "result": "Ierakumos vīri strīdas par to, kur labāka augsne. Muižās strīdas par to, ko darīt ar jums.",
+    "headline": "ZEME TIEM, KAS TO SARGĀ",
+    "body": "Valdība sola lielās muižas sadalīt, un karavīriem būs pirmā roka."
+  },
+  {
+    "id": "university",
+    "label": "Dibināt Rīgā augstskolu",
+    "needs": "Vajag, lai Rīga būtu jūsu.",
+    "desc": "Dārgi, kara laikā nepraktiski un tieši tā, kā darītu īsta valsts.",
+    "result": "Puse no pirmajiem studentiem nāk mundieros. Lekcijas lasa latviski, un daži vārdi izgudroti tikai šonedēļ.",
+    "headline": "AUGSTSKOLA VER DURVIS",
+    "body": "Rīgā ir latviešu augstskola. Studenti lūgti malku ņemt līdzi."
+  },
+  {
+    "id": "council",
+    "label": "Kaulēties ar Tautas padomi",
+    "desc": "Amati, solījumi un gari vakari. Ceļ uzticību jūsu kabinetam.",
+    "win": { "result": "Jūs atdodat divus ministra biedru amatus un vienu dzelzceļu. Vairākums turas." },
+    "lose": { "result": "Principā visi piekrīt. Padomes valodā tas nozīmē „nē”." }
+  },
+  {
+    "id": "speech",
+    "label": "Apbraukāt apriņķus",
+    "needs": "Nav, kur braukt.",
+    "desc": "Runas šķūņos, stacijās un baznīcās. Labi gan tautas dūšai, gan jūsu partijai.",
+    "result": "Deviņas runas, četri ciemi, vienas iesnas. Cilvēku vairāk, nekā zālēs iet iekšā."
+  },
+  {
+    "id": "watch",
+    "label": "Pieskatīt landesvēra virsniekus",
+    "desc": "Pa kluso noskaidrot, ko perina vācbaltu virsnieki un viņu draugi.",
+    "result": "Jūsu ļaudis iekārtojas par viesmīļiem, ormaņiem un vienu klavieru skaņotāju. Tik labi virsnieku kazino vēl nekad nav apkalpots."
+  },
+  {
+    "id": "organise",
+    "label": "Audzēt savu partiju",
+    "desc": "Nodaļas, brošūras un kasieris, kas prot rēķināt. Kādu dienu taču būs vēlēšanas.",
+    "result": "Trīs jaunas nodaļas. Padome ievēro, ka tam jums laika pieticis."
+  },
+  {
+    "id": "resign",
+    "label": "Atkāpties un iet opozīcijā",
+    "needs": "Padome par to ne dzirdēt negrib.",
+    "desc": "Atdot šo postu citam, saglabāt partijai labu slavu un atgriezties vēlāk. Ja izdosies.",
+    "result": "Jūs iztukšojat rakstāmgaldu. Jaunais kabinets seifā atrod jūsu zīmīti, bet ne naudu.",
+    "headline": "VALDĪBA ATKĀPJAS",
+    "body": "Valdības galva no amata aizgājis. Vietā nāk pretinieku kabinets."
+  },
+  {
+    "id": "motion",
+    "label": "Izteikt kabinetam neuzticību",
+    "desc": "Nogāzt valdību un sastādīt savu. Vieglāk, ja kabinets ir vārgs, partija stipra un kādu laiku pagaidīts."
+  },
+  {
+    "id": "bench-attack",
+    "label": "Rakstīt pret kabinetu avīzē",
+    "desc": "Valdībai par sliktu, jūsu vārdam par labu. Mazliet cieš arī vienotība.",
+    "result": "Raksts aizņem divas lappuses, un to skaļi lasa trijās valodās.",
+    "headline": "OPOZĪCIJA NOKUĻ KABINETU",
+    "body": "Ievadrakstā ministriem pārmests, ka viņi pazaudējuši karu, mieru un lietvedību."
+  },
+  {
+    "id": "bench-support",
+    "label": "Piedāvāt kabinetam savas balsis",
+    "desc": "Valsts pirms partijas. Karam tas nāk par labu, un vēlāk to atcerēsies.",
+    "result": "Jūs sarokojaties pāri visai zālei. Pēc tam abi pārskaita pirkstus."
+  },
+  {
+    "id": "bench-company",
+    "label": "Savākt brīvprātīgo rotu",
+    "desc": "Jūsu biedri prot ne tikai strīdēties, bet arī šaut.",
+    "result": "Arodnieki, studenti un viens koris. Izrādās, vislabāk šauj koris."
+  },
+  {
+    "id": "bench-organise",
+    "label": "Audzēt savu partiju",
+    "desc": "Ministriju nav, tātad vakari ir brīvi.",
+    "result": "Sešas jaunas nodaļas un avīze, kas iznāk laikā."
+  },
+  {
+    "id": "gb-fleet",
+    "label": "Lūgt eskadru",
+    "desc": "Kreiseri pie Rīgas un Liepājas. Trīs mēnešus kuģu lielgabalu dēļ piekrasti paņemt būs daudz grūtāk.",
+    "win": {
+      "result": "Pie krasta parādās pelēki korpusi. Virsnieki nāk malā, apbrīno baznīcas un izmēra attālumus.",
+      "headline": "BRITU KARAKUĢI PIE MŪSU KRASTA",
+      "body": "Eskadras klātbūtne nosaukta par pieklājības vizīti. Lielgabali nosaukti par sešcollīgiem."
+    },
+    "lose": { "result": "Admiralitāte ar nožēlu paziņo, ka kuģi vajadzīgi Somu līcī." }
+  },
+  {
+    "id": "gb-arms",
+    "label": "Lūgt šautenes un mundierus",
+    "needs": "Attiecībām ar Londonu jābūt vismaz 15.",
+    "desc": "Iepriekšējā kara pārpalikumi, noderīgi šajā.",
+    "win": {
+      "result": "Kastes ar šautenēm un šineļi, šūti par galvu garākiem vīriem.",
+      "headline": "IZKRAUTI SABIEDROTO IEROČI",
+      "body": "Krastā ir šautenes, patronas un mēteļi. Drēbnieki lūgti pieteikties dienestā."
+    },
+    "lose": { "result": "Atnāk viens kuģis. Tajā ir ļoti daudz jostu." }
+  },
+  {
+    "id": "gb-relief",
+    "label": "Lūgt amerikāņiem miltus",
+    "needs": "Kamēr valdība ir jūrā, neko nevar izkraut.",
+    "desc": "Amerikāņu palīdzības pārvalde baro izsalkušas zemes, ja tās var uzrādīt kārtīgu ostu.",
+    "win": {
+      "result": "Baltie milti. Bērni, kas tādus nav redzējuši, prasa, kam tie domāti.",
+      "headline": "OSTĀ AMERIKĀŅU MILTI",
+      "body": "Maizniekiem paziņots, ka būs baltie milti. Vairāki lūguši to atkārtot."
+    },
+    "lose": { "result": "Nākamais kuģis aizsūtīts uz Somiju. Apsolīts mazāks, un tas pat pienāk." }
+  },
+  {
+    "id": "gb-loan",
+    "label": "Aizņemties Londonas Sitijā",
+    "needs": "Attiecībām ar Londonu jābūt vismaz 35, vārdam ārzemēs vismaz 30.",
+    "desc": "Ķīlā koki un lini, procentos optimisms.",
+    "result": "Baņķieri divreiz pārskaita jūsu mežus un paraksta.",
+    "headline": "LONDONĀ DABŪTS AIZDEVUMS",
+    "body": "Noteikumi ir bargi, bet nauda ir īsta."
+  },
+  {
+    "id": "ee-valka",
+    "label": "Piekāpties par Valku",
+    "desc": "Jau tagad atdot igauņiem lielāko daļu dzelzceļa pilsētas, lai par to nebūtu jāplēšas visu karu.",
+    "result": "Tallina ir sajūsmā. Valkas pilsētas rakstvedis ne.",
+    "headline": "VALDĪBA PIEKĀPJAS PAR VALKU",
+    "body": "Ministri to sauc par savienības cenu. Citiem ir īsāks vārds."
+  },
+  {
+    "id": "ee-trains",
+    "label": "Aizlienēt bruņuvilcienus",
+    "needs": "Attiecībām ar Tallinu jābūt vismaz 25.",
+    "desc": "Igauņu bruņuvilcieni ir labākais ierocis Baltijā, kas nepeld. Ar tiem fronte pie Rīgas stāvētu drošāk.",
+    "result": "Uz dienvidiem dun divi bruņuvilcieni ar vienu karogu un milzumu zupas.",
+    "headline": "IGAUŅU BRUŅUVILCIENI RĪGĀ",
+    "body": "Tie nolikti tur, kur visi tos redz. Tāpēc jau tie te lielākoties ir."
+  },
+  {
+    "id": "ru-riflemen",
+    "label": "Uzrunāt sarkanos strēlniekus",
+    "desc": "Daudzi no Sarkanās armijas labākajiem karavīriem ir latvieši un grib uz mājām. Pasakiet, ka mājas ir šajā pusē.",
+    "win": {
+      "result": "Viņi nāk pāri naktīs, pa dažiem, ar savām šautenēm un ļoti noteiktām domām par virsniekiem.",
+      "headline": "STRĒLNIEKI NĀK PĀRI FRONTEI",
+      "body": "Latviešu karavīri no Sarkanās armijas nāk mājās, nevienam atļauju neprasījuši."
+    },
+    "lose": { "result": "Skrejlapas otrā pusē ir ļoti iecienītas. Tur trūkst cigarešu papīra." }
+  },
+  {
+    "id": "ru-talks",
+    "label": "Sākt slepenas sarunas",
+    "needs": "Pamiers jau ir.",
+    "desc": "Maskava devusi mājienu, ka Baltijas pusē gribētu mieru. Sabiedrotajiem labāk patiktu, ja jūs karotu tālāk.",
+    "result": "Divi kungi, kuru nav, satiekas vagonā, kas tur nestāv."
+  },
+  {
+    "id": "lt-front",
+    "label": "Vienoties par kopīgu rīcību pret vāciešiem",
+    "needs": "Attiecībām ar Kauņu jābūt vismaz 12.",
+    "desc": "Abās zemēs sēž vieni un tie paši vācieši. Sarunāt, ka bīdīsiet no abiem galiem.",
+    "result": "Štābi apmainās ar kartēm, un katrs par otra karti ir pārsteigts."
+  },
+  {
+    "id": "lt-transit",
+    "label": "Piedāvāt brīvu tranzītu caur Liepāju",
+    "needs": "Vajag, lai Kurzeme būtu jūsu.",
+    "desc": "Lietuvai ir preces, bet nav ostas. Jums ir osta, bet nav preču.",
+    "result": "Caur Liepāju ripo speķis, lini un sviests. Mazliet sviesta tur arī paliek.",
+    "headline": "CAUR LIEPĀJU PLŪST LIETUVAS PRECES",
+    "body": "Abas valdības kārtību sauc par beznodokļu. Ostas kaķi to sauc par zelta laikmetu."
+  },
+  {
+    "id": "pl-arms",
+    "label": "Pirkt poļu šautenes",
+    "needs": "Attiecībām ar Varšavu jābūt vismaz 10.",
+    "desc": "Lētas nav, toties atnāk.",
+    "result": "Raiba kaudze: četri modeļi, trīs kalibri. Ieroču meistari izraudas un ķeras pie darba."
+  },
+  {
+    "id": "pl-pact",
+    "label": "Piedāvāt kopīgu uzbrukumu Latgalē",
+    "needs": "Attiecībām ar Varšavu jābūt vismaz 15, un Latgalei vēl jābūt padomju rokās.",
+    "desc": "Pāri upei no Daugavpils stāv poļu divīzijas. Kauņa par to būs dusmīga.",
+    "result": "Poļi piekrīt uz vietas. Bultas viņiem jau bija sazīmētas.",
+    "headline": "POĻU ŠTĀBA VIRSNIEKI RĪGĀ",
+    "body": "Runā, viņus interesējot ziemas sports."
+  },
+  {
+    "id": "de-volunteers",
+    "label": "Vervēt vācu brīvprātīgos",
+    "desc": "Pieredzējuši karavīri par naudu. Noder uzreiz, un pēc tam grūti dabūt prom.",
+    "result": "Viņi ir lietpratīgi, izslāpuši un ļoti interesējas par aramzemi."
+  },
+  {
+    "id": "de-arms",
+    "label": "Pirkt no vācu armijas noliktavām",
+    "desc": "Okupācijas armija pirms aiziešanas izpārdodas. Daļa no preces nekad nav bijusi viņu.",
+    "win": { "result": "Šautenes, ložmetēji un lauka maiznīca par zināmu cenu. Kvītī rakstīts: mēbeles." },
+    "lose": { "result": "Labās kastes vakar naktī aizgāja landesvēram. Jums piedāvā seglus." }
+  },
+  {
+    "id": "de-protest",
+    "label": "Prasīt, lai karaspēks iet mājās",
+    "desc": "Visiem dzirdot, prasīt, kurā dienā vācieši aizies. Londonai tas patīk. Ģenerālim fon der Golcam ne.",
+    "result": "Notu pasniedz ar lielām ceremonijām un ieliek mapē bez jebkādām.",
+    "headline": "VĀCIEŠIEM PRASA NOSAUKT DIENU",
+    "body": "Valdība vēlas zināt, kad viesi domā iet mājās."
+  },
+  {
+    "id": "fi-loan",
+    "label": "Palūgt mazu aizdevumu",
+    "desc": "Pieticīga summa, pieticīgi palūgta.",
+    "win": { "result": "Atbilde ir vienu rindiņu gara, un tajā rakstīts „jā”." },
+    "lose": { "result": "Aizdevuma vietā Helsinki atsūta mazu dāvanu, lai par to nevienam vairs nebūtu jārunā." }
+  },
+  {
+    "id": "se-arms",
+    "label": "Mainīt kokus pret ieročiem",
+    "needs": "Vajag mežu un ostu.",
+    "desc": "Kravas zīmē šautenes ierakstītas kā lauksaimniecības mašīnas.",
+    "win": { "result": "Lieliskas lauksaimniecības mašīnas. Iet iekšā piecas patronas." },
+    "lose": { "result": "Zviedru muitnieki prot lasīt kravas zīmes. Puse no rokasnaudas nāk atpakaļ." }
+  },
+  {
+    "id": "se-loan",
+    "label": "Meklēt tirdzniecības kredītu",
+    "needs": "Attiecībām ar Stokholmu jābūt vismaz 15.",
+    "desc": "Zviedrija grib atpakaļ savu tirdzniecību ar austrumiem un mazliet samaksās uz priekšu.",
+    "result": "Līgumam ir četrdesmit lappušu, un parakstīta ir katra."
+  }
+]

@@ -1,0 +1,45 @@
+{
+  "ranks": [
+    { "title": "Zemsvītras piezīme", "text": "Lai jūs atrastu, vēsturniekam vajadzēs personu rādītāju." },
+    { "title": "Krīzes sētnieks", "text": "Kaut ko no visa noturējāt pie dzīvības. Pabeigt nāksies citiem." },
+    { "title": "Izdzīvotājs", "text": "Valsts ir mazāka un nogurušāka, nekā varēja būt, bet kartē tā ir." },
+    { "title": "Dibinātājs", "text": "Kur valsts nebija, tur tagad ir. Jūsu vārdā nosauks ielu, visticamāk, īsu." },
+    { "title": "Republikas valstsvīrs", "text": "Jums izdevās apmēram tikpat labi kā vēsturei, un vēsturei toreiz veicās." },
+    { "title": "Labāk nekā vēsturē", "text": "Laukums, piemineklis un skola. Piemineklis jums nelīdzinās." }
+  ],
+  "lostRank": { "title": "Trimdā", "text": "Jūs rakstīsiet atmiņas. Tās būs taisnīgas pret visiem, tikai ne pret jums." },
+  "kinds": {
+    "republic": {
+      "title": "Republika",
+      "text": "Latvija ir brīva no Baltijas jūras līdz pat aiz Rēzeknes. Tās robežas atzinis vienīgais kaimiņš, kurš tās jebkad nopietni noliedzis. Trešdaļa pirmskara iedzīvotāju ir mirusi vai izkaisīta, puse fabriku ir Krievijā, un katrs tilts jālāpa. Tā ir jūsu."
+    },
+    "amputated": {
+      "title": "Miers, un viena gabala trūkst",
+      "text": "Karš ir galā un republika stāv, tikai ne visa. Otrpus pamiera līnijai ļaudis runā to pašu valodu un skaita tos pašus rubļus, kurus pērn. Par to vēl dziedās."
+    },
+    "rump": {
+      "title": "Valsts kartes stūrī",
+      "text": "Kaut kas, ko sauc par Latviju, joprojām pastāv. Tam ir karogs, kabinets un viena laba osta. Pārējam jāgaida cita paaudze vai cits karš."
+    },
+    "unfinished": {
+      "title": "Bez līguma",
+      "text": "Zeme ir jūsu rokās, bet neviens par to nav parakstījies. Lielgabali var ierunāties jau rīt. Armija guļ zābakos, un sapulce sēž mēteļos."
+    },
+    "soviet": {
+      "title": "Padomju Latvija",
+      "text": "Visas pilsētas no Daugavpils līdz jūrai ir Sarkanās armijas rokās. Republika nodzīvoja dažus mēnešus, un palika no tās pastmarkas, nodrukātas uz karšu otras puses."
+    },
+    "exile": {
+      "title": "Valdība bez valsts",
+      "text": "Mūžīgi „Saratov” uz enkura stāvēt nevar. Kādu rītu briti pasniedz rēķinu par oglēm un vēstuli ar dziļu nožēlu. Republika tagad ir galdiņš kādā Londonas restorānā, pasūtīts ceturtdienām."
+    },
+    "revolution": {
+      "title": "Vispirms izbeidzās maize",
+      "text": "Tas nebija ienaidnieks. Pūlis, kas atnāca pie ministrijas, bija izsalcis, nosalis un lielākoties par jums balsojis. Vakarā uz jumta jau plīvoja cits karogs."
+    },
+    "forgotten": {
+      "title": "Partija no viena cilvēka",
+      "text": "Pēdējā kongresā krēslu bija vairāk nekā delegātu un runu vairāk nekā krēslu. Republika dzīvo tālāk. Jūs tajā vairs nepiedalāties."
+    }
+  }
+}

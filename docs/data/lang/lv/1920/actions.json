@@ -1,0 +1,142 @@
+[
+  { "id": "project", "label": "Spert nākamo soli" },
+  { "id": "work", "label": "Būvēt" },
+  {
+    "id": "visit",
+    "label": "Pavadīt tur nedēļu",
+    "desc": "Spiest rokas, kaut ko atklāt, ēst, ko dod priekšā.",
+    "result": "Jūs sagaida orķestris, koris un saraksts. Saraksts ir garš. Jūs to paņemat līdzi."
+  },
+  { "id": "dinner", "label": "Aicināt vakariņās", "desc": "Republiku pārvalda starp zupu un kafiju." },
+  {
+    "id": "reshuffle",
+    "label": "Pārkārtot koalīciju",
+    "desc": "Kādu pieņemt, kādu palaist vai abi reizē. Palaistie to atcerēsies."
+  },
+  {
+    "id": "decree",
+    "label": "Valdīt ar noteikumiem, kamēr Saeimas nav",
+    "desc": "Pēc 81. panta kabinets starp sesijām drīkst izdot likumus pats. Tūlīt viens lēmums vairāk, un parlaments par sevi domā mazliet sliktāk.",
+    "result": "Deputāti atgriežas no siena laika un atklāj, ka viss jau izlemts. Viens jautā, kam tad viņš ir vajadzīgs.",
+    "headline": "KABINETS VALDA PĒC 81. PANTA",
+    "body": "Likumīgi, ērti, un ātri pierod."
+  },
+  {
+    "id": "speech",
+    "label": "Runāt uz tautu",
+    "desc": "Paskaidrot, ko darāt. No 1925. gada beigām to var pat pa radio.",
+    "result": "Runājat skaidri, īsi un godīgi. Avīzes prāto, ko jūs slēpjat."
+  },
+  {
+    "id": "members",
+    "label": "Aprūpēt partiju",
+    "desc": "Nodaļas, biedru naudas, kongress ar bufeti.",
+    "result": "Vienpadsmit pagastos iestājas jauni biedri. Vienā aiz pārskatīšanās arī opozīcija."
+  },
+  {
+    "id": "defend",
+    "label": "Atklāti aizstāvēt parlamentu",
+    "desc": "Tas ir lēns, skaļš un jūsu. Sakiet to, kamēr citi saka pretējo.",
+    "result": "Pilnai zālei jūs pasakāt, ka pretstats runāšanai nav klusums. Aplaudē domīgi."
+  },
+  {
+    "id": "guard",
+    "label": "Vakariņot ar virsniekiem un aizsargiem",
+    "desc": "Noder būt uz tu ar tiem, kam pieder ložmetēji.",
+    "result": "Uzsauc karogam, republikai un jums, un secība ir iepriecinoša."
+  },
+  {
+    "id": "resign",
+    "label": "Atkāpties principa dēļ",
+    "desc": "Partija jūs par to mīlēs. Rakstāmgalds jau piektdien būs kādam citam."
+  },
+  { "id": "motion", "label": "Izteikt neuzticību", "desc": "Ja izdosies, prezidents droši vien pagriezīsies pret jums." },
+  {
+    "id": "tour",
+    "label": "Apbraukāt valsti ar sūdzību sarakstu",
+    "desc": "Katrā pieturā to papildinās.",
+    "result": "Mājās atgriežaties aizsmakuši, iedeguši un par kādu vietu bagātāki."
+  },
+  {
+    "id": "gb-loan",
+    "label": "Aizņemties Londonas Sitijā",
+    "desc": "Trīs monētas tūlīt. Pa monētai gadā procentos, kamēr nav atmaksāts.",
+    "win": {
+      "result": "Sitija aizdod. Papīram ir četrdesmit lappušu, un tas ir pieklājīgs līdz pēdējai.",
+      "headline": "LONDONA AIZDOD LATVIJAI"
+    },
+    "lose": { "result": "Baņķieri apbrīno jūsu mežus un vēl tiem visu labu." }
+  },
+  {
+    "id": "gb-butter",
+    "label": "Pārdot viņiem sviestu un bekonu",
+    "desc": "Inspektori, zīmogi, aukstie vilcieni uz ostu. Angļu brokastis ir stratēģiska izdevība.",
+    "result": "Uz Londonu iziet pirmais saldētavas kuģis. Jūsu eksportu apēdīs ļaudis, kas to nekad neuzzinās.",
+    "headline": "LATVIJAS SVIESTS LONDONAS GALDOS",
+    "body": "To pārbaudījis kungs ar katliņu galvā un palūdzis vēl."
+  },
+  {
+    "id": "repay",
+    "label": "Atmaksāt aizdevumu",
+    "desc": "Trīs monētas, un katru gadu par vienu mazāk jāmeklē.",
+    "result": "Banka papīru atsūta atpakaļ apzīmogotu un aicina visu atkārtot."
+  },
+  {
+    "id": "ee-customs",
+    "label": "Noslēgt muitas ūniju",
+    "desc": "Viens tarifs, par vienu robežu mazāk un daži simti ierēdņu bez darba. Viņi var iebilst.",
+    "win": {
+      "result": "Pret visām cerībām to ne vien paraksta, bet arī izpilda. Kāds Valkas muitnieks pensijā aiziet raudādams.",
+      "headline": "VIENS TIRGUS NO NARVAS LĪDZ LIEPĀJAI"
+    },
+    "lose": {
+      "result": "To svinīgi paraksta un rūpīgi noglabā. Vairāk par to neko nedzird.",
+      "headline": "MUITAS ŪNIJA PARAKSTĪTA UN IELIKTA MAPĒ"
+    }
+  },
+  {
+    "id": "lt-poland",
+    "label": "Piedāvāties par starpnieku Viļņas lietā",
+    "desc": "Paldies par to vēl neviens nav dabūjis.",
+    "win": {
+      "result": "Abas puses vienojas par vilcienu sarakstu. Kopš piecpadsmitā gadsimta tā ir pirmā lieta, par ko tās vienojušās.",
+      "headline": "RĪGA SASĒDINA POĻUS UN LIETUVIEŠUS PIE VIENA GALDA"
+    },
+    "lose": { "result": "Abas puses pateicas, katra atsevišķi, ka esat bijuši otras pusē." }
+  },
+  {
+    "id": "pl-pact",
+    "label": "Parakstīt paktu ar Varšavu",
+    "desc": "Nopietna armija jūsu pusē un nopietns strīds ar Kauņu.",
+    "result": "Varšava sola palīdzēt, ja vajadzēs. Kauņa savu sūtni atsauc apspriesties, tad pusdienot, tad pavisam.",
+    "headline": "PAKTS AR POLIJU"
+  },
+  {
+    "id": "de-treaty",
+    "label": "Noslēgt tirdzniecības līgumu",
+    "desc": "Mazāki tarifi sviestam un kokiem pret mazākiem tarifiem visam pārējam.",
+    "needs": "Attiecības ar Berlīni ir par vēsu.",
+    "result": "Vācu mašīnas pienāk kastēs ar uzrakstu „Trausls”. Vienošanās ir tāda pati.",
+    "headline": "TIRDZNIECĪBAS LĪGUMS AR VĀCIJU"
+  },
+  {
+    "id": "se-phones",
+    "label": "Pirkt telefonus un turbīnas",
+    "desc": "Zviedri tos uzstādīs, izskaidros un atstās pamācību. Zviedriski.",
+    "result": "No kādas mājas Kurzemē tagad var piezvanīt ministrijai. Ministrija lūdz, lai tas nebūtu obligāti."
+  },
+  {
+    "id": "fi-notes",
+    "label": "Norakstīt viņu zemesgrāmatu",
+    "desc": "Tā darbojas. Nevienam nav jāzina, no kurienes tā ir.",
+    "result": "Mēneša laikā to pārtulko. Izrādās, divi meži Vidzemē deviņdesmit gadus nav piederējuši nevienam."
+  },
+  {
+    "id": "ru-return",
+    "label": "Prasīt atpakaļ aizvestās fabrikas",
+    "desc": "1915. gadā uz austrumiem aizbrauca mašīnas, vagoni un arhīvi. Miera līgumā rakstīts, ka tie nāks mājās.",
+    "needs": "Nav līguma, uz ko atsaukties.",
+    "win": { "result": "Pienāk vienpadsmit vagoni mašīnu, dažas pat no Latvijas.", "headline": "MAŠĪNAS ATGRIEŽAS NO AUSTRUMIEM" },
+    "lose": { "result": "Maskava atbild, ka mašīnas atšķirībā no dažiem cilvēkiem strādā." }
+  }
+]

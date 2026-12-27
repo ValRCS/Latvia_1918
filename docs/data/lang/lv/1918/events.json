@@ -1,0 +1,2353 @@
+[
+  {
+    "id": "proclamation",
+    "title": "Ko jūs teiksiet zālei?",
+    "picture": "Pilna teātra zāle, skats no partera pēdējām rindām. Sarkanais priekškars ir vaļā. Uz skatuves trīs karogi, garš galds, pie tā astoņi cilvēki, un viens runā.",
+    "place": "Pilsētas teātris, Rīga",
+    "date": "1918. gada 18. novembris",
+    "text": [
+      "Tautas padome tikko pasludinājusi Latvijas neatkarību. Himna nodziedāta trīsreiz. Ārā joprojām patrulē vācu karavīri, jo Latvija tagad ir republika, kuru okupējusi valsts, kas pirms nedēļas zaudēja karu.",
+      "Jums ir padome, aizlienēts teātris un daži simti vīru. Vārds jums."
+    ],
+    "voices": [
+      ["Jūsu sekretāre", "Tikai īsi. Zāli vairs nekurina."],
+      ["Kolēģis", "Sakiet kaut ko tādu, ko pēc simt gadiem var iekalt sienā."]
+    ],
+    "archive": "Republiku pasludināja 1918. gada 18. novembrī Rīgas 2. pilsētas teātrī, tagadējā Nacionālajā teātrī. To izdarīja dienu iepriekš nodibinātā Tautas padome, un tās platforma solīja demokrātisku valsti. Pagaidu valdību uzticēja vadīt Kārlim Ulmanim, padomi Jānim Čakstem.",
+    "options": [
+      {
+        "id": "democracy",
+        "label": "Solīt demokrātisku republiku visiem, kas šeit dzīvo",
+        "hint": "Laba slava mājās un ārzemēs.",
+        "result": "Aplausi ir gari. Kāda britu avīze par to nodrukā divus teikumus, un abi ir pareizi.",
+        "headline": "PASLUDINĀTA LATVIJAS REPUBLIKA",
+        "body": "Pilnā Pilsētas teātrī Tautas padome pasludinājusi neatkarīgu, demokrātisku valsti."
+      },
+      {
+        "id": "army",
+        "label": "Lūgt, lai pēc runām paliek visi, kas prot turēt šauteni",
+        "hint": "Vispirms karavīri, runas pēc tam.",
+        "result": "Rinda pie skatuves durvīm ir garāka nekā pie garderobes.",
+        "headline": "REPUBLIKA PASLUDINĀTA, VAJAG BRĪVPRĀTĪGOS",
+        "body": "Neatkarību pasludināja ar aplausiem, un vestibilā uzreiz nolika galdu, kur pieteikties karavīros."
+      },
+      {
+        "id": "land",
+        "label": "Runāt par zemi un darbu",
+        "hint": "Galerijai patiks, muižām mazāk.",
+        "result": "Galerija rēc no prieka. Vairāki kungi pirmajā rindā iziet piezvanīt.",
+        "headline": "REPUBLIKA PASLUDINĀTA, SOLA ZEMI",
+        "body": "Jauno valsti pasludināja Pilsētas teātrī. Skaļāk par visām aplaudēja lētākās vietas."
+      }
+    ],
+    "variants": [
+      {
+        "id": "left",
+        "voices": [
+          ["Jūsu sekretāre", "Tikai īsi. Zāli vairs nekurina."],
+          ["Partijas biedrs", "Trīsreiz pasaki „republika” un vienreiz „strādnieki”. Aplaudēs nevietā, bet aplaudēs."]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "landeswehr",
+    "title": "Kāds piedāvā karavīrus",
+    "place": "Rīga",
+    "date": "1918. gada 7. decembris",
+    "text": [
+      "Sarkanā armija jau ir pāri robežai, un vācu garnizons dodas mājās, pa ceļam izpārdodams lauka virtuves. Berlīnes pilnvarotais Augusts Vinnigs piedāvā kopīgu zemes aizsardzību: vācu, latviešu un krievu rotas zem vienas pavēlniecības, ieroči no vācu noliktavām.",
+      "Citas armijas piedāvājumā nav. Virsnieki lielākoties būtu vācbaltieši, kuru ģimenēm šī zeme piederējusi septiņsimt gadu."
+    ],
+    "voices": [
+      ["Aizsardzības ministrs", "Bez viņiem mums ir sajūsma un četri simti šauteņu."],
+      ["Iekšlietu ministrs", "Ar viņiem mums ir armija. Gribētos zināt, kā armija."]
+    ],
+    "archive": "1918. gada 7. decembrī pagaidu valdība ar Augustu Vinnigu vienojās veidot zemes aizsardzības spēkus, landesvēru, un tajā nacionālas vienības. Vācu vienības auga ātri. Latviešu vienības neauga, jo trūka ieroču.",
+    "options": [
+      {
+        "id": "accept",
+        "label": "Parakstīt. Ubagam nav, ko izvēlēties šineli",
+        "hint": "Karavīri uzreiz, un virsnieki, kas uzticīgi pavisam kam citam.",
+        "result": "Vienošanos paraksta divās valodās. Vācu teksts ir mazliet garāks.",
+        "headline": "AR VĀCIEŠIEM SARUNĀTA KOPĪGA AIZSARDZĪBA",
+        "body": "Pret Sarkano armiju zemi kopā sargās latviešu, vācu un krievu rotas."
+      },
+      {
+        "id": "ours",
+        "label": "Tikai latviešu rotas ar latviešu virsniekiem",
+        "hint": "Tīras rokas, un pavisam maz roku.",
+        "result": "Rotas ir lepnas, un ložmetējs tām ir viens uz visām.",
+        "headline": "VALDĪBA VEIDOS PATI SAVU ARMIJU",
+        "body": "Par vācu piedāvājumu pateikts paldies un nē. Zābakus ziedot laipni lūgti visi."
+      },
+      {
+        "id": "british",
+        "label": "Lūgt, lai jūs labāk apbruņo britu eskadra",
+        "hint": "Tik agri tas ir šāviens uz labu laimi.",
+        "win": {
+          "result": "Admirālim par to nekādu pavēļu nav, un viņš to iztulko kā atļauju. Pēc tumsas krastā nonāk kastes.",
+          "headline": "NAKTĪ IZKRAUTAS BRITU ŠAUTENES"
+        },
+        "lose": {
+          "result": "Admirālis jūt līdzi un ar vakara paisumu dodas uz Tallinu.",
+          "headline": "ESKADRA AIZBRAUC, ŠAUTENES ARĪ"
+        }
+      }
+    ]
+  },
+  {
+    "id": "citizenship",
+    "title": "Cik maksā brīvprātīgais",
+    "place": "Rīga",
+    "date": "1918. gada 29. decembris",
+    "text": [
+      "Sarkanajai armijai līdz Rīgai ir divu dienu gājiens. Vinnigs saka: brīvprātīgie Vācijā atrastos, tikai ar algu vien nepietiks. Viņš ieteic Latvijas pavalstniecību katram svešzemju karavīram, kurš šeit nokaro vismaz četras nedēļas.",
+      "Papīrā rakstīts „pavalstniecība”. Vervētāji Vācijā teiks „zeme”."
+    ],
+    "voices": [
+      ["Finanšu ministrs", "Šodien tas nemaksā neko. Tieši tas man nepatīk."],
+      ["Virspavēlnieks", "Ar solījumiem pilsētu noturēšu nedēļu. Bez tiem vienu dienu."]
+    ],
+    "archive": "1918. gada 29. decembra vienošanās solīja Latvijas pavalstniecību svešzemju karavīriem, kas vismaz četras nedēļas cīnījušies par tās brīvību. Vervētāji Vācijā to pārvērta zemnieku sētās, kuras valdība nekad nebija solījusi. Šis pārpratums saindēja visu 1919. gadu.",
+    "options": [
+      {
+        "id": "promise",
+        "label": "Solīt pavalstniecību",
+        "hint": "Šoziem brīvprātīgie, nākamruden nepatikšanas.",
+        "result": "Pēc nedēļas uz plakātiem Kēnigsbergā redzama lauku māja, govs un šautene.",
+        "headline": "SVEŠZEMJU BRĪVPRĀTĪGAJIEM SOLA PAVALSTNIECĪBU",
+        "body": "Par četrām nedēļām frontē pienāksies pase. Valdība uzsver, ka lauku māja nepienāksies."
+      },
+      {
+        "id": "pay",
+        "label": "Solīt algu un neko citu",
+        "hint": "Mazāk vīru, mazāk prasību.",
+        "result": "Daži atbrauc naudas dēļ. Lūdz maksāt katru dienu.",
+        "headline": "BRĪVPRĀTĪGAJIEM NO ĀRZEMĒM MAKSĀS PA DIENĀM"
+      },
+      {
+        "id": "refuse",
+        "label": "Atteikt. Valsts nav rokasnauda",
+        "hint": "Ļaudīm patiks, un tas ir bīstami.",
+        "result": "Vinnigs uzliek cepuri. Padome aplaudē un tad jautā, kas turēs austrumu ceļu.",
+        "headline": "ALGOTŅIEM PASES NEDOS"
+      }
+    ],
+    "variants": [
+      {
+        "id": "everyone",
+        "voices": [
+          ["Virspavēlnieks", "Ar solījumiem pilsētu noturēšu nedēļu. Bez tiem vienu dienu."],
+          ["Jūsu sekretāre", "Novembrī solījāt republiku visiem, kas šeit dzīvo. Vai arī visiem, kas atbrauc šeit pašaudīt?"]
+        ]
+      },
+      {
+        "id": "land",
+        "voices": [
+          ["Virspavēlnieks", "Ar solījumiem pilsētu noturēšu nedēļu. Bez tiem vienu dienu."],
+          ["Kalps no laukiem", "Novembrī runājāt par zemi. Gribētos zināt, cik reižu jūs to domājat izdalīt."]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mutiny",
+    "title": "Divas rotas neies",
+    "place": "Kazarmas Rīgā",
+    "date": "1918. gada 30. decembris",
+    "text": [
+      "Divas no jaunajām latviešu rotām aizbarikādējušās kazarmās. Daži klausījušies lieliniekos, dažiem nav maksāts, un šautenes ir visiem. Daugavā šāviena attālumā stāv britu karakuģi."
+    ],
+    "voices": [
+      ["Virspavēlnieks", "Ja drīkst atteikties divas rotas, pārējās jau pieraksta."],
+      ["Iekšlietu ministrs", "Tie ir mūsu pašu puikas. Atcerieties to, kad sauksiet attālumu."]
+    ],
+    "archive": "1918. gada 30. decembrī Rīgā sadumpojās divas latviešu rotas. Kazarmas aplenca, un tās apšaudīja britu karakuģi, līdz vīri padevās. Tā bija pirmā reize, kad britu lielgabali šāva valdības labā, un šāva tie uz valdības pašas karavīriem.",
+    "options": [
+      {
+        "id": "guns",
+        "label": "Lūgt, lai karakuģi šauj pāri kazarmām un pēc tam pa kazarmām",
+        "hint": "Ātri, un neaizmirsīs.",
+        "result": "Desmit šāviņi. Dumpis beidzas pirms atbalss.",
+        "headline": "DUMPI KAZARMĀS APKLUSINA KUĢU LIELGABALI"
+      },
+      {
+        "id": "talk",
+        "label": "Iet iekšā un runāt pašiem",
+        "hint": "Drosmīgi. Atkarīgs no viņu omas un no jūsējās.",
+        "win": {
+          "result": "Pēc divām stundām iznākat ar sūdzību sarakstu un abām rotām.",
+          "headline": "DUMPIS BEIDZAS AR PARUNĀŠANOS",
+          "body": "Delegācijas vadība iegāja viena un iznāca ar četriem simtiem vīru."
+        },
+        "lose": {
+          "result": "Jūs pieklājīgi uzklausa. No rīta kazarmas ir tukšas, un ieroču noliktava arī.",
+          "headline": "DUMPINIEKI PAZŪD AR VISĀM ŠAUTENĒM",
+          "body": "No rīta kazarmas bija tukšas, un ieroču noliktava arī. Neviens neko nebija dzirdējis, un to visi steidzās pateikt vispirms."
+        }
+      },
+      {
+        "id": "home",
+        "label": "Atbruņot un sūtīt mājās",
+        "hint": "Vīri zaudēti, miers saglabāts.",
+        "result": "Viņi nodod šautenes un lielāko daļu aizslēgu.",
+        "headline": "IZFORMĒTAS DIVAS ROTAS"
+      }
+    ]
+  },
+  {
+    "id": "riga_falls",
+    "title": "Sarkanā armija pie vārtiem",
+    "picture": "Vilciens pie perona, nakts, snieg. Cilvēki gaida ar kastēm, bērniem un rakstāmmašīnu. Aiz pēdējā vagona kvēlo pilsētas mala.",
+    "place": "Rīga",
+    "date": "1919. gada 2. janvāris",
+    "text": [
+      "Aizstāvji atspiesti aiz Hincenbergas. Rīt Sarkanā armija būs priekšpilsētās, un tūkstošiem Rīgas strādnieku to gaida. Pēdējos vilcienos uz rietumiem krauj rakstāmmašīnas, valsts kases papīru un ministru ģimenes.",
+      "Jūsu ģenerāļi pirmoreiz ir vienisprātis: pilsētu noturēt nevar."
+    ],
+    "voices": [
+      ["Virspavēlnieks", "Varam braukt šonakt kā valdība vai rīt kā gūstekņi."],
+      ["Jūsu sekretāre", "Zīmogi ir iesaiņoti. Bez zīmogiem mēs esam vienkārši cilvēki vilcienā."]
+    ],
+    "archive": "Valdība Rīgu atstāja 1919. gada 2. janvārī, un nākamajā dienā ienāca Sarkanā armija. Pilsētā iekārtojās Pētera Stučkas padomju valdība. Pagaidu valdība devās uz Jelgavu un tad uz Liepāju, kur nonāca 6. janvārī.",
+    "options": [
+      {
+        "id": "evacuate",
+        "label": "Šonakt kārtīgi braukt uz Liepāju",
+        "hint": "Rīga zaudēta. Valsts dzīva.",
+        "result": "Latvijas valdība brauc otrajā klasē. Zīmogi nonāk galā veseli.",
+        "headline": "VALDĪBA ATSTĀJ RĪGU",
+        "body": "Ministri aizbraukuši uz rietumiem turpināt valsts darbu. Galvaspilsētā ienāk Sarkanā armija."
+      },
+      {
+        "id": "fight",
+        "label": "Palikt un cīnīties par pilsētu",
+        "hint": "Izredzes ir sliktas. Ja izdosies, to neaizmirsīs nekad.",
+        "result": "Pāri ielām savelk tramvajus. Kāds vecs vīrs atnes uz barikādi savu krēslu un apsēžas.",
+        "headline": "RĪGU AIZSTĀVĒS",
+        "body": "Austrumu priekšpilsētās ceļ barikādes. Valdība paziņojusi, ka mantas nekravā."
+      },
+      {
+        "id": "strip",
+        "label": "Vispirms izvest noliktavas, tad braukt",
+        "hint": "Krājumi būs jums. Tie, kas paliks, to atcerēsies.",
+        "result": "Uz rietumiem aiziet četrdesmit vagonu. Tie, kas palikuši uz perona, saskaita katru.",
+        "headline": "GALVASPILSĒTA PAMESTA, NOLIKTAVAS TUKŠAS",
+        "body": "Valdība no Rīgas aizbraukusi un paņēmusi līdzi gandrīz visu, ko var pacelt."
+      }
+    ]
+  },
+  {
+    "id": "kalpaks",
+    "title": "Viens bataljons",
+    "place": "Jelgava",
+    "date": "1919. gada 5. janvāris",
+    "text": [
+      "Kas no latviešu rotām atlicis, tas saietu vienā pagasta namā. Pulkvedim Oskaram Kalpakam, kas visu pasaules karu izkarojis krievu armijā, lūgts iztaisīt no viņiem bataljonu. Viņš grib zināt, kam būs jāatbild."
+    ],
+    "voices": [["Aizsardzības ministrs", "Daži simti vīru. Toties vienīgie daži simti, kas noteikti ir mūsējie."]],
+    "archive": "Latviešu atsevišķo bataljonu nodibināja 1919. gada 5. janvārī Jelgavā, un vadīja to Oskars Kalpaks. Tas cīnījās līdzās landesvēram un 16. janvārī pie Lielauces guva pirmo uzvaru. Mēneša beigās fronte nostājās pie Ventas.",
+    "options": [
+      {
+        "id": "beside",
+        "label": "Cīnīties līdzās landesvēram ar saviem virsniekiem",
+        "hint": "Latviešu vienība vācu frontē.",
+        "result": "Viņš prasa zābakus, patronas un nekādu runu. Divas lietas no trim dabū.",
+        "headline": "KALPAKS PĀRŅEM BATALJONU",
+        "body": "Bataljons ir mazs. Par tā disciplīnu jau runā ļaudis, kas bija atnākuši pasmieties."
+      },
+      {
+        "id": "apart",
+        "label": "Dot viņam savu iecirkni, atsevišķi no vāciešiem",
+        "hint": "Lepnums un neatkarība, palīdzības mazāk.",
+        "result": "Tas ir sliktākais iecirknis visā upes garumā. Vīri par to ir sajūsmā.",
+        "headline": "PIE VENTAS LATVIEŠU IECIRKNIS"
+      },
+      {
+        "id": "merge",
+        "label": "Iedalīt rotas vācu pulkos",
+        "hint": "Labāk apbruņotas, un tikpat kā vairs ne jūsu.",
+        "result": "Šautenes ir lieliskas. Pavēles ir vāciski.",
+        "headline": "LATVIEŠU ROTAS PIEVIENOJAS VĀCU PULKIEM"
+      }
+    ]
+  },
+  {
+    "id": "goltz",
+    "title": "Atbrauc ģenerālis",
+    "place": "Liepāja",
+    "date": "1919. gada februāris",
+    "text": [
+      "Krastā izkāpis ģenerālis Rīdigers fon der Golcs, lai pārņemtu fronti. Pagājušajā pavasarī viņš palīdzēja Somijas valdībai uzvarēt pilsoņu karā, un tagad viņam līdzi ir svaigi pulki. Pats viņš domā, ka ir atbraucis atgūt Vācijai austrumos kaut ko no tā, kas zaudēts rietumos.",
+      "Sabiedrotie grib, lai vācieši tur līniju pret Sarkano armiju. Ko vācieši drīkst darīt brīvajā laikā, nav teikts."
+    ],
+    "voices": [
+      ["Aizsardzības ministrs", "Labākais ģenerālis valstī. Labāk viņš būtu kādā citā valstī."],
+      ["Ārlietu ministrs", "Briti viņu cietīs, kamēr viņiem nebūs kā labāka. Kā labāka viņiem nav."]
+    ],
+    "archive": "Rīdigers fon der Golcs virspavēlniecību Liepājā pārņēma 1919. gada februāra sākumā. Viņam bija pakļauta Dzelzsdivīzija, landesvērs un regulārās vācu vienības. Vēlāk viņš atklāti rakstīja, ka viņa nolūki sniegušies krietni tālāk par Latvijas aizsardzību.",
+    "options": [
+      {
+        "id": "welcome",
+        "label": "Uzticēt viņam fronti",
+        "hint": "Stiprākais vairogs, un garākā ēna.",
+        "result": "Viņš apskata goda sardzi, visus deviņpadsmit vīrus, un salutē tā, it kā viņu būtu tūkstotis.",
+        "headline": "FRONTI PĀRŅEM ĢENERĀLIS FON DER GOLCS",
+        "body": "Viņš apskatīja goda sardzi, visus deviņpadsmit vīrus, un salutēja tā, it kā viņu būtu tūkstotis."
+      },
+      {
+        "id": "limit",
+        "label": "Uzticēt viņam fronti, bet ostu, noliktavas un telefonus paturēt",
+        "hint": "Viņš dusmosies. Arī tas kaut ko pasaka.",
+        "result": "Ģenerālis piekrīt tik ātri, ka jūs vienošanos izlasāt vēlreiz.",
+        "headline": "FRONTE VĀCIEŠIEM, OSTA LATVIEŠIEM",
+        "body": "Ģenerālis kārtībai piekritis. Pārsteidzoši ātri."
+      },
+      {
+        "id": "protest",
+        "label": "Lūgt, lai sabiedrotie atsūta kādu citu",
+        "hint": "Atkarīgs no tā, cik Londonai mēs rūpam.",
+        "win": {
+          "result": "Londona atsūta militāro misiju un bargu pulkvedi. Ģenerālis paliek, bet uz viņu skatās.",
+          "headline": "VĀCIEŠUS UZRAUDZĪS SABIEDROTO MISIJA"
+        },
+        "lose": {
+          "result": "Londona pateicas par jūsu domām un, varbūt aiz pārskatīšanās, pārsūta tās ģenerālim.",
+          "headline": "SABIEDROTIE AR VĀCU VADĪBU MIERĀ",
+          "body": "Londona valdībai pateikusies par tās domām un pārsūtījusi tās ģenerālim."
+        }
+      }
+    ],
+    "variants": [
+      {
+        "id": "refused",
+        "voices": [
+          ["Aizsardzības ministrs", "Labākais ģenerālis valstī. Labāk viņš būtu kādā citā valstī."],
+          [
+            "Ārlietu ministrs",
+            "Viņa vīriem sastāstīts, ka te viņiem būs zeme. Jūs viņiem rakstījāt, ka nebūs. Viņi izlasījuši tikai pirmo vēstuli."
+          ]
+        ]
+      },
+      {
+        "id": "promised",
+        "voices": [
+          ["Aizsardzības ministrs", "Labākais ģenerālis valstī. Labāk viņš būtu kādā citā valstī."],
+          ["Vācu seržants", "Biju apskatīt savu māju. Tur dzīvo ģimene."]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "convention",
+    "title": "Armija svešā zemē",
+    "place": "Tallina",
+    "date": "1919. gada 18. februāris",
+    "text": [
+      "Dienvidigaunijā, no kuras Sarkanā armija tikko padzīta, ir tūkstošiem latviešu bēgļu un karavīru. Igauņi piedāvā tos apbruņot latviešu pulkos, igauņu pavēlniecībā, ceļam uz dienvidiem.",
+      "Pretī viņi grib palīdzību frontē tagad un draudzīgu parunāšanos par robežu vēlāk."
+    ],
+    "voices": [
+      ["Ārlietu ministrs", "Armija, kas mums pašiem nav jābaro. Es parakstītu, kamēr viņi nav to pamanījuši."],
+      ["Iekšlietu ministrs", "Ja runa ir par Valku, „vēlāk” ir ļoti garš vārds."]
+    ],
+    "archive": "1919. gada 18. februāra līgums ļāva veidot latviešu vienības Igaunijas zemē. No tām Jorģis Zemitāns izveidoja Ziemeļlatvijas brigādi, kas Ulmaņa valdības pusē cīnījās Ziemeļlatvijā un pie Cēsīm.",
+    "options": [
+      {
+        "id": "sign",
+        "label": "Parakstīt tūlīt",
+        "hint": "Otra latviešu armija, ziemeļos.",
+        "result": "No mežiem nāk vīri, un visi jau prot dziesmas.",
+        "headline": "IGAUNIJĀ VEIDOS LATVIEŠU PULKUS",
+        "body": "Pēc līguma ar Tallinu ziemeļu latviešus apbruņos un vedīs mājās."
+      },
+      {
+        "id": "haggle",
+        "label": "Parakstīt, bet tikai tad, ja vispirms izlemj par Valku",
+        "hint": "Viņi var piecelties un aiziet.",
+        "win": {
+          "result": "Viņi parūc un piekrīt: robežu pēc kara lai izšķir briti.",
+          "headline": "ZIEMEĻU LĪGUMS PARAKSTĪTS AR LABIEM NOTEIKUMIEM"
+        },
+        "lose": {
+          "result": "Projektu ieliek atpakaļ mapē. Latviešus Igaunijā sadala darba rotās.",
+          "headline": "SARUNAS AR TALLINU PĀRTRŪKST"
+        }
+      },
+      {
+        "id": "decline",
+        "label": "Atteikt. Latviešu karavīri klausa latviešu pavēles",
+        "hint": "Lepni un vientuļi.",
+        "result": "Daži simti pa jūru paši tiek līdz Liepājai. Pārējie turpina salt.",
+        "headline": "VALDĪBA ATSAKĀS NO IGAUŅU PAVĒLNIECĪBAS"
+      }
+    ]
+  },
+  {
+    "id": "beachhead",
+    "title": "Kā tikt atpakaļ krastā",
+    "place": "Jūrā pie Liepājas",
+    "text": [
+      "Sarkanajai armijai ir visa valsts, jums ir kajīte. Ģenerālis fon der Golcs, kam nepatīk zaudēt, Kēnigsbergā krauj kuģos divus pulkus, lai Liepāju atņemtu. Pa ceļam viņam noderētu līdzi arī kāda latviešu valdība.",
+      "Britu kapteinis jums blakus domā, ka varētu arī bez ģenerāļa. Kā, to viņš nav teicis."
+    ],
+    "voices": [
+      ["Ārlietu ministrs", "Ja viņš izkāps krastā viens, tad mūs viņam vairs nevajadzēs."],
+      ["Jūsu sekretāre", "Zīmogi sāk mirkt."]
+    ],
+    "archive": "Tā nenotika. Īstenībā 1919. gada janvāra beigās Ventas līnija noturējās, un Sarkanā armija Liepāju tā arī neieņēma.",
+    "options": [
+      {
+        "id": "germans",
+        "label": "Izcelties krastā kopā ar vāciešiem",
+        "hint": "Krastā tiksiet noteikti, un līdz ausīm ģenerāļa parādā.",
+        "result": "Līdz tumsai Liepāja atkal ir jūsu. Ģenerāļa karogs ir uz augstākās mājas.",
+        "headline": "IZCELŠANĀS LIEPĀJĀ",
+        "body": "Vācu un latviešu karaspēks atņēmis ostu. Valdība ir krastā ar visu bagāžu."
+      },
+      {
+        "id": "british",
+        "label": "Mēģināt ar britiem, dažiem zvejniekiem un tiem, kas vēl palikuši",
+        "hint": "Ja neizdosies, kuģis vēl stāv. Kādu laiku.",
+        "win": {
+          "result": "Četrdesmit zvejas laivas un divi mīnukuģi. Līdz rītam sarkanais garnizons prāto, kas tie par ļaudīm.",
+          "headline": "ZVEJNIEKI ATŅEM LIEPĀJU",
+          "body": "Liepāja atņemta no jūras puses, un atņēmēju vidū bija vienpadsmit pastnieki. Pēcpusdienā palīgā ieradās vācieši."
+        },
+        "lose": { "result": "Laivas pamana, un tās zem uguns griežas atpakaļ.", "headline": "IZCELŠANĀS NEIZDODAS" }
+      }
+    ]
+  },
+  {
+    "id": "airites",
+    "title": "Pārpratums pie Airītēm",
+    "place": "Pie Skrundas",
+    "date": "1919. gada 6. marts",
+    "text": [
+      "Pavasara uzbrukums sācies, Sarkanā armija atkāpjas. Jucekļa vidū pie Airīšu mājām vācu nodaļa atklāja uguni uz latviešiem. Pulkvedis Kalpaks ir kritis.",
+      "Vācieši saka, ka tā bijusi kļūda. Bataljons stāv ļoti klusu un gaida, kad pateiks, kas tas bija."
+    ],
+    "voices": [
+      ["Virspavēlnieks", "Balodim viņi sekos. Bet dzirdēt to gribēs no jums."],
+      ["Iekšlietu ministrs", "Nejauši vai ne, puse valsts jau ir izlēmusi."]
+    ],
+    "archive": "Oskars Kalpaks krita 1919. gada 6. martā pie Airītēm sadursmē ar vācu vienību, kas viņa vīrus noturēja par ienaidnieku. Viņa vietā stājās Jānis Balodis. 21. martā no bataljona izauga brigāde.",
+    "options": [
+      {
+        "id": "carryon",
+        "label": "Apglabāt ar godu, iecelt Balodi un iet tālāk",
+        "hint": "Uzbrukums turpinās. Čuksti arī.",
+        "result": "Visu nedēļu nāk brīvprātīgie un par iemeslu min viņa vārdu.",
+        "headline": "KRITIS PULKVEDIS KALPAKS",
+        "body": "Pie Airītēm kritis pirmā latviešu bataljona komandieris. Viņa vietā stājas pulkvedis Balodis. Uzbrukums turpinās."
+      },
+      {
+        "id": "inquiry",
+        "label": "Prasīt atklātu izmeklēšanu",
+        "hint": "Valsts ir ar jums. Ģenerālis ne.",
+        "result": "Vācu ziņojumam ir trīs lappuses, un tajā secināts, ka bijusi migla.",
+        "headline": "KALPAKS KRITIS, VALDĪBA PRASA ATBILDI"
+      },
+      {
+        "id": "halt",
+        "label": "Apstāties, līdz abām armijām ir katrai savs ceļš",
+        "hint": "Drošāk un lēnāk.",
+        "result": "Štāba virsnieki sadala karti ar lineālu. Nedēļa laba laika ir pagalam.",
+        "headline": "PĒC KALPAKA NĀVES UZBRUKUMS APTURĒTS"
+      }
+    ]
+  },
+  {
+    "id": "flour",
+    "title": "Tūkstoš divi simti tonnu miltu",
+    "place": "Liepājas osta",
+    "date": "1919. gada 9. aprīlis",
+    "text": [
+      "Liepājā piestājis amerikāņu tvaikonis „Lake Wimico” ar Amerikāņu palīdzības pārvaldes miltiem. Ļaudis nāk uz krastmalu tāpat vien, paskatīties uz maisiem. Amerikāņi vēlas zināt, kas tos dalīs."
+    ],
+    "voices": [
+      ["Apgādības ministrs", "Pilsētā miltu taupības dēļ aizliegts cept kūkas. Tik tuvu tas ir."],
+      ["Aizsardzības ministrs", "Arī armija ēd."]
+    ],
+    "archive": "„Lake Wimico” Liepājā ienāca 1919. gada 9. aprīlī ar 1200 tonnām miltu. Tas bija pirmais amerikāņu palīdzības sūtījums Latvijai. Divas dienas vēlāk pilsētas dome aizliedza cept kūkas. Miltu dalīšanu aizkavēja apvērsums, kas notika nedēļu pēc kuģa atnākšanas.",
+    "options": [
+      {
+        "id": "children",
+        "label": "Pilsētu domes, un bērniem vispirms",
+        "hint": "To amerikāņi arī cer dzirdēt.",
+        "result": "Amerikāņi fotografē. Pirmoreiz visi, kas bildē, ēd.",
+        "headline": "LIEPĀJĀ BALTMAIZE",
+        "body": "Amerikāņu miltus dala pilsētu domes, un rindas priekšgalā ir bērni."
+      },
+      {
+        "id": "army",
+        "label": "Pusi armijai",
+        "hint": "Frontē arī ir bads.",
+        "result": "Armija soļo labāk. Amerikāņu ziņojumā par jums ir vārds „diemžēl”.",
+        "headline": "AMERIKĀŅU MILTI ARĪ ARMIJAI",
+        "body": "Karavīri soļo labāk. Amerikāņu misija uz mājām nosūtījusi ziņojumu, kurā lietots vārds „diemžēl”."
+      },
+      {
+        "id": "sell",
+        "label": "Daļu pārdot, lai samaksātu ministrijām",
+        "hint": "Valsts kasei tas ļoti vajadzīgs. Jūsu labajai slavai arī kas būtu vajadzīgs.",
+        "result": "Nauda noder. Virsraksts ne.",
+        "headline": "PALĪDZĪBAS MILTI ATRASTI TIRGŪ"
+      }
+    ]
+  },
+  {
+    "id": "coup",
+    "title": "Šāvieni Liepājā",
+    "place": "Liepāja",
+    "date": "1919. gada 16. aprīlis",
+    "text": [
+      "Vācbaltiešu karaspēks aplencis armijas štābu un ministrijas. Divi ministri apcietināti, uz ielām lielgabali. Ģenerālim fon der Golcam ļoti žēl, bet viņš esot pastaigājies gar jūru un neko neesot redzējis.",
+      "Ceļš uz ostu vēl ir vaļā. Tur stāv tvaikonis „Saratov”, un tam blakus britu mīnukuģi."
+    ],
+    "voices": [
+      ["Jūsu sekretāre", "Laiva ir. Zīmogi ir pie manis."],
+      ["Ārlietu ministrs", "Ja tiekam līdz kuģim, esam valdība. Ja netiekam, esam anekdote."]
+    ],
+    "archive": "1919. gada 16. aprīlī landesvēra vienība Liepājā gāza valdību. Ulmanis patvērās britu misijā un pēc tam uz „Saratova”, kur kabinets britu aizsardzībā strādāja līdz jūnija beigām. Maijā izveidoja vāciešiem labvēlīgu valdību, un to vadīja mācītājs un rakstnieks Andrievs Niedra.",
+    "options": [
+      {
+        "id": "saratov",
+        "label": "Tikt uz kuģa",
+        "hint": "Krasts zaudēts, valsts ir.",
+        "result": "Latvijas Republika tagad ir viena tvaikoņa garumā un stāv uz enkura.",
+        "headline": "APVĒRSUMS LIEPĀJĀ, VALDĪBA UZ ŪDENS",
+        "body": "Vācu karaspēks sagrābis ministrijas. Likumīgā valdība ir drošībā uz „Saratova” zem britu lielgabaliem un joprojām izdod dekrētus."
+      },
+      {
+        "id": "army",
+        "label": "Izlavīties līdz pulkvedim Balodim un saukt armiju",
+        "hint": "Viss uz vienas kārts.",
+        "win": {
+          "result": "Otrajā vakarā sazvērnieki atklāj, ka viņu rokās ir pilsētas valde un nekas cits. Viņi aiziet pa sētas durvīm.",
+          "headline": "APVĒRSUMS SABRŪK, ARMIJA PALIEK UZTICĪGA",
+          "body": "Brigāde sazvērniekus neklausīja un devās uz Liepāju. Valdība atkal sēž pie saviem galdiem."
+        },
+        "lose": {
+          "result": "Brigādi frontē notur vācu pavēles un vācu ložmetēji. Uz „Saratova” jūs nonākat divas dienas vēlāk, ar zvejas laivu.",
+          "headline": "APVĒRSUMS IZDEVIES, VALDĪBA AIZBĒG JŪRĀ",
+          "body": "Brigāde nevarēja nākt. Frontē to noturēja vācu pavēles un vācu ložmetēji. Pēdējie bēgļi uz „Saratova” nonāca divas dienas vēlāk, ar zvejas laivu."
+        }
+      },
+      {
+        "id": "share",
+        "label": "Piedāvāt viņiem pusi kabineta",
+        "hint": "Jūs paliekat krastā. Vai arī pie varas, tas ir cits jautājums.",
+        "result": "Jaunie ministri ir laipni un slēdz savas durvis. Londona vaicā, kurai valdībai rakstīt.",
+        "headline": "PĒC BRUŅOTĀM „PĀRRUNĀM” KABINETĀ IENĀK VĀCIEŠI"
+      }
+    ]
+  },
+  {
+    "id": "coup_foiled",
+    "title": "Pučs, kas nenotika",
+    "place": "Liepāja",
+    "date": "1919. gada 16. aprīlis",
+    "text": [
+      "Rītausmā landesvēra nodaļa devās uz ministrijām un atrada tur smilšu maisus, degošas lampas un jūsu karavīrus, kas negulēja. Iestājās neveikls klusums, pēc kura virsnieks pajautāja ceļu uz staciju.",
+      "Viss plāns jūsu ļaudīm bija jau pagājušo ceturtdien. Vārdi ir uz jūsu galda."
+    ],
+    "voices": [
+      ["Iekšlietu ministrs", "Klavieru skaņotājam pienāktos medaļa. Dot to, protams, nedrīkst."],
+      ["Aizsardzības ministrs", "Lielākā daļa frontes joprojām ir viņu. Uzmanīgi."]
+    ],
+    "archive": "Tā nenotika. 1919. gada 16. aprīlī apvērsums valdību pārsteidza un padzina uz tvaikoņa „Saratov”. No tā, kas rakstīts vēsturē, jūs jau esat krietni nogriezušies.",
+    "options": [
+      {
+        "id": "ships",
+        "label": "Klusēt un pārcelt štābu tur, kur to redz britu kuģi",
+        "hint": "Klusi un droši.",
+        "result": "Ģenerālis atsūta augļu grozu. Jūsu virēja to iemet ostā.",
+        "headline": "LIEPĀJĀ KLUSA NAKTS",
+        "body": "Baumas par nemieriem noliedz visi, kam būtu jāzina."
+      },
+      {
+        "id": "arrest",
+        "label": "Apcietināt vadoņus",
+        "hint": "Patīkami, ja izdodas.",
+        "win": {
+          "result": "Vienpadsmit virsnieki vienā naktī, trīs no tiem vienā skapī.",
+          "headline": "SATRIEKTA SAZVĒRESTĪBA PRET REPUBLIKU"
+        },
+        "lose": {
+          "result": "Viņi ir prom, un līdz pusdienām prom ir arī vācu garnizons, kuram tagad Jelgavā ir pašam sava fronte.",
+          "headline": "SAZVĒRNIEKI AIZBĒG, VĀCIEŠI ATŠĶEĻAS"
+        }
+      },
+      {
+        "id": "file",
+        "label": "Visu lietu atdot sabiedroto misijām",
+        "hint": "Lai jūsu vietā sašutusi ir Londona.",
+        "result": "Britu pulkvedis to izlasa divreiz un vaicā, vai lapu par sevi drīkst paturēt.",
+        "headline": "SABIEDROTAJIEM PARĀDA SAZVĒRESTĪBAS PIERĀDĪJUMUS"
+      }
+    ]
+  },
+  {
+    "id": "riga_may",
+    "title": "Ceļš uz Rīgu",
+    "place": "Lielupes līnija",
+    "date": "1919. gada maijs",
+    "text": [
+      "Rīgā jau gandrīz piecus mēnešus ir padomju vara, bads un nošaušanas. Vācieši gatavi to ieņemt un ne Berlīnei, ne Londonai, ne jums atļauju neprasīs. Tajā pašā līnijā stāv pulkveža Baloža brigāde un jautā, vai iet arī tai.",
+      "Ja vācieši galvaspilsētu atbrīvos vieni, vieni viņi tur arī būs."
+    ],
+    "voices": [
+      ["Virspavēlnieks", "No priekšposteņiem mūsējie redz baznīcu torņus. Es negribētu būt tas, kurš viņus aptur."],
+      [
+        "Ārlietu ministrs",
+        "Iet kopā ar tiem, kas mūs gāza, vai noskatīties, kā viņi glābj Rīgu. Meklēju trešo ceļu, bet atvilktnē tāda nav."
+      ]
+    ],
+    "archive": "1919. gada 22. maijā landesvērs un Dzelzsdivīzija pa Daugavas tiltiem ielauzās Rīgā. Uzbrukumā piedalījās Baloža brigāde, kas pilsētā ienāca nākamajā dienā. Vāciešu gāztā valdība joprojām bija uz kuģa.",
+    "options": [
+      {
+        "id": "march",
+        "label": "Iet kopā ar viņiem",
+        "hint": "Pilsētā vismaz būs jūsu karogs.",
+        "result": "Brigādei tiek ceļš caur purvu. Tā sūdzas tikai pēc tam."
+      },
+      {
+        "id": "stand",
+        "label": "Palikt malā",
+        "hint": "Brigāde paliks vesela, dūša ne.",
+        "result": "Vīri augu dienu klausās svešus lielgabalus."
+      },
+      {
+        "id": "north",
+        "label": "Rīgu atstāt viņiem un visu mest uz ziemeļiem",
+        "hint": "Vajag brigādi Igaunijā. Jūnijā Vidzeme būs svarīga.",
+        "result": "Kamēr visi skatās uz Rīgu, Vidzemē ciems pēc ciema izkar karogus."
+      }
+    ],
+    "variants": [
+      {
+        "id": "foiled",
+        "voices": [
+          ["Virspavēlnieks", "No priekšposteņiem mūsējie redz baznīcu torņus. Es negribētu būt tas, kurš viņus aptur."],
+          ["Ārlietu ministrs", "Aprīlī viņus pieķērām ar plānu mūs gāzt. Tagad viņiem ir plāns glābt Rīgu. Papīrs tas pats."]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "terror",
+    "title": "Kas notiek Rīgā",
+    "place": "Rīga",
+    "date": "1919. gada jūnijs",
+    "text": [
+      "Sarkanā armija ir prom, un cietumi atkal ir pilni. Kopš atbrīvošanas vācu vienības nedēļām ilgi šauj ļaudis, ko apsūdz lielinieciskumā, bieži vien tikai pēc kaimiņa vārda. Saraksti, kas nonāk pie jums, ir gari, un tie nav pilnīgi."
+    ],
+    "voices": [["Iekšlietu ministrs", "Janvārī mēs teicām, ka valsts ir vieta, kur tā nenotiek."]],
+    "archive": "Pēc 1919. gada 22. maija vācu karaspēks Rīgā nošāva daudzus cilvēkus. Nogalināto skaitu lēš no nepilniem diviem simtiem līdz vairākiem tūkstošiem. Pirms tam padomju mēnešos bija nāvessodi, ķīlnieku ņemšana un bads.",
+    "options": [
+      {
+        "id": "protest",
+        "label": "Publicēt vārdus un aiznest tos sabiedroto misijām",
+        "hint": "Varbūt kāds aiz kauna to apturēs.",
+        "result": "Britu misija prasa kara tiesas izbeigt. Ar laiku tās izbeidz.",
+        "headline": "VALDĪBA PUBLICĒ RĪGĀ NOŠAUTO VĀRDUS"
+      },
+      {
+        "id": "rescue",
+        "label": "Sūtīt uzticamus virsniekus, lai izved cilvēkus ārā",
+        "hint": "Viņiem tas ir bīstami.",
+        "win": {
+          "result": "Viņi atgriežas ar deviņdesmit cilvēkiem un par pārējiem nerunā.",
+          "headline": "NO RĪGAS IZVESTI DEVIŅDESMIT"
+        },
+        "lose": { "result": "No pieciem virsniekiem atgriežas divi.", "headline": "GLĀBJOT CITUS, PAZUDUŠI VIRSNIEKI" }
+      },
+      {
+        "id": "silent",
+        "label": "Klusēt, līdz fronte ir nokārtota",
+        "hint": "To pamanīs visi.",
+        "result": "Klusēšanu pieraksta. Ar datumu.",
+        "headline": "PAR NOTIKUMIEM RĪGĀ PAZIŅOJUMA NAV"
+      }
+    ]
+  },
+  {
+    "id": "cesis",
+    "title": "Kauja par Cēsīm",
+    "place": "Cēsis",
+    "date": "1919. gada 19.–23. jūnijs",
+    "text": [
+      "Vācieši pagriezušies uz ziemeļiem. Saka, ka dzenoties pakaļ lieliniekiem, bet priekšā viņiem ir tikai igauņi un Ziemeļlatvijas pulki, kas klausa Tallinu un jūs.",
+      "Ja vācieši pie Cēsīm izlauzīsies, Rīgā būs vācu valdība tik ilgi, cik Vācijai patiks."
+    ],
+    "voices": [
+      ["Virspavēlnieks", "Cēsu skolnieki nodibinājuši rotu. Man neizdevās viņus atrunāt."],
+      ["Ārlietu ministrs", "Sabiedroto misijas prasa pamieru. Vācieši prasa vēl vienu dienu."]
+    ],
+    "archive": "No 1919. gada 19. līdz 23. jūnijam igauņu 3. divīzija un Ziemeļlatvijas brigādes 2. Cēsu pulks pie Cēsīm cīnījās pret landesvēru un Dzelzsdivīziju un uzvarēja. Ierakumos bija arī Cēsu skolnieku rota. Igaunijā 23. jūnijs vēl šodien ir Uzvaras diena.",
+    "options": [
+      {
+        "id": "stand",
+        "label": "Visus vīrus uz ziemeļiem. Stāties līdzās igauņiem",
+        "hint": "Kauja, kurā izšķiras, kam pieder šī zeme.",
+        "win": {
+          "result": "23. jūnija rītā vācieši iet uz dienvidiem ātrāk, nekā nāca uz ziemeļiem.",
+          "headline": "UZVARA PIE CĒSĪM",
+          "body": "Igauņu un latviešu pulki vācu uzbrukumu salauzuši. Ienaidnieks atkāpjas uz Rīgu."
+        },
+        "lose": {
+          "result": "Otrajā dienā līnija pārtrūkst. Skolnieku rota aiziet pēdējā.",
+          "headline": "CĒSIS ZAUDĒTAS",
+          "body": "Ziemeļos vācieši izlauzušies cauri."
+        }
+      },
+      {
+        "id": "mission",
+        "label": "Panākt, lai to aptur sabiedroto misija",
+        "hint": "Atkarīgs no tā, ko par jums domā Londona.",
+        "win": {
+          "result": "Sabiedroto pulkvedis vaļējā automobilī iebrauc starp abām līnijām un neizkāpj, kamēr abi nav piekrituši.",
+          "headline": "SABIEDROTIE PIE CĒSĪM PIESPIEŽ PAMIERU"
+        },
+        "lose": {
+          "result": "Misijas telegramma vācu štābā nonāk tad, kad vācu armija no turienes jau aizgājusi.",
+          "headline": "LŪGUMU NEUZKLAUSA, VĀCIEŠI CĒSĪS"
+        }
+      },
+      {
+        "id": "aside",
+        "label": "Lai tiek galā igauņi",
+        "hint": "Varbūt viņi uzvarēs bez jums, un to viņi atcerēsies.",
+        "win": {
+          "result": "Viņi uzvar. Viņu komandieris atsūta jums īsu telegrammu un garu pierobežas ciemu sarakstu.",
+          "headline": "PIE CĒSĪM UZVAR IGAUŅI",
+          "body": "Viņu komandieris valdībai atsūtījis īsu telegrammu un garu pierobežas ciemu sarakstu."
+        },
+        "lose": { "result": "Viņi atkāpjas uz Valku un neatvadās.", "headline": "IGAUŅI ATSPIESTI, ZIEMEĻI ZAUDĒTI" }
+      }
+    ]
+  },
+  {
+    "id": "truce",
+    "title": "Pamiers Strazdumuižā",
+    "place": "Pie Rīgas",
+    "date": "1919. gada 3. jūlijs",
+    "text": [
+      "Igauņu lielgabali jau sniedz galvaspilsētu, un sabiedrotajiem pietiek. Britu acu priekšā vācieši apņemas Rīgu atstāt. Jūsu valdība var nākt mājās.",
+      "Vienam pantam vajag jūsu piekrišanu. Landesvēru neizformētu. No tā izņemtu Vācijas vāciešus, ieliktu britu komandieri un pievienotu to jūsu armijai."
+    ],
+    "voices": [
+      ["Aizsardzības ministrs", "Pirms diviem mēnešiem viņi šāva pa mūsu ministrijām. Turklāt viņi to ļoti labi prot."],
+      ["Ārlietu ministrs", "Briti domā, ka tas ir augstsirdīgi. Priekš britiem tā ir."]
+    ],
+    "archive": "Strazdumuižas pamieru parakstīja 1919. gada 3. jūlijā. Par landesvēra komandieri iecēla britu apakšpulkvedi Haroldu Aleksanderu, vēlāko feldmaršalu, un austrumos tas karoja par Latviju. Ulmaņa valdība Rīgā atgriezās 8. jūlijā, un to sagaidīja milzīgs pūlis.",
+    "options": [
+      {
+        "id": "sign",
+        "label": "Parakstīt, ar visu landesvēru",
+        "hint": "Rīga un daži ļoti pieredzējuši bijušie ienaidnieki.",
+        "result": "Pa Daugavu augšup nāk „Saratov”. Par godu šai dienai kāds nokrāsojis margas.",
+        "headline": "VALDĪBA ATGRIEŽAS MĀJĀS",
+        "body": "Kad „Saratov” Rīgā pietauvojās, krastmala bija ļaužu pilna. Republika atkal ir uz sauszemes."
+      },
+      {
+        "id": "disarm",
+        "label": "Parakstīt un tad atbruņot katru vācieti, kuram tiekat klāt",
+        "hint": "Pūlim tas ļoti patiktu. Londonai nepatiktu.",
+        "win": {
+          "result": "Kamēr Londona vēl iebilst, viņi jau sasēdināti vilcienos. Jelgava izkar karogus.",
+          "headline": "VALDĪBA ATGRIEŽAS, VĀCIEŠI ATBRUŅOTI"
+        },
+        "lose": {
+          "result": "Viņi atiet uz Jelgavu un ierokas, ar jaunu pārestību un tiem pašiem lielgabaliem.",
+          "headline": "VALDĪBA ATGRIEŽAS, SADURSME UZ JELGAVAS CEĻA"
+        }
+      },
+      {
+        "id": "estonians",
+        "label": "Lūgt, lai pilsētu patur igauņi, kamēr viss nomierinās",
+        "hint": "Tagad kārtība un maize, vēlāk kauns.",
+        "result": "Igauņi ir pieklājīgi, čakli un nofotografēti pie katra stūra.",
+        "headline": "VALDĪBA ATGRIEŽAS IGAUŅU APSARDZĪBĀ"
+      }
+    ]
+  },
+  {
+    "id": "ultimatum",
+    "title": "Londona zaudē pacietību",
+    "place": "Uz „Saratova” klāja",
+    "date": "1919. gada vasara",
+    "text": [
+      "28. jūnijā Vācija parakstīja Versaļas līgumu, un kaulēties tai tagad ir mazāk ar ko. Kāds sabiedroto ģenerālis vācu virspavēlniecībai pateicis, lai atbrīvo piekrasti un galvaspilsētu un ieceļ atpakaļ likumīgo valdību.",
+      "Briti vēlas, lai jūs pateiktos un noteikumus pieņemtu, tos skaļi nelasot."
+    ],
+    "voices": [["Ārlietu ministrs", "Tā mēs mājās nākt nebijām domājuši. Bet tās ir mājas."]],
+    "archive": "Īstenībā vāciešus 1919. gada jūnijā sakāva pie Cēsīm, un jūlijā valdību atpakaļ atveda Strazdumuižas pamiers. Šeit sabiedrotajiem nācies padarīt vairāk, un vairāk viņi gaidīs pretī.",
+    "options": [
+      {
+        "id": "accept",
+        "label": "Noteikumus pieņemt un braukt mājās",
+        "hint": "Droši, un drusku pazemojoši.",
+        "result": "Rīgā jūs izkāpjat aiz britu orķestra.",
+        "headline": "VALDĪBU ATJAUNO SABIEDROTO PAVĒLE",
+        "body": "Ministri Rīgā izkāpuši krastā, pa priekšu soļoja britu orķestris."
+      },
+      {
+        "id": "bargain",
+        "label": "Turēties, līdz jums atraisa rokas",
+        "hint": "Viņi var uzspiest arī ko sliktāku.",
+        "win": {
+          "result": "Jūsu spītība Londonai krīt uz nerviem, un tā jums piešķir gandrīz visu.",
+          "headline": "VALDĪBA ATGRIEŽAS AR SAVIEM NOTEIKUMIEM",
+          "body": "Londona par sarunām esot bijusi nogurusi, un piekāpusies tā gandrīz visur."
+        },
+        "lose": {
+          "result": "Jūs izsēdina krastā, un pie trapa piesprausts noteikumu saraksts.",
+          "headline": "VALDĪBA ATGRIEŽAS, PIEKLUSUSI",
+          "body": "Ministri izsēdināti krastā, un līdz ar viņiem noteikumu saraksts."
+        }
+      }
+    ]
+  },
+  {
+    "id": "germans_go",
+    "title": "Viesi, kas negrib iet",
+    "place": "Rīga",
+    "date": "1919. gada vasara",
+    "text": [
+      "Vācija mieru parakstījusi, un vācu karaspēks Baltijā sabiedrotajiem vairs nav vajadzīgs. Dzelzsdivīzijai pavēlēts doties mājās. Dzelzsdivīzija ir dzirdējusi par lauku mājām un tagad noskata jūsējās.",
+      "Mēnešiem ilgi jūs ar viņiem esat strādājuši kopā. Tagad kādam jāparāda viņiem durvis."
+    ],
+    "voices": [["Aizsardzības ministrs", "Viņi apjautājas, kas novāks ražu. Man šķiet, viņi paši."]],
+    "archive": "Pēc Versaļas līguma sabiedrotie spieda Berlīni atsaukt karaspēku no Baltijas. Tūkstošiem karavīru atteicās un rudenī pārgāja pie Pāvela Bermonta-Avalova.",
+    "options": [
+      {
+        "id": "date",
+        "label": "Kopā ar sabiedrotajiem noteikt dienu un pie tās turēties",
+        "hint": "Pareizi, un lēni.",
+        "result": "Diena ir noteikta. Vācieši tai sirsnīgi piekrīt, un tā ir slikta zīme.",
+        "headline": "VĀCIEŠIEM NOTEIKTA AIZIEŠANAS DIENA"
+      },
+      {
+        "id": "harvest",
+        "label": "Lai paliek, līdz raža novākta",
+        "hint": "Rokas uz lauka un šautenes šķūņos.",
+        "result": "Viņi strādā labi. Vakaros kaut ko mēra.",
+        "headline": "VĀCU KARAVĪRI PALĪDZĒS RAŽAS LAIKĀ"
+      }
+    ]
+  },
+  {
+    "id": "army",
+    "title": "Viena armija",
+    "place": "Rīga",
+    "date": "1919. gada 10. jūlijs",
+    "text": [
+      "Jums ir Dienvidu brigāde, kas cīnījās līdzās vāciešiem, un Ziemeļu brigāde, kas cīnījās pret viņiem. Tagad tās ir satikušās Rīgā un viena pret otru ir ārkārtīgi pieklājīgas."
+    ],
+    "voices": [["Aizsardzības ministrs", "Viņi salutē dažādi. Esmu izveidojis komisiju."]],
+    "archive": "Latvijas armija savu dzimšanas dienu skaita no 1919. gada 10. jūlija, kad Dienvidu un Ziemeļu brigādi apvienoja ģenerāļa Dāvida Sīmansona vadībā. Novembra sākumā tajā bija vairāk nekā 50 000 vīru.",
+    "options": [
+      {
+        "id": "merge",
+        "label": "Apvienot zem viena virspavēlnieka",
+        "hint": "Lielā skaitā liels spēks.",
+        "result": "Abas brigādes nosoļo garām kopā un gandrīz solī.",
+        "headline": "VIENA ZEME, VIENA ARMIJA",
+        "body": "No šodienas Dienvidu un Ziemeļu brigādei ir viena pavēlniecība."
+      },
+      {
+        "id": "separate",
+        "label": "Pagaidām turēt atsevišķi",
+        "hint": "Mazāk strīdu, vājāks sitiens.",
+        "result": "Divi štābi, divas ēdnīcas, divi karšu komplekti.",
+        "headline": "BRIGĀDĒM PALIKS KATRAI SAVA PAVĒLNIECĪBA"
+      },
+      {
+        "id": "vet",
+        "label": "Vispirms atbrīvoties no virsniekiem, kas ar vāciešiem bija pārāk uz tu",
+        "hint": "Ļaudīm patiks. Dažu jums vēl pietrūks.",
+        "result": "Aiziet deviņpadsmit virsnieku. Trīs no viņiem bija tie, kas saprata no artilērijas.",
+        "headline": "VIRSNIEKIEM JAUTĀ, KUR BIJUŠI PAVASARĪ"
+      }
+    ]
+  },
+  {
+    "id": "coalition",
+    "title": "Kas sēdēs pie galda",
+    "place": "Rīgas pils",
+    "date": "1919. gada 14. jūlijs",
+    "text": [
+      "Mājās jūs atbraucāt kā kuģa valdība. Tagad jāvalda valsts, kur katrs ceturtais nav latvietis, kur sociāldemokrāti nesēdēs kopā ar baroniem un kur sabiedrotie skatās, ko laidīs iekšā."
+    ],
+    "voices": [["Ārlietu ministrs", "Pirmais, ko Londona izlasīs, būs ministru saraksts."]],
+    "archive": "1919. gada jūlija kabinetā bija arī minoritāšu pārstāvji, to vidū vācbaltietis Roberts Erhards finansēs un ebreju jurists Pauls Mincs, valsts kontrolieris. Sociāldemokrāti palika ārpusē.",
+    "options": [
+      {
+        "id": "broad",
+        "label": "Plašs kabinets, un minoritātēm īsti amati",
+        "hint": "Stiprāks vairākums un labāka slava Londonā.",
+        "result": "Pirmā sēde ilgst sešas stundas četrās valodās. Beigās ir budžets.",
+        "headline": "AMATĀ STĀJAS PLAŠS KABINETS",
+        "body": "Jaunajā valdībā līdzās latviešiem sēž vācieši un ebreji. Neticīgos lūdz nedēļu pagaidīt un tikai tad priecāties, ka viņiem bijusi taisnība."
+      },
+      {
+        "id": "left",
+        "label": "Piedāvāt vietas arī otrai pusei zāles",
+        "hint": "Drosmīgākā koalīcija, ja vien viņi nāk.",
+        "win": {
+          "result": "Viņi pieņem divas ministrijas un katrā izkar citu portretu.",
+          "headline": "KREISIE UN LABĒJIE VALDĪS KOPĀ"
+        },
+        "lose": { "result": "Viņi atsakās, gari un plaši, veselā brošūrā.", "headline": "PARTIJAS VARU DALĪT NEGRIB" }
+      },
+      {
+        "id": "own",
+        "label": "Pašu ļaudis, kuriem var uzticēties",
+        "hint": "Labi partijai. Tikai partijai.",
+        "result": "Sēdes ir īsas, un visi ir vienisprātis. Jums sāk pietrūkt strīdu.",
+        "headline": "VIENAS PARTIJAS KABINETS IZBRĪNA DAUDZUS",
+        "body": "Sēdes ir īsas, un visi ir vienisprātis. Stenogrāfiste jautā, vai viņa vēl ir vajadzīga."
+      }
+    ]
+  },
+  {
+    "id": "citizens",
+    "title": "Kas ir Latvijas pilsonis?",
+    "place": "Rīga",
+    "date": "1919. gada augusts",
+    "text": [
+      "Padome raksta pavalstniecības likumu. Vienā projektā pilsoņi ir visi, kas šeit dzīvoja pirms kara, lai kādā valodā mājās runātu. Otrā labāk gribētu, lai runā latviski. Vācu brīvprātīgie savukārt vēlas atgādināt pagājušo decembri."
+    ],
+    "voices": [["Tieslietu ministrs", "Tas četru nedēļu pants. Plakātu viņi ir saglabājuši."]],
+    "archive": "1919. gada augusta pavalstniecības likums bija plašs. Pilsoņi bija bijušie Krievijas pavalstnieki, kas Latvijā dzīvojuši pirms kara, neatkarīgi no tautības un ticības. Vācu brīvprātīgo prasības pēc decembra vienošanās valdība noraidīja.",
+    "options": [
+      {
+        "id": "open",
+        "label": "Visi, kam šeit bija mājas pirms kara",
+        "hint": "Devīgi, un ārzemēs to ievēros.",
+        "result": "Likums ir īss un skaidrs. Advokāti raizējas par savu nākotni.",
+        "headline": "PAVALSTNIECĪBA VISIEM, KAS ŠEIT MĀJĀS"
+      },
+      {
+        "id": "language",
+        "label": "Vispirms latviešu valodas pratēji, pārējie ar iesniegumu",
+        "hint": "Vienās ielās gaviles, citās klusums.",
+        "result": "Iesniedzēju rinda apliecas ap visu kvartālu. Tajā stāv labākais ārsts Rīgā.",
+        "headline": "LAI KĻŪTU PAR PILSONI, JĀPROT LATVISKI"
+      },
+      {
+        "id": "volunteers",
+        "label": "Pildīt brīvprātīgajiem doto decembra solījumu",
+        "hint": "Solīts paliek solīts, arī viņiem.",
+        "result": "Daži tūkstoši paņem papīrus un apmetas uz dzīvi. Pārējie grib to govi no plakāta.",
+        "headline": "VĀCU BRĪVPRĀTĪGIE DABŪS PAPĪRUS"
+      }
+    ]
+  },
+  {
+    "id": "soviet_offer",
+    "title": "Vēstule no Maskavas",
+    "place": "Rīga",
+    "date": "1919. gada 11. septembris",
+    "text": [
+      "Padomju Krievija piedāvā mieru. Uz Petrogradu nāk baltgvardu armija, un vienas frontes mazāk nebūtu par ļaunu. To pašu vēstuli dabūjusi Igaunija, un Lietuva un Somija arī.",
+      "Par karu ar lieliniekiem maksā sabiedrotie. Ja noslēgsim mieru uz savu roku, viņi to ņems pie sirds."
+    ],
+    "voices": [
+      ["Ārlietu ministrs", "Atbildēt vajag lēnām, kopā un daudzskaitlī."],
+      ["Aizsardzības ministrs", "Katrs mēnesis, kad Latgalē nešauj, ir mēnesis, ko varu veltīt Jelgavai."]
+    ],
+    "archive": "1919. gada 11. septembrī Maskava miera sarunas piedāvāja Latvijai, Lietuvai un Somijai, Igaunijai jau iepriekš. 14. un 15. septembrī Baltijas valdības Tallinā vienojās rīkoties kopā. Tajā rudenī no sarunām nekas neiznāca, bet sakari bija nodibināti.",
+    "options": [
+      {
+        "id": "joint",
+        "label": "Atbildēt kopā ar kaimiņiem un nesteigties",
+        "hint": "Laba uzvedība uz visām pusēm.",
+        "result": "Četras valdības raksta vienu vēstuli. Tas aizņem deviņas dienas, un tajā ir vienpadsmit komatu.",
+        "headline": "BALTIJAS VALSTIS MASKAVAI ATBILDĒS KOPĀ"
+      },
+      {
+        "id": "reject",
+        "label": "Atteikt, un skaļi",
+        "hint": "Londona gavilēs. Mātes ne.",
+        "result": "Londonas „Times” ir apmierināta. „Times” nesēž ierakumos pie Līvāniem.",
+        "headline": "KABINETS: AR LIELINIEKIEM MIERA NEBŪS"
+      },
+      {
+        "id": "private",
+        "label": "Atklāti atteikt, klusām runāt",
+        "hint": "Vēlāk noderēs. Ja nāks gaismā, būs neērti.",
+        "win": {
+          "result": "Sarkanais Krusts ir brīnišķīga iestāde. Tam visur ir kantori, un tas nekad neprasa, kas tajos sēž.",
+          "headline": "SARKANĀ KRUSTA DELEGĀTI RUNĀ PAR GŪSTEKŅIEM"
+        },
+        "lose": {
+          "result": "Nedēļas laikā tas nāk gaismā. Izpļāpājusies delegāta dzīvokļa saimniece.",
+          "headline": "ATKLĀTAS SLEPENAS SARUNAS AR MASKAVU"
+        }
+      }
+    ],
+    "variants": [
+      {
+        "id": "friends",
+        "voices": [
+          ["Igaunijas sūtnis", "Mums ir tā pati vēstule. Pareizrakstības kļūdas ir tajās pašās vietās."],
+          ["Aizsardzības ministrs", "Katrs mēnesis, kad Latgalē nešauj, ir mēnesis, ko varu veltīt Jelgavai."]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bermondt",
+    "title": "Pulkvedis čerkesu mētelī",
+    "place": "Jelgava",
+    "date": "1919. gada septembris",
+    "text": [
+      "Pāvels Bermonts-Avalovs saucas par kņazu un vada armiju, ko sauc par krievu armiju. Karavīri tajā lielākoties runā vāciski. Tie ir tie paši brīvprātīgie, kuriem pavēlēja braukt mājās un kuri nolēma nebraukt. Viņš laipni lūdz laist viņu caur Rīgu cīnīties pret lieliniekiem.",
+      "Izlūki gan ziņo, ka viņa lielgabali neskatās lielinieku virzienā."
+    ],
+    "voices": [
+      [
+        "Aizsardzības ministrs",
+        "Trīsdesmit tūkstoši vīru, lidmašīnas un personīgais orķestris. Es nejokoju ne par vienu no trim."
+      ],
+      ["Ārlietu ministrs", "Berlīne saka, ka viņš uz to neattiecas. To tā pateica, pirms es paguvu pajautāt."]
+    ],
+    "archive": "Bermonta Rietumkrievijas brīvprātīgo armija pie Jelgavas pulcējās 1919. gada vasaras beigās. Krieviska tā bija pēc nosaukuma, bet vīri un apgāde lielākoties bija vācu. Parasti min 30 000 līdz 50 000 vīru. Uz fronti pret lieliniekiem tā atteicās iet citādi kā tikai caur Rīgu.",
+    "options": [
+      {
+        "id": "refuse",
+        "label": "Nelaist un ierakties gar Daugavu",
+        "hint": "Kad viņš nāks, jūs būsiet gatavi.",
+        "result": "Atteikumu viņš uzņem ar paklanīšanos un lidmašīnu pārlidojumu.",
+        "headline": "BERMONTU CAUR RĪGU NELAIŽ",
+        "body": "Valdība pulkvedim paziņojusi, ka ceļš uz lielinieku fronti caur Rīgu neiet."
+      },
+      {
+        "id": "rail",
+        "label": "Piedāvāt aizzīmogotus vilcienus ap pilsētu, taisni uz fronti",
+        "hint": "Ķerat viņu pie vārda. Viņš var pieķert jūs.",
+        "win": {
+          "result": "Daļa viņa krievu tiešām grib karot pret lieliniekiem. Viņi aizbrauc, un viņam paliek pārējie.",
+          "headline": "DAĻA BERMONTA VĪRU AIZIET UZ FRONTI"
+        },
+        "lose": {
+          "result": "Vilcienus viņš pieņem un pagriež pret Rīgu.",
+          "headline": "BERMONTS VILCIENUS PATUR, UZ FRONTI NEBRAUC"
+        }
+      },
+      {
+        "id": "allies",
+        "label": "Panākt, lai sabiedrotie Berlīnē aizgriež viņam naudu",
+        "hint": "Jo labāk jūs pazīst Londonā, jo labāk tas izdodas.",
+        "win": {
+          "result": "Berlīne viņa krājumiem aizver robežu. Pil vēl joprojām, bet upe tā vairs nav.",
+          "headline": "BERLĪNEI LIEK AIZGRIEZT BERMONTAM KRĀNU"
+        },
+        "lose": {
+          "result": "Aizsūtīta barga nota. Ka tā pienākusi, apstiprina barga atbilde.",
+          "headline": "SABIEDROTIE PROTESTĒ, BERMONTS RĪKO PARĀDI"
+        }
+      }
+    ]
+  },
+  {
+    "id": "bermondt_b",
+    "title": "Pulkvedis piedāvā savus pakalpojumus",
+    "place": "Jelgava",
+    "date": "1919. gada septembris",
+    "text": [
+      "Pāvels Bermonts-Avalovs saucas par kņazu un vada armiju, ko sauc par krievu armiju. Karavīri tajā lielākoties runā vāciski. Tie ir tie paši brīvprātīgie, kuriem pavēlēja braukt mājās un kuri nolēma nebraukt. Viņš piedāvājas jūsu vietā ieņemt Rīgu.",
+      "Vai jūs to pēc tam dabūtu atpakaļ, viņš nesaka."
+    ],
+    "voices": [["Ārlietu ministrs", "Berlīne saka, ka viņš uz to neattiecas. To tā pateica, pirms es paguvu pajautāt."]],
+    "archive": "Īstenībā valdība Rīgā bija jau kopš 1919. gada jūlija, un Bermonts lūdza laist viņu caur pilsētu uz lielinieku fronti. Kad viņu nelaida, viņš 8. oktobrī uzbruka.",
+    "options": [
+      {
+        "id": "no",
+        "label": "Atteikt un ierakties",
+        "hint": "Galvaspilsētai reizē pietiek ar vienu okupāciju.",
+        "result": "Viņš esot ievainots. Godā. Armiju viņš patur tur, kur tā ir.",
+        "headline": "BERMONTA PIEDĀVĀJUMS NORAIDĪTS"
+      },
+      {
+        "id": "use",
+        "label": "Lai vispirms patukšo lieliniekus",
+        "hint": "Gudri, ja vien varat sadzīvot ar sekām.",
+        "result": "Lieliniekiem viņš tiešām uzbrūk. Četras dienas. Tad atceras, kāpēc ir atnācis.",
+        "headline": "BERMONTS UZ BRĪDI DODAS UZ AUSTRUMIEM"
+      }
+    ]
+  },
+  {
+    "id": "bridges",
+    "title": "Daugavas tilti",
+    "picture": "Dzelzs tilts ar pieciem lokiem pār Daugavu, aiz tā Rīgas torņi. Sprāgst šāviņi, gaisā divas lidmašīnas, aiz smilšu maisiem guļ pieci studenti.",
+    "place": "Rīga",
+    "date": "1919. gada 8. oktobris",
+    "text": [
+      "Bermonts uzbruka rītausmā, pa priekšu lidmašīnas. Vakarā viņam jau bija Pārdaugava, un šāviņi krita Vecrīgā. Armija pāri tiltiem atkāpjas, skatlogi izbiruši, un tiek runāts par jaunu līniju ārpus pilsētas.",
+      "Starp Bermontu un ministrijām ir tilti un viena studentu rota."
+    ],
+    "voices": [
+      ["Virspavēlnieks", "Štābs iesaka atkāpties. Studenti štābam neko nav prasījuši."],
+      ["Jūsu sekretāre", "Zīmogus es neesmu kravājusi. Lūdzu to atzīmēt."]
+    ],
+    "archive": "Bermonts uzbruka 1919. gada 8. oktobrī un ieņēma Pārdaugavu. Armija sāka atiet uz Juglu, tad atgriezās un noturēja upi. 15. oktobrī latviešu karaspēks, kuru ar uguni atbalstīja britu un franču kuģi, pārcēlās pāri Daugavas grīvai un ieņēma Daugavgrīvu un Bolderāju.",
+    "options": [
+      {
+        "id": "hold",
+        "label": "Griezties atpakaļ. Turēt upi un saukt palīgā pilsētu",
+        "hint": "Jūsu rezerve būs pati Rīga.",
+        "result": "Tramvaju vadītāji ved patronas, saimnieces nes zupu. Botānikas profesors atnes ložmetēju un nesaka, no kurienes.",
+        "headline": "PĀRI VIŅI NETIKS",
+        "body": "Labajā krastā armija turas. Aiz tās stāv visa pilsēta, un gandrīz katrs kaut ko nes."
+      },
+      {
+        "id": "jugla",
+        "label": "Atiet uz Juglu un glābt armiju",
+        "hint": "Vīri paliks, galvaspilsēta laikam ne.",
+        "result": "Kolonnas iet uz austrumiem garām ļaudīm, kas nemāj.",
+        "headline": "ARMIJA ATIET UZ JUGLU"
+      },
+      {
+        "id": "ships",
+        "label": "Lūgt, lai sabiedroto kuģi atklāj uguni",
+        "hint": "Pavēlē rakstīts palikt neitrāliem. Virsnieki tur lasa pa diagonāli.",
+        "win": {
+          "result": "Pusdienlaikā ierunājas britu un franču lielgabali, un runā ilgi.",
+          "headline": "SABIEDROTO KUĢI APŠAUDA BERMONTU"
+        },
+        "lose": {
+          "result": "Eskadra gaida norādījumus. Pa savu logu varat noskatīties, kā tā gaida.",
+          "headline": "SABIEDROTO KUĢI NEŠAUJ",
+          "body": "Eskadra gaida norādījumus. No krastmalas labi redzams, kā tā gaida."
+        }
+      }
+    ],
+    "variants": [
+      {
+        "id": "bench",
+        "voices": [
+          ["Virspavēlnieks", "Štābs iesaka atkāpties. Studenti štābam neko nav prasījuši."],
+          ["Students ar šauteni", "Jūs esat opozīcijā. Kurš tilta gals tas ir?"]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lacplesis",
+    "title": "Pāri Daugavai",
+    "place": "Pārdaugava",
+    "date": "1919. gada 3.–11. novembris",
+    "text": [
+      "Jau mēnesi fronte ir Daugavas platumā. Armija ir pieaugusi, kuģi vēl ir šeit, un Bermontam beidzas nauda. Virspavēlnieks grib uzbrukt, pirms to izdara ledus."
+    ],
+    "voices": [["Virspavēlnieks", "No grīvas gar krastu, zem kuģu lielgabaliem. Smalki tas nav. Toties mūsu pašu."]],
+    "archive": "Latviešu pretuzbrukums sākās 1919. gada 3. novembrī, un 11. novembra rītā Pārdaugava bija brīva. Kopš tā laika šī ir Lāčplēša diena, un tajā piemin tos, kas krituši par Latviju. Jelgavu atbrīvoja 21. novembrī.",
+    "options": [
+      {
+        "id": "mouth",
+        "label": "Uzbrukt no Daugavas grīvas, kuģu lielgabalu aizsegā",
+        "hint": "Virspavēlnieka plāns. Šajā gājienā armija uzbrūk Zemgalē.",
+        "result": "Vienpadsmitā datuma rītausmā Rīgā cits pēc cita sāk zvanīt baznīcu zvani un vairs nepārstāj."
+      },
+      {
+        "id": "bridges",
+        "label": "Taisni pāri tiltiem",
+        "hint": "Skaisti un dārgi. Šajā gājienā armija uzbrūk Zemgalē.",
+        "result": "Pirmā pāri tiek studentu rota."
+      },
+      {
+        "id": "wait",
+        "label": "Gaidīt vēl lielgabalus",
+        "hint": "Viņš kļūst vājāks. Pilsēta arī.",
+        "result": "Vēl mēnesis ar šāviņiem, zupu un smilšu maisiem."
+      }
+    ],
+    "variants": [
+      {
+        "id": "east",
+        "voices": [
+          ["Virspavēlnieks", "No grīvas gar krastu, zem kuģu lielgabaliem. Smalki tas nav. Toties mūsu pašu."],
+          ["Ārlietu ministrs", "Maskava ir ļoti klusa. Tā skatās, kā divi tās ienaidnieki aiztaupa tai darbu."]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "liepaja",
+    "title": "Otrā frontes galā",
+    "place": "Liepāja",
+    "date": "1919. gada 4. novembris",
+    "text": [
+      "Kamēr visi skatās uz Rīgu, Bermonta vīri uzbrukuši Liepājai. Garnizons ir mazs, osta nav ar naudu samaksājama, un ostas forti būvēti tā, lai skatītos jūrā."
+    ],
+    "voices": [["Aizsardzības ministrs", "Ja ostu paņems, līdz pavasarim pie mums vairs nekas neatnāks."]],
+    "archive": "Bermonta karaspēks Liepājai uzbruka 1919. gada 4. novembrī un vēlreiz 14. novembrī. Garnizons un pilsētnieki noturējās, un palīdzēja britu karakuģu lielgabali.",
+    "options": [
+      {
+        "id": "ships",
+        "label": "Lūgt, lai pilsētu sargā britu kuģi",
+        "hint": "Kuģu lielgabali piekrastei.",
+        "result": "Kuģi šauj pāri jumtiem. Liepāja zaudē visus logus, bet ne pilsētu."
+      },
+      {
+        "id": "workers",
+        "label": "Atvērt ieroču noliktavu ostas strādniekiem",
+        "hint": "Cīnīties viņi cīnīsies. Šautenes varbūt arī paturēs.",
+        "result": "Ostinieki trīs naktis notur austrumu fortu un pa vidu vēl izkrauj vienu kuģi."
+      },
+      {
+        "id": "rely",
+        "label": "Nesūtīt neko. Viss izšķiras Rīgā",
+        "hint": "Galvenā armija paliek vesela.",
+        "result": "Liepāja atbild, ka neko arī nav gaidījusi un lūdz to ierakstīt protokolā."
+      }
+    ]
+  },
+  {
+    "id": "berlin",
+    "title": "Ko teikt Berlīnei",
+    "place": "Rīga",
+    "date": "1919. gada 25. novembris",
+    "text": [
+      "Berlīne joprojām saka, ka neko nezinot par armiju, kurai maksā markās, kuru baro no vācu noliktavām un kura tagad atkāpjas uz Vācijas robežu. Padome grib stingru atbildi."
+    ],
+    "voices": [["Ārlietu ministrs", "Durvis var aizvērt un var aizcirst. Viņi sadzirdēs tikai vienu no abiem."]],
+    "archive": "1919. gada novembra beigās Latvija pārtrauca attiecības ar Vāciju. Ārzemju avīzes rakstīja, ka pieteikts karš, un Rīga to noliedza. Attiecības atjaunoja 1920. gada 15. jūlijā ar līgumu.",
+    "options": [
+      {
+        "id": "break",
+        "label": "Pārtraukt attiecības",
+        "hint": "Patīkami, bet dārgi labojams.",
+        "result": "Vācijas pārstāvim pasniedz viņa papīrus. Viņš lūdz kvīti.",
+        "headline": "ATTIECĪBAS AR VĀCIJU PĀRTRAUKTAS",
+        "body": "Valdība noliedz, ka tas būtu kara pieteikums. Vairāk gan tā neko daudz nenoliedz."
+      },
+      {
+        "id": "bill",
+        "label": "Nosūtīt rēķinu",
+        "hint": "Mazāk slavas, toties kāda nauda.",
+        "result": "Viss ir sarakstīts pa punktiem, līdz pat logiem. Par logiem Berlīne strīdas.",
+        "headline": "BERLĪNEI IESNIEGTS RĒĶINS PAR POSTĪJUMIEM"
+      }
+    ]
+  },
+  {
+    "id": "winter",
+    "title": "Operācija „Ziema”",
+    "place": "Rīga",
+    "date": "1919. gada 30. decembris",
+    "text": [
+      "Palikusi vairs tikai Latgale. Daugavas dienvidu krastā iepretī Daugavpilij stāv poļi un piedāvā janvāra pirmajās dienās pilsētu ņemt kopā. Varšava un Kauņa savā starpā nerunā, tāpēc pakts ar vienu apvaino otru.",
+      "Sniegs ir metru dziļš, un ciemos ir tīfs."
+    ],
+    "voices": [
+      ["Virspavēlnieks", "Ar poļiem mēnesis. Bez viņiem viss pavasaris."],
+      ["Ārlietu ministrs", "Kauņai sāpēs. Kauņai ir sāpējis arī agrāk."]
+    ],
+    "archive": "Latvijas un Polijas virspavēlniecība vienojās 1919. gada 30. decembrī. Uzbrukums sākās 1920. gada 3. janvārī, un jau tajā pašā dienā poļu ģenerāļa Edvarda Ridza-Smiglija vadībā ieņēma Daugavpili. Rēzekni atbrīvoja 21. janvārī.",
+    "options": [
+      {
+        "id": "pact",
+        "label": "Parakstīt ar poļiem",
+        "hint": "Stiprs balsts jebkuram uzbrukumam Latgalē.",
+        "result": "Abiem štābiem ir viena karte un trīs pudeles. Ap pusnakti plāns ir gatavs.",
+        "headline": "RĪGĀ MANĪTI POĻU VIRSNIEKI",
+        "body": "Viņus interesējot ziemas sports."
+      },
+      {
+        "id": "alone",
+        "label": "Iet vieniem",
+        "hint": "Lepnums, un vairāk kritušo.",
+        "result": "Armija ir nosalusi, lepna un viena pati. Pie visa trijā tā ir pieradusi.",
+        "headline": "ARMIJA SKATĀS UZ AUSTRUMIEM",
+        "body": "Tā ir nosalusi, lepna un viena pati. Pie visa trijā tā ir pieradusi."
+      },
+      {
+        "id": "talk",
+        "label": "Atstāt armiju, kur tā ir, un aptaustīt Maskavu",
+        "hint": "Mazāk kapu. Latgale gaida.",
+        "result": "Maskavai interesē. Tā vaicā, kādu līniju jūs bijāt iedomājušies, un jūs nezināt, kā lai to pasaka.",
+        "headline": "LATGALES FRONTĒ KLUSUMS",
+        "body": "Jau dienām nav dzirdēts neviens šāviens. Štābs to izskaidro ar salu."
+      }
+    ],
+    "variants": [
+      {
+        "id": "warm",
+        "voices": [
+          ["Virspavēlnieks", "Ar poļiem mēnesis. Bez viņiem viss pavasaris."],
+          ["Poļu sakaru virsnieks", "Pilsētu paņemsim un atdosim jums. Gribētu tikai, lai mūs nofotografē."]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "armistice",
+    "title": "Aploksne, ko drīkst lasīt tikai jūs",
+    "place": "Maskava un Rīga",
+    "date": "1920. gada 30. janvāris",
+    "text": [
+      "Sarkanās armijas Latgalē vairs nav. Maskava piedāvā pamieru, ko paraksta, bet neizziņo, jo poļi dusmosies un sabiedrotie būs vīlušies. Jūsu karavīri stāv pie tās zemes malas, kuru gāja atbrīvot."
+    ],
+    "voices": [
+      ["Aizsardzības ministrs", "Vīriem ir tīfs un apsaldētas kājas, un viņi ir uzvarējuši. Es gribētu pie tā arī palikt."],
+      ["Ārlietu ministrs", "Ja to izdarām, mēs to neesam darījuši. Ja kāds prasa, mēs par to domājam."]
+    ],
+    "archive": "Latvija un Padomju Krievija par slepenu pamieru vienojās 1920. gada 30. janvārī, un spēkā tas stājās 1. februārī. Igaunija mieru ar Maskavu parakstīja Tartu 2. februārī.",
+    "options": [
+      {
+        "id": "secret",
+        "label": "Parakstīt un nevienam neteikt",
+        "hint": "Šaut pārstāj.",
+        "result": "Pirmajā februārī lielgabali apklust. Avīzes to noraksta uz laikapstākļiem.",
+        "headline": "AUSTRUMOS LIELGABALI KLUSĒ",
+        "body": "Visā frontē nekādu kauju. Amatpersonas neko nesaka un smaida."
+      },
+      {
+        "id": "open",
+        "label": "Parakstīt un paziņot no balkona",
+        "hint": "Tauta jūs mīlēs. Sabiedrotie mazāk.",
+        "result": "Pūlis dzied līdz diviem naktī. Poļu sūtnis nedzied.",
+        "headline": "PAMIERS!",
+        "body": "Karš austrumos ir galā. To paziņoja no Pils balkona."
+      },
+      {
+        "id": "press",
+        "label": "Vēl ne. Iet pāri robežai un kaulēties no turienes",
+        "hint": "Labākas kārtis, ja vien armija turas.",
+        "win": {
+          "result": "Vēl dažas stacijas, vēl daži krusti. Maskava piedāvā vairāk un aploksni patur vaļā.",
+          "headline": "UZBRUKUMS TURPINĀS AIZ LATGALES"
+        },
+        "lose": {
+          "result": "Savu zemi armija ir izcīnījusi un nesaprot, kāpēc būtu jākrīt nākamajā.",
+          "headline": "UZBRUKUMS IESTIEG SNIEGĀ"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ceasefire_lines",
+    "title": "Miers, kur kurš stāv",
+    "place": "Rīga",
+    "date": "1920. gada pavasaris",
+    "text": [
+      "Maskava piedāvā pamieru: katrai armijai paliek zeme, uz kuras tā stāv. Jūs neturat visu, ko gājāt atbrīvot. Pārējās apkaimes valstis vienojas katra par sevi, un jūs neviens negaidīs."
+    ],
+    "voices": [["Ārlietu ministrs", "Tas ir miers, kuram trūkst gabala."]],
+    "archive": "Īstenībā 1920. gada janvāra beigās, vēl pirms pamiera, brīva bija visa zeme. Šeit fronte apstājusies citur, un tāpat var būt arī ar robežu.",
+    "options": [
+      {
+        "id": "stop",
+        "label": "Apstāties šeit",
+        "hint": "Karš beidzas, un daļa zemes paliek otrā pusē.",
+        "result": "Lielgabali apklust. Otrā krastā stāv ļaudis un skatās pāri.",
+        "headline": "PAMIERS DAĻU LATVIJAS ATSTĀJ OTRĀ PUSĒ"
+      },
+      {
+        "id": "fight",
+        "label": "Karot tālāk",
+        "hint": "Piedāvājums pagaidām paliek spēkā.",
+        "result": "Padome nobalso turpināt. Balso klusi.",
+        "headline": "PADOME NOLEMJ KAROT TĀLĀK"
+      }
+    ]
+  },
+  {
+    "id": "rouble",
+    "title": "Piecas naudas",
+    "place": "Rīga",
+    "date": "1920. gada 18. marts",
+    "text": [
+      "Vienā un tajā pašā Rīgas veikalā var maksāt Latvijas rubļos, cara rubļos, vācu markās, ostrubļos un pilsētas zīmēs, un kursu veikalnieks nosaka, uz jums paskatīdamies. Finanšu ministrija ierosina, lai turpmāk būtu viena nauda."
+    ],
+    "voices": [["Finanšu ministrs", "Ja to izdarīsim, sāpēs vienreiz. Ja ne, sāpēs katru dienu."]],
+    "archive": "1920. gada 18. martā Tautas padome Latvijas rubli padarīja par vienīgo likumīgo maksāšanas līdzekli. Tā vērtība kritās līdz 1921. gadam. 1922. gadā rubli nomainīja lats.",
+    "options": [
+      {
+        "id": "one",
+        "label": "Viena valsts, viena nauda",
+        "hint": "Asas sāpes, pēc tam kārtība.",
+        "result": "Visā valstī uzšķērž matračus, pārskaita saturu un lamājas.",
+        "headline": "MAKSĀT TIKAI AR LATVIJAS RUBĻIEM"
+      },
+      {
+        "id": "all",
+        "label": "Lai maksā ar to, kas ir",
+        "hint": "Pagaidām ļaudīm patiks.",
+        "result": "Veikalnieki turpina uz ļaudīm skatīties.",
+        "headline": "VECĀ NAUDA VĒL PALIEK"
+      }
+    ],
+    "variants": [
+      {
+        "id": "flour",
+        "voices": [
+          ["Finanšu ministrs", "Ja to izdarīsim, sāpēs vienreiz. Ja ne, sāpēs katru dienu."],
+          ["Kāds veikalnieks", "Ņemu arī miltus. Man vēl ir maiss ar amerikāņu burtiem. Ministrija pārdeva."]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "election",
+    "title": "Satversmes sapulce",
+    "picture": "Mazs pagasta nams ar karogu, pavasaris. No durvīm aizlokās gara rinda: vīri un sievas hūtēs, naģenēs un lakatos.",
+    "place": "Visā Latvijā",
+    "date": "1920. gada 17.–18. aprīlis",
+    "text": [
+      "Pirmoreiz katrs Latvijas pilsonis, vīrietis vai sieviete, var izvēlēties, kas valdīs. Ir 150 vietu, desmitiem sarakstu un vairāk plakātu nekā sienu. Sapulce rakstīs Satversmi.",
+      "Ko teiksiet nākamajās divās nedēļās, to jums piesauks vēl gadiem."
+    ],
+    "voices": [["Jūsu kampaņas vadītājs", "Pasakiet vienu lietu. Pasakiet to katrā šķūnī. Nepaskaidrojiet."]],
+    "archive": "1920. gada 17. un 18. aprīlī piedalījās gandrīz 85 procenti vēlētāju. No 150 vietām sociāldemokrāti ieguva 57, Zemnieku savienība 26 un Latgales zemnieku partija 17. Sapulce sanāca 1. maijā. Sievietes vēlēja un tika ievēlētas ar tādām pašām tiesībām kā vīrieši.",
+    "options": [
+      {
+        "id": "record",
+        "label": "„Mēs valsti noturējām pie dzīvības”",
+        "hint": "Der, ja ļaudis ir pateicīgā omā.",
+        "win": {
+          "result": "Viņi atceras ziemu un to, kas toreiz bija klāt.",
+          "headline": "TAUTA BALSO",
+          "body": "Rindas bija pie katra iecirkņa. Atmaksājies, ka ir ko parādīt."
+        },
+        "lose": {
+          "result": "Viņi atceras ziemu un to, cik toreiz maksāja maize.",
+          "headline": "TAUTA BALSO",
+          "body": "Rindas bija pie katra iecirkņa. Vēlētāji izrādījās mazāk jūtīgi nekā runātāji."
+        }
+      },
+      {
+        "id": "land",
+        "label": "„Zeme tiem, kas to kopj”",
+        "hint": "Laukos stipri, un vēl stiprāk, ja to teicāt jau agrāk.",
+        "win": {
+          "result": "Katrā ciemā jums prasa tikai vienu: kad?",
+          "headline": "TAUTA BALSO",
+          "body": "Zemes jautājums piepildīja gan zāles, gan urnas."
+        },
+        "lose": {
+          "result": "Šomēnes zemi sola visi. Tik daudz zemes nemaz nav.",
+          "headline": "TAUTA BALSO",
+          "body": "Zemi solīja visas partijas, un vēlētājiem bija jāizvēlas pēc kaut kā cita."
+        }
+      },
+      {
+        "id": "constitution",
+        "label": "„Vispirms Satversme, pārējais pēc tam”",
+        "hint": "Aizraujoši nav. Cienījami ir.",
+        "result": "Aplaudē domīgi.",
+        "headline": "TAUTA BALSO",
+        "body": "Rindas bija pie katra iecirkņa, un gandrīz neviena izsista loga."
+      }
+    ],
+    "variants": [
+      {
+        "id": "democracy",
+        "text": [
+          "Pirmoreiz katrs Latvijas pilsonis, vīrietis vai sieviete, var izvēlēties, kas valdīs. Ir 150 vietu, desmitiem sarakstu un vairāk plakātu nekā sienu. Sapulce rakstīs Satversmi.",
+          "1918. gada novembrī aukstā teātrī solījāt republiku visiem, kas šeit dzīvo. Visi, kas šeit dzīvo, ir atnākuši balsot."
+        ]
+      },
+      {
+        "id": "army",
+        "text": [
+          "Pirmoreiz katrs Latvijas pilsonis, vīrietis vai sieviete, var izvēlēties, kas valdīs. Ir 150 vietu, desmitiem sarakstu un vairāk plakātu nekā sienu. Sapulce rakstīs Satversmi.",
+          "1918. gada novembrī aukstā teātrī lūdzāt palikt visus, kas prot turēt šauteni. Kas no viņiem vēl dzīvi, tie sēž otrajā rindā."
+        ]
+      },
+      {
+        "id": "land",
+        "text": [
+          "Pirmoreiz katrs Latvijas pilsonis, vīrietis vai sieviete, var izvēlēties, kas valdīs. Ir 150 vietu, desmitiem sarakstu un vairāk plakātu nekā sienu. Sapulce rakstīs Satversmi.",
+          "1918. gada novembrī aukstā teātrī runājāt par zemi. Viņi atnākuši no laukiem noklausīties, kā tas beidzas."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "formation",
+    "title": "Kā izdalīt simt piecdesmit",
+    "place": "Rīga",
+    "date": "1920. gada maijs un jūnijs",
+    "text": [
+      "Sapulce ir sanākusi. Vairākuma nav nevienam, noteikumi ir visiem. Gaiteņi pilni ar ļaudīm, kas skaita uz pirkstiem.",
+      "Jūsu partijai ir {mySeats} {mySeats:vieta,vietas,vietu}. Lai valdītu, vajag 76."
+    ],
+    "voices": [["Jūsu frakcijas vecākais", "Krēslu ne vienmēr dabū lielākā partija. To dabū tā, kurai vismazāk ienaidnieku."]],
+    "archive": "Sociāldemokrāti bija lielākā partija, bet vadīt koalīciju kopā ar pilsoniskajām partijām negribēja. Nākamo kabinetu 1920. gada 12. jūnijā sastādīja Kārlis Ulmanis, kaut Zemnieku savienībai bija tikai 26 vietas.",
+    "options": [
+      {
+        "id": "claim",
+        "label": "Pieprasīt Ministru prezidenta krēslu",
+        "hint": "Jo vairāk vietu un uzticības, jo labāk.",
+        "win": {
+          "result": "Četras partijas, vienpadsmit noteikumi un viens paraksts. Jums ir valdība.",
+          "headline": "ZVĒRESTU DOD JAUNS KABINETS",
+          "body": "Pēc nedēļām ilgas kaulēšanās valdību sastādījis partijas līderis."
+        },
+        "lose": {
+          "result": "Pēdējā sēdē izrādās, ka divi jūsu partneri ir partneri kādam citam.",
+          "headline": "KABINETU SASTĀDA PRETINIEKI",
+          "body": "Ministru prezidenta krēsls aizgājis uz zāles otru pusi."
+        }
+      },
+      {
+        "id": "programme",
+        "label": "Atbalstīt svešu kabinetu, ja tas pilda jūsu programmu",
+        "hint": "Bez amata, bet ne bez teikšanas.",
+        "result": "Automobili dabū kāds cits. Jūs dabūjat zemes likumu.",
+        "headline": "PARTIJA AMATUS IEMAINA PRET PROGRAMMU",
+        "body": "Kabinetā tās nebūs. Tā vietā tai atdots zemes likums, un izskatās, ka partija ir mierā."
+      },
+      {
+        "id": "oppose",
+        "label": "Iet opozīcijā",
+        "hint": "Labi partijai, un miegam arī.",
+        "result": "Jūs ieņemat vietu pie loga un uzasināt zīmuli.",
+        "headline": "PARTIJA IZVĒLAS OPOZĪCIJU",
+        "body": "Kādam jau tas jādara, saka partija. Tā palūgusi vietas pie loga."
+      }
+    ]
+  },
+  {
+    "id": "moscow",
+    "title": "Garais galds Maskavā",
+    "place": "Maskava",
+    "date": "No 1920. gada 16. aprīļa",
+    "text": [
+      "Jūsu delegācija Maskavā sēž pie ļoti gara galda. Otra puse grib mieru, tirdzniecību un logu uz rietumiem. Mūsējie var stingri nostāties vienā jautājumā, pārējos jābūt saprātīgiem."
+    ],
+    "voices": [["Delegācijas vadītājs", "Viņi piekāpjas ceturtdienās. Kāpēc, nezinu. Lūdzu, izvēlieties kaut ko ceturtdienai."]],
+    "archive": "Miera sarunas Maskavā sākās 1920. gada 16. aprīlī, un jūlijā tās pārcēla uz Rīgu. Strīdējās par robežu, par pasaules karā izvesto cilvēku un mantas atgriešanu un par naudu.",
+    "options": [
+      {
+        "id": "border",
+        "label": "Robeža",
+        "hint": "Drošība, un ir ko parādīt sapulcei.",
+        "result": "Līnija pavirzās astoņus kilometrus uz austrumiem. Pa ceļam ir vienas vakariņas.",
+        "headline": "MASKAVĀ VISPIRMS RUNĀS PAR ROBEŽU"
+      },
+      {
+        "id": "refugees",
+        "label": "Bēgļi",
+        "hint": "1915. gadā uz Krieviju aizslaucīja simtiem tūkstošu. Viņi grib mājās.",
+        "result": "Sarakstā jau ir pirmie vilcieni, un katrs uzvārds uzrakstīts trijos veidos.",
+        "headline": "BĒGĻI NO KRIEVIJAS BRAUKS MĀJĀS"
+      },
+      {
+        "id": "gold",
+        "label": "Fabrikas, zvani un zelts",
+        "hint": "1915. gadā puse Rīgas fabriku aizbrauca ar vilcienu.",
+        "result": "Baznīcu zvanus viņi sola atdot, mašīnas sola pameklēt.",
+        "headline": "DELEGĀCIJA PRASA ATPAKAĻ FABRIKU MAŠĪNAS"
+      }
+    ]
+  },
+  {
+    "id": "tallents",
+    "title": "Pulkvedis Tallents velk līniju",
+    "place": "Valka",
+    "date": "1920. gada 1. jūlijs",
+    "text": [
+      "Jūs ar igauņiem vienojāties, ka robežu noteiks britu pulkvedis. Mēnešiem ilgi viņš uzklausīja abas puses un neapmierināja nevienu. Tagad viņš to novilcis pats. Līnija iet Valkai pa vidu. Lielāko daļu pilsētas dabū Igaunija, jums tiek Ainaži."
+    ],
+    "voices": [["Ārlietu ministrs", "Abas puses ir pārskaitušās. Laikam tā arī izskatās taisnība."]],
+    "archive": "Stīvens Tallents savu lēmumu paziņoja 1920. gada 1. jūlijā. Lielāko daļu Valkas ieguva Igaunija, Ainažus Latvija. Abas valdības to pieņēma. Pilsēta vēl tagad ir dalīta, Valka un Valga, tikai šodien pāri var pāriet, to nemaz nepamanot.",
+    "options": [
+      {
+        "id": "accept",
+        "label": "Pieņemt",
+        "hint": "Draugs ziemeļos un kurnēšana mājās.",
+        "result": "Strauts kļūst par valsts robežu. Līdz vakaram kāds tam pāri jau pārlicis dēli.",
+        "headline": "ROBEŽA AR IGAUNIJU NOVILKTA",
+        "body": "Pulkvedis Tallents sadalījis Valku starp abām valstīm un aizbraucis ar nakts vilcienu."
+      },
+      {
+        "id": "reject",
+        "label": "Noraidīt",
+        "hint": "Valkā gaviles, visur citur sarauktas uzacis.",
+        "result": "Tallina slēdz dzelzceļa staciju. Stacija ir viņu pusē.",
+        "headline": "VALDĪBA NORAIDA VALKAS SPRIEDUMU"
+      }
+    ]
+  },
+  {
+    "id": "germany_peace",
+    "title": "Izlīgt ar Vāciju",
+    "place": "Berlīne",
+    "date": "1920. gada 15. jūlijs",
+    "text": [
+      "Vācija piedāvā atjaunot attiecības un parunāt par postījumiem, ko nodarījis karaspēks, kurš joprojām esot bijis svešs. Tā arī visvairāk pērk mūsu linus, un inženierus sūta vienīgi tā."
+    ],
+    "voices": [["Finanšu ministrs", "Pie izdevīga kursa varu piedot diezgan daudz."]],
+    "archive": "Līgumu par attiecību atjaunošanu Latvija un Vācija parakstīja 1920. gada 15. jūlijā, pēc gandrīz astoņiem mēnešiem bez tām.",
+    "options": [
+      {
+        "id": "sign",
+        "label": "Parakstīt",
+        "hint": "Tirdzniecība, kāda nauda un mute ciet.",
+        "result": "Abas delegācijas vienojas nožēlot visu kopumā un neko konkrēti.",
+        "headline": "ATTIECĪBAS AR VĀCIJU ATJAUNOTAS"
+      },
+      {
+        "id": "hold",
+        "label": "Gaidīt, līdz atvainosies",
+        "hint": "Būs ilgi jāgaida.",
+        "result": "Berlīne gatava maksāt gandrīz jebko, lai tikai šis teikums nebūtu jāraksta.",
+        "headline": "RĪGA: BEZ ATVAINOŠANĀS LĪGUMA NEBŪS"
+      }
+    ]
+  },
+  {
+    "id": "treaty",
+    "title": "„Uz mūžīgiem laikiem”",
+    "place": "Rīga",
+    "date": "1920. gada 11. augusts",
+    "text": [
+      "Līgums ir gatavs, visi divdesmit trīs panti. Padomju Krievija bez ierunām atzīst Latvijas neatkarību un uz mūžīgiem laikiem atsakās no savām tiesībām. Robeža iet tur, kur stāv jūsu armija. Piecpadsmitajā pantā ir četri miljoni zelta rubļu.",
+      "Šonedēļ Sarkanā armija stāv pie Varšavas vārtiem. Daži jūsu kolēģi saka: parakstīt, kamēr tā nav uzvarējusi. Citi saka: gaidīt, līdz tā zaudēs."
+    ],
+    "voices": [
+      ["Ārlietu ministrs", "Uz mūžīgiem laikiem. Jautāju, vai nav paredzēts kāds īsāks termiņš. Viņi nesmējās."],
+      ["Jūsu sekretāre", "Zīmogi ir gatavi."]
+    ],
+    "archive": "Latvijas un Padomju Krievijas miera līgumu parakstīja Rīgā 1920. gada 11. augustā. Tā II pantā Krievija uz mūžīgiem laikiem atteicās no tiesībām uz Latviju. Latvija saņēma četrus miljonus zelta rubļu, un sāka atgriezties bēgļi. Solījums turējās divdesmit gadus.",
+    "options": [
+      {
+        "id": "sign",
+        "label": "Parakstīt",
+        "hint": "Miers.",
+        "result": "Pildspalvu laimes pēc laiž no rokas rokā. Kāds to patur.",
+        "headline": "MIERS!",
+        "body": "Padomju Krievija uz mūžīgiem laikiem atzinusi Latvijas neatkarību. Brīvības cīņas ir galā."
+      },
+      {
+        "id": "wait",
+        "label": "Pagaidīt Varšavu",
+        "hint": "Ja uzvarēs poļi, noteikumi būs labāki. Ja zaudēs, līguma var arī nebūt.",
+        "win": {
+          "result": "Pie Vislas poļi uzvar. Padomju delegācija atgriežas klusāka, un skaitlis piecpadsmitajā pantā ir lielāks.",
+          "headline": "MIERS AR LABĀKIEM NOTEIKUMIEM",
+          "body": "Pacietība atmaksājusies. Maskava ir parakstījusi un par kavēšanos piemaksājusi."
+        },
+        "lose": {
+          "result": "Delegāciju atsauc uz Maskavu apspriesties. Garais galds ir tukšs.",
+          "headline": "PADOMJU DELEGĀCIJA AIZBRAUC NO RĪGAS",
+          "body": "Līgums nav parakstīts. Kad sarunas atsāks, neviens nesaka."
+        }
+      }
+    ]
+  },
+  {
+    "id": "sweden19",
+    "title": "Stokholmai ļoti žēl",
+    "place": "Stokholma",
+    "text": [
+      "Jūsu sūtnis lūdzis Skandināvijas ministrus atzīt trīs mazas republikas. Viņu uzņēma siltā istabā, iedeva kafiju un paskaidroja, ka neitralitāte ir trausla lieta un jāsargā no tādiem, kam kaut ko vajag.",
+      "Zviedru firmas turpretī vēlas zināt, vai mums vēl ir lini."
+    ],
+    "voices": [
+      ["Jūsu sūtnis Stokholmā", "Vēlēja mums veiksmi. No pieklājīga attāluma."],
+      ["Zviedru tirgotājs", "Esmu neitrāls, kamēr neesmu redzējis cenu."]
+    ],
+    "archive": "1919. gadā Baltijas valstis lūdza Skandināvijas valdību atbalstu un saņēma atteikumu. Zviedrija Latviju de iure atzina 1921. gada februārī, kad to jau bija izdarījušas lielvalstis.",
+    "options": [
+      {
+        "id": "trade",
+        "label": "Atstāt ministrus un runāt ar firmām",
+        "hint": "Tās uz vēstulēm atbild.",
+        "result": "Lini aiziet, atpakaļ nāk papīrs. Ļoti labs papīrs. Uz tā uzraksta nākamo vēstuli ministriem.",
+        "headline": "ZVIEDRIJA PĒRK LINUS",
+        "body": "No kā, tas oficiāli vēl nav pamanīts."
+      },
+      {
+        "id": "press",
+        "label": "Zviedru avīzēm atgādināt, kam Rīga reiz piederēja",
+        "hint": "Viņiem. Deviņdesmit gadu.",
+        "win": {
+          "result": "To nodrukā trešajā lappusē ar vecu ostas gravīru. Lasītāji atsūta vienpadsmit kastes bērnu drēbju un vienu lielgabala lodi.",
+          "headline": "ZVIEDRIJA ATCERAS RĪGU",
+          "body": "Tā bijusi lielākā pilsēta karaļvalstī. Drēbes izdalīs ceturtdien."
+        },
+        "lose": { "result": "Ministrs atraksta, ka vēsture jāatstāj vēsturniekiem. Līdz šim rītam viņš bija tās sūtnis." }
+      },
+      {
+        "id": "nurses",
+        "label": "Atzīšanas vietā palūgt ārstus",
+        "hint": "Pret tīfu neviens vēl nav palicis neitrāls.",
+        "result": "Atbrauc deviņas māsas ar savām ziepēm. Viņas atzīst visus, ko satiek."
+      }
+    ]
+  },
+  {
+    "id": "danes",
+    "title": "Divi simti dāņu",
+    "place": "Austrumu fronte",
+    "date": "1919. gada augusts",
+    "text": [
+      "Pavasarī ap diviem simtiem dāņu atbrauca karot karā, kas nevienam nav nekāds atvaļinājums. No Dienvidigaunijas viņi Sarkano armiju atspieda līdz Daugavai un kopš tā laika mirkst pie Pleskavas. Līgums viņiem beidzas pirmajā septembrī.",
+      "Viņu virsnieki jautā, ko darīsiet. Vairāki vīri jau iemācījušies lamāties latviski, un viens ir saderinājies."
+    ],
+    "voices": [
+      ["Dāņu brīvprātīgais", "Braucām piedzīvojumu dēļ. To bija ļoti daudz, un ļoti maz tabakas."],
+      ["Saimnieks no Jēkabpils puses", "Pirms ņēma sienu, viņi palūdza. Domājām, ka tā ir kāda viltība."]
+    ],
+    "archive": "Ap divi simti dāņu brīvprātīgo, kapteiņa Borgelina rota, atbrauca 1919. gada pavasarī un cīnījās Igaunijā un Latvijā, no Veru līdz Daugavai un vēlāk pie Pleskavas. Rotu izformēja 1919. gada 1. septembrī. Borgelins un vēl septiņi saņēma Lāčplēša Kara ordeni.",
+    "options": [
+      {
+        "id": "thank",
+        "label": "Pateikt paldies, samaksāt un dot medaļas",
+        "hint": "Tiklīdz būs kāds, kas prot medaļas uztaisīt.",
+        "result": "Uz staciju viņi aiziet solī, pirmoreiz. Medaļas nāks pa pastu.",
+        "headline": "DĀŅI BRAUC MĀJĀS",
+        "body": "Pēc viņiem paliek daži kapi, ļoti daudz draugu un aknu pastētes recepte."
+      },
+      {
+        "id": "stay",
+        "label": "Lūgt, lai paliek līdz Latgalei",
+        "hint": "Tikai vēl simt piecdesmit kilometru.",
+        "win": {
+          "result": "Paliek deviņdesmit. Gribot redzēt, ar ko tas beigsies.",
+          "headline": "DEVIŅDESMIT DĀŅU PALIEK",
+          "body": "Pārējie apsolījuši par to palasīt."
+        },
+        "lose": {
+          "result": "Viņi par piedāvājumu pateicas. Viens pavaicā, kur ir Latgale, viņam parāda, un viņš pateicas vēlreiz."
+        }
+      },
+      {
+        "id": "farm",
+        "label": "Dot zemi tiem, kas iemācīs mums turēt govis",
+        "hint": "Jums ir zeme vai drīz būs. Viņiem ir sviests.",
+        "result": "Piekrīt seši. Pēc gada Zemgalē būs pagasts, kur govis sukā.",
+        "headline": "DĀŅI PALIEK, AR GOVĪM",
+        "body": "Tāda iebrukuma vēl nav bijis. Viņi prasa spaiņus."
+      }
+    ]
+  },
+  {
+    "id": "helsinki20",
+    "title": "Piecas mazas valstis pie viena galda",
+    "place": "Helsinki",
+    "date": "1920. gada 15. janvāris",
+    "text": [
+      "Somija ieaicinājusi Igauniju, Latviju, Lietuvu un Poliju pārrunāt, ko darīt, ja atgriežas kāds liels. Ir piecas delegācijas, un savā starpā tām ir deviņi strīdi.",
+      "Igaunija klusām taisās slēgt mieru ar Maskavu. Polija skaļi taisās uz pretējo."
+    ],
+    "voices": [
+      ["Somu namatēvs", "Lietuviešus un poļus nosēdinājām pretējos galos. Galds ir garš. Par īsu."],
+      ["Ārlietu ministrs", "Visi ir par savienību. Katrs par citu."]
+    ],
+    "archive": "Somija, Igaunija, Latvija, Lietuva un Polija par kopīgu aizsardzību Helsinkos sprieda no 1920. gada 15. līdz 22. janvārim. Tikās viņi vēl daudzkārt. Visu piecu savienība tā arī neizveidojās.",
+    "options": [
+      {
+        "id": "listen",
+        "label": "Vienoties, ka satiksies vēlreiz",
+        "hint": "Tāpēc jau konferences rīko.",
+        "result": "Ir kopīgs paziņojums. Tajā teikts, ka konference ir notikusi.",
+        "headline": "PIECAS VALSTIS TIKSIES VĒLREIZ",
+        "body": "Nolemts vienbalsīgi. Nekas cits vienbalsīgi nav nolemts."
+      },
+      {
+        "id": "league",
+        "label": "Ierosināt savienību ar štābu un karti",
+        "hint": "Kādam taču tas jāpasaka.",
+        "win": {
+          "result": "Viņi paraksta papīru par to, ka aizdos cits citam virsniekus, kartes un padomus. Pirmoreiz visi pieci ir turējuši vienu pildspalvu.",
+          "headline": "PIECĀM VALSTĪM KOPĪGA KARTE",
+          "body": "Karte ir liela. Robežas starp visām piecām atstātas ar zīmuli."
+        },
+        "lose": {
+          "result": "Priekšlikumu nodod komisijai, un tā to nodod citai. Karti jūs pārvedat mājās padusē.",
+          "headline": "HELSINKOS SAVIENĪBAS NAV",
+          "body": "Par to teiktas deviņas runas."
+        }
+      },
+      {
+        "id": "finns",
+        "label": "Pavadīt nedēļu ar somiem",
+        "hint": "Savu karu viņi uzvarēja pirms diviem gadiem, un šis tas ir palicis pāri.",
+        "result": "Visu sarunā ļoti karstā telpā, bez drēbēm, tā ka ģenerāļus no pārējiem nevar atšķirt.",
+        "headline": "SOMIJA PALĪDZ AR ŠAUTENĒM",
+        "body": "Delegācija mājās atgriezusies tīra."
+      }
+    ]
+  },
+  {
+    "id": "imanta",
+    "title": "Latvieši nepareizajā Krievijas galā",
+    "place": "Vladivostoka",
+    "date": "1920. gada 28. februāris",
+    "text": [
+      "Vladivostokā ir latviešu pulks. To sauc par Imantas pulku. Tas salasīts Sibīrijā no vīriem, kurus karš aizvedis deviņus tūkstošus kilometru garām viņu pieturai, un tam ir tūkstoš divi simti šauteņu un viena vēlēšanās.",
+      "Frančiem un britiem ir kuģi. Viņiem ir arī cenrādis. Ceļš mājup iet caur Singapūru un Suecu."
+    ],
+    "voices": [
+      ["Finanšu ministrs", "Astoņi ar pusi miljoni franku. Par to varētu nopirkt pulku, kas jau ir šeit."],
+      ["Kāda māte no Cēsīm", "Rakstīja, ka drusku aizkavēsies."]
+    ],
+    "archive": "Imantas pulku, ap 1200 vīru, izveidoja Vladivostokā. Tā pirmais kuģis izgāja 1920. gada 28. februārī, un 5. jūnijā pulks Rīgā stājās parādē Jāņa Čakstes priekšā. Par ceļu Latvija Francijai samaksāja 8,5 miljonus franku un Lielbritānijai 150 000 mārciņu. Pa to pašu ceļu atgriezās arī otras vienības, Troickas bataljona, vīri.",
+    "options": [
+      {
+        "id": "pay",
+        "label": "Samaksāt par kuģiem",
+        "hint": "Par visiem, visu ceļu.",
+        "result": "Jūrā viņi būs trīs mēnešus. Lūguši uz Suecu nosūtīt kādu latviešu avīzi, lai būtu lietas kursā.",
+        "headline": "IMANTAS PULKS BRAUC MĀJĀS",
+        "body": "Sestdien no Vladivostokas izbrauca tūkstoš divi simti vīru. Uz Jāņiem cer būt Rīgā un lūdz kādu nolikt malā alu."
+      },
+      {
+        "id": "credit",
+        "label": "Lūgt, lai sabiedrotie viņus atved tagad un rēķinu atsūta vēlāk",
+        "hint": "Savā ziņā viņi paši tos arī turp aizveda.",
+        "win": {
+          "result": "Sarunāts. Rēķins nodrukāts uz ļoti bieza papīra.",
+          "headline": "SABIEDROTIE AIZDOD TRĪS KUĢUS",
+          "body": "Un mūsu pašu karavīrus."
+        },
+        "lose": {
+          "result": "Atnāk viens kuģis, neliels, ar slimniekiem un orķestri. Pārējie sekos, kad par tiem būs samaksāts.",
+          "headline": "VIENS KUĢIS NO VLADIVOSTOKAS",
+          "body": "Orķestris spēlē uz klāja, lai sasildītos."
+        }
+      },
+      {
+        "id": "wait",
+        "label": "Lai gaida vilcienu",
+        "hint": "Deviņi tūkstoši kilometru cauri vairākām valdībām.",
+        "result": "Viņi pieklājīgi atraksta. Nodibinājuši kori, šaha pulciņu un lauksaimniecības skolu un vēlētos zināt, kurš gads te domāts.",
+        "headline": "IMANTAS PULKAM JĀGAIDA",
+        "body": "Ministrija saka, ka vilciens ir. Kur, to tā nesaka."
+      }
+    ]
+  },
+  {
+    "id": "m_bread",
+    "title": "Rinda ar akmeņiem",
+    "place": "Pie maiznīcas",
+    "text": [
+      "Rinda sākās četros no rīta. Deviņos maiznieks ielika logā zīmīti „Nav”. Piecas minūtes pāri deviņiem vairs nebija arī loga.",
+      "Viņi paņēmuši svarus un sver maiznieku."
+    ],
+    "voices": [["Sieviete ar somu", "Man ir trīs bērni un numurs. Numurs ir 611."], ["Kārtībnieks", "Man ir 540."]],
+    "options": [
+      {
+        "id": "stores",
+        "label": "Atvērt armijas noliktavu",
+        "hint": "Armija to pamanīs vakariņās.",
+        "result": "Tie ir 1915. gada sausiņi. Pie akmeņiem ļoti labi piestāv.",
+        "headline": "ARMIJA DALĀS AR SAUSIŅIEM",
+        "body": "Vispirms lūdz tos izmērcēt. Tie jau bijuši Francijā."
+      },
+      {
+        "id": "clear",
+        "label": "Iztukšot ielu",
+        "hint": "Ātri un bez šaušanas.",
+        "win": { "result": "Iela ir tukša. Rinda aiz stūra nostājas no jauna, tādā pašā kārtībā." },
+        "lose": {
+          "result": "Kāds izšauj. Neviens nav nogalināts. Neviens to arī neaizmirst.",
+          "headline": "MAIZES RINDĀ ŠĀVIENS",
+          "body": "Trāpīts vārdam „Maiznīca”."
+        }
+      },
+      {
+        "id": "buy",
+        "label": "Pirkt labību par tādu cenu, kādu zemnieki prasa",
+        "hint": "To viņi arī gaidīja.",
+        "result": "Izrādās, labība valstī tomēr ir. Tā baidījusies no cenas."
+      }
+    ]
+  },
+  {
+    "id": "m_council",
+    "title": "Deviņi deputāti grib aprunāties",
+    "place": "Tautas padomes gaitenis",
+    "text": [
+      "Deviņi Tautas padomes locekļi ar kabinetu vairs nesveicinās. Viņi grib zināt, kas izdalījis mežu līgumus, kāpēc apgādības ministrs pieņēmies svarā un vai viņi paši nevarētu dabūt kādu ministriju.",
+      "Bez viņiem jums pietrūkst divu balsu."
+    ],
+    "voices": [
+      ["Vecākais no deviņiem", "Tas ir principu jautājums. Sarakstu esam paņēmuši līdzi."],
+      ["Apgādības ministrs", "Tas ir ziemas mētelis."]
+    ],
+    "options": [
+      {
+        "id": "papers",
+        "label": "Parādīt viņiem līgumus",
+        "hint": "Visus.",
+        "win": {
+          "result": "Viņi lasa līdz diviem naktī un atrod kļūdu. Valstij par labu.",
+          "headline": "GRĀMATAS KĀRTĪBĀ",
+          "body": "Tā saka deviņi padomes locekļi, un viņiem ir mazliet žēl."
+        },
+        "lose": {
+          "result": "Četrdesmitajā lappusē ir svainis.",
+          "headline": "ČETRDESMITAJĀ LAPPUSĒ SVAINIS",
+          "body": "Viņš pārdod kokus. Koku viņam nav."
+        }
+      },
+      {
+        "id": "post",
+        "label": "Iedot viņiem ministriju",
+        "hint": "Ir viena, kurai nav krāsns.",
+        "result": "Tā ir Statistikas ministrija. Līdz vakaram krāsns tur ir.",
+        "headline": "JAUNS STATISTIKAS MINISTRS",
+        "body": "Tagad viņi esot divi, viņš saka, ja skaita arī šveicaru."
+      },
+      {
+        "id": "dare",
+        "label": "Lai balso pret",
+        "hint": "Kara laikā. Visiem redzot.",
+        "win": { "result": "Balsojuma dienā septiņiem ir iesnas." },
+        "lose": {
+          "result": "Un viņi balso. Tagad jūs protat saskaitīt līdz deviņiem.",
+          "headline": "KABINETS ZAUDĒ BALSOJUMU",
+          "body": "Runa bija par pastmarkām. Runa nebija par pastmarkām."
+        }
+      }
+    ]
+  },
+  {
+    "id": "m_estate",
+    "title": "Četrdesmit ģimenes un balles zāle",
+    "place": "Kāda muiža Vidzemē",
+    "text": [
+      "Muižā, kuras kungs ir Berlīnē, ievākušās četrdesmit bezzemnieku ģimenes. Parku viņi ar auklu sadalījuši strēmelēs. Balles zālē stāv govs.",
+      "Viņi saka, ka tikai esot atnākuši mazliet par agru."
+    ],
+    "voices": [
+      ["Kalps no laukiem", "Manu vectēvu iemainīja pret diviem kurtiem. Es gribētu to suņu māju."],
+      ["Kāds Rīgas advokāts", "Likuma par to nav. Tas ir, viens ir, un tas ir pret."]
+    ],
+    "options": [
+      {
+        "id": "string",
+        "label": "Lai aukla paliek, līdz būs likums",
+        "hint": "Aukla ir arī visiem pārējiem.",
+        "result": "Nedēļas beigās starp Valmieru un Cēsīm auklu vairs nevar nopirkt.",
+        "headline": "VIDZEMĒ IZPIRKTA AUKLA",
+        "body": "Kādam nolūkam, neesot zināms, saka ministrija, kas aizbraukusi paskatīties."
+      },
+      {
+        "id": "lease",
+        "label": "Iznomāt viņiem uz gadu",
+        "hint": "Ar zīmogu. Zīmogs ir jau puse likuma.",
+        "result": "Viņi samaksā uz priekšu, auzās. Govs nomas līgumā ierakstīta kā mēbele."
+      },
+      {
+        "id": "out",
+        "label": "Izlikt viņus ārā",
+        "hint": "Jums vajadzēs sabiedrotos, un sabiedrotajiem patīk īpašums.",
+        "result": "Viņi aiziet un paņem līdzi balles zāles grīdu.",
+        "headline": "MUIŽA ATBRĪVOTA",
+        "body": "Grīdu meklē."
+      }
+    ]
+  },
+  {
+    "id": "m_notes",
+    "title": "Samaksāts papīrā",
+    "place": "Dzelzceļa darbnīcas",
+    "text": [
+      "Dzelzceļnieki algu ir saņēmuši un atsūtījuši atpakaļ. Par mēneša algu tagad var nopirkt zosi vai pusi zoss, atkarībā no tā, vai iet no rīta vai pēc pusdienām.",
+      "Viņi lūdz maksāt zosīs."
+    ],
+    "voices": [
+      ["Atslēdznieks", "Es ar to izlīmēju ateju. Iznāca lētāk nekā tapetes."],
+      ["Finanšu ministrs", "Varam pielikt vēl vienu nulli. Klišejas ir gatavas."]
+    ],
+    "options": [
+      {
+        "id": "goods",
+        "label": "Pusi maksāt miltos un malkā",
+        "hint": "To nevar nodrukāt.",
+        "result": "Divas nedēļas vilcieni iet laikā, jo mašīnisti steidzas mājās uz vakariņām.",
+        "headline": "ALGA, KO VAR ĒST",
+        "body": "Finanšu ministrijā algu tagad arī sver."
+      },
+      {
+        "id": "nought",
+        "label": "Pielikt nulli",
+        "hint": "Tas ir ļoti ātri.",
+        "result": "Līdz ceturtdienai visi ir desmitreiz bagātāki.",
+        "headline": "ALGAS PACELTAS DESMITKĀRT",
+        "body": "Zoss arī."
+      },
+      {
+        "id": "wait",
+        "label": "Lūgt, lai paciešas",
+        "hint": "Viņi cieš kopš 1914. gada.",
+        "result": "Viņi cieš, sēdēdami. Deviņas dienas kustas tikai pulksteņi.",
+        "headline": "DZELZCEĻŠ STĀV",
+        "body": "Deviņu vilciens joprojām ir deviņu vilciens."
+      }
+    ]
+  },
+  {
+    "id": "m_teachers",
+    "title": "Skola bez nekā",
+    "place": "Izglītības ministrija",
+    "text": [
+      "Katrā pagastā jābūt latviešu skolai. Bērni ir. Skolotāju trūkst deviņi simti, un tie, kas ir, māca no vienīgās grāmatas visā ciemā, un tas ir sēklu katalogs."
+    ],
+    "voices": [["Skolotāja no Madonas puses", "Vārdu „biete” prot uzrakstīt visi. Tagad ķeramies pie pārējiem."]],
+    "options": [
+      {
+        "id": "print",
+        "label": "Vispirms nodrukāt ābeci, tad nākamo dekrētu",
+        "hint": "Mašīna tā pati.",
+        "result": "Tajā ir četrdesmit astoņas lappuses un bilde ar zirgu. Dažās mājās pirmais to prasa vectēvs.",
+        "headline": "IZNĀKUSI JAUNĀ ĀBECE",
+        "body": "Četrdesmit astoņas lappuses. Dekrētiem būs jāpagaida, un neviens pēc tiem nav prasījis."
+      },
+      {
+        "id": "soldiers",
+        "label": "Atlaist no armijas skolotājus",
+        "hint": "Tur viņi bija kaprāļi.",
+        "result": "Klasē viņi ienāk skriešus. Bērni pieceļas. Neviens to nebija licis.",
+        "headline": "KAPRĀĻI ATGRIEŽAS SKOLĀ",
+        "body": "Starpbrīdi tagad sauc par „brīvi”."
+      },
+      {
+        "id": "later",
+        "label": "Pēc kara",
+        "hint": "To pašu teica šo bērnu tēviem.",
+        "result": "Sēklu katalogs iet otrajā mācību gadā."
+      }
+    ]
+  },
+  {
+    "id": "m_cousin",
+    "title": "Jūsu partijas biedrs nopircis automobili",
+    "place": "Partijas birojs",
+    "text": [
+      "Viņš ir armijas zābaku komisijā. Pavasarī viņam bija velosipēds. Automobilis ir liels. Tam ir aizkari.",
+      "Zābaki arī ir atnākuši. No ļoti laba kartona."
+    ],
+    "voices": [
+      ["Partijas kasieris", "Viņš ziedo dāsni. No kā, to es nebiju sev pajautājis."],
+      ["Kāds karavīrs", "Silti, kamēr nelīst."]
+    ],
+    "options": [
+      {
+        "id": "police",
+        "label": "Pašiem zvanīt policijai",
+        "hint": "Pirms to izdara citas partijas.",
+        "result": "Viņu apcietina teātrī, otrā cēliena vidū. Publika domā, ka tā vajag, un aplaudē.",
+        "headline": "APCIETINĀTS PARTERĀ",
+        "body": "Policijai zvanījusi viņa paša partija. Tas ir kaut kas jauns, un to ievēroja."
+      },
+      {
+        "id": "resign",
+        "label": "Lai atkāpjas veselības dēļ",
+        "hint": "Tā ir tā parastā slimība.",
+        "result": "Viņš brauc atveseļoties uz jūrmalu. Brauc ar automobili.",
+        "public": {
+          "head": "ATKĀPIES VESELĪBAS DĒĻ",
+          "body": "No zābaku komisijas aizgājis viens loceklis. Draugi saka, viņš izskatījies ļoti labi."
+        }
+      },
+      {
+        "id": "car",
+        "label": "Automobili atņemt armijas vajadzībām",
+        "hint": "Ar visiem aizkariem.",
+        "result": "Tagad tas vadā ievainotos. Par aizkariem neviens nav sūdzējies.",
+        "headline": "DĀSNS DĀVINĀJUMS ARMIJAI",
+        "body": "Devējs vēlas palikt nezināms. Kaimiņi viņu ir nosaukuši."
+      }
+    ]
+  },
+  {
+    "id": "imanta_home",
+    "title": "Viņi atnākuši pa garāko ceļu",
+    "place": "Rīgas osta",
+    "date": "1920. gada 5. jūnijs",
+    "text": [
+      "Imantas pulks ir krastā. Tūkstoš divi simti vīru ir redzējuši Singapūru, Ceilonu un Suecas kanālu un visi saka, ka šeit ir zaļāk. Viņi ir brūni, soļo brīnišķīgi, un vienam ir pērtiķis.",
+      "Izgāja viņi kā impērijas gūstekņi, strēlnieki un dzelzceļa rakstveži. Kamēr viņi bija ceļā, valsts, uz kuru viņi brauca mājās, paguvusi noturēt vēlēšanas."
+    ],
+    "voices": [
+      ["Imantas pulka kaprālis", "Mums teica aiz Āfrikas griezties pa kreisi."],
+      ["Tā pati māte no Cēsīm", "Paaudzies. Viņam ir trīsdesmit viens."]
+    ],
+    "archive": "1920. gada 5. jūnijā Imantas pulks Rīgā stājās parādē Satversmes sapulces prezidenta Jāņa Čakstes priekšā. Tas bija nobraucis ap 25 000 kilometru.",
+    "options": [
+      {
+        "id": "parade",
+        "label": "Parāde, pusdienas un mājās",
+        "hint": "Vairums tur nav bijuši kopš 1914. gada.",
+        "result": "Līdz vakaram pulks ir izšķīdis pa ģimenēm. Pērtiķis aizbraucis uz Jelgavu.",
+        "headline": "IMANTAS PULKS MĀJĀS",
+        "body": "Tas četrdesmit minūtes soļoja pa Vecrīgu. Vairākus vīrus no ierindas izvilka mātes."
+      },
+      {
+        "id": "front",
+        "label": "Lūgt, lai vispirms pastāv sardzē austrumos",
+        "hint": "Līdz būs līgums.",
+        "result": "Viņi brauc. Ceļš esot ļoti īss, viņi saka, un neviens nepiedāvājot ananasus.",
+        "headline": "IMANTAS PULKS ATKAL BRAUC UZ AUSTRUMIEM",
+        "body": "Šoreiz gan tikai līdz Rēzeknei."
+      },
+      {
+        "id": "tell",
+        "label": "Sūtīt viņus pa skolām stāstīt",
+        "hint": "Mundierī un ar karti.",
+        "result": "Kādā Vidzemes skolā visi zēni tagad grib būt kaprāļi, un visas meitenes grib uz Singapūru.",
+        "headline": "MUNDIERĪ APKĀRT PASAULEI",
+        "body": "Pulks apbraukā skolas. Uz jautājumiem atbild pērtiķis."
+      }
+    ]
+  },
+  {
+    "id": "f_typhus",
+    "title": "Tīfs",
+    "place": "Slimnīcas",
+    "text": ["Drudzis ceļo ar bēgļiem, gūstekņiem un karavīru šineļiem. Ārsti prasa ziepes, palagus un tiesības slēgt stacijas."],
+    "options": [
+      {
+        "id": "soap",
+        "label": "Dot ārstiem, ko viņi prasa",
+        "hint": "Maksā naudu, glābj cilvēkus.",
+        "result": "Preču vagonos ierīko pirtis. Pirmajā raundā utis zaudē."
+      },
+      {
+        "id": "stations",
+        "label": "Slēgt stacijas",
+        "hint": "Lēti, un tirdzniecībai smagi.",
+        "result": "Drudzis iet lēnāk. Viss pārējais arī."
+      }
+    ]
+  },
+  {
+    "id": "f_strike",
+    "title": "Streiko burtliči",
+    "place": "Rīga",
+    "text": ["Valsts spiestuvē streiks. Nav naudas, nav dekrētu un nav avīžu. Divu no trim ļaudīm pietrūks."],
+    "options": [
+      {
+        "id": "pay",
+        "label": "Samaksāt",
+        "hint": "Naudu drukā viņi. Viņi zina, ko tā ir vērta.",
+        "result": "Viņi lūdz maksāt kādas citas valsts naudā."
+      },
+      {
+        "id": "army",
+        "label": "Pie mašīnām likt karavīrus",
+        "hint": "Stingri. Ar kļūdām.",
+        "result": "Jaunais dekrēts par disciplīnu iznāk ar kājām gaisā."
+      }
+    ]
+  },
+  {
+    "id": "f_censor",
+    "title": "Nepaklausīga avīze",
+    "place": "Preses nodaļa",
+    "text": [
+      "Kāda avīze nodrukājusi, kur stāv viens pulks, cik maksā sviests un kabinetu zosu izskatā. Kara cenzors iebilst pret pulku. Kabinets iebilst pret zosīm."
+    ],
+    "options": [
+      {
+        "id": "free",
+        "label": "Pulku izsvītrot, zosis drukāt",
+        "hint": "Bieza āda ir lēta.",
+        "result": "Jums par draudzīgu cenu piedāvā zīmējuma oriģinālu."
+      },
+      {
+        "id": "ban",
+        "label": "Numuru aizliegt",
+        "hint": "Miers, uz nedēļu.",
+        "result": "Eksemplārus pārdod par desmitkārtēju cenu. Zosis nu ir slavenas."
+      }
+    ]
+  },
+  {
+    "id": "f_deserters",
+    "title": "Vīri mežā",
+    "place": "Aizmugure",
+    "text": [
+      "Daži simti karavīru aizgājuši mājās sēt, pļaut vai gulēt, atkarībā no gadalaika. Šautenes viņiem ir līdzi, un ēst dod mātes."
+    ],
+    "options": [
+      {
+        "id": "amnesty",
+        "label": "Piedot, ja līdz svētdienai ir atpakaļ",
+        "hint": "Vairums atnāks. Pārējie izdarīs secinājumus.",
+        "result": "Līdz svētdienai viņi ir atpakaļ, ar desām."
+      },
+      {
+        "id": "court",
+        "label": "Kara tiesa",
+        "hint": "Disciplīna, un ļauna atmiņa.",
+        "result": "Izpilda četrus spriedumus. Mežos kļūst kluss."
+      }
+    ]
+  },
+  {
+    "id": "f_market",
+    "title": "Cukura cena",
+    "place": "Tirgus halle",
+    "text": ["Oficiāli cukura nav. Neoficiāli tas ir aiz trešā galda pa kreisi. Pārdevējs ar visiem muitniekiem ir uz tu."],
+    "options": [
+      {
+        "id": "raid",
+        "label": "Kratīt trešo galdu",
+        "hint": "Labs teātris.",
+        "result": "Divas tonnas cukura un ļoti pilnīga adrešu grāmatiņa. Grāmatiņu jūs nolemjat nelasīt."
+      },
+      {
+        "id": "tax",
+        "label": "Dot viņam patenti un prasīt nodokli",
+        "hint": "Neprincipiāli. Ienesīgi.",
+        "result": "Kārtīgāka nodokļu maksātāja jums nav."
+      }
+    ]
+  },
+  {
+    "id": "f_journalist",
+    "title": "Vīrs no Čikāgas avīzes",
+    "place": "Valdības uzgaidāmā telpa",
+    "text": [
+      "Intervijas lūdz kāds amerikāņu korespondents. Viņam ir viena stunda, blašķe un stingra pārliecība, ka viņš ir Lietuvā."
+    ],
+    "options": [
+      {
+        "id": "charm",
+        "label": "Dot viņam stundu un karti",
+        "hint": "Varbūt karti pat atvērs.",
+        "win": {
+          "result": "Raksts ir garš un sirsnīgs, un jau otrajā rindkopā ir pareizā valsts.",
+          "headline": "PAR MUMS LASA AMERIKĀ"
+        },
+        "lose": { "result": "Par Lietuvu uzrakstīts lieliski. Kauņa atsūta pateicību." }
+      },
+      {
+        "id": "front",
+        "label": "Sūtīt viņu uz fronti",
+        "hint": "Par briesmām labi raksta.",
+        "result": "Viņš atgriežas ar caurumu cepurē. Cepuri viņš bija uzlicis uz koka."
+      }
+    ]
+  },
+  {
+    "id": "f_choir",
+    "title": "Kori grib aprunāties",
+    "place": "Rīga",
+    "text": [
+      "Dziedāšanas biedrības grib rīkot koncertu ievainotajiem. Vajag zāli, ogles krāsnij un ministrus pirmajā rindā, uz četrām stundām."
+    ],
+    "options": [
+      {
+        "id": "yes",
+        "label": "Dot zāli un nosēdēt līdz galam",
+        "hint": "Tāda nu šī zeme ir.",
+        "result": "Pie pēdējās dziesmas pirmā rinda diriģentu vairs skaidri neredz."
+      },
+      {
+        "id": "no",
+        "label": "Ogles ir slimnīcām",
+        "hint": "Saprātīgi.",
+        "result": "Viņi dzied ārā sniegā zem jūsu loga. Četras stundas."
+      }
+    ]
+  },
+  {
+    "id": "f_generals",
+    "title": "Divi pulkveži un viena karte",
+    "place": "Ģenerālštābs",
+    "text": [
+      "Divi no jūsu labākajiem pulkvežiem vairs nesarunājas. Viens karot mācījies krievu ģenerālštāba akadēmijā, otrs ierakumos. Katrs lūdz jūs izvēlēties."
+    ],
+    "options": [
+      {
+        "id": "academy",
+        "label": "Štābnieka pusē",
+        "hint": "Labāki plāni.",
+        "result": "Nākamajam plānam ir pielikumi. Lielgabali nonāk tur, kur tos vajag."
+      },
+      {
+        "id": "trench",
+        "label": "Frontinieka pusē",
+        "hint": "Labāka oma.",
+        "result": "Nākamais plāns saiet uz cigarešu paciņas. Vīriem patīk."
+      }
+    ]
+  },
+  {
+    "id": "f_harvest",
+    "title": "Raža vai karš",
+    "place": "Lauki",
+    "text": ["Rudzi ir gatavi, bet puse pļāvēju ir mundierī. Saimnieki lūdz divas nedēļas. Ģenerālštābs jautā, vai viņi nejoko."],
+    "options": [
+      {
+        "id": "leave",
+        "label": "Laist karavīrus uz divām nedēļām mājās",
+        "hint": "Ziemai maize, tagad plāna līnija.",
+        "result": "Viņi atgriežas iedeguši. Vairums atgriežas."
+      },
+      {
+        "id": "prisoners",
+        "label": "Lai strādā karagūstekņi",
+        "hint": "Mazāk graudu, līnijā nav robu.",
+        "result": "Vairāki lūdz palikt. Viens jau bildinājis saimnieka meitu."
+      }
+    ]
+  },
+  {
+    "id": "f_refugees",
+    "title": "Mājupceļš",
+    "place": "Austrumu stacijas",
+    "text": [
+      "No Krievijas kājām nāk mājās 1915. gadā aizdzītie. Daudzi savās mājās atrod citus ļaudis vai neatrod māju. Viņi ir izsalkuši, un katrs no viņiem ir vēlētājs, strādnieks vai karavīrs."
+    ],
+    "options": [
+      {
+        "id": "shelter",
+        "label": "Atvērt viņiem skolas un kazarmas",
+        "hint": "Dārgi, un pareizi.",
+        "result": "Skolas smaržo pēc kāpostiem un slapjas vilnas. Mācās gaitenī."
+      },
+      {
+        "id": "register",
+        "label": "Reģistrēt un sūtīt pie saimniekiem",
+        "hint": "Kārtīgi. Auksti.",
+        "result": "Veidlapas ir lieliskas. Ir aile visam, tikai ne tam, kas noticis."
+      }
+    ]
+  },
+  {
+    "id": "f_sailors",
+    "title": "Futbola spēle",
+    "place": "Liepāja",
+    "text": [
+      "Britu kuģu komandas izaicina pilsētu uz futbolu. Pilsētai ir vienpadsmit vīru, deviņi zābaki un tiesnesis, kas kalpojis vēl caram."
+    ],
+    "options": [
+      {
+        "id": "play",
+        "label": "Spēlēt",
+        "hint": "Runa ir par godu.",
+        "win": {
+          "result": "Divi pret viens. Briti saka, ka vainīgs laukums. Arī viņi spēlēja uz tā paša.",
+          "headline": "LIEPĀJA 2, BRITU FLOTE 1"
+        },
+        "lose": {
+          "result": "Septiņi pret nulli. Flote ir sajūsmā un zābakus atstāj mums.",
+          "headline": "BRITU FLOTE 7, LIEPĀJA 0"
+        }
+      },
+      {
+        "id": "dinner",
+        "label": "Piedāvāt labāk vakariņas",
+        "hint": "Potītēm drošāk.",
+        "result": "Siļķe gūst panākumus. Kandža beidzas ar starpgadījumu."
+      }
+    ]
+  }
+]

@@ -1,0 +1,80 @@
+{
+  "britain": {
+    "name": "Lielbritānija",
+    "capital": "Londona",
+    "offers": "Aizdevumi un labākais tirgus sviestam un bekonam",
+    "about": "Jūsu labākais pircējs. Londona pērk linus, sviestu un kokus un sagaida zināmu toni. Abi kuģi tagad atbrauc pieklājības vizītēs.",
+    "envoyLabel": "Braukt uz Londonu un Ženēvu",
+    "envoy": "Aizdevumi, tirgi un vieta pareizajā galda galā Tautu Savienībā.",
+    "envoyWin": "Ārlietu ministrija atceras, kura no trim jūs esat, un Ziemassvētkos atsūta kartīti.",
+    "envoyLose": "Jūs pieņem kungs, kurš domā, ka Rīga ir Somijā, un ir tik pieklājīgs, ka viņu nav iespējams izlabot."
+  },
+  "estonia": {
+    "name": "Igaunija",
+    "shutNote": "Ārkārtas stāvoklis, 1934",
+    "capital": "Tallina",
+    "offers": "Savienība, ko paraksta lēnām",
+    "about": "Tuvākais draugs un gandrīz spoguļattēls. Principā piekrīt visam, praksē runā par Valku.",
+    "envoy": "Parunāt par savienību, muitas ūniju un, ja atliek laika, par laiku Valkā.",
+    "envoyWin": "Tallina piekrīt katram vārdam. Par komatiem atrakstīs.",
+    "envoyLose": "Trīs stundas par to, kura govs Valkā pārgājusi kuram pāri robežai. Govs komentārus nesniedz."
+  },
+  "germany": {
+    "name": "Vācija",
+    "shutNote": "Partijas aizliegtas, 1933",
+    "capital": "Berlīne",
+    "offers": "Mašīnas, tirdzniecības līgums un savas domas par muižām",
+    "about": "Sakauta, čakla un neaizstājama. No šejienes nāk divas piektdaļas visa, ko ievedat. Baltijas baroniem tās ministrijās ir draugi.",
+    "envoy": "Mašīnas, kredīts un muižas, kas agrāk piederēja ļaudīm ar „fon” uzvārdā.",
+    "envoyWin": "Šogad Berlīnei pircēji patīk labāk nekā pārestības.",
+    "envoyLose": "Ierēdnim ir brālēns, kura muižā tagad ir vienpadsmit saimniecību. Saruna ir īsa."
+  },
+  "lithuania": {
+    "name": "Lietuva",
+    "shutNote": "Apvērsums, 1926",
+    "capital": "Kauņa",
+    "offers": "Trešais paraksts, ja Viļņa atļauj",
+    "about": "Valodas brālēni, ar poļiem ienaidā par Viļņu. Tur galu galā aizved katra saruna.",
+    "envoy": "Pievilkt Lietuvu tuvāk kopīgai Baltijas politikai.",
+    "envoyWin": "Kauņa ir sirsnīga, viesmīlīga un Viļņu piemin tikai deviņas reizes.",
+    "envoyLose": "Bankets ir lielisks. Uz kartes pie sienas ir Viļņa. Uz pudiņa arī."
+  },
+  "poland": {
+    "name": "Polija",
+    "shutNote": "Apvērsums, 1926",
+    "capital": "Varšava",
+    "offers": "Liels draugs, par ko jāmaksā Kauņā",
+    "about": "Palīdzēja atbrīvot Latgali un to nav aizmirsusi. Liela, ātri apvainojas un ir blakus visiem.",
+    "envoy": "Vēlreiz pateikties Varšavai par 1920. gadu un uzzināt, cik paldies maksā šogad.",
+    "envoyWin": "Jums iedod medaļu, zobenu un pusdienas, no kurām pilnībā tā arī neatkopjaties.",
+    "envoyLose": "Varšava gribētu, lai jūs izvēlaties starp viņu un Lietuvu. Jūs apbrīnojat aizkarus."
+  },
+  "sweden": {
+    "name": "Zviedrija",
+    "capital": "Stokholma",
+    "offers": "Kredīts, turbīnas un sērkociņi",
+    "about": "Neitrāla, turīga un tepat pāri jūrai. Tās veikalnieki atbrauc ar mazu koferīti un aizbrauc ar monopolu.",
+    "envoy": "Ieinteresēt Stokholmu par kokiem, telefoniem un aizdevumu.",
+    "envoyWin": "Zviedriem skaitļi patīk. Lineāls viņiem ir savs.",
+    "envoyLose": "Viņi par to padomās, ilgi, klusēdami, airu laivā."
+  },
+  "finland": {
+    "name": "Somija",
+    "capital": "Helsinki",
+    "offers": "Kompānija un padomi par lieliem kaimiņiem",
+    "about": "Tai ir tā pati jūra un tās pašas rūpes austrumos. Ja ielūdz, jūtas ziemeļnieciska.",
+    "envoy": "Salīdzināt ar Helsinkiem piezīmes, kā sadzīvot ar ļoti lielu kaimiņu.",
+    "envoyWin": "Somi runā maz, bet no sirds. Pirtī sēdi slēdz bez balsošanas.",
+    "envoyLose": "Šomēnes Helsinki jūtas skandināviski."
+  },
+  "russia": {
+    "name": "Padomju Krievija",
+    "capital": "Maskava",
+    "offers": "Pasūtījumi jūsu fabrikām, un pasūtījumos āķis",
+    "about": "Atzinusi jūs uz mūžīgiem laikiem, un ir nodaļa, kas to pārskata. Joprojām nav atdevusi 1915. gadā aizvestās fabrikas.",
+    "envoyLabel": "Turpināt runāt ar Maskavu",
+    "envoy": "Pieklājīgi atgādināt par mašīnām, arhīviem un cilvēkiem, ko miera līgums solīja atdot.",
+    "envoyWin": "Maskava atdod vienu baznīcas zvanu, divus arhīvus un kāda cita virpu.",
+    "envoyLose": "Komisārs paskaidro, ka mašīnas meklē. To viņš skaidro jau labu laiku."
+  }
+}

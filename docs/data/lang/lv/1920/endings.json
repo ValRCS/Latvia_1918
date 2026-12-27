@@ -1,0 +1,56 @@
+{
+  "ranks": [
+    { "title": "Zemsvītras piezīme", "text": "Jūs valdījāt vai vismaz bijāt tuvumā, kad valdīja." },
+    { "title": "Sētnieks", "text": "Jumts noturējās. Vairāki prasa, ko jūs tur augšā darījāt." },
+    { "title": "Vārds rādītājā", "text": "Divi likumi, viens tilts un fotogrāfija, kurā esat trešie no kreisās." },
+    {
+      "title": "Republikas cēlājs",
+      "text": "Skolas, viensētas, nauda. Ļaudis lietos, ko uzcēlāt, un nezinās, kas to cēlis. Labāk nemaz nevar."
+    },
+    { "title": "Republikas valstsvīrs", "text": "Ar simt ķildīgiem deputātiem izdarījāt vairāk nekā cits ar armiju." },
+    { "title": "Labāk nekā vēsturē", "text": "Ārzemēs neticēs. Arī mājās tikko tic." }
+  ],
+  "lostRank": { "title": "Aizvērta grāmata", "text": "Jums būs laiks to visu uzrakstīt. Sāciet ar lietussargiem." },
+  "kinds": {
+    "leader": {
+      "title": "Saeimu esat aizslēguši",
+      "text": "Šorīt avīzēs nav opozīcijas, un nav arī avīžu, kurās tā būtu. Jūs izdarījāt to pašu, ko citi Varšavā, Kauņā, Berlīnē un Tallinā, un bez neviena šāviena. Valstī ir klusi. Ko tā domā, to jūs vairs nekad īsti nezināsiet."
+    },
+    "minister": {
+      "title": "Ministrs bez Saeimas",
+      "text": "Rakstāmgalds jums palika. Pazuda tie, kas to varēja atņemt. Darāmā ir daudz, un nav neviena, kas prasītu, kāpēc. Gaitenī kāds jau noņēmis Satversmes sapulces ģīmetni."
+    },
+    "adviser": {
+      "title": "Istaba bez uzraksta uz durvīm",
+      "text": "Jums prasa padomu. Reizēm to uzklausa. Kad iet labi, neviens nezinās, ka tas bija no jums, un, kad iet slikti, to zināsiet jūs."
+    },
+    "outside": {
+      "title": "Privātpersona",
+      "text": "Jūsu partija ir slēgta, jūsu avīze drukā receptes, un ļaudis, ko pazīstat četrpadsmit gadus, pāriet ielas otrā pusē, ne aiz naida, bet aiz smalkjūtības. Jums ir dārzs. Jums saka, lai par to priecājaties."
+    },
+    "interned": {
+      "title": "Liepāja aiz dzeloņdrātīm",
+      "text": "Karostā ir labs gaiss. Jūs tur esat vairāki simti: puse sociāldemokrātu partijas un, divas barakas tālāk, Pērkonkrusts. Vakaros kāds lasa lekcijas par valsts tiesībām."
+    },
+    "abroad": {
+      "title": "Koferis Stokholmā",
+      "text": "Jūs rakstāt rakstus, vēstules un memorandu Ženēvai. Par to pateicas. Ļoti skaidrās dienās no ostas var redzēt pilnīgi neko."
+    },
+    "saved": {
+      "title": "Trešdien Saeimai sēde",
+      "text": "Šajā Baltijas jūras krastā tas bija pēdējais parlaments, un tas joprojām ir uz vietas. Šodien darba kārtībā tas pats, kas vakar: grozījumi pienotavu likumā. Kāds jau ierosinājis sēdi slēgt. Jūs brīdi pasēžat balkonā, tāpat vien, paklausīties, kā viņi kliedz."
+    },
+    "arrested": {
+      "title": "Pulkvedis, kurš piezvanīja",
+      "text": "Jums bija smagās mašīnas, saraksts un ģenerālis. Nebija neviena bataljona. Saeima spriež, ko ar jums darīt, gari, ar starpsaucieniem, tieši tā, kā paredz likums."
+    },
+    "early": {
+      "title": "Saeimu slēdz agrāk",
+      "text": "Tam nevajadzēja ne lielu vīru, ne lielu krīzi. Kādu nakti daži virsnieki ievēroja, ka neviens neiebildīs. Polija bija parādījusi, kā to dara, Lietuva, cik tas ir viegli. Kabinetu bijis tik daudz, ka tikai pēcpusdienā ļaudis pamanīja: nākamā nav."
+    },
+    "streets": {
+      "title": "Vairs nav, kas valda",
+      "text": "Vispirms apstājās tramvaji, tad maiznīcas, tad ierēdņi. Vēl nedēļu valdība izdeva noteikumus. Beidzot kāds ienāca no ielas un diezgan laipni palūdza, lai viņi iet mājās."
+    }
+  }
+}

@@ -1,0 +1,350 @@
+{
+  "britain": {
+    "name": "Lielbritānija",
+    "capital": "Londona",
+    "offers": "Lielgabali ar gaidītāju rindu un vieta, kur turēt zeltu",
+    "use": "Pazīstamiem Londona lielgabalus aizdod labprātāk, līdz 1939. gada vasarai. Maskavas aprēķinā tās draudzību neskaita. Mazliet skaita to, ka ārzemēs jūs pazīst.",
+    "about": "Pērk jūsu bekonu kuģiem un domā par ļoti daudz ko citu. Kuģi pie jūsu krasta tagad ir atmiņa un fotogrāfija Ārlietu ministrijas gaitenī.",
+    "envoyLabel": "Braukt uz Londonu un Ženēvu",
+    "envoy": "Atgādināt Londonai, ka jūs esat, un Ženēvai, ka tā ir.",
+    "envoyWin": "Jums iedod tēju, līdzjūtību un kādas runas tekstu par mazajām tautām.",
+    "envoyLose": "Ārlietu ministrs ir uz laukiem. Vai pusdienās.",
+    "variants": [
+      {
+        "id": "rearming",
+        "offers": "Lielgabali ar garāku gaidītāju rindu un vieta, kur turēt zeltu",
+        "about": "Sākusi būvēt lidmašīnas un rakt ierakumus parkos. Gribētu zināt, kurā pusē ir Latvija, un cer, ka to pašu neprasīs tai."
+      },
+      { "id": "munich", "envoyLose": "Ārlietu ministrs ir Minhenē. Vai pusdienās." },
+      {
+        "id": "atwar",
+        "offers": "Seifs zeltam un labi vēlējumi",
+        "use": "Jūsu labā tā tagad nevar izdarīt neko, tikai zināt, ka jūs esat. Maskavas aprēķinā tas mazliet skaitās: ārzemēs būtu, kas par to runā.",
+        "about": "Karo, un ceļš caur Baltijas jūru ir ciet. Daži jūsu kuģi ir tās ostās, un liela daļa jūsu zelta tās pagrabos. Pēc pašas lielgabaliem tai jāstāv rindā.",
+        "envoyWin": "Jums iedod tēju bez cukura, līdzjūtību un solījumu, ka jūs pieminēs.",
+        "envoyLose": "Baltijas kartes Ārlietu ministrijā pārnestas uz pagrabu. Vajadzēja vietu."
+      },
+      {
+        "id": "alone",
+        "offers": "Vakaros balss radio",
+        "about": "Francijas vairs nav, un viņa tur stāv viena. Katru vakaru viņa to pasaka radio, mierīgā balsī. Lieku lielgabalu viņai nav. Viņa vāc medību bises.",
+        "envoyLabel": "Sūtīt uz Londonu kurjeru",
+        "envoy": "Caur Stokholmu, Petsamo un Ņujorku. Mēnesi ceļā.",
+        "envoyWin": "Viņš sūtniecībai atved kūpinātu šķiņķi, un viņam lūdz pastāstīt par zemi, kurā deg gaisma.",
+        "envoyLose": "Viņu ļoti pieklājīgi pieņem pagrabā, starp divām trauksmēm, un lūdz atnākt, kad būs klusāk."
+      },
+      {
+        "id": "war",
+        "about": "Karo pati, un jūsu karš to dziļi aizkustina. Kinoteātros, kad rāda Latviju, ļaudis pieceļas. Solījusi atsūtīt, ko var atlicināt.",
+        "offers": "Līdzjūtība un tas, ko var atlicināt",
+        "envoyLabel": "Lūgt palīdzību Londonai un Ženēvai",
+        "envoy": "Londonai pateikt, ko vajag, un Ženēvai, kas noticis.",
+        "envoyWin": "Jums iedod sarakstu ar to, ko var atlicināt. Tas ir īss, un katrs vārds tajā ir taisnība.",
+        "envoyLose": "Jūs pieņem kāds ļoti augsts kungs. Viņš ir ļoti aizkustināts, un viņam nav nekā."
+      }
+    ]
+  },
+  "estonia": {
+    "envoyNeeds": "Tur tagad ir padomju viesi, un ceļš ir ciet.",
+    "name": "Igaunija",
+    "capital": "Tallina",
+    "offers": "Vienīgā armija, kas varbūt vispirms piezvanītu jums",
+    "use": "No draudzības un kopīga štāba (Projekti) atkarīgs, vai Tallina teiks nē, kad tai prasīs. Ja teiks, tā būs viena no garākajām rindām Maskavas aprēķinā.",
+    "about": "Tai tagad ir pašai savs vadonis un ģenerālis, kurš domā, ka jūsu kreisais flangs ir no kartona. Pilnīgi viņš nekļūdās.",
+    "envoy": "Pavadīt trīs dienas ar vadoni, ģenerāli un pirti.",
+    "envoyWin": "Pirts ir ļoti karsta. Līdz pusnaktij vārds „savienība” pateikts bez smīna.",
+    "envoyLose": "Ģenerālis jūs pieņemt nevar. Viņš ir manevros pret Latvijas karti.",
+    "variants": [
+      {
+        "id": "constitution",
+        "about": "Kopš 1938. gada janvāra tai atkal ir konstitūcija, kopš pavasara arī prezidents un parlaments. Ģenerālis ir turpat. Viņš vēlreiz apskatījis jūsu kreiso flangu un jautā, vai tā ir domāts."
+      },
+      {
+        "id": "bases",
+        "offers": "Ziņas, kā tur ir",
+        "use": "Maskavas lēmumu tās draudzība vairs nemaina. Tas, ko tā dzird, vēl var noderēt.",
+        "about": "Tajā ir divdesmit pieci tūkstoši padomju karavīru, vairāk, nekā miera laikā bija pašas armijā. Tā saka, ka neatkarība nav aizskarta. To tā saka diezgan bieži.",
+        "envoy": "Aizbraukt un pajautāt, kā iet, kaut kur, kur spēlē radio.",
+        "envoyWin": "Divas stundas jūs ar ģenerāli staigājat gar jūru. Viņš izstāsta, ko viņi prasa, kādā secībā un kā izskatās, kamēr gaida.",
+        "envoyLose": "Jūs pieņem visi, un vienmēr pa diviem reizē. Neviens neko nesaka."
+      },
+      {
+        "id": "stood",
+        "use": "Tā stāv jums līdzās. Tā ir viena no garākajām rindām Maskavas aprēķinā.",
+        "about": "Septembrī tā teica nē, un nekas nenotika. Katru nakti tā tāpat kā jūs klausās motorus robežas otrā pusē, un no rīta jūs abi salīdzināt."
+      },
+      {
+        "id": "alone",
+        "offers": "Korektas attiecības",
+        "use": "Maskavas lēmumu tās draudzība vairs nemaina.",
+        "about": "Tā teica nē, un pēc dažām dienām jūs teicāt jā. Kopš tā laika tā pret jums ir ļoti korekta."
+      },
+      {
+        "id": "fighting",
+        "offers": "Frontes otra puse",
+        "use": "Tā tur ziemeļus. Kamēr tā tur, no turienes jums neviens nevar tikt klāt.",
+        "about": "Tā teica nē pirms jums, un tai uzbruka tajā pašā rītā. Tā tur ziemeļus. Ģenerālis jūsu kreiso flangu vairs nepiemin.",
+        "envoyLabel": "Sūtīt kādu uz Tallinu",
+        "envoy": "Naktī, automobilī ar izslēgtām gaismām.",
+        "envoyWin": "Pirti neviens nepiemin. Ģenerālis parāda savu karti, un šoreiz tajā nav nekā, ko jūs nezinātu.",
+        "envoyLose": "Ģenerālis ir frontē, un visi pārējie arī. Vēstuli atstāj puikam, kuram mundieris ir par lielu."
+      },
+      {
+        "id": "peace",
+        "offers": "Sabiedrotais, kamēr tas turas",
+        "use": "Vienreiz tā jums ir stāvējusi līdzās. Maskavas aprēķinā tas skaitās, pat ja otrreiz to vairs nevarētu.",
+        "about": "Visu ziemu tā cīnījās jums līdzās un parakstīja tajā pašā naktī. Gandrīz visu zemi Maskava tai atstāja un paņēma ostu Paldiskos, piecdesmit kilometru no Tallinas, kurā ir vieta veselai armijai."
+      }
+    ]
+  },
+  "finland": {
+    "name": "Somija",
+    "capital": "Helsinki",
+    "offers": "Paraugs un mežs",
+    "use": "Draudzīga Somija Maskavas aprēķinā skaitās līdz pašām beigām. Vairāk, ja esat strādājuši kopā (Projekti).",
+    "about": "Apņemas būt skandināviska. Vakaros skatās uz savu garo austrumu robežu un kaut ko asina.",
+    "envoy": "Aizbraukt un paklausīties, cik tur kluss.",
+    "envoyWin": "Līdz kafijai neviens neko nesaka. Tad maršals pasaka vienu teikumu, un jūs to pierakstāt.",
+    "envoyLose": "Jūs laipni uzņem un pie galda nosēdina blakus Dānijai.",
+    "variants": [
+      {
+        "id": "nordic",
+        "about": "Ir nolēmusi, ka ir skandināviska, un to pateikusi savā parlamentā. Vakaros skatās uz garo austrumu robežu un kaut ko asina."
+      },
+      {
+        "id": "olympic",
+        "about": "Gatavojas 1940. gada Olimpiskajām spēlēm un būvē bunkurus pāri zemes šaurumam. Cer, ka vajadzēs tikai vienu no abiem."
+      },
+      {
+        "id": "talks",
+        "offers": "Paraugs, ja noturas",
+        "about": "Tā runā Maskavā. Divreiz tā pieklājīgi teikusi nē un Helsinku bērnus aizsūtījusi uz laukiem, ja nu vajadzētu teikt vēlreiz.",
+        "envoyWin": "Jums prasa, kā bija tajā istabā. Jūs pastāstāt par galda garumu, un viņi to pieraksta.",
+        "envoyLose": "Jūs laipni uzņem. Visā namā katram pie rakstāmgalda stāv mugursoma."
+      },
+      {
+        "id": "attacked",
+        "offers": "Paraugs",
+        "about": "Tai uzbruka, un tā nekrita. To neviens nebija gaidījis, izņemot somus, un viņi nebija to pieminējuši.",
+        "envoy": "Braukt pāri naktī ar visu, ko var panest.",
+        "envoyWin": "Maršalam ir desmit minūtes. Divas viņš iztērē pateicībai un astoņas tam, kas jums būs vajadzīgs.",
+        "envoyLose": "Jūs laipni uzņem starp divām trauksmēm. Teikumu līdz galam noklausīties nevienam nav laika."
+      },
+      {
+        "id": "after",
+        "about": "Zaudējusi desmito daļu zemes un joprojām ir. Vakaros skatās uz jauno austrumu robežu un kaut ko asina.",
+        "envoy": "Aizbraukt un paklausīties, cik tur kluss.",
+        "envoyWin": "Līdz kafijai neviens neko nesaka. Tad maršals pasaka vienu teikumu, un jūs to pierakstāt.",
+        "envoyLose": "Jūs laipni uzņem un pie galda nosēdina blakus Dānijai."
+      },
+      { "id": "denmark", "envoyLose": "Jūs laipni uzņem un nosēdina blakus Zviedrijai, kura skatās savā šķīvī." },
+      {
+        "id": "asked",
+        "about": "No tās prasa dažādas lietas: niķeli, vienu salu bez lielgabaliem, vienu ministru. Tā atbild uz vienu jautājumu reizē, un lēnām. Vakaros skatās uz jauno austrumu robežu un kaut ko asina."
+      },
+      {
+        "id": "trains",
+        "about": "Kopš septembra caur tās ziemeļiem brauc vācu vilcieni. Uz Norvēģiju, tā saka. Tā to saka visiem, un visbiežāk sev."
+      }
+    ]
+  },
+  "sweden": {
+    "name": "Zviedrija",
+    "capital": "Stokholma",
+    "offers": "Turbīnas, labi lielgabali un vieta, uz kuru braukt",
+    "use": "Lielgabalus Stokholma pārdod katram, kas maksā. Draudzība palīdz, ja ir rinda. Maskavas aprēķinā to neskaita.",
+    "about": "Neitrāla kopš 1814. gada un to ļoti labi prot. Taisa labāko pretgaisa lielgabalu pasaulē, un tai par to ir žēl.",
+    "envoy": "Runāt par turbīnām, par kokiem un, jau ejot prom, par lielgabaliem.",
+    "envoyWin": "Par turbīnām zviedri piekrīt uzreiz, par lielgabaliem pieklusinātā balsī.",
+    "envoyLose": "Divas stundas Stokholma jums skaidro neitralitāti. Jūs bijāt atbraukuši siļķu dēļ.",
+    "variants": [
+      { "id": "buying", "about": "Sākusi pirkt pati savus lielgabalus. Tagad jāprasa divreiz un rindā jāstāv aiz zviedriem." },
+      {
+        "id": "atwar",
+        "offers": "Labi lielgabali, kurjers un vieta, uz kuru braukt",
+        "about": "Atkal neitrāla, un šoreiz ar iesaukumu. Stokholma ir pēdējā pilsēta ziemeļos, kur visu valstu sūtņi vēl dzīvo vienā viesnīcā.",
+        "envoy": "Runāt par kokiem, par kurjeriem un, jau ejot prom, par lielgabaliem.",
+        "envoyWin": "Par kurjeriem zviedri piekrīt uzreiz, par lielgabaliem pieklusinātā balsī."
+      },
+      {
+        "id": "norway",
+        "offers": "Vieta, uz kuru braukt",
+        "use": "Maskavas aprēķinā tas neko nemaina. Tā vienkārši ir, un naktī no jūras var redzēt tās ugunis.",
+        "about": "Tagad vācieši tai ir divās pusēs. Tā joprojām ir neitrāla. Saka to klusāk nekā agrāk.",
+        "envoyLose": "Divas stundas Stokholma jums skaidro neitralitāti. Šoreiz jūs klausāties."
+      },
+      {
+        "id": "war",
+        "use": "No visa, ko pasūta ārzemēs, tas, kas nāk no šejienes, joprojām atnāk.",
+        "about": "Tā nekaro. Tā saka, ka neitrāla arī neesot, sirdī ne, un sūta segas, brīvprātīgos un kastes bez sūtītāja."
+      }
+    ]
+  },
+  "lithuania": {
+    "name": "Lietuva",
+    "capital": "Kauņa",
+    "offers": "Trešais paraksts, un Viļņa",
+    "use": "Draudzīga Lietuva 1939. gada rudenī Maskavas aprēķinā mazliet skaitās. Pēc tam tai būs pašai savas bēdas.",
+    "about": "Kopš 1934. gada kopā ar jums Baltijas Antantē. Līgumā ir pants, ka uz vienīgo lietu, kas Lietuvai rūp, tas neattiecas.",
+    "envoy": "Pievilkt Kauņu tuvāk kopīgai politikai. Karti ņemiet savu.",
+    "envoyWin": "Jums saka, ka jūs esat brāļi. Saka četras reizes, un ceturtajā jūs tam ticat.",
+    "envoyLose": "Jums lūdz visiem dzirdot pateikt „Viļņa”. Jūs sakāt „pusdienas”.",
+    "variants": [
+      { "id": "before", "about": "Gribētu Baltijas līgumu ar Igauniju un jums. Gribētu, lai tajā būtu kaut kas par Viļņu." },
+      {
+        "id": "telephone",
+        "about": "1938. gada martā Polija tai deva četrdesmit astoņas stundas, lai atvērtu sūtniecību, un tā atvēra. Tagad no Kauņas var piezvanīt uz Viļņu. Gandrīz neviens nezina nevienu numuru."
+      },
+      {
+        "id": "memel",
+        "offers": "Trešais paraksts, un nevienas ostas",
+        "about": "1939. gada martā trijās dienās zaudēja savu vienīgo ostu. Sākusi interesēties par jūsējām un jautā, kā tādu patur."
+      },
+      {
+        "id": "vilnius",
+        "offers": "Trešais paraksts un tikko uzdāvināta galvaspilsēta",
+        "use": "Maskavas aprēķinā tā vairs neskaitās. Tai iedota dāvana un kāds, kas to pieskata.",
+        "about": "Oktobrī Maskava tai atdeva Viļņu, un iekšā bija divdesmit tūkstoši padomju karavīru. Par pirmo pusi tā priecājas.",
+        "envoy": "Pievilkt Kauņu tuvāk kopīgai politikai. Viena tai jau ir, ar kādu citu.",
+        "envoyWin": "Jums saka, ka jūs esat brāļi. Gaitenī kāds stāv, tāpēc to saka klusu.",
+        "envoyLose": "Viņi labprāt parādītu Viļņu. Par citu labprāt nerunātu."
+      }
+    ]
+  },
+  "poland": {
+    "name": "Polija",
+    "capital": "Varšava",
+    "offers": "Laukstrādnieki ražai un pagaidām liela armija",
+    "use": "Draudzību ar Varšavu Maskavas aprēķinā neskaita. No tās dusmojas Kauņa, Berlīne un Maskava.",
+    "about": "Liela, lepna un sēž starp diviem kaimiņiem, kas sākuši viens otram rakstīt.",
+    "envoy": "Apbrīnot kavalēriju.",
+    "envoyWin": "Kavalērija ir lieliska. To jūs arī pasakāt. Neko citu nesakāt.",
+    "envoyLose": "Varšava grib zināt, kura pusē jūs esat. To pašu jūs gribējāt prasīt tai.",
+    "variants": [
+      { "id": "teschen", "about": "Paņēmusi sev gabaliņu Čehoslovākijas un vēl priecājas. Nākamo karti zīmē bez tās." },
+      {
+        "id": "guaranteed",
+        "about": "Tai ir Londonas garantija, un no visiem jūsu kaimiņiem tā pirmā Berlīnei skaļi pateikusi nē. Sākusi iesaukt rezervistus.",
+        "envoyWin": "Kavalērija joprojām ir lieliska. Ģenerālis, kas to rāda, jautā, cik jums ir lidmašīnu, un neizskatās, ka jokotu."
+      }
+    ]
+  },
+  "germany": {
+    "name": "Vācija",
+    "capital": "Berlīne",
+    "offers": "Pērk visu. Tur jau tā nelaime",
+    "use": "Vai jūs Berlīnei patīkat, tam nav nozīmes. Nozīme ir tam, kas tai pietrūktu.",
+    "about": "Pērk jūsu sviestu, pārdod jums mašīnas, un par sešdesmit tūkstošiem jūsu pilsoņu tai ir savas domas. Mācās, lai savas domas būtu par visu.",
+    "envoy": "Aizbraukt uz Berlīni, būt korektiem, skaitīt karogus.",
+    "envoyWin": "Jums parāda ļoti garu ielu. Tās galā ir vēl viens pircējs.",
+    "envoyLose": "Jums liek gaidīt ļoti lielā telpā. Tā tam ir būvēta.",
+    "variants": [
+      {
+        "id": "austria",
+        "about": "Aprijusi Austriju, un pat nebija jākošļā. Joprojām pērk jūsu sviestu. Joprojām tai ir savas domas par sešdesmit tūkstošiem jūsu pilsoņu."
+      },
+      {
+        "id": "prague",
+        "about": "Martā astoņās dienās paņēma Prāgu un Klaipēdu. No Klaipēdas līdz Liepājai nav ne simt kilometru. Joprojām pērk jūsu sviestu."
+      },
+      {
+        "id": "atwar",
+        "about": "Karo ar gandrīz visiem pārējiem, kas pirka jūsu sviestu. Kaut ko par jums ir parakstījusi ar Maskavu un neteiks, ko. Nesaka to ļoti pieklājīgi.",
+        "envoyLose": "Jums liek gaidīt ļoti lielā telpā. Pie sienas ir karte, un kāds to apgriezis otrādi."
+      },
+      {
+        "id": "repatriated",
+        "about": "Pasaukusi mājās savējos, un viņi jums atstājuši mēbeles. Pērk visu, kas jums ir. Ja vaicā par Maskavu, runā par laiku."
+      },
+      {
+        "id": "west",
+        "offers": "Pērk visu. Cita pircēja nav",
+        "about": "Tai ir Parīze, Brisele, Oslo, Kopenhāgena un gandrīz visa jūsu tirdzniecība. Atkal sākusi skatīties uz austrumiem. Ja prasa, kāpēc, tā slavē jūsu sviestu.",
+        "envoy": "Aizbraukt uz Berlīni, būt korektiem un cerēt, ka jūs neiegaumēs.",
+        "envoyWin": "Jums prasa, kā patīk jaunā Eiropa. Jūs atbildat, ka visu vēl neesat redzējuši.",
+        "envoyLose": "Jums liek gaidīt ļoti lielā telpā kopā ar vienpadsmit valstu sūtņiem. Septiņu valstu vairs nav."
+      }
+    ]
+  },
+  "russia": {
+    "name": "Padomju Savienība",
+    "capital": "Maskava",
+    "offers": "Korektas attiecības uz korekta papīra",
+    "use": "No labām attiecībām var pārdot vagonus un sarunas ir pieklājīgas. Mazliet tās palīdz, ja kādreiz jākaulējas. Maskavas aprēķinā tās neskaita.",
+    "about": "1920. gadā uz mūžīgiem laikiem solīja no jums neko negribēt un 1932. gadā to neņemt. 1934. gadā otro solījumu pagarināja līdz 1945. gadam. Solīt tai patīk.",
+    "envoyLabel": "Būt korektiem ar Maskavu",
+    "envoy": "Paēst vakariņas vēstniecībā, paslavēt baletu, viesu grāmatā parakstīties skaidrā rokrakstā.",
+    "envoyWin": "Sūtnis saka, ka nav divu valstu, kam būtu mazāk domstarpību. To viņš saka, skatīdamies kartē.",
+    "envoyLose": "Sūtnis jautā, kāpēc jūsu jaunais ceļš iet uz viņa valsti. Jūs atbildat, ka tas iet arī prom no tās.",
+    "variants": [
+      {
+        "id": "silence",
+        "about": "Kas pirms divdesmit gadiem turp aizbrauca, tie vairs neraksta. Vēstniecība saka, ka cilvēku ar tādiem uzvārdiem nezina. Visi tās solījumi joprojām ir spēkā."
+      },
+      {
+        "id": "guarantor",
+        "about": "Piedāvā sargāt valstis, kas to nav lūgušas. Jūs esat sarakstā. Sarunājas par jums ar Londonu un Parīzi un caur avīzēm devusi to zināt."
+      },
+      {
+        "id": "poland",
+        "about": "Paņēmusi Polijas austrumu pusi, lai to pasargātu. Tagad tai ir ļoti daudz divīziju bez darba, un igauņi lūgti atbraukt uz Maskavu.",
+        "envoyWin": "Sūtnis saka, ka nekas nav mainījies. Viņš to saka, stāvot kājās.",
+        "envoyLose": "Sūtnis ir Maskavā uz apspriedi. Viņa koferi arī."
+      },
+      {
+        "id": "guests",
+        "offers": "Korektas attiecības un divdesmit pieci tūkstoši īrnieku",
+        "use": "No labām attiecībām var pārdot vagonus un garnizoni ir pieklājīgi. Maskavas aprēķinā tās neskaita.",
+        "about": "Tai ar jums ir līgums, jūsu krastā karavīri un viņiem priekšā sargs. Saka, ka jūsu neatkarība nav aizskarta. Tas ir uzrakstīts, un tieši tāpēc ļaudis raizējas.",
+        "envoy": "Paēst vakariņas vēstniecībā, paslavēt sargus un pie citiem galdiem saskaitīt mundierus.",
+        "envoyWin": "Sūtnis saka, ka līgumu pilda priekšzīmīgi. Viņš paceļ glāzi par tā ilgo mūžu.",
+        "envoyLose": "Sūtnis jautā, kāpēc Liepājā ļaudis skatās pa logu. Jūs atbildat, ka tur ir skaists skats."
+      },
+      { "id": "fewguests", "offers": "Korektas attiecības un daži īrnieki" },
+      {
+        "id": "waiting",
+        "offers": "Korektas attiecības uz korekta papīra",
+        "use": "No labām attiecībām var pārdot vagonus. Maskavas aprēķinā tās neskaita.",
+        "about": "Oktobrī prasīja bāzes, dabūja atbildi „nē” un teica, ka var pagaidīt. Ko, to neteica.",
+        "envoy": "Paēst vakariņas vēstniecībā, paslavēt baletu un neskatīties pulkstenī.",
+        "envoyWin": "Sūtnis saka, ka noticis pārpratums un ka tas vēl nav beidzies.",
+        "envoyLose": "Sūtnis jautā, kā iet mācībās. Jūs atbildat, ka visi ļoti daudz mācās."
+      },
+      {
+        "id": "after",
+        "about": "Jūnijā paņēma abus jūsu kaimiņus. Viņiem bija tādi paši solījumi kā jums, uz tāda paša papīra. Jums raksta apmēram reizi mēnesī.",
+        "envoyWin": "Jaunais sūtnis saka, ka Rīga viņam vienmēr patikusi. Tā saka par māju, kas jau ir apskatīta.",
+        "envoyLose": "Jaunais sūtnis jums parāda filmu par traktoriem. Pēc tam jautā, kā patika beigas."
+      },
+      {
+        "id": "stopped",
+        "offers": "Papīrs",
+        "about": "Atnāca jūnijā un septītajā dienā apstājās pie līnijas, ko neviens nebija izvēlējies. Par to ir papīrs. Skaļi to neviens nav nolasījis."
+      },
+      {
+        "id": "war",
+        "offers": "Nekas, ko jūs gribētu",
+        "use": "Kamēr kāds kaut ko neparaksta, te nav ko labot.",
+        "about": "1920. gadā uz mūžīgiem laikiem solīja no jums neko negribēt, 1932. gadā to neņemt un 1934. gadā neņemt līdz 1945. gadam. 1939. gada oktobrī atbrauca ar tankiem un pūtēju orķestri."
+      },
+      {
+        "id": "peace",
+        "offers": "Līgums, pats jaunākais no vairākiem",
+        "use": "Kopš miera ir svarīgi, kā jūs satiekat. Līgums sācis jaunu lapu, un, kas uz tās būs rakstīts, kad rudenī atkal rēķinās, tas ieskaitīsies Maskavas aprēķinā.",
+        "about": "Solīja 1920., 1932. un 1934. gadā. 1940. gada martā solīja vēlreiz. Papīrs ar katru reizi labāks.",
+        "envoyLabel": "Atkal atvērt vēstniecību",
+        "envoy": "Kādam tas jādara. Uz kāpnēm vēl ir stikli.",
+        "envoyWin": "Sūtnis saka, ka pārpratums ir beidzies. Viņam priekšā ir pārpratumu saraksts, un viņš to nelasa.",
+        "envoyLose": "Sūtnis jautā, kā klājas jūsu armijai. Jūs atbildat, ka tā atpūšas un zābakus nav novilkusi."
+      },
+      {
+        "id": "peaceafter",
+        "about": "Solīja 1920., 1932., 1934. gadā un 1940. gada martā. Jūnijā paņēma abus jūsu kaimiņus, kam bija tādi paši solījumi uz tāda paša papīra. Jums tā raksta notas.",
+        "envoyLabel": "Paēst vakariņas vēstniecībā",
+        "envoy": "Stikli ir saslaucīti. Ir jauns sūtnis, un viņam ir jauns pavārs.",
+        "envoyWin": "Viņš saka, ka Maskava ļoti cienot katru, kas līgumu tur. Jūs atbildat, ka savējo turat atvilktnē, kuru nevar aizslēgt.",
+        "envoyLose": "Viņš jums parāda filmu par traktoriem. Pēc tam jautā, kā patika beigas."
+      }
+    ]
+  }
+}

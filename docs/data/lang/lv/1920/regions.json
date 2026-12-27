@@ -1,0 +1,87 @@
+{
+  "kurzeme": {
+    "name": "Kurzeme",
+    "town": "Liepāja",
+    "about": "Rietumu piekraste. Liepājā neaizsalstoša osta, kara osta bez flotes un ļoti daudz kaiju.",
+    "work": {
+      "name": "Liepājas dzelzceļš",
+      "desc": "No Liepājas uz Rīgu taisnākais ceļš iet caur Lietuvu. Pēdējā laikā tas vairs neliekas gudri.",
+      "texts": [
+        "Trase izmērīta cauri diviem purviem un viena deputāta ābeļdārzam. Ābeļdārzu apbrauks.",
+        "Pāri Kurzemei guļas sliedes. Saimnieki ved bērnus paskatīties, cik taisni.",
+        "Pirmais vilciens pienāk vienpadsmit minūtes par agru. Priekšnieks jautā, vai tas negribētu izbraukt un iebraukt vēlreiz."
+      ],
+      "headline": "PIRMAIS PAŠU DZELZCEĻŠ",
+      "body": "Tas iet no Liepājas līdz Glūdai un ne reizi neatstāj valsti. Nevienam vilcienam tas līdz šim nebija izdevies.",
+      "record": "Liepājas–Glūdas līnija, 164 kilometrus gara, bija pirmā, ko uzbūvēja Latvijas valsts. Darbi sākās 1925. gada pavasarī, un līniju atklāja 1929. gada 25. septembrī."
+    }
+  },
+  "zemgale": {
+    "name": "Zemgale",
+    "town": "Jelgava",
+    "about": "Līdzena, trekna un divreiz izdegusi. Labākā zeme valstī un ļaudis, kas to labi zina.",
+    "work": {
+      "name": "Jelgavas cukurfabrika",
+      "desc": "Labākā zeme valstī varētu dot bietes, ja vien kāds tās vārītu.",
+      "texts": [
+        "Saimniekus pierunā stādīt bietes. Viņi jautā, kam tas vajadzīgs, un dabū atbildi: Ziemassvētkiem.",
+        "Jelgavā izaug fabrikas skurstenis, augstāks par pili. Pils to nekomentē.",
+        "Sver pirmo cukuru. Visu saskaitot, tas ir dārgākais Eiropā, un tas ir mūsu."
+      ],
+      "headline": "LATVIJAI SAVS CUKURS",
+      "body": "Tēja esot sākusi garšot neatkarīgāk.",
+      "record": "Jelgavas fabrika darbu sāka 1926. gada 14. novembrī. Tā strādāja ar zaudējumiem, un drīz to nācās pārņemt valstij. Trīsdesmitajos gados sekoja vēl divas, Krustpilī un Liepājā."
+    }
+  },
+  "riga": {
+    "name": "Rīga",
+    "town": "Rīga",
+    "about": "Galvaspilsēta, par trešdaļu cittautieši un pavisam par sevi droša. Fabrikas, kas 1915. gadā aizbrauca uz Krieviju, nav atgriezušās.",
+    "work": {
+      "name": "Centrāltirgus",
+      "desc": "Pilsēta grib tirgus halli. Kurzemē stāv divi vācu dirižabļu angāri, kas nevienam nav vajadzīgi.",
+      "texts": [
+        "Angārus nopērk un izjauc. Katra skrūve ir numurēta, dažas pat pareizi.",
+        "Pie dzelzceļa paceļas pieci paviljoni, tik lieli, ka ietu iekšā cepelīns vai četri simti miesnieku.",
+        "Tirgus ir vaļā. Zem dirižabļa angāra ribām kāda sieva jums pārdod nēģi."
+      ],
+      "headline": "DIRIŽABĻU ANGĀROS ATVER TIRGU",
+      "body": "Lielākais un modernākais tirgus Eiropā pirmajā rītā smaržo tikai pēc zivīm.",
+      "record": "Rīgas Centrāltirgu būvēja no 1924. gada jūnija līdz 1930. gada rudenim, izmantojot vācu cepelīnu angāru karkasus no Vaiņodes. Pa vidu izbeidzās nauda, un no 1926. līdz 1928. gadam darbi stāvēja."
+    }
+  },
+  "vidzeme": {
+    "name": "Vidzeme",
+    "town": "Cēsis",
+    "about": "Pakalni, pienotavas, kori. Puse kabineta ir no šejienes, un otra puse par to ir dzirdējusi.",
+    "work": {
+      "name": "Strāva no mazajām upēm",
+      "desc": "Vidzemē ir pakalni, strauti un pienotavas, kur sviestu kuļ ar roku.",
+      "texts": [
+        "Vecas dzirnavas pie Amatas dabū turbīnu. Dzirnavnieks dabū titulu.",
+        "Vadi sasnieguši pienotavu. Sviestu kuļ, pagriežot rokturi, un rokturis griežas pats.",
+        "Cēsīs ir ielu laternas. Mīlas pāri raksta lūgumu tās novākt."
+      ],
+      "headline": "PAKALNOS GAISMA",
+      "body": "Pieslēgtas četrdesmit pienotavas. Govīm ir paziņots.",
+      "record": "Uz Vidzemes upēm mazas spēkstacijas cēla 20. gados. Kārļu spēkstaciju uz Amatas sāka būvēt 1924. gadā un atklāja 1927. gadā."
+    }
+  },
+  "latgale": {
+    "name": "Latgale",
+    "town": "Daugavpils",
+    "about": "Katoļu austrumi, nabagi un lepni, ar savu valodu, saviem bīskapiem un savām domām par Rīgu.",
+    "work": {
+      "name": "Sādžas viensētās",
+      "desc": "Latgalē ģimenes joprojām strādā šaurās strēmelēs, kas pieder visai sādžai kopā. Sadaliet zemi kārtīgi un uzbūvējiet līdz tai ceļu.",
+      "texts": [
+        "Pirmā sādža nobalso, ka dalīsies. Balso trīs dienas, un tas maksā vienu ausi.",
+        "Mājas izjauc un baļķi pa baļķim aizved uz pašu zemi. Kaimiņi māj cits citam no neierasta tāluma.",
+        "Ceļš ir sasniedzis Latgali. Pirmais pa to atbrauc nodokļu inspektors."
+      ],
+      "headline": "LATGALEI PAŠAI SAVA ZEME",
+      "body": "Kur bija sādžas, tur tagad ir viensētas, un kur bija dubļi, tur tagad ir ceļš, un uz tā dubļi.",
+      "record": "Sādžu sadalīšana viensētās bija liela daļa no agrārās reformas Latgalē, un līdz ar to lauki tur sāka izskatīties tādi paši kā pārējā Latvijā."
+    }
+  }
+}

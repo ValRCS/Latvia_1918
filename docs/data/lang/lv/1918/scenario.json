@@ -1,0 +1,55 @@
+{
+  "envoy": "Sūtīt sūtni uz {capital.acc}",
+  "title": "Brīvības cīņas",
+  "seats": {
+    "riga": { "name": "Rīga", "dateline": "RĪGA" },
+    "jelgava": { "name": "Jelgava", "dateline": "JELGAVA" },
+    "liepaja": { "name": "Liepāja", "dateline": "LIEPĀJA" },
+    "cesis": { "name": "Cēsis", "dateline": "CĒSIS" },
+    "rezekne": { "name": "Rēzekne", "dateline": "RĒZEKNE" },
+    "saratov": { "name": "tvaikonis „Saratov”", "dateline": "UZ TVAIKOŅA „SARATOV” KLĀJA" }
+  },
+  "sides": {
+    "LV": { "name": "Latvijas Republika", "short": "latviešu", "plural": "latviešu armija" },
+    "RED": { "name": "Sarkanā armija", "short": "sarkano", "plural": "Sarkanā armija" },
+    "GER": { "name": "vācu karaspēks", "short": "vācu", "plural": "vācieši" },
+    "WRA": { "name": "Bermonta Rietumkrievijas brīvprātīgo armija", "short": "Bermonta", "plural": "Bermonta armija" },
+    "EST": { "name": "igauņu armija", "short": "igauņu", "plural": "igauņi" }
+  },
+  "parties": {
+    "lzs": {
+      "name": "Latviešu Zemnieku savienība",
+      "native": "Latviešu Zemnieku savienība",
+      "abbr": "LZS",
+      "defaultLeader": "J. Kalniņš",
+      "difficulty": "Ieteicama sākumam",
+      "blurb": "Lielākā zemnieku partija. Sākat Ministru prezidenta krēslā: aiz muguras padome, zem kājām īrēts kantoris, armijas tikpat kā nav."
+    },
+    "dem": {
+      "name": "Demokrātiskais centrs",
+      "native": "Demokrātiskais centrs",
+      "abbr": "DC",
+      "defaultLeader": "A. Ozola",
+      "difficulty": "Mazāka partija, ļodzīgāks vairākums",
+      "blurb": "1918. gada mazās pilsētnieku partijas, spēles vajadzībām sabāztas vienā maisā. Londonai jūs patīkat. Padome jūs pacieš kā kompromisu un var arī pārdomāt."
+    },
+    "lsdsp": {
+      "name": "Sociāldemokrātiskā strādnieku partija",
+      "native": "Latvijas Sociāldemokrātiskā strādnieku partija",
+      "abbr": "LSDSP",
+      "defaultLeader": "R. Liepiņa",
+      "difficulty": "Sākums opozīcijā",
+      "blurb": "Vecākā un vislabāk organizētā partija valstī. Jūs esat par neatkarību, bet kabinetā nesēžat. To var balstīt, locīt vai gāzt."
+    }
+  },
+  "election": {
+    "labels": {
+      "lsdsp": "Sociāldemokrāti",
+      "lzs": "Zemnieku savienība",
+      "latgale": "Latgales zemnieki",
+      "dem": "Demokrātiskais centrs",
+      "minorities": "Minoritāšu saraksti",
+      "others": "Citi"
+    }
+  }
+}

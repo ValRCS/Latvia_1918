@@ -1,0 +1,208 @@
+{
+  "latvia": {
+    "whole": {
+      "title": "Joprojām šeit",
+      "text": "Ir 1941. gada pirmais janvāris, un starp Igauniju, kuras vairs nav, un Lietuvu, kuras vairs nav, ir valsts. Tajā nav svešu karavīru, un visi lauki ir tās. Neviens to īsti nevar izskaidrot. Vēsturnieki teiks, ka Maskavai bija citas darīšanas. Tie, kas bija klāt, teiks, ka tā ir taisnība un ka citu darīšanu tai tika sagādāts ļoti daudz. Vairums vēsturnieku šaubās, vai kaut kas no tā bija iespējams. Šajā spēlē bija."
+    },
+    "smaller": {
+      "title": "Mazāka, un joprojām šeit",
+      "text": "Kartē ir līnija, kur nekādas nebija, un katrā pagastā šajā pusē ir ļaudis no otras. Valsts ir pārgriezta un stāv kājās. Tai ir armija, valdība, karogs un ļoti daudz kapu, uz kuriem tā svētdienās iet. Vairums vēsturnieku šaubās, vai kaut kas no tā bija iespējams. Šajā spēlē bija."
+    },
+    "guests": {
+      "title": "Māja ar īrniekiem",
+      "text": "Viņi joprojām ir tur, piekrastē, aiz žoga, un katru rītu paceļ savu karogu, un jūs paceļat savu. Valdība valda. Avīzes raksta, ko grib tās, vai to, ko gribat jūs. Vājākas neatkarības nemēdz būt, bet tie, kam blakus to atņēma, skatās pāri žogam un nedomā, ka tā ir vāja. Vairums vēsturnieku šaubās, vai bija iespējams kaut vai tas. Šajā spēlē bija."
+    },
+    "held": {
+      "title": "Līgums turējās",
+      "text": "Ir 1941. gada pirmais janvāris, un šajā zemē joprojām ir miers. Kartē ir līnija, kur nekādas nebija, un katrā pagastā šajā pusē ir ļaudis no otras. Kad līgumu parakstīja, neviens par to neko daudz nedomāja. Tas bija ceturtais. Tas ir turējies deviņus mēnešus un deviņpadsmit dienas, un ir ļaudis, kas skaita. Vairums vēsturnieku šaubās, vai kaut kas no tā bija iespējams. Šajā spēlē bija.",
+      "variants": [
+        {
+          "id": "lease",
+          "text": "Ir 1941. gada pirmais janvāris, un šajā zemē joprojām ir miers. Visi lauki ir tās. Aiz žoga pie jūras katru rītu paceļas karogs, kas nav jūsu, un šajā pusē tas, kas ir. Kad līgumu parakstīja, neviens par to neko daudz nedomāja. Tas bija ceturtais. Tas ir turējies deviņus mēnešus un deviņpadsmit dienas, un ir ļaudis, kas skaita. Vairums vēsturnieku šaubās, vai kaut kas no tā bija iespējams. Šajā spēlē bija."
+        },
+        {
+          "id": "both",
+          "text": "Ir 1941. gada pirmais janvāris, un šajā zemē joprojām ir miers. Austrumos tai cauri iet līnija, rietumos ir žogs, un pa vidu dzīvo ļaudis no abu abām pusēm. Kad līgumu parakstīja, neviens par to neko daudz nedomāja. Tas bija ceturtais. Tas ir turējies deviņus mēnešus un deviņpadsmit dienas, un ir ļaudis, kas skaita. Vairums vēsturnieku šaubās, vai kaut kas no tā bija iespējams. Šajā spēlē bija."
+        },
+        {
+          "id": "whole",
+          "text": "Ir 1941. gada pirmais janvāris, un šajā zemē joprojām ir miers. Visi lauki ir tās, svešu karavīru nav, un ir ļoti daudz kapu, uz kuriem tā svētdienās iet. Vairāku valstu kara skolās kāds mēģina ar bultām uzzīmēt, kas notika martā, un tas nesanāk. Līgums bija ceturtais. Tas ir turējies deviņus mēnešus un deviņpadsmit dienas. Vairums vēsturnieku šaubās, vai kaut kas no tā bija iespējams. Šajā spēlē bija."
+        }
+      ]
+    },
+    "client": {
+      "title": "Sveša Latvija",
+      "text": "Ir karogs, himna, valsts galva un telefons, pa kuru neviens nevienam nezvana. Maskava nav atnākusi. Ir atnākusi Berlīne, ļoti labos uzvalkos. Valsts kartē ir, svešā krāsā. Pavasarī tai prasīs karavīrus un ļaudis pēc saraksta, un neviens tai neprasīs, vai drīkst."
+    },
+    "protest": {
+      "title": "Paņemta, ne atdota",
+      "text": "Viņi ienāca, un neviens to nevarēja novērst. Bet neviens viņiem durvis neatvēra, un piecās valodās ir rakstīts, ka neviens. Londonā ir sūtnis un Vašingtonā ir sūtnis, kas pie telefona joprojām nosauc valsti vārdā. Būs jāgaida piecdesmit viens gads. Teikums turēs.",
+      "variants": [
+        {
+          "id": "bases",
+          "text": "Viņi ienāca, un neviens to nevarēja novērst. Daži te bija jau kopš iepriekšējā rudens, aiz žoga, un jūnijā žogs izrādījās nepareizajā vietā. Bet neviens tam nepiekrita, un piecās valodās ir rakstīts, ka neviens. Londonā ir sūtnis un Vašingtonā ir sūtnis, kas pie telefona joprojām nosauc valsti vārdā. Būs jāgaida piecdesmit viens gads. Teikums turēs."
+        }
+      ]
+    },
+    "quiet": {
+      "title": "Tas notika klusu",
+      "text": "Tramvaji gāja. Veikali bija vaļā. No rīta pie stacijas stāvēja tanki, un vakarā uz tiem sēdēja bērni. Bija valdība, tad cita, tad vēlēšanas ar vienu sarakstu, un augustā Latvijas vairs nebija. Neviens nebija teicis, lai pretojas, un neviens nebija teicis, ka tas ir netaisnīgi. Gandrīz tieši tā tas arī bija."
+    },
+    "conquered": {
+      "title": "Viņi cīnījās",
+      "text": "Zemi ieņēma ielu pēc ielas. Prātīgi tas nebija, un to bija teikuši visi. Ir vietas, ko bērniem rādīs, kad vecvecākiem liekas, ka neviens nedzird. Somija darīja to pašu, un tā joprojām ir. Latvijas nav. Neviens nekad nevarēs pateikt, vai tā bija kļūda."
+    },
+    "late": {
+      "title": "Vēl sešus mēnešus",
+      "text": "Tā pārdzīvoja jūniju, ko nepārdzīvoja neviens cits, un nepārdzīvoja ziemu. Pusgadu tas bija pēdējais gaišais logs tajā jūras pusē. Tajā precējās un dzima, un daži tika prom, kas citādi nebūtu tikuši. Tad to izdzēsa tāpat kā pārējos."
+    },
+    "again": {
+      "title": "Otrajā reizē",
+      "text": "Pirmajā reizē viņi nāca ar tankiem un pūtēju orķestri un dabūja krietni mazāk, nekā bija gribējuši. Otrajā reizē orķestri atstāja mājās. Pa vidu deviņus mēnešus bija valsts, kas bija cīnījusies, parakstījusi un apsējusi laukus. Prasīs, vai bija vērts, visa ziema un visi kapi, deviņu mēnešu dēļ. Tie, kas bija klāt, jautājumu nesaprot."
+    }
+  },
+  "you": {
+    "office": {
+      "title": "Pie rakstāmgalda, Vecgada vakarā",
+      "text": "Jūs joprojām esat amatā. Uz galda ir četrdesmit vēstuļu, rīt būs vairāk, un karš nav beidzies. Lampu jūs nodzēšat paši. Jau gadiem jūs nezināt, ko atnesīs rītdiena, un atklājat, ka pie tā esat pieraduši."
+    },
+    "voted": {
+      "title": "Bez amata, parastā kārtībā",
+      "text": "Valdībā jūs neesat. Tur ir kāds cits. Lūdza jūs aiziet tie, kam ir tiesības to lūgt, jūs aizgājāt, un neviens nebrīnījās. Tramvajā kāds vīrs jums piedāvā vietu. Jūs sakāt, ka labāk pastāvēsiet."
+    },
+    "door": {
+      "title": "Pavadīts līdz durvīm",
+      "text": "Pie jums atnāca ģenerālis ar cepuri padusē. Viņam bija žēl. Lejā gaidīja automobilis. Tagad jums ir māja pie ezera un divi ļoti pieklājīgi jaunekļi, kas nes grozu, kad ejat sēņot. Ar ko viss beidzās, to jūs izlasāt avīzē."
+    },
+    "post": {
+      "title": "Palika, un aizveda",
+      "text": "Jūs palikāt savā vietā. Piecas nedēļas jums ļāva parakstīt papīrus. Tad bija vilciens ar atsevišķu kupeju, un tas ļoti ilgi brauca uz austrumiem. Mājās par jums strīdēsies līdz gadsimta beigām. Neviens nevarēs teikt, ka jūs būtu bijuši kaut kur citur."
+    },
+    "powers": {
+      "title": "Ārzemēs, ar visām pilnvarām",
+      "text": "Jums ir divas istabas, zīmogs un saraksts ar ļaudīm, kam jāraksta katru nedēļu. Uz papīra jūs esat tas, kas palicis no valsts. Tā ir pārsteidzoši daudz. Jūs apglabās šeit, lietū, ducis cilvēku un koris, un ļoti ilgi pēc tam no Rīgas kāds atbrauks pēc zīmoga."
+    },
+    "suitcase": {
+      "title": "Ārzemēs, ar koferi",
+      "text": "Jūs dzīvojat pie ezera ar skatu uz kalniem. Atmiņas ir uzrakstītas. Tajās ir izskaidrots viss. Vakaros spēlē orķestris, un, kad tas nospēlē kaut ko no mājām, jūs lūdzat viesmīlim rēķinu."
+    },
+    "army": {
+      "title": "Kopā ar armiju",
+      "text": "Pēdējoreiz jūs redzēja mežmalā, par lielā mētelī, pie nestuvju viena gala. Par to, kas bija pēc tam, ir četri stāsti. Visos jūs lūdza aiziet, un nevienā jūs neaizgājāt."
+    },
+    "hiding": {
+      "title": "Kādā šķūnī Vidzemē",
+      "text": "Jūs sauc par Jāni vai Annu, jūs esat kādam brālēns vai māsīca un neesat īpaši gudrs cilvēks. Slaukt jūs protat. Naktī saimnieka meita atnes avīzi un lasa jums priekšā, it kā jūs lasīt neprastu. Viņa jau sen visu ir sapratusi. Viņa nekad nav teikusi ne vārda."
+    },
+    "desk": {
+      "title": "Pie sava rakstāmgalda",
+      "text": "Kādas piecas nedēļas jūs bijāt noderīgi. Viņi vienmēr bija pieklājīgi, un kādu dienu viņi lūdza nākt līdzi, kaut kur palīdzēt, un brilles paņemt. Arhīvā jūsu paraksts ir uz simt sešdesmit papīriem. Uz beigām tas kļūst mazāks."
+    }
+  },
+  "pairs": {
+    "whole:voted": {
+      "title": "Labākās beigas no visām",
+      "text": "Valsts ir, un to vadāt nevis jūs. Jūs izbalsoja, pavisam parasti, vienā no pēdējām vietām Eiropā, kur to vēl varēja. Pēcnācējam jūs aiznesat seifa atslēgu un parādāt, kur ir gaismas slēdzis. Uz ielas kāds jūs pazīst un sūdzas par cukura cenu. Jums gribas viņu nobučot."
+    },
+    "smaller:voted": {
+      "title": "Paldies, un uz redzēšanos",
+      "text": "Jūs to izglābāt, un jūs izbalsoja. Pareizi vien darīja. Viņi gribēja kādu, kurš to papīru nebija parakstījis. Kāda veca sieva, kas no jaunās robežas redz pati savu jumtu, tikai otrā pusē, pasaka, ka balsojusi pret jums, un iedod burku medus. Mājās jūs to vedat tramvajā, ļoti uzmanīgi."
+    },
+    "guests:voted": {
+      "title": "Kāda cita īrnieki",
+      "text": "Viņi joprojām ir aiz žoga, un skaitīt viņus vairs nav jums. Jūs izbalsoja, kā nākas, ar pārskaitīšanu. Pēc tam padomju sūtnis jautāja, kurš to pavēlējis. Jūs mēģinājāt paskaidrot. Viņš pamāja un pierakstīja kādu uzvārdu."
+    },
+    "quiet:post": {
+      "title": "Jūs palikāt savā",
+      "text": "Jūs teicāt, ka paliksiet savā vietā un lai viņi paliek savās. To atkārtoja katrā virtuvē, un vieniem tas bija mierinājums, bet citi tajā brīdī saprata, ka neviens viņiem nepateiks, ko darīt. Vārdu jūs turējāt. Piecas nedēļas parakstījāt. Tad vilciens aizgāja uz austrumiem. Gandrīz tieši tā tas arī bija."
+    },
+    "quiet:desk": {
+      "title": "Pildspalva",
+      "text": "Viss notika kārtībā. Katram papīram bija numurs, zīmogs un apakšā, piecas nedēļas, jūsu vārds. Kad vairs nebija, ko parakstīt, viņi pateicās. Septiņpadsmitajā jūnijā tas nevienam nemaksāja dzīvību. Tas ir vienīgais teikums, ko jūs par to jebkad esat atkārtojuši, un par dienām, kas nāca pēc tam, jums neviens nav prasījis."
+    },
+    "quiet:suitcase": {
+      "title": "Pirmais vilciens",
+      "text": "Kad tanki sasniedza staciju, jūs Stokholmā ēdāt brokastis. Radio jūsu balsī, ierakstītā dienu iepriekš, lūdza visus palikt savās vietās. To jūs dzirdējāt viesnīcā. Palūdzāt vēl kafiju un nevarējāt to iedzert."
+    },
+    "conquered:suitcase": {
+      "title": "Pavēli deva jūs",
+      "text": "Jūs teicāt: pretoties, līdz pēdējam. Tad bija laiva. Viņi pretojās. Vārdus jūs uzzinājāt no avīzēm, lasītavā, dienu pēc dienas, alfabēta secībā. Trešajā nedēļā bibliotekāre tās vairs nenesa, ja nepalūdza."
+    },
+    "conquered:army": {
+      "title": "Līdz ielas galam",
+      "text": "Jūs devāt pavēli un tad gājāt turp, kur to pildīja. Karā tas nemainīja neko, un četriem simtiem vīru pie kāda dzelzceļa tilta mainīja ļoti daudz. 1941. gada vasarā, un 1945. gadā, un 1988. gadā no rīta tur bija puķes, un neviens nebija redzējis, kas tās nolicis."
+    },
+    "conquered:powers": {
+      "title": "Balss no citas istabas",
+      "text": "Kamēr zeme cīnījās, jūs bijāt uz ūdens ar zīmogu zem krekla. Tam jūs nekad neesat tikuši pāri. Bet vajadzēja vienu cilvēku, kas pilnā istabā, kur ministri skatās pulkstenī, var pateikt, ka šī valsts nav padevusies, nav parakstījusi un nav beigusies. Jūs to teicāt katru gadu, līdz viņi to zināja no galvas. Tad teicāt vēlreiz."
+    },
+    "protest:powers": {
+      "title": "Piecdesmit viens gads",
+      "text": "Jums ir papīrs, kurā rakstīts, ka jūs drīkstat, un teikums, kurā rakstīts, ka tas notika ar varu. Ar šīm divām lietām jūs līdz mūža galam ejat no durvīm pie durvīm. Dažas atveras. Zelts paliek pagrabos, kuģi brauc zem sava karoga, un Vašingtonā sarakstā ir par vienu vārdu vairāk nekā valstu kartē. 1991. gadā kāds izlasa jūsu vēstules un atrod, ka viss ir kārtībā."
+    },
+    "protest:post": {
+      "title": "Kāds bija mājās",
+      "text": "Jūs pasaulei pateicāt, ka tas notiek ar varu, un tad apsēdāties un gaidījāt viņus. Viņiem ar to nebija viegli. Viņi atnesa papīru, ko parakstīt, un jūs izlabojāt pareizrakstību un atdevāt atpakaļ bez paraksta. Vilciens bija jūlijā. Ciemos ļaudis cits citam teica, ka kāds esot bijis mājās."
+    },
+    "late:powers": {
+      "title": "Ar zīmogu, ziemā",
+      "text": "Ledus dēļ laivai vajadzēja divas naktis. Sagatavoties jums bija seši mēneši vairāk nekā citiem, un jūs tos izmantojāt. Jau bija kantoris, veidlapas un skola trīsdesmit bērniem. Kad jautāja, ko jūsu valsts izdarījusi ar šo lieko pusgadu, jūs parādījāt sarakstu ar tiem, kas tikuši ārā."
+    },
+    "again:powers": {
+      "title": "Ar zīmogu, ziemā",
+      "text": "Ledus dēļ laivai vajadzēja divas naktis. Ka tā var būt vajadzīga, to jūs zinājāt kopš marta, un tā bija labākā kārtībā nekā līgums. Jau bija kantoris, veidlapas un skola trīsdesmit bērniem. Kad jautā, kāpēc jūsu valsts parakstīja, jūs parādāt rindu lapas apakšā. Kad jautā, kāpēc tā cīnījās, jūs parādāt to pašu rindu."
+    },
+    "again:army": {
+      "title": "Tas pats mētelis",
+      "text": "To jums iedeva ziemā, un jūs gribējāt atdot. Decembrī tas karājās aiz durvīm. Seržants jautāja, vai jūs atnācāt pārbaudīt, jūs teicāt, ka ne, un viņš pavirzījās. Par to, kas bija pēc tam, ir četri stāsti. Visos kāds saka, ka jūs tur jau agrāk redzējis."
+    },
+    "held:office": {
+      "title": "Līgums turējās",
+      "text": "Jūs parakstāt vēstules mātēm. Lūdzāt, lai katru raksta ar roku, un ir vakari, kad jūs to nožēlojat, un tajos vakaros jūs rakstāt vairāk. Zemei ir vecā robeža. Veco ļaužu tai vairs nav. Tā stāv kājās un grib zināt, ko jūs domājat darīt ar maizi.",
+      "variants": [
+        {
+          "id": "land",
+          "text": "Jūs parakstāt vēstules mātēm. Lūdzāt, lai katru raksta ar roku, un ir vakari, kad jūs to nožēlojat, un tajos vakaros jūs rakstāt vairāk. Zeme ir apstājusies pie līnijas, kas novilkta ar svešu zīmuli. Tā jums visiem ir aiz muguras, un zeme joprojām stāv un grib zināt, ko jūs domājat darīt ar maizi."
+        }
+      ]
+    },
+    "held:voted": {
+      "title": "Paldies, un uz redzēšanos",
+      "text": "Jūs to izglābāt, un jūs izbalsoja. Pareizi vien darīja. Viņi gribēja kādu, kurš nebija negulējis kopš oktobra. Tramvajā vīrs ar vienu roku jums piedāvā vietu. Trīs pieturas jūs par to strīdaties, un beigās stāvat abi.",
+      "variants": [
+        {
+          "id": "land",
+          "text": "Jūs to izglābāt, un jūs izbalsoja. Pareizi vien darīja. Viņi gribēja kādu, kurš to papīru nebija parakstījis. Kāda veca sieva, kas no jaunās robežas redz pati savu jumtu, tikai otrā pusē, pasaka, ka balsojusi pret jums, un iedod burku medus. Mājās jūs to vedat tramvajā, ļoti uzmanīgi."
+        }
+      ]
+    },
+    "client:office": {
+      "title": "Valsts galva",
+      "text": "Jūs joprojām esat amatā. Kabinets ir skaists. Vairākas reizes dienā vajag jūsu parakstu, un viņi atsūta ļoti patīkamu jaunekli, kas parāda, kur. Tos no austrumiem jūs valstī neielaidāt. Jūs to panācāt, ielaižot tos otrus. Pavasarī viņš jums atnes papīru par karavīriem un vienu par ebrejiem un ļoti laipni lūdz nekavēt."
+    },
+    "whole:office": {
+      "title": "Neviens to nevar izskaidrot",
+      "text": "Jūs neuzvarējāt. Uz uzvaru tur nekad negāja. Tikai katru reizi tas izmaksātu pārāk dārgi, oktobrī un jūnijā un novembrī, par mazu drusku, un tā druska bija ceļš, telefona zvans, teikums, ko kāds nebija nobijies jums pateikt, un ļoti daudz ļaužu, kas atnāca, jo viņus lūdza. Lampu jūs nodzēšat paši. Pa logu redzamas trīs zvaigznes un aiz tām dažas īstas."
+    },
+    "smaller:office": {
+      "title": "Pēc kara, kara laikā",
+      "text": "Jūs parakstāt vēstules mātēm. Lūdzāt, lai katru raksta ar roku, un ir vakari, kad jūs to nožēlojat, un tajos vakaros jūs rakstāt vairāk. Zeme ir apstājusies pie līnijas, ko jūs novilkāt ar svešu zīmuli. Tā jums visiem ir aiz muguras, un zeme joprojām stāv un grib zināt, ko jūs domājat darīt ar maizi."
+    }
+  },
+  "conduct": {
+    "steadfast": { "title": "Nelokāmi", "text": "Jūs teicāt, kā ir, kamēr teikt to vēl kaut ko maksāja." },
+    "dignified": { "title": "Cienīgi", "text": "Ne vienmēr jūs runājāt. Kad runājāt, tā bija taisnība." },
+    "silent": { "title": "Klusējot", "text": "Jūs zinājāt. Jums likās labāk to nepieminēt." },
+    "convenient": { "title": "Ērti", "text": "Kas sēdēja jums pretī, tas dabūja, pēc kā nācis." },
+    "comfortable": { "title": "Omulīgi", "text": "Par vienu cilvēku jūs parūpējāties. Tas bijāt jūs." }
+  },
+  "ranks": {
+    "0": { "title": "Tukša lapa", "text": "Tā ir ļoti kārtīgi izgriezta." },
+    "1": { "title": "Rindiņa svešā grāmatā", "text": "Ar gadskaitļiem un jautājuma zīmi." },
+    "2": { "title": "Tāpat, kā bija", "text": "Jums izdevās apmēram tikpat labi kā tiem, kam tas bija jādara īstenībā." },
+    "3": { "title": "Par ko strīdēties", "text": "Par jums būs divas grāmatas. Katra teiks taisnību par otru." },
+    "4": { "title": "Neaizmirstība", "text": "Vārdā, virtuvēs, un pieminēs tie, kas vēl nebija dzimuši." },
+    "5": { "title": "Laukums ar jūsu vārdu", "text": "Tas ir mazs laukums. Tur vienmēr kāds sēž." },
+    "6": { "title": "Ko neviens neticēja", "text": "Vēsturnieki pierādīs, ka jūs to nevarējāt izdarīt." }
+  }
+}

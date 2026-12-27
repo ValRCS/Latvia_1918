@@ -1,0 +1,906 @@
+{
+  "engine": {
+    "thereIsAWar": "Ir karš. Tam jāpagaida.",
+    "warWithThem": "Ir karš. Ar viņiem.",
+    "war": {
+      "and": "un",
+      "peace": "Latvija cīnījās no 1939. gada oktobra līdz 1940. gada martam un parakstīja pati savu mieru.",
+      "land": "Tas maksāja: {region}.",
+      "lease": "Tas maksāja ostu, uz trīsdesmit gadiem.",
+      "both": "Tas maksāja: {region}, un vēl ostu uz trīsdesmit gadiem.",
+      "nothing": "Zemi tas nemaksāja.",
+      "lost": "Karu, kas sākās 1939. gada oktobrī, zaudēja Rīgā. Šīs spēles pēdējā lapa: {when}.",
+      "broken": "1940. gada jūnijā armijai pavēlēja pretoties. Tā pretojās, četras dienas.",
+      "stood": "1940. gada jūnijā armijai pavēlēja pretoties, un pēc septiņām dienām bija miers. Tas maksāja Latgali."
+    },
+    "noWar": "Kara nav.",
+    "peaceSigned": "Tagad tur ir robeža. Jūs to parakstījāt.",
+    "finished": "Pabeigts.",
+    "enoughNow": "Šim gājienam pietiek.",
+    "twoBills": "Vairāk par diviem likumiem gājienā šis nams nesagremo.",
+    "notYours": "Tas nav latviešu rokās.",
+    "alreadyYours": "Tas ir latviešu rokās.",
+    "cannotReach": "No visa, kas vēl ir jūsu, turp vairs nevar tikt.",
+    "sameKind": "Tieši tāds cilvēks tur jau sēž.",
+    "justAppointed": "Dodiet viņiem pusgadu, lai atrod gaismas slēdzi.",
+    "alreadyCalled": "Viņi tur jau stāv.",
+    "committee": "Tas aizgājis uz komisiju. Komisija pateicas un palūgusi tēju.",
+    "audience": "Audiencē pieņemti: {who}",
+    "dinner": "Vakariņu viesi: {who}",
+    "appointed": {
+      "argues": "{old} aiziet, vietā nāk {name}. Pirmajā rītā {name} jums iebilst par laiku, un pa logu var redzēt, ka pamatoti.",
+      "agrees": "{old} aiziet, vietā nāk {name}. {name} jums piekrīt tik ātri, ka jūs vēl neesat pabeiguši teikumu.",
+      "friend": "{old} aiziet, vietā nāk {name}. Jūs esat pazīstami no skolas laikiem. Arī tad {name} neprata rēķināt, bet jūsu somu nestu līdz Sibīrijai."
+    },
+    "appointedHead": "JAUNS {chair}",
+    "appointedBody": "Pēc lūguma amatu atstāj {old}, kas par šo lūgumu uzzināja no mums. No pirmdienas amatā {name}.",
+    "counterWon": "Izdodas. Vakarā karogs atkal plīvo ({region}), uz slotas kāta, ar otru pusi uz āru, un nevienam tas netraucē.",
+    "counterLost": "Neizdodas, jau pie otrā ciema. Tie, kas atgriežas, neko daudz nesaka. Sarakstu jūs lasāt paši.",
+    "counterLostBody": "Tika līdz otrajam ciemam. Tie, kas atgriezušies, neko daudz nesaka.",
+    "counterWonHead": "{REGION} ATKAL MŪSU",
+    "counterLostHead": "UZBRUKUMS {REGION.loc} NEIZDODAS",
+    "motionWon": "Piecdesmit viena roka. Valdība krāmē papīrus. Prezidents jau uzlicis brilles.",
+    "motionLost": "Četrdesmit astoņas rokas. Valdība vēl ir turpat un pierakstījusi, kā tās bija.",
+    "motionWonHead": "NEUZTICĪBA IZTEIKTA",
+    "motionLostHead": "VALDĪBA BALSOJUMU PĀRDZĪVO",
+    "resign": "Jūs atkāpjaties. Runa ir laba, un klausīties atnācis diezgan daudz ļaužu. Pēc tam jūs iznākat pa sānu durvīm, kur stāv lietussargi.",
+    "resignBody": "Runa bija laba, un klausīties atnāca diezgan daudz ļaužu. Pēc tam izmantotas sānu durvis, kur stāv lietussargi.",
+    "resignHead": "VALDĪBA ATKĀPJAS",
+    "walkHead": "MINISTRS AIZIET",
+    "formsHead": "KABINETU SASTĀDA {LEADER}",
+    "formsBody": "Tajā ir {n} {n:partneris,partneri,partneru} un {seats} no {size} vietām. Visi ir nofotografēti, lai vēlāk var salīdzināt.",
+    "joinsHead": "KABINETĀ IENĀK {LEADER}",
+    "joinsBody": "Amats: {post}. Kabinets jau parādīts un izstāstīts, kas vainas krēslam.",
+    "budgetSignedHead": "BUDŽETS PARAKSTĪTS",
+    "budgetSignedBody": "To apsprieda vienpadsmit minūtes. Agrāk tas prasīja deviņas nedēļas. Ir sajūta, ka kaut kas ietaupīts. Kas, vēl nav zināms.",
+    "budgetRestoredHead": "BUDŽETS PIEŅEMTS",
+    "budgetRestoredBody": "Saeima to divreiz sūtīja atpakaļ un tad pieņēma. Finanšu ministrs saka, ka esot aizmirsis, kā ir, ja kāds to lasa.",
+    "budgetMore": {
+      "budgetSigned": [
+        {
+          "head": "BUDŽETS PARAKSTĪTS",
+          "body": "Šoreiz pietika ar deviņām minūtēm. Finanšu ministrs jautā, ko viņam darīt ar pārējām astoņām nedēļām."
+        },
+        {
+          "head": "BUDŽETS IR GATAVS",
+          "body": "Tas bija gatavs, pirms to apsprieda. Tā ietaupīta viena telpa, viens zvans un simt glāžu ūdens."
+        }
+      ],
+      "budgetRestored": [
+        {
+          "head": "BUDŽETS PIEŅEMTS",
+          "body": "Tas prasīja septiņas nedēļas. Finanšu ministrs zaudējis četrus kilogramus un uzvarējis ar vienpadsmit balsu pārsvaru."
+        },
+        {
+          "head": "BUDŽETS PIEŅEMTS AR PIEZĪMĒM",
+          "body": "Piezīmju ir divi simti sešas. Izšķiroša esot bijusi tā, kas par krāsni Tieslietu ministrijā."
+        }
+      ],
+      "budgetPassed": [
+        { "head": "BUDŽETS PIEŅEMTS ČETROS NO RĪTA", "body": "Divi deputāti balsoja miegā. Viens par, otrs pret." },
+        {
+          "head": "BUDŽETS PIEŅEMTS",
+          "body": "Opozīcija to sauc par sliktāko republikas vēsturē. To pašu tā teica arī pērn un lūdz to ierakstīt protokolā."
+        }
+      ],
+      "budgetBroken": []
+    },
+    "budgetPassedHead": "BUDŽETS PIEŅEMTS",
+    "budgetPassedBody": "Katrs balsoja par to daļu, kas viņam patīk. Nejauši sanāca viss.",
+    "budgetBrokenHead": "BUDŽETS PIEŅEMTS, SOLĪJUMS NE",
+    "budgetBrokenBody": "Kad balsoja, tukši bija krēsli, kuros parasti sēž {bloc}. Viņus varēja dzirdēt blakus istabā.",
+    "round1": "pirmā stunda",
+    "round2": "otrā stunda",
+    "round3": "ap pusnakti"
+  },
+  "ui": {
+    "title": "Latvija 1934",
+    "blurb": "Jūs zināt, kā tas beidzas. Viņi nezināja. Palikuši seši gadi, lai mazu valsti padarītu ļoti grūti norijamu, un pa to laiku vēl jāpārdod sviests.",
+    "foot": "No 1934. gada maija līdz 1940. gada Vecgada vakaram 28 gājienos, apmēram stunda. Pasaulē ārpusē viss notiek īstajās dienās. Vai Latvija to pārdzīvos, nav izšķirts. Vairums vēsturnieku šaubās, vai tas bija iespējams.",
+    "tabs": {
+      "situation": "Stāvoklis",
+      "regime": "Režīms",
+      "parliament": "Saeima",
+      "projects": "Projekti",
+      "abroad": "Ārzemes",
+      "defence": "Aizsardzība",
+      "budget": "Budžets"
+    },
+    "names": {
+      "money": "Rezerve",
+      "farms": "Lauki",
+      "schools": "Skolas",
+      "towns": "Pilsētas",
+      "trade": "Tirdzniecība",
+      "people": "Noskaņojums",
+      "recog": "Vārds ārzemēs",
+      "fair": "Taisnība minoritātēm",
+      "men": "Apmācīti vīri",
+      "arms": "Lielgabali un šāviņi",
+      "lines": "Nocietinājumi",
+      "army": "Armija",
+      "law": "Tiesiskums",
+      "candour": "Ko jums stāsta",
+      "stake": "Ko zaudētu Berlīne",
+      "trust": "Uzticība Saeimai",
+      "party": "Jūsu partija",
+      "strength": "Kabineta spēks",
+      "callup": "Iesaukti"
+    },
+    "trend": {
+      "title": "Kā gājis kopš 1934. gada",
+      "pm": "Jūs valdījāt",
+      "minister": "Jūs bijāt ministra krēslā",
+      "war": "Eiropā karš"
+    },
+    "start": {
+      "newcomers": ["E. Dzērve", "M. Vītola"],
+      "which": "Kuru Latviju?",
+      "leaderTitle": "Krēsls",
+      "leaderText": "1934. gada 15. maija naktī Saeimu slēdza. To izdarījāt jūs. Valdiet Kārļa Ulmaņa vietā: neviens jums neiebilst, un neviens jums neko nepasaka.",
+      "leaderNote": "Sākumā kā vēsturē",
+      "saeimaTitle": "Simts",
+      "saeimaText": "1934. gada 15. maija naktī viens bataljons neatnāca, un Saeima joprojām sēž. Izvadiet partiju cauri gadsimta ļaunākajiem gadiem ar balsu vairākumu.",
+      "saeimaNote": "Cita vēsture",
+      "own": "{leader}",
+      "ownScore": "1920–1934 pabeigta ar {score} {score:punktu,punktiem,punktiem}",
+      "ownLeader": "Saeimu slēdzāt jūs, un krēslā sēžat jūs.",
+      "ownSaved": "Saeima izglābta un strādā tālāk.",
+      "ownNew": "{leader} pie krēsla netika. Šī Latvija turpinās, un tajā ir kāds jauns. Tas esat jūs.",
+      "ownArrested": "Apvērsums neizdevās. Cietumā sēž {leader}, un partijai vajag kādu citu. Tas esat jūs.",
+      "lost": "{region} joprojām ir zaudēta.",
+      "hint": "Var arī pabeigt 1920–1934 un atvest šurp savu Latviju.",
+      "name": "Jūsu vārds politikā",
+      "party": "Izvēlieties partiju"
+    },
+    "role": {
+      "leader": "Valdības galva bez parlamenta",
+      "both": "Prezidents un valdības galva",
+      "restored": "Valsts galva pēc Satversmes",
+      "war": "karā"
+    },
+    "when": {
+      "quiet": "Klusie gadi: gājiens ir pusgads",
+      "map": "Karte mainās: gājiens ir ceturksnis",
+      "demand": "Gājiens ir mēnesis",
+      "war": "Karš",
+      "peace": "Pēc kara",
+      "after": "Joprojām šeit"
+    },
+    "end": {
+      "half": "Beigt pusgadu",
+      "quarter": "Beigt ceturksni",
+      "month": "Beigt mēnesi",
+      "two": "Beigt divus mēnešus",
+      "unused": "Beigt, ja vēl nav izmantoti {n}?"
+    },
+    "gauges": {
+      "chair": "Jūsu krēsls",
+      "chairTitle": "Izredzes, ka šajā gājienā jums parādīs durvis. Kāpēc, teikts sadaļā „Režīms”.",
+      "risk": "risks {p}",
+      "safe": "droši",
+      "range": "Precīzi jums neviens neuzdrošinās pateikt. Patiesība ir kaut kur šajās robežās.",
+      "told": "Ko jums stāsta",
+      "toldTitle": "Cik droši ļaudis jums saka taisnību. Jo augstāk, jo šaurākas robežas ziņojumos.",
+      "moscow": "Maskavas aprēķins",
+      "moscowTitle": "Kas viņus velk šurp un ko tas viņiem maksātu. Ja otrs skaitlis ir lielāks, viņi laikam nenāks. Ja viņi lemtu šodien, izredzes, ka nāktu, ir {p}. Viss aprēķins ir sadaļā „Aizsardzība”.",
+      "majority": "Jūsu vairākums",
+      "cabinet": "Kabineta vietas",
+      "partyTitle": "Cik vietu no simt būtu, ja vēlēšanas notiktu šodien",
+      "army": "Vīri, reizināti ar lielgabaliem. Viens bez otra neskaitās."
+    },
+    "shows": {
+      "october": "Maskava nāktu: {p}",
+      "come": "Maskava nāktu jūnijā: {p}",
+      "november": "Novembri jūs pārdzīvotu: {p}",
+      "estonia": "Igaunija bāzes atteiktu: {p}",
+      "june": "Pēc nedēļas armija vēl būtu: {p}",
+      "thaw": "Jūs noturētos: {p}",
+      "berlin": "Berlīne atbildētu: {p}",
+      "house": "Saeima atteiktu: {p}",
+      "alone": "Neviens nepamanītu: {p}"
+    },
+    "sum": {
+      "title": "Maskavas aprēķins",
+      "lede": "Kremlī neviens nejautā, vai Latvijai ir taisnība. Tur jautā, ko tas dotu un ko maksātu. Šī ir viņu lapa, cik nu jūsu štābs to var uzminēt.",
+      "range": "Dažās rindās ir robežas, jo precīzi jums pateikt, kā ir, štābs neuzdrošinās.",
+      "draws": "Kas viņus velk šurp",
+      "costs": "Ko tas viņiem maksātu",
+      "total": "Kopā",
+      "october": "Ja viņi bāzes prasītu šodien un jūs teiktu nē, izredzes, ka viņi nāktu, ir {p}.",
+      "june": "Ja viņi par jums lemtu šodien, izredzes, ka nāktu, ir {p}.",
+      "november": "Ja viņiem rokas atraisītu šodien, izredzes, ka nāktu, ir {p}.",
+      "test": {
+        "october": "Pirmais pārbaudījums: 1939. gada rudens",
+        "june": "Otrais pārbaudījums: 1940. gada vasara",
+        "november": "Trešais pārbaudījums: 1940. gada rudens",
+        "peace": "Kas nāk tālāk: 1940. gada rudens"
+      },
+      "peace": "Jūs ar viņiem esat karojuši, un ir līgums. Šovasar uzbrukumu štābs negaida. Tas gaida notas. Viss, ko atbildot atdosiet, un viss, ko atteiksiet, būs šajā lapā, un rudenī viņi rēķinās vēlreiz.",
+      "unfinished": "To viņi iesāka pagājušajā ziemā, un nepabeigtu darbu viņi nemīl",
+      "given": "Ko kopš miera viņiem esat atdevuši",
+      "refused": "Ko kopš miera viņiem esat atteikuši",
+      "cold": "Viņi jūs necieš",
+      "warm": "Jūs sarunājaties",
+      "coast": "Viņi grib piekrasti",
+      "moment_october": "Īstais brīdis: Vācija ir aizņemta un piekritusi",
+      "moment_june": "Īstais brīdis: Parīze ir kritusi",
+      "moment_november": "Īstais brīdis: viņi vēl nav pabeiguši",
+      "guests": "Divdesmit pieci tūkstoši no viņiem jau ir šeit",
+      "fewGuests": "Daži no viņiem jau ir šeit, krietni tālu",
+      "disunity": "Valsts, kas nav vienisprātis",
+      "pretexts": "Kam varētu piesieties",
+      "sulk": "Ļaudis, kas paliktu mājās",
+      "army": "Armija un valsts aiz tās",
+      "estonia": "Igaunija stāv jums līdzās",
+      "fought": "Vienreiz viņi to jau mēģināja",
+      "north": "Somijai tas nepatiktu",
+      "lithuania": "Lietuva ir draugs",
+      "stake": "Berlīnei pietrūktu sviesta",
+      "law": "Likumīgu valsti ir grūti nomainīt pieklājīgi",
+      "unity": "Valsts, kas ir vienisprātis",
+      "lines": "Nocietinājumi, kas skatās pareizajā virzienā",
+      "witnesses": "Ļaudis ārzemēs, kas par to runātu",
+      "powers": "Kāds ārzemēs varētu teikt „nē” arī turpmāk",
+      "tip": "Lielgabali sver tik, cik sver valsts aiz tiem. {multiple}",
+      "half": "Pašlaik tie sver mazāk par pusi.",
+      "less": "Pašlaik tie sver {x} no savas vērtības.",
+      "full": "Pašlaik tie sver pilnu tiesu un vēl drusku vairāk.",
+      "west": "Jūsu plāni joprojām skatās uz rietumiem. Kamēr tie nav apgriezti (Projekti), nocietinājumi gandrīz neskaitās.",
+      "early": "Jautāt vēl par agru. Rīgā neviens nejautā."
+    },
+    "palace": {
+      "title": "Izredzes, ka šajā gājienā jums parādīs durvis: ",
+      "forever": "Mūžīgi tur nesēž neviens",
+      "army": "Neapmierināti virsnieki",
+      "guard": "Aizsargi, kas jūtas aizmirsti",
+      "people": "Izsalkuši vai dusmīgi ļaudis",
+      "shame": "Ko jūs Maskavā parakstījāt",
+      "saeima": "Ļaudis varbūt atkal balsos",
+      "friend": "Draugs Kara ministrijā",
+      "friends": "Kabinets, pilns ar draugiem",
+      "whispers": "Čuksti to vidū, kam ir gana",
+      "war": "Upes vidū važoni nemaina. Kamēr ir karš, no savējiem jums nav ko baidīties."
+    },
+    "score": {
+      "independence": "Neatkarība",
+      "lives": "Dzīvības",
+      "law": "Tiesiskums un vārds ārzemēs",
+      "built": "Kas uzcelts",
+      "conduct": "Kā jūs turējāties",
+      "fair": "Taisnība minoritātēm",
+      "truth": "Taisnība, ko teicāt un ko dzirdējāt"
+    },
+    "regime": {
+      "title": "Režīms",
+      "lede": "Opozīcijas nav, un nav, kam prasīt. Ko ļaudis par jums domā, to jums pieraksta tie, kas ir no jums atkarīgi.",
+      "restored": "Saeima atkal sēž. Ar jums strīdas pirmajā lappusē, un 1940. gada rudenī jūs var izbalsot.",
+      "told": "Ko jums stāsta",
+      "toldText": {
+        "0": "Jums saka, ka viss ir lieliski.",
+        "30": "Jums saka to, ko gribat dzirdēt, un šad tad aiz pārskatīšanās arī ko citu.",
+        "50": "Pirms runāt, ļaudis sākuši nokāsēties.",
+        "70": "Pie brokastīm jums iebilst. Skaitļiem tas nāk par labu.",
+        "85": "Jums saka taisnību. Jums jau bija aizmirsies, cik tās ir daudz."
+      },
+      "up": "Aug no avīzes, kas raksta, ko grib, no vēlētām pagastu padomēm, no ministriem, kas strīdas, un no braucieniem bez orķestra. Krīt pati no sevis, un no ģīmetnēm vēl ātrāk.",
+      "chairs": "Pieci krēsli",
+      "chairsHint": "Kas strīdas, tas saka taisnību un reizi gadā jums atsaka. Kas piekrīt, tas ir ātrs un nepasaka neko. Ar trim, kas piekrīt, gājienā jums ir par vienu lēmumu vairāk. Draugs ir uzticīgs un strādā slikti.",
+      "quick": "Trīs ministri piekrīt visam. Gājienā jums ir par vienu lēmumu vairāk.",
+      "kinds": { "argues": "strīdas", "agrees": "piekrīt", "friend": "draugs" },
+      "appoint": { "argues": "Kādu, kas strīdas", "agrees": "Kādu, kas piekrīt", "friend": "Draugu" },
+      "since": "kopš {when.gen}",
+      "change": "Mainīt",
+      "pillars": "Seši, kas jūs tur",
+      "pillarsHint": "Balsu viņiem nav. Viņiem ir šautenes, sviests, mapes un tramvaju depo. Kas atdzisis, tas strādā lēnām un, kad sauks visus, paliks mājās.",
+      "drag": {
+        "army": "Viņi atrod iemeslus, kāpēc mācību nebūs. Apmācīto vīru ar katru mēnesi mazāk.",
+        "guard": "Viņi novēršas, kad tas viņiem der. Cieš tiesiskums.",
+        "farmers": "Sviesta atnāk mazāk, nekā būtu pēc govju skaita. Cieš lauki.",
+        "officials": "Mapes iet pa garāko ceļu. Cieš skolas.",
+        "workers": "Tramvaji kavējas, un neviens nezina, kāpēc. Cieš pilsētas.",
+        "minor": "Klusām aiziet nauda un ļaudis. Cieš tirdzniecība."
+      },
+      "receive": "Pieņemt audiencē (1 lēmums)",
+      "received": "Audience jau bija. {reason}",
+      "plain": "Pieņemt audiencē"
+    },
+    "mood": { "0": "jau pie durvīm", "24": "nemierīgi", "34": "vēsi", "44": "pieklājīgi", "56": "apmierināti", "70": "uzticīgi" },
+    "saeima": {
+      "names": ["1. Saeima", "2. Saeima", "3. Saeima", "4. Saeima", "5. Saeima", "6. Saeima", "7. Saeima"],
+      "short": [
+        "Pirmā Saeima",
+        "Otrā Saeima",
+        "Trešā Saeima",
+        "Ceturtā Saeima",
+        "Piektā Saeima",
+        "Sestā Saeima",
+        "Septītā Saeima"
+      ],
+      "truce": "Kabinets no visiem",
+      "truceText": "Vienā kabinetā sēž visas partijas, un, kamēr tas nav galā, neviens to negāzīs. Kliedz joprojām.",
+      "officers": "Virsnieki, kas to jau reiz mēģināja"
+    },
+    "signs": {
+      "hold": "turēties {p}",
+      "attack": "uzbrukums {p}",
+      "main": "Galvenā fronte",
+      "them": "Pret jums",
+      "us": "Par jums",
+      "unsure": "Nav skaidrs",
+      "kinds": {
+        "rifle": ["šautene", "šautenes", "šauteņu"],
+        "tank": ["tanks", "tanki", "tanku"],
+        "trench": ["ierakumu līnija", "ierakumu līnijas", "ierakumu līniju"],
+        "train": ["bruņuvilciens", "bruņuvilcieni", "bruņuvilcienu"],
+        "ship": ["karakuģi", "karakuģi", "karakuģi"],
+        "river": ["upe", "upe", "upe"],
+        "forest": ["apvidus", "apvidus", "apvidus"]
+      },
+      "sides": { "EST": "igauņu", "FIN": "somu" },
+      "title": "Ja viņi nāktu",
+      "come": "Ko viņi sūtītu vienā vietā",
+      "stand": "Kas tur stāvētu pretī",
+      "note": "Visas zīmes sver vienādi. Vienādas rindas nozīmē vienādas izredzes.",
+      "noteRange": "Šautene, kurai ir tikai apmale, vienos ziņojumos ir, citos nav."
+    },
+    "defence": {
+      "title": "Aizsardzība",
+      "readiness": "Gatavība",
+      "readinessText": "Vīri, reizināti ar lielgabaliem: karavīri bez šāviņiem ir parāde, šāviņi bez karavīriem ir noliktava. Kurā līmenī abi vairs nekūst, to izšķir budžets.",
+      "west": "Plāni skatās uz rietumiem.",
+      "turned": "Plāni skatās uz austrumiem.",
+      "callup": {
+        "0": "Neviens nav iesaukts. Kazarmās ir ap 25 000, daži no viņiem atvaļinājumā.",
+        "1": "Klusām iesaukti rezervisti. Katru mēnesi tas maksā noskaņojumu un ražu.",
+        "2": "Iesaukti visi. Katru mēnesi tas ļoti dārgi maksā noskaņojumam un ražai."
+      },
+      "orders": "Ceļā",
+      "order": { "abroad": "Ārzemēs pasūtīti lielgabali", "britain": "Britu lielgabali", "sweden": "Zviedru lielgabali" },
+      "due": "pēc viena gājiena",
+      "later": "pēc diviem gājieniem",
+      "sea": "Kopš 1939. gada septembra lielākā daļa no ārzemēs pasūtītā neatnāk.",
+      "front": "Fronte",
+      "frontText": "Kur viņi šajā gājienā uzbruks, un vai noturēsies? Fronte iet pēc kartes: ar Padomju Savienību robežojas tikai Latgale, un, kad tā krīt, atveras viss, kas aiz tās. Ja viņiem ir bāzes Igaunijā, viņi var nākt arī no ziemeļiem. Ja ceļš iekšā ir viens, pa to nāk viss. Vienu novadu izraugiet par galveno fronti: tas ir par velti, un to var mainīt. Martā Rīgai vēl jābūt jūsu. No tā, cik toreiz turēsiet, būs atkarīgs, ko varēs parakstīt.",
+      "hold": "Gaidāms uzbrukums. Noturēsies: {p}",
+      "calm": "Uzbrukums nav gaidāms",
+      "lost": "Zaudēta",
+      "main": "Galvenā fronte",
+      "unmain": "Galvenās frontes nav",
+      "make": "Izraudzīt par galveno fronti",
+      "back": "Atņemt atpakaļ",
+      "dead": "Līdz šim kritušo: {n}.",
+      "staff": "Igaunija",
+      "staffText": {
+        "0": "Jūs esat sabiedrotie. Kur stāvētu otra armija, to nezina neviena.",
+        "1": "Kartes ir salīdzinātas.",
+        "2": "Robs kartē ir aizvērts.",
+        "3": "Starp abiem štābiem ir telefons. Ja Igaunijai kādreiz prasīs, tā vispirms piezvanīs jums.",
+        "4": "Viens plāns, viens šifrs, viens vilcienu saraksts. Ja Igaunijai kādreiz prasīs, tā vispirms piezvanīs jums."
+      }
+    },
+    "abroad": {
+      "title": "Ārzemes",
+      "lede": "Astoņas valdības. Pirmajos gados neviena no tām nemostas ar domu par Latviju. Vēlāk mostas divas. Jums vēl ir {n} {n:lēmums,lēmumi,lēmumu}.",
+      "ledeWar": "Septiņas valdības. Divas no tām mostas ar domu par Latviju. Jums vēl ir {n} {n:lēmums,lēmumi,lēmumu}.",
+      "ledeLate": "Reiz šeit bija astoņas valdības. Piecas no tām vēl paceļ klausuli. Jums vēl ir {n} {n:lēmums,lēmumi,lēmumu}.",
+      "out": "Arī bez amata var ceļot kā privātpersonai un tikt pie pusdienām.",
+      "all": "Visas valstis",
+      "none": "Pašlaik nav ko darīt",
+      "one": "Pašlaik 1 iespēja",
+      "many": "Pašlaik {n} {n:iespēja,iespējas,iespēju}",
+      "stake": "Ko Vācija zaudētu, ja Latvijas vairs nebūtu: {x} no 100. Tas jūs sargā. Virs kādiem 60 tas sāk būt pavadas.",
+      "use": "Kam tas der",
+      "against": "Pašlaik tas sver {x} punkta pret jums.",
+      "against1": "Pašlaik tas sver {x} punktus pret jums.",
+      "forYou": "Pašlaik tas sver {x} punktus par jums.",
+      "neither": "Pašlaik tas nesver neko, ne uz vienu, ne otru pusi."
+    },
+    "standing": {
+      "war": "Karo",
+      "fighting": "Arī karo",
+      "bases": "Padomju bāzes",
+      "peace": "Noslēdza mieru",
+      "treaty": "Miers kopš 1940. gada marta",
+      "truce": "Apturēts 1940. gada jūnijā"
+    },
+    "gone": {
+      "poland": [
+        "Sadalīta",
+        "Kopš 1939. gada septembra Polijas kartē nav. Tās valdība ir Francijā, un tās karavīri jūsu nometnēs prasa avīzes."
+      ],
+      "estonia": ["Okupēta", "Okupēta 1940. gada jūnijā. Ļaudis, ko tur pazināt, klausuli vairs neceļ. Viņu sūtnis Rīgā ceļ."],
+      "lithuania": ["Okupēta", "Okupēta 1940. gada jūnijā. Prezidents vakarā pārgāja Vācijas robežu, pāri strautam."]
+    },
+    "region": {
+      "lost": "Padomju Savienības rokās",
+      "lostOld": "Otrā pusē tā ir kopš pirmā kara. Šajos gados to nekas neatgriezīs.",
+      "lostNew": "To zaudēja karā.",
+      "only": "To var pavēlēt tikai valdības galva.",
+      "begin": "Sākt būvēt",
+      "on": "Būvēt tālāk",
+      "finish": "Pabeigt",
+      "done": "Pabeigts un kalpo.",
+      "real": "Īstenībā. ",
+      "invented": "Šis ir izdomāts spēles vajadzībām."
+    },
+    "projects": {
+      "title": "Projekti",
+      "lede": "Ar katru lēmumu viens projekts paspert vienu soli.",
+      "ledeOut": "Valdību vadāt nevis jūs, tāpēc likumu varat tikai virzīt un cerēt.",
+      "bills": "Gājienā Saeima sagremo divus likumus, lai kurš tos būtu atnesis.",
+      "begin": "Sākt",
+      "next": "Nākamais solis",
+      "finish": "Pabeigt",
+      "finished": "Pabeigts",
+      "built": "Uzbūvēts novados",
+      "promised": "Apsolīts partnerim. ",
+      "pleases": "Priecājas {who}. ",
+      "annoys": "Rūc {who}.",
+      "lost": "zaudēta"
+    },
+    "budget": {
+      "title": "Budžets",
+      "this": "Tā tika sadalīta {year}. gada nauda.",
+      "last": "Tā naudu sadalīja iepriekšējā reizē.",
+      "next": "Nākamais budžets būs {year}. gada janvārī.",
+      "coin": "Viena monēta ir ap 16 miljoniem latu. Lai vidējs rādītājs stāvētu uz vietas, vajag divas monētas gadā, augstam vairāk. Ar divām monētām armija turas tur, kur bija 1934. gadā. Ar katru nākamo tā turas augstāk.",
+      "today": "Kas ienāktu šodien",
+      "total": "Monētas gadam",
+      "reserve": "Jau rezervē",
+      "sign": "Parakstīt",
+      "signed": "Neviens par to nebalsos. Tā var ietaupīt laiku, un tur jau tā nelaime.",
+      "votes": "Nodot balsošanai"
+    },
+    "why": {
+      "morning": [
+        "Nākamais rīts",
+        "Smagās mašīnas ir prom, un kabinets, pēc kura tās brauca, arī. Prezidents, kurš gulējis ar visu amata ķēdi, jautā, vai līdz pusdienām jums nesanāktu vairākums. Ļaudis cits pret citu ir neparasti pieklājīgi."
+      ]
+    },
+    "health": {
+      "title": "Kādā stāvoklī ir valsts",
+      "law": "Cik likumīga valsts ir un cik likumīga izskatās. Kamēr nav neviena ievēlēta, augstu tas nekāps.",
+      "recog": "Cik nopietni Latviju ņem citas valstis",
+      "fair": "Kā klājas vāciešiem, ebrejiem, krieviem, poļiem un citiem",
+      "trust": "Vai kāds Saeimu žēlotu, ja tās vairs nebūtu",
+      "unity": "Vienotība",
+      "unityTitle": "Noskaņojums, tiesiskums un taisnīgums kopā. Armija sver tik, cik sver valsts aiz tās."
+    },
+    "objective": [
+      {
+        "leader": [
+          "Pirmais rīts",
+          "Ir izdarīts, un tas bija viegli. Tagad viss, kas notiek, ir jūsu vaina, un neviens jums to nepateiks. Paskatieties, kas atstāts uz jūsu galda."
+        ],
+        "saeima": [
+          "Pirmais rīts",
+          "Pēc jums viņi atbrauca smagajās mašīnās un aizgāja kājām. Tagad tiem pašiem simt cilvēkiem atkal jāvalda, ar tām pašām ķildām un vienu kopīgu atmiņu vairāk."
+        ]
+      },
+      {
+        "leader": [
+          "Izmantojiet klusos gadus",
+          "Daudz to nav. Kas prasa gadus, tas jāsāk tagad: Satversme, kopīgs štābs ar Igauniju, fabrikas, uzticēšanās. Ļaudis gribēs sviestu. Viņiem arī ir taisnība."
+        ],
+        "saeima": [
+          "Izmantojiet klusos gadus",
+          "Daudz to nav. Kas prasa gadus, tas jāsāk tagad: kopīgs štābs ar Igauniju, fabrikas, draugi ziemeļos. Katra monēta armijai jāizlūdzas no kāda, kas grib skolu."
+        ]
+      },
+      {
+        "leader": [
+          "Karte sākusi kustēties",
+          "Austrijas vairs nav, un nākamā ir Čehoslovākija. Lielgabali pēc pasūtījuma nāk divus gājienus. Tajā pašā rindā stāv visa Eiropa."
+        ],
+        "saeima": [
+          "Karte sākusi kustēties",
+          "Austrijas vairs nav, un nākamā ir Čehoslovākija. Lielgabali pēc pasūtījuma nāk divus gājienus. Saeimā ārzemju ziņas sākuši lasīt pirms sporta."
+        ]
+      },
+      {
+        "leader": [
+          "Lasiet viņu lapu",
+          "Sadaļā „Aizsardzība” redzams, ko Maskava saskaitītu, ja līdz tam nonāktu. Ar vienu rindu nepietiek nekad. Draugi, lielgabali, likums un ļaudis, kam vēl nav vienalga: skaitās viss stabiņš."
+        ],
+        "saeima": [
+          "Lasiet viņu lapu",
+          "Sadaļā „Aizsardzība” redzams, ko Maskava saskaitītu, ja līdz tam nonāktu. Ar vienu rindu nepietiek nekad. Draugi, lielgabali, likums un ļaudis, kam vēl nav vienalga: skaitās viss stabiņš."
+        ]
+      },
+      {
+        "leader": ["Ir sācies", "Polija tiek dalīta. Tallinai kaut kas prasīts, un pēc tam būs jūsu kārta. Jūra ir ciet."],
+        "saeima": ["Ir sācies", "Polija tiek dalīta. Tallinai kaut kas prasīts, un pēc tam būs jūsu kārta. Jūra ir ciet."]
+      },
+      {
+        "leader": ["Viss ir galā", "Pie šī galda vairs nav, ko lemt."],
+        "saeima": ["Viss ir galā", "Pie šī galda vairs nav, ko lemt."]
+      },
+      {
+        "leader": [
+          "Noturiet Rīgu līdz martam",
+          "Martā nokūst sniegs, somi slēdz mieru, un kāds gribēs runāt. Izraugiet galveno fronti, rociet un atņemiet, ko var. Viss pārējais pagaidīs."
+        ],
+        "saeima": [
+          "Noturiet Rīgu līdz martam",
+          "Martā nokūst sniegs, somi slēdz mieru, un kāds gribēs runāt. Izraugiet galveno fronti, rociet un atņemiet, ko var. Viss pārējais pagaidīs."
+        ]
+      },
+      {
+        "leader": [
+          "Pēc kara",
+          "Ir līgums, un par to ir samaksāts. Šovasar vēl vienu uzbrukumu štābs negaida. Tas gaida notas. Nākamais jautājums būs rudenī, un, ko viņi toreiz skaitīs, teikts sadaļā „Aizsardzība”: arī to, ko līdz tam viņiem atdosiet, un to, ko atteiksiet."
+        ],
+        "saeima": [
+          "Pēc kara",
+          "Ir līgums, un par to ir samaksāts. Šovasar vēl vienu uzbrukumu štābs negaida. Tas gaida notas. Nākamais jautājums būs rudenī, un, ko viņi toreiz skaitīs, teikts sadaļā „Aizsardzība”: arī to, ko līdz tam viņiem atdosiet, un to, ko atteiksiet."
+        ]
+      },
+      {
+        "leader": [
+          "Pirms sniega",
+          "Lai ko nolēma oktobrī, pēdējā reize tā nebija. Nākamais jautājums būs vasarā, kad dienas ir garas un neviens neskatās. Ar to, ko darīsiet līdz maijam, aprēķinu vēl var pabīdīt."
+        ],
+        "saeima": [
+          "Pirms sniega",
+          "Lai ko nolēma oktobrī, pēdējā reize tā nebija. Nākamais jautājums būs vasarā, kad dienas ir garas un neviens neskatās. Ar to, ko darīsiet līdz maijam, aprēķinu vēl var pabīdīt."
+        ]
+      },
+      {
+        "leader": [
+          "Ziema",
+          "Lai ko nolēma oktobrī, pēdējā reize tā nebija. Nākamais jautājums būs vasarā, kad dienas ir garas un neviens neskatās. Ar to, ko darīsiet līdz maijam, aprēķinu vēl var pabīdīt."
+        ],
+        "saeima": [
+          "Ziema",
+          "Lai ko nolēma oktobrī, pēdējā reize tā nebija. Nākamais jautājums būs vasarā, kad dienas ir garas un neviens neskatās. Ar to, ko darīsiet līdz maijam, aprēķinu vēl var pabīdīt."
+        ]
+      },
+      {
+        "leader": [
+          "Atkusnis",
+          "Sniegs iet prom un līdz ar to vienīgais ģenerālis, kam uzticējās visi. Nākamais jautājums būs vasarā, kad dienas ir garas un neviens neskatās. Ar to, ko darīsiet līdz maijam, aprēķinu vēl var pabīdīt."
+        ],
+        "saeima": [
+          "Atkusnis",
+          "Sniegs iet prom un līdz ar to vienīgais ģenerālis, kam uzticējās visi. Nākamais jautājums būs vasarā, kad dienas ir garas un neviens neskatās. Ar to, ko darīsiet līdz maijam, aprēķinu vēl var pabīdīt."
+        ]
+      },
+      {
+        "leader": [
+          "Garās dienas",
+          "Tumšs vairs gandrīz nekļūst. Lai ko nolēma oktobrī, pēdējā reize tā nebija. Šis ir pēdējais mēnesis, kad aprēķinu vēl var pabīdīt."
+        ],
+        "saeima": [
+          "Garās dienas",
+          "Tumšs vairs gandrīz nekļūst. Lai ko nolēma oktobrī, pēdējā reize tā nebija. Šis ir pēdējais mēnesis, kad aprēķinu vēl var pabīdīt."
+        ]
+      },
+      {
+        "leader": [
+          "Pēdējais gaišais logs",
+          "Pārējo vairs nav. Jūs joprojām esat šeit, un to redz visi, abās pusēs. Novembrī par jums runās Berlīnē."
+        ],
+        "saeima": [
+          "Pēdējais gaišais logs",
+          "Pārējo vairs nav. Jūs joprojām esat šeit, un to redz visi, abās pusēs. Novembrī par jums runās Berlīnē."
+        ]
+      },
+      {
+        "leader": [
+          "Līdz Vecgada vakaram",
+          "Divi lieli kaimiņi skatās viens uz otru jums pāri galvai. Ērta vieta tā nav. Bet vieta tā ir."
+        ],
+        "saeima": [
+          "Līdz Vecgada vakaram",
+          "Divi lieli kaimiņi skatās viens uz otru jums pāri galvai. Ērta vieta tā nav. Bet vieta tā ir."
+        ]
+      }
+    ],
+    "first": {
+      "title": "Jūsu pirmās nedēļas",
+      "leader": [
+        "Līdz jūnija beigām jums ir {n} {n:lēmums,lēmumi,lēmumu}. Tērējiet tos, kur vēlaties: ",
+        " ministriem un balstiem, kas ir sadaļā ",
+        " citām valstīm sadaļā ",
+        " vai izvēlieties kartē novadu. Armijai ir sava lapa, ",
+        ". Naudu skaita monētās un izdala katru janvāri."
+      ],
+      "saeima": [
+        "Līdz jūnija beigām jums ir {n} {n:lēmums,lēmumi,lēmumu}. Tērējiet tos, kur vēlaties: ",
+        " partneriem, kas ir sadaļā ",
+        " citām valstīm sadaļā ",
+        " vai izvēlieties kartē novadu. Armijai ir sava lapa, ",
+        ". Naudu skaita monētās un izdala katru janvāri."
+      ]
+    },
+    "advice": {
+      "title": "Ko saka jūsējie",
+      "camp": [
+        "Jūsu sekretāre",
+        "Liepājā aiz dzeloņdrātīm joprojām ir cilvēki. Viņu sievas raksta katru nedēļu. Es vēstules lieku nepareizajā kastītē un ceru, ka jūs tās atradīsiet."
+      ],
+      "candour": [
+        "Jūsu sekretāre",
+        "Visi ziņojumi ir lieliski. Palūdzu sliktus, un arī tie bija lieliski. Varbūt kādam vajadzētu aizbraukt un paskatīties.",
+        "Uz sadaļu „Režīms”"
+      ],
+      "pillar": ["Iekšlietu ministrs", "{who} kļuvuši ļoti klusi. Tas nav labais klusums.", "Pieņemt audiencē"],
+      "door": [
+        "Jūsu šoferis",
+        "Vakar vakarā pie aizsargiem stāvēja ģenerāļa automobilis. Un aizvakar otrādi. Es tikai pieminu. Es teiktu, {p}.",
+        "Kāpēc tā?"
+      ],
+      "constitution": [
+        "Kāds vecs advokāts",
+        "Jūs solījāt Satversmi. Es nesteidzinātu. Tikai tas prasa gadus, un valstī, kurai tādas nav, nevienu nevar ievēlēt.",
+        "Uz sadaļu „Projekti”"
+      ],
+      "staffon": [
+        "Štāba priekšnieks",
+        "Ar igauņiem sākām un pusceļā apstājāmies. Puse kopīga štāba ir istaba, kurā divi cilvēki nezina, kuram runāt pirmajam.",
+        "Uz sadaļu „Projekti”"
+      ],
+      "staff": [
+        "Štāba priekšnieks",
+        "Ar Igauniju esam sabiedrotie kopš 1923. gada, un es nevarētu pateikt, kur stāvētu viņu kreisais spārns. Viņi par mūsējo arī ne.",
+        "Uz sadaļu „Projekti”"
+      ],
+      "guns": [
+        "Armijas komandieris",
+        "Ko šodien pasūtīsim, tas atnāks pēc diviem gājieniem. Es gribētu pasūtīt, pirms to dara visi pārējie.",
+        "Uz sadaļu „Aizsardzība”"
+      ],
+      "men": [
+        "Armijas komandieris",
+        "Man ir lielgabali vīriem, kuru man nav. Lielgabals pats par sevi ir tikai ļoti dārgs žoga stabs.",
+        "Uz sadaļu „Aizsardzība”"
+      ],
+      "arms": [
+        "Armijas komandieris",
+        "Man ir vīri lielgabaliem, kuru man nav. Viņi mācās ar kokiem un prot jau gluži labi.",
+        "Uz sadaļu „Aizsardzība”"
+      ],
+      "west": [
+        "Kāds jauns kapteinis",
+        "Visi mūsu plāni skatās uz rietumiem. Aiz pārskatīšanās apgriezu karti. Man liekas, jums tas jāredz.",
+        "Uz sadaļu „Projekti”"
+      ],
+      "east": ["Kāds jauns kapteinis", "Gar austrumu robežu zemē nav nekā, izņemot kartupeļus.", "Uz sadaļu „Projekti”"],
+      "unity": [
+        "Ārlietu ministrs",
+        "Valsti, kurā visiem ir vienalga, var ieņemt pa telefonu. Es kaut ko izdarītu to labā, kas tajā dzīvo.",
+        "Skatīt Maskavas aprēķinu"
+      ],
+      "sum": [
+        "Štāba priekšnieks",
+        "Mēģinājām uzrakstīt, ko uzrakstītu viņi. Sanāk {p}. Pārējiem es to neesmu rādījis.",
+        "Skatīt Maskavas aprēķinu"
+      ],
+      "suitcase": [
+        "Ārlietu ministrs",
+        "Ja kādu rītu neviens no mums nevarēs runāt, kādam ārzemēs vajadzētu tiesības to darīt. Tas prasa trīs pēcpusdienas un vienu somu.",
+        "Uz sadaļu „Projekti”"
+      ],
+      "stake": ["Finanšu ministrs", "Berlīne jau ir {x} % no visām mūsu sarunām. Tas mūs sargā. Pavada arī.", "Uz Vāciju"],
+      "reserve": [
+        "Finanšu ministrs",
+        "Rezervē monētu skaits ir {n}. Nākamajā karā tās būs tikpat vērtas, cik papīrs tādā pašā svarā.",
+        "Būvēt šeit: {region}",
+        "Uz sadaļu „Aizsardzība”"
+      ],
+      "empty": ["Finanšu ministrs", "Rezerve ir tukša. No šī brīža valdām ar šarmu.", "Skatīt budžetu"],
+      "trust": ["Saeimas priekšsēdētājs", "Kad zvanu zvanu, viņi smejas. Maijā viņi būtu raudājuši.", "Aizstāvēt Saeimu"],
+      "majority": [
+        "Frakcijas vecākais",
+        "Līdz vairākumam mums trūkst {n}. Ir valstis, kur tam vairs nav nozīmes. Es gribētu, lai mēs par tādu nekļūtu.",
+        "Uz sadaļu „Saeima”"
+      ],
+      "risk": ["Frakcijas vecākais", "Es teiktu, ka drīz balsojumā varam krist: {p}. Es ar ļaudīm parunātu.", "Kāpēc tā?"],
+      "cold": ["Frakcijas vecākais", "{who} par jūsu jokiem vairs nesmejas. Tie ies nākamie.", "Aicināt viņus vakariņās"],
+      "motion": [
+        "Partijas sekretārs",
+        "Neuzticības balsojumam izredzes ir {p}. Tad prezidents pagrieztos pret mums: {q}.",
+        "Uz sadaļu „Saeima”"
+      ],
+      "promised": [
+        "Jūsu sekretāre",
+        "Jūs solījāt, ka šogad projekts „{project}” pavirzīsies. To atceras {who}.",
+        "Uz sadaļu „Projekti”"
+      ],
+      "front": [
+        "Armijas komandieris",
+        "Viņi nāks šeit: {regions}. Tik lielas ir izredzes noturēties. Pasakiet, kur likt rezervi.",
+        "Uz sadaļu „Aizsardzība”"
+      ],
+      "fronts": [
+        "Armijas komandieris",
+        "Viņi nāks šeit: {regions}. Tik lielas ir izredzes noturēties. Rezerve man ir viena. Pasakiet, kur to likt.",
+        "Uz sadaļu „Aizsardzība”"
+      ],
+      "callup": [
+        "Armijas komandieris",
+        "Neviens nav iesaukts. Kad diena pienāks, vajadzēs trīs dienas. Viņiem vajag vienu.",
+        "Uz sadaļu „Aizsardzība”"
+      ],
+      "towns": [
+        "Labklājības ministrs",
+        "Priekšpilsētās kurina ar mēbelēm. Viņi neko nesaka, un tas man nepatīk.",
+        "Skatīt budžetu"
+      ],
+      "farms": ["Zemkopības ministrs", "Saimniecības grimst. Tā ir tāda lēna skaņa.", "Skatīt budžetu"],
+      "more": {
+        "sum": [
+          "Maskavas aprēķinu pārrēķināju vēlreiz ar asāku zīmuli. Sanāk {p}.",
+          "Kādam manam virsniekam šis skaitlis rādījās sapnī. Liku viņam pārrēķināt nomodā. Sanāk {p}.",
+          "Ja es sēdētu galda otrā pusē, es teiktu {p}. Priecājos, kad varēju no turienes piecelties."
+        ],
+        "staff": [
+          "Ja Tallinai uzbruktu šonakt, es to uzzinātu no radio. Mēs esam sabiedrotie.",
+          "Igauņi nomainījuši šifru. Zinām to tāpēc, ka vairs nevaram izlasīt. Būtu vienkāršāk, ja viņi mums pateiktu."
+        ],
+        "staffon": ["Igauņu pulkvedis jautā, vai mums vēl ir interese. Jautāja latviski. Teikumu bija iemācījies no galvas."],
+        "empty": [
+          "Rezerve ir tukša. Ieliku tajā zīmīti, lai neizskatās tik kaila.",
+          "Katru rītu man prasa, kas mums vēl ir. Es saku: drosme."
+        ],
+        "west": [
+          "Vaicāju, ko darīt, ja kāds nāk no otras puses. Man teica, ka par to mapes nav.",
+          "Bunkuri mums ir lieliski. No vairākiem paveras skats uz jūru."
+        ],
+        "suitcase": [
+          "Šifri ir seifā, zelts trijās valstīs un kuģi jūrā. Kas drīkst runāt to visu vārdā, tas nekur nav uzrakstīts.",
+          "Tā ir tikai soma. To sakravā un cer, ka pēcpusdiena izšķiesta velti."
+        ],
+        "men": ["Jaunie lielgabali stāv rindā zem pārvalkiem. Izskatās, ka gaida, lai tos kādam stāda priekšā."],
+        "arms": ["Katram trešajam ir šautene. Abiem pārējiem ir pateikts, aiz kura stāvēt."],
+        "stake": ["Ja Berlīne vairs nepirktu, man būtu par {x} % mazāk raižu un nekā ko ēst. Tas mūs sargā. Pavada arī."]
+      },
+      "calm": [
+        "Nekas nav noticis. To man arī apstiprināja.",
+        "Lejā ir delegācija. Tā atnesusi sieru un nezina, kāpēc.",
+        "Uz Finanšu ministrijas jumta sēž kaķis. Tas uz mums skatās. Zināmā veidā.",
+        "Šorīt ir ļoti kluss. Durvis atstāju vaļā, lai kāds var ienākt.",
+        "Kāds jums atsūtījis dzejoli. Tur „vadonis” atskaņots ar „adoni”. Nolēmu jūs brīdināt.",
+        "Pulkstenis hallē ir septiņas minūtes priekšā. Visi pie tā pieraduši, un vēsture arī pieradīs."
+      ],
+      "quiet": "Jau stundu neviens nav zvanījis. Ko tas nozīmē, vēl nezinu.",
+      "secretary": "Jūsu sekretāre"
+    },
+    "paper": { "told": "Kā jums ziņots", "army": "Armija", "people": "Noskaņojums", "caption": "Kādā stāvoklī ir valsts" },
+    "ending": {
+      "latvia": "Latvija",
+      "you": "Jūs",
+      "conduct": "Kā jūs turējāties",
+      "saved": "Kas pēc jums paliek",
+      "built": "Nekas nav pabeigts, toties iesākts ir daudz.",
+      "dead": "Kaujās kritušo: {n}.",
+      "told": "Ko jums stāstīja un kā bija",
+      "toldText": "Josla ir tautas noskaņojums, kā to gājienu pēc gājiena ziņoja jums. Līnija ir tas, kāds tas bija.",
+      "band": "ziņots",
+      "line": "īstenībā",
+      "vote": "Pēdējais Saeimas balsojums, 1940. gada 16. jūnijs",
+      "no": "Nē",
+      "yes": "Jā",
+      "history": "Pati vēsture: ap {n}",
+      "out": "Kas notika pēc jums, to izšķīra tie paši aprēķini un arī citi.",
+      "free": "1940. gada beigās brīvas Latvijas vairs nebija. Gandrīz visi vēsturnieki uzskata, ka pati saviem spēkiem tā izglābties nevarēja. Spēle ir laipnāka par viņiem, un jums tas jāzina.",
+      "fronts": "Jūsu pirmās lappuses",
+      "again": "Spēlēt vēlreiz",
+      "of": "no 100"
+    },
+    "belt": {
+      "star": ["Auseklis, rīta zvaigzne", "kaut kas pabeigts"],
+      "chevron": ["Skujiņa", "pārmaiņas politikā"],
+      "zigzag": ["Līklocis", "līnija, kas noturējās, vai partneris, kurš aizgāja"],
+      "jumis": ["Jumis, dubultvārpa", "kluss gājiens"],
+      "cross": ["Krusti", "kaut kas zaudēts"]
+    },
+    "help": {
+      "title": "Kā spēlēt",
+      "intro": "No rīta pēc 1934. gada 15. maija līdz 1940. gada Vecgada vakaram jūs valdāt pār Latviju vai mēģināt. Ārpusē viss notiek īstajās dienās. Cik dārgi maksās Latviju paņemt, kad pienāks laiks, tas ir jūsu ziņā.",
+      "parts": [
+        [
+          "Divi ceļi",
+          [
+            "**Krēsls.** Jūs valdāt bez parlamenta. Neviens nebalso pret jums. Neviens jums arī neko nepasaka: noskaņojumu, armiju un to omu, kas jūs tur, jums ziņo tikai robežās. Patiesība vienmēr ir šajās robežās, un, jo brīvāk ļaudis drīkst runāt, jo šaurākas tās kļūst.",
+            "**Simts.** Saeima ir izglābta, un viss notiek kā 1920.–1934. gadā: vairākumi, solījumi, vakariņas, vēlēšanas. Kā ir, to jūs zināt precīzi. Par to jāpārliecina pārējie."
+          ]
+        ],
+        [
+          "Gājiens",
+          [
+            "Sākumā pusgads, pēc tam ceturksnis, un no 1939. gada vasaras mēnesis vai divi.",
+            "Vispirms budžets, katru janvāri. Tad depešas. Tad jūsu lēmumi, divi vai trīs. Tad avīze. Uz klaviatūras 1 līdz 4 aizved pie atbildes, un Enter to apstiprina."
+          ]
+        ],
+        [
+          "Avīze",
+          [
+            "Tajā ir tas, ko zina visi. Kas runāts starp jums un to, kurš bija istabā, tas ne, bet reizēm avīze tomēr kaut ko ir saodusi. Režīma laikā tas izklausās pēc paziņojuma, brīvā avīzē pēc baumām.",
+            "Uzklikšķiniet uz zīmes, un varēsiet vēlreiz izlasīt tā gājiena avīzi un zem tās arī to, ko avīze nezināja. Visi vecie numuri ir arī izvēlnē."
+          ]
+        ],
+        [
+          "Trīs pārbaudījumi",
+          [
+            "**1939. gada rudenī** Maskava prasa bāzes. **1940. gada jūnijā** tā prasa visu. **1940. gada novembrī** tā par jums jautā Berlīnei. Ko tā skaita, var izlasīt sadaļā „Aizsardzība”.",
+            "Ja līdz tam esat izcīnījuši karu un parakstījuši mieru, jūnijā visa vietā nāk **trīs notas**. Ko atdosiet, ko atteiksiet un kā satiksiet ar Maskavu, to skaita novembrī.",
+            "Ar vienu lietu nepietiek nekad. Lielgabali sver tik, cik sver valsts aiz tiem. Draugi palīdz, ja tiem prasīts laikus. Likumīgu valsti pieklājīgi nomainīt ir grūtāk nekā vienu cilvēku."
+          ]
+        ],
+        [
+          "Kas prasa laiku",
+          [
+            "Ārzemēs pasūtīti lielgabali atnāk pēc diviem gājieniem un pēc 1939. gada septembra lielākoties nemaz. Kopīgs štābs ar Igauniju prasa četrus soļus, Satversme četrus, plāni, kas skatās uz austrumiem, trīs. Sāciet agri. Tas izskatīsies nesaprātīgi."
+          ]
+        ],
+        [
+          "Ja nonāk līdz karam",
+          [
+            "Izraugiet galveno fronti, rociet, atņemiet, ko var, un noturiet Rīgu līdz 1940. gada martam. Visus iesauc bez jūsu pavēles, un gandrīz viss pārējais pagaida. Martā būs miers, un tas kaut ko maksās. Pēc tā jūnijā neuzbrūk. Rudenī rēķina vēlreiz."
+          ]
+        ],
+        [
+          "Zīmes",
+          [
+            "No 1938. gada jūlija sadaļa „Aizsardzība” salīdzina, **kas nāktu un kas stāvētu pretī**. Jūsu armija kartē parādās, tiklīdz kādu iesaucat. No 1939. gada septembra tur ir abas armijas. Karā katrai frontei ir plāksnīte: virs svītras tie, kas nāk, zem tās tie, kas tur stāv.",
+            "Zīme nozīmē spēku, nevis galvas. Visas sver vienādi, tāpēc vienādas rindas nozīmē vienādas izredzes."
+          ],
+          [
+            ["šautene", "LV", "Jūsu armija, tik stipra, cik valsts aiz tās"],
+            ["šautene", "LV", "Vienos ziņojumos ir, citos nav. Saeima to zina labāk", ],
+            ["šautene", "EST", "Igaunija, ja tā stāv jums līdzās"],
+            ["šautene", "FIN", "Divīzijas, kurām darbu dod somi"],
+            ["trench", "LV", "Ierakumi. Pilnībā tie skaitās tikai tad, ja plāni skatās uz austrumiem"],
+            ["river", "LAND", "Daugava"],
+            ["forest", "LAND", "Apvidus, ko vieglāk aizstāvēt nekā ieņemt"],
+            ["šautene", "RED", "Sarkanā armija"],
+            ["tanks", "RED", "Tās tanki. Latvijai ir mazāk par trīsdesmit, un ar to zīmei nepietiek"]
+          ]
+        ],
+        [
+          "Divas beigas",
+          [
+            "Kas notiek ar Latviju un kas ar jums, to pastāsta atsevišķi. Valsts var krist, un jūs varat būt rīkojušies pareizi, vai otrādi. Punktos vien to nenoslēpj."
+          ]
+        ],
+        [
+          "Vēsture",
+          [
+            "Pēc katra lēmuma jums pastāsta, kā bija patiesībā. Ko izdarīja īstenībā, tas atzīmēts ar „Kā vēsturē”, kad jau esat izvēlējušies. Kad pirmoreiz nogriežaties no vēstures, viss tālākais ir izdomāts, un tā tur arī rakstīts."
+          ]
+        ],
+        [
+          "Saglabāšana",
+          ["Pārlūks jūsu spēli glabā pēc katra lēmuma. „Saglabāt” to ieraksta failā, ko var atvērt jebkurā citā datorā."]
+        ]
+      ],
+      "drive": " To var glabāt arī jūsu Google diskā.",
+      "beltTitle": "Josta",
+      "back": "Atpakaļ"
+    },
+    "sources": {
+      "title": "Vēsture un avoti",
+      "parts": [
+        "Sadaļas „Kā bija patiesībā” datumi un notikumi ir salīdzināti ar zemāk minētajiem avotiem, daži plaši zināmi fakti ņemti no vispārējām zināšanām. Skaitļi, monētas un izredzes spēles labad ir vienkāršoti. Sarunas, avīžu raksti, ministri un visas epizodes, pie kurām tā rakstīts, ir izdomāti.",
+        "„Krēslā” jūs stāvat Kārļa Ulmaņa vietā. Viņš parādās tikai ar to, ko patiešām darīja. Viņa valdība slēdza Saeimu, aizliedza partijas, cenzēja presi un internēja pretiniekus. Tā uzcēla arī skolas, aizsprostu un pārticību, ko ļaudis atcerējās. Vēsturnieki par viņu joprojām strīdas, un spēle to neizšķir.",
+        "Šajā nodaļā Latvija 1940. gadu var pārdzīvot. Vairums vēsturnieku domā, ka tas nebija iespējams vai gandrīz nebija. Tā ir spēle par to, cik vērta ir gatavošanās, nevis pārmetums tiem, kam bija jāizlemj dažās stundās, nezinot to, ko zināt jūs."
+      ],
+      "links": [
+        [, "1934. gada 15. maija apvērsums"],
+        [, "Latvijas saimniecība un finanses, 1920–1940 (angliski)"],
+        [, "Latvijas Vēstnesis: Ķeguma spēkstacija"],
+        [, "1939. gada 5. oktobra pakts"],
+        [, "Baltijas valstu okupācija, 1940"],
+        [, "Ziemas karš"],
+        [, "1940. gada 23. jūlija Vellesa deklarācija"],
+        [, "ASV Valsts departamenta dokumenti: Baltijas valstis, 1940"]
+      ],
+      "more": "Pilnais saraksts un tas, kas vēl nav skaidrs, atrodams projekta piezīmēs GitHub lapā.",
+      "mapTitle": "Karte",
+      "map": "Krasta līnijas ņemtas no „Natural Earth” (brīvi lietojami dati). Ārējās robežas un 1939. un 1940. gada pārmaiņas ir aptuvenas.",
+      "back": "Atpakaļ"
+    }
+  }
+}

@@ -1,0 +1,549 @@
+[
+  { "id": "project", "label": "Spert nākamo soli" },
+  { "id": "work", "label": "Būvēt" },
+  {
+    "id": "visit",
+    "label": "Aizbraukt turp, nevienam nesakot",
+    "desc": "Viens automobilis, bez orķestra, un kāda virtuve.",
+    "result": "Kāda veca sieva jums pasaka, cik maksā maiss miltu, ko par jums domā viņas dēls un kur nostājies jūsu šoferis. Viss noder.",
+    "more": {
+      "0": { "result": "Dzirnavnieks aptur ratu, lai jūs labāk dzirdētu. Jūs vēl neko nebijāt teikuši. Nākas teikt." },
+      "1": {
+        "result": "Jūs notur par veterinārārstu. Kamēr to noskaidro, jūs jau turat teļu un par kooperatīvo pienotavu zināt visu."
+      },
+      "2": { "result": "Skolā mācās daļskaitļus. Skolotāja prasa klasei, kas paliek pāri, ja atņem krāsni. Jūs to pierakstāt." },
+      "3": {
+        "result": "Krodziniece saka, ka jūs viņai kādu atgādināt. Ko? Vienu, kas vienmēr kavē maksājumus. Viņa domā valsti."
+      },
+      "4": { "result": "Kāds puika jums parāda tiltu, par kuru ziņots, ka tas ir salabots. Parāda no apakšas." },
+      "5": {
+        "result": "Jums piedāvā labo krēslu. Jūs apsēžaties uz sola. Pēc brīža viņi runā savā starpā, it kā jūsu tur nebūtu, un tāpēc jau jūs bijāt atbraukuši."
+      },
+      "6": {
+        "result": "Pastniekam ir sešas minūtes, un viņš izmanto visas. Viņš zina, kas vairs neraksta, kas vairs nemaksā un kas nopircis karti."
+      },
+      "7": { "result": "Ir veļas diena. Jums iedod palaga vienu galu. Kamēr tur palagu, izstāsta ļoti daudz." },
+      "8": {
+        "result": "Divi kaimiņi nav runājuši kopš 1931. gada, grāvja dēļ. Katrs jums to izskaidro. Beigās jūs esat grāvja pusē."
+      },
+      "9": { "result": "Kāds vecs vīrs prasa, vai jūs atbraucāt par pensiju. Nē. Tagad jā." }
+    },
+    "variants": [
+      {
+        "id": "war",
+        "label": "Aizbraukt pie viņiem",
+        "desc": "Viens automobilis, bez gaismām. Kas tur būs, tas pateiks, kā ir.",
+        "result": "Seržants jums prasa sērkociņus, tad datumu un tad, vai jūs esat tas, kas viņam liekas. Viņš pasaka, kā trūkst. Saraksts ir īss, un viņam bijis laiks to iemācīties no galvas.",
+        "more": {
+          "0": {
+            "result": "Šķūnī ir četrdesmit vīru un viena krāsns. Viņi pavirzās. Kāds jums atdod vietu pie krāsns, un jūs to atdodat atpakaļ."
+          },
+          "1": {
+            "result": "Telefoniste divas dienas nav nomainīta. Viņa lūdz jūs uz minūti paturēt klausuli. Jūs turat. Otrā galā kāds prasa pārsējus, un jūs to pierakstāt."
+          },
+          "2": {
+            "result": "Jūs satiekat maiznieka ratus. Šonedēļ viņš divreiz bijis zem uguns, viņš saka, un abas reizes maize jau bija samaksāta."
+          }
+        }
+      }
+    ]
+  },
+  { "id": "dinner", "label": "Pieņemt viņus audiencē", "desc": "Stunda, fotogrāfija un iespēja viņiem kaut ko pateikt." },
+  { "id": "appoint", "label": "Iecelt" },
+  {
+    "id": "plain",
+    "label": "Braukt bez orķestra",
+    "desc": "Nedēļa trešās klases vagonos parastā cepurē. Jums šo to pateiks.",
+    "result": "Lēnajā vilcienā kāds vīrs jums gari izskaidro, kas valdībai nav kārtībā. Četrās vietās no sešām viņam ir taisnība.",
+    "headline": "NAV ZINĀMS, KUR IR VADONIS",
+    "body": "Sabiedrisko lietu ministrija ir pārliecināta, ka kaut kur viņš ir.",
+    "more": {
+      "0": {
+        "result": "Jums lūdz palīdzēt uznest skapi. Uz kāpnēm jūs uzzināt, cik maksā ogles, un augšā, ko par to saka ļaudis.",
+        "headline": "KUNGS AR SKAPI",
+        "body": "Manīts kādās kāpnēs Maskavas priekšpilsētā. Viņš bija pie apakšējā gala."
+      },
+      "1": {
+        "result": "Trešajā klasē kāda sieviete jums atdod pusi savas maizītes un visas savas domas.",
+        "headline": "DOMĀ, KA VADONIS IR KĀDĀ VILCIENĀ",
+        "body": "Dzelzceļš lūdz visus pasažierus parastās cepurēs pateikt, vai viņi tas nav."
+      },
+      "2": {
+        "result": "Visu rītu jūs stāvat rindā pēc petrolejas. Neviens jūs nepazīst. Tik ilgi ar jums neviens nav runājis visu gadu.",
+        "headline": "RINDA PĒC PETROLEJAS",
+        "body": "Tā gāja ātrāk nekā parasti. Neviens nezina, kāpēc."
+      }
+    }
+  },
+  {
+    "id": "parade",
+    "needs": "Šajā gadalaikā neviens ar lāpu laukā nestāv. Ir maijs, Jāņi, raža un 18. novembris.",
+    "label": "Rīkot svētkus",
+    "desc": "Lāpas, kvieši, kori, jūs. Izdodas katru reizi. Tur jau tā vaina.",
+    "result": "Gavilē sešdesmit tūkstoši. Pēc tam jūs jautājat kādam ierēdnim, vai viņi to domāja no sirds. „Visi,” viņš atbild, pirms jautājums galā.",
+    "headline": "NEAIZMIRSTAMI PĻAUJAS SVĒTKI",
+    "body": "Tie bija neaizmirstamāki par pērnajiem, un nākamie būs vēl neaizmirstamāki.",
+    "more": {
+      "0": {
+        "result": "Maza meitene ar vārpu kūli rokās aizmirst dzejoli. Kādu brīdi viņa skatās uz jums un tad saka: „Tas bija ļoti garš.” Neko citu no tās dienas neviens neatceras.",
+        "body": "Tie salīdzināti ar pērnajiem. Uzvarējuši abi."
+      },
+      "1": {
+        "result": "Lāpas iededz, kori dzied, un vējš pagriežas. Pēc tam paskaidro, ka dūmi bijuši spontāni.",
+        "body": "Tie ilga, līdz beidzās. Agrāk neviens neaizgāja."
+      },
+      "2": {
+        "result": "Līst. Neviens neiet mājās. Gribētos domāt, ka tas ir jūsu dēļ. Kāds nolicis nezin kur vārtu atslēgu.",
+        "body": "Laiks bija brīdināts."
+      }
+    },
+    "variants": [
+      {
+        "id": "midsummer",
+        "desc": "Ugunskuri, alus, ozollapas, kori, jūs. Izdodas katru reizi. Tur jau tā vaina.",
+        "headline": "NEAIZMIRSTAMI JĀŅI"
+      },
+      {
+        "id": "may",
+        "desc": "Lāpas, karogi, kori, jūs. Gadadiena naktij, kurā jūs visus izglābāt no viņiem pašiem. Katru gadu izdodas mazliet sliktāk.",
+        "headline": "NEAIZMIRSTAMAIS PIECPADSMITAIS MAIJS"
+      },
+      {
+        "id": "restored",
+        "desc": "Lāpas, kvieši, kori, jūs, un tagad arī opozīcijas līderis. Joprojām izdodas. Viņam arī.",
+        "result": "Atnāk sešdesmit tūkstoši, un iepriekš neviens viņus nav saskaitījis. Opozīcijai ir sava būda, un tur pārdod desas. No tās jums sauc starpā, pantos.",
+        "more": {
+          "0": { "result": "Šogad opozīcija atvedusi savu orķestri. Tas spēlē to pašu maršu, ko jūsējais, tikai pustakti ātrāk." }
+        },
+        "body": "Bija trīs runas, divas no tām pret valdību. Desas slavēja visas partijas."
+      },
+      {
+        "id": "firstofmay",
+        "desc": "Karogi, kori, jūs. Gadadiena tai 1920. gada dienai, kad sanāca Satversmes sapulce. Otru gadadienu, divas nedēļas vēlāk, neviens nepiemin.",
+        "headline": "NEAIZMIRSTAIS PIRMAIS MAIJS",
+        "body": "Pirms divdesmit gadiem sanāca Satversmes sapulce. Daži no tiem, kas tajā sēdēja, bija klāt. Viens teica runu."
+      },
+      {
+        "id": "november",
+        "desc": "Lāpas, karogi, kori, jūs. Izdodas katru reizi. Tur jau tā vaina.",
+        "headline": "NEAIZMIRSTAMAIS ASTOŅPADSMITAIS NOVEMBRIS"
+      }
+    ]
+  },
+  {
+    "id": "portrait",
+    "label": "Atļaut jūsu ģīmetni katrā klasē",
+    "desc": "Viņi tik jauki lūdza.",
+    "result": "Pēc mēneša jūs no augšas skatāties uz katru bērnu Latvijā. Tik maz jūs viņus vēl nekad neesat redzējuši.",
+    "headline": "ĢĪMETNE KATRĀ KLASĒ",
+    "body": "Tā ir labā, ar kviešiem."
+  },
+  {
+    "id": "freepaper",
+    "label": "Vienai avīzei ļaut rakstīt, ko grib",
+    "desc": "Vienai. Izmēģinājuma pēc. Jums tas ļoti nepatiks.",
+    "result": "Pirmajā numurā teikts, ka svētki bija par garu, ka sviests ir par dārgu un ka jūs esat pieņēmušies svarā. Jūs pārbaudāt. Avīze ir labi informēta.",
+    "headline": "KAUT KAS IR NODRUKĀTS",
+    "body": "Lasītāju rinda apliecās ap visu kvartālu. Vairāki gribēja zināt, vai tas ir atļauts."
+  },
+  {
+    "id": "wireless",
+    "label": "Runāt radio",
+    "desc": "Divdesmit minūtes. Neviens nevar pārtraukt, un tur jau tā nelaime.",
+    "result": "Jūs runājat labi. Kā vienmēr. Kādā Rīgas dzīvoklī kāds jūs izslēdz, un to jūs nekad neuzzināsiet.",
+    "more": {
+      "0": {
+        "result": "Divdesmit minūtes jūs lasāt. Skaņotājs saka, ka bijis ļoti skaidri. Jūs jautājat, vai bija labi. Viņš saka, ka bijis ļoti skaidri."
+      },
+      "1": { "result": "Klusuma brīžos dzirdams pulkstenis. Vairāki atraksta, ka pulkstenis viņiem paticis." },
+      "2": { "result": "Kādās lauku mājās veca sieva pārējiem liek noņemt cepures. Pēc tam viņa prasa, kas tas bija." }
+    }
+  },
+  {
+    "id": "guardmoney",
+    "label": "Dot aizsargiem jaunas šautenes",
+    "desc": "Viņi gribētu būt tikpat svarīgi kā armija. Armijai tas nepatiktu.",
+    "result": "Visā valstī saimnieki uz virtuves galda tīra jaunas šautenes. Virsnieku klubs spriež, vai tas ir apvainojums, un atzīst, ka ir.",
+    "variants": [
+      {
+        "id": "war",
+        "desc": "Viņi jau ir frontē, ar to, kas bija mājās.",
+        "result": "Visā valstī saimnieki uz virtuves galda tīra jaunas šautenes. Tad aizpogā mēteļus."
+      }
+    ]
+  },
+  {
+    "id": "reshuffle",
+    "label": "Pārkārtot koalīciju",
+    "desc": "Kādu pieņemt, kādu palaist vai abi reizē. Palaistie to atcerēsies."
+  },
+  { "id": "dine", "label": "Aicināt vakariņās", "desc": "Republiku joprojām pārvalda starp zupu un kafiju." },
+  {
+    "id": "speech",
+    "label": "Pateikt valstij, kā ir",
+    "desc": "Kur ir parlaments, tur to var, jo kāds tāpat pateiktu.",
+    "result": "Jūs pasakāt, kas ir zināms, kas nav un ko tas maksās. Opozīcija to nosauc par biedēšanu un nobalso par.",
+    "more": {
+      "0": {
+        "result": "Jūs to izskaidrojat ar karti, rādāmkoku un bez īpašības vārdiem. Nākamajā rītā Rīgā vairs nevar nopirkt nevienu karti."
+      },
+      "1": { "result": "„Tas ir viss?” kāds jautā no balkona. Jūs atbildat, ka nē, un pasakāt pārējo." },
+      "2": { "result": "Runas vidū nodziest lampas. Jūs pabeidzat tumsā. Pēc tam ļaudis saka, ka tā bijusi labākā daļa." }
+    }
+  },
+  {
+    "id": "members",
+    "label": "Aprūpēt partiju",
+    "desc": "Nodaļas, biedru naudas, kongress ar bufeti.",
+    "result": "Trīs simti delegātu vienojas par rezolūcijas tekstu. Bufetē tādu grūtību nebija.",
+    "more": {
+      "0": {
+        "result": "Pieņem rezolūciju pret pērno rezolūciju. Abas ierosinājis viens un tas pats delegāts, un pateicās viņam divreiz."
+      }
+    }
+  },
+  {
+    "id": "defend",
+    "label": "Atklāti aizstāvēt parlamentu",
+    "desc": "Starp Somiju un Čehoslovākiju tas tagad ir vienīgais. Daži domā, ka tas kaut ko pierāda.",
+    "result": "„Viņiem visu izlemj viens vīrs,” saka balss no zāles gala. „Un kas viņam pasaka, ja viņš kļūdās?” jūs jautājat. Kādu brīdi ir kluss.",
+    "more": {
+      "0": {
+        "result": "Pieceļas kāds vecs vīrs un saka, ka balsojis četrpadsmit reizes un četrpadsmit reizes vīlies. Viņš gribētu, lai viņam prasa vēl."
+      }
+    }
+  },
+  {
+    "id": "officers",
+    "label": "Vakariņot ar virsniekiem",
+    "desc": "Daži no viņiem bija smagajās mašīnās. Visi zina, kuri.",
+    "result": "Pēc zupas iestājas garš klusums. Tad kāds majors saka, ka viņam teikts, tās esot mācības. Labākas sarunas jums tajā namā nav bijis.",
+    "more": { "0": { "result": "Sāli esat paņēmuši savu. Kāds iesmejas un pēc brīža jau viss galds." } },
+    "variants": [
+      {
+        "id": "war",
+        "label": "Aizbraukt paēst ar virsniekiem",
+        "desc": "Daži no viņiem bija smagajās mašīnās. Tam vairs nav nozīmes.",
+        "result": "Ir zupa, skolā, kājās stāvot. Majors, kurš 1934. gadā sēdēja smagajā mašīnā, atdod jums krēslu. Neviens par to neko nesaka."
+      }
+    ]
+  },
+  { "id": "motion", "label": "Izteikt neuzticību", "desc": "Ja izdosies, prezidents droši vien pagriezīsies pret jums." },
+  {
+    "id": "tour",
+    "label": "Apbraukāt valsti ar sūdzību sarakstu",
+    "desc": "Saraksts ir tas pats, kas 1928. gadā. Ļaudis priecājas to redzēt.",
+    "result": "Mājās atgriežaties ar iesnām, šķiņķi un par kādu vietu vairāk."
+  },
+  {
+    "id": "resign",
+    "label": "Atkāpties principa dēļ",
+    "desc": "Partija jūs par to mīlēs. Rakstāmgalds jau piektdien būs kādam citam."
+  },
+  {
+    "id": "train",
+    "label": "Saukt rezervistus uz vasaras mācībām",
+    "desc": "Divas nedēļas laukā. Kur ir drošinātājs, viņi aizmirsuši un priecāsies, ka parāda.",
+    "result": "Divpadsmit tūkstoši vīru guļ teltīs, ēd zirņus un sūdzas. Otrajā ceturtdienā viņi jau sāk līdzināties armijai.",
+    "more": {
+      "0": {
+        "result": "Tie paši divpadsmit tūkstoši, tie paši zirņi. Šoreiz drošinātāju viņi atrod paši, un daži atrod arī ienaidnieku, kam ir balts apsējs."
+      },
+      "1": { "result": "Kāds bataljons ieņem pakalnu, kas pieder bīskapam. Viņš tos uzcienā ar kafiju un postījumu sarakstu." }
+    },
+    "variants": [
+      {
+        "id": "winter",
+        "label": "Saukt rezervistus uz ziemas mācībām",
+        "desc": "Divas nedēļas sniegā. Kur ir drošinātājs, viņi aizmirsuši un priecāsies par krāsni.",
+        "result": "Divpadsmit tūkstoši vīru guļ šķūņos, ēd zirņus un sūdzas. Otrajā ceturtdienā viņi jau sāk līdzināties armijai vai vismaz ļoti daudziem cilvēkiem, kas prot slēpot vienā virzienā."
+      },
+      {
+        "id": "spring",
+        "label": "Saukt rezervistus uz pavasara mācībām",
+        "desc": "Divas nedēļas dubļos. Kur ir drošinātājs, viņi aizmirsuši un priecāsies, ka parāda.",
+        "result": "Divpadsmit tūkstoši vīru guļ teltīs, ēd zirņus un žāvē zeķes. Otrajā ceturtdienā viņi jau sāk līdzināties armijai."
+      },
+      {
+        "id": "autumn",
+        "label": "Saukt rezervistus uz rudens manevriem",
+        "desc": "Divas nedēļas lietū. Kur ir drošinātājs, viņi aizmirsuši un priecāsies, ka parāda.",
+        "result": "Divpadsmit tūkstoši vīru guļ šķūņos, ēd zirņus un sūdzas. Otrajā ceturtdienā viņi jau sāk līdzināties armijai."
+      },
+      { "id": "peace", "desc": "Divas nedēļas. Vecie nav aizmirsuši neko. Jāparāda ir jaunajiem." },
+      {
+        "id": "called",
+        "label": "Turpināt mācības",
+        "desc": "Viņi tur jau stāv. Labāk noguruši nekā garlaikoti.",
+        "result": "Vienam un tam pašam pakalnam viņi uzbrūk pirmdien, trešdien un piektdien. Otrajā nedēļā pakalns padodas."
+      },
+      {
+        "id": "war",
+        "label": "Apmācīt jauniesauktos aiz frontes",
+        "desc": "Desmit dienas pie kāda, kas tur jau bijis. Ar desmit dienām nepietiek. Vairāk nav.",
+        "result": "Seržants ar pārsietu roku rāda, kā nogulties. Viņš liek to darīt, līdz satumst. To viņi atcerēsies, un viņu arī."
+      }
+    ]
+  },
+  {
+    "id": "guns",
+    "label": "Pasūtīt lielgabalus ārzemēs",
+    "desc": "Atnāk pēc diviem gājieniem. Ja līdz tam pasaulē ir karš, vairums neatnāk.",
+    "result": "Pasūtījumu paraksta četros eksemplāros. Ražotājs pateicas un ieliek jūs rindā aiz visiem pārējiem, kas lasījuši avīzi.",
+    "more": {
+      "0": { "result": "Pārdevējs atritina katalogu. Ceturtajā lappusē ir lielgabals, ko jau pasūtījāt. Tagad tas ir dārgāks." },
+      "1": {
+        "result": "Jūs pasūtāt trijās valstīs, lai nebūtu atkarīgi no vienas. Visas trīs atraksta, ka gaida kādu detaļu no abām pārējām."
+      }
+    }
+  },
+  {
+    "id": "dig",
+    "label": "Rakt",
+    "desc": "Ierakumi, bunkuri, prettanku grāvji. Visvairāk tie palīdz, ja plāni skatās uz to pašu pusi, uz kuru tie.",
+    "result": "Līst. Ierakumi pildās. Sapieri saka, ka arī tas ir šķērslis.",
+    "more": {
+      "0": { "result": "Saimnieki grib zināt, kas to pēc tam aizbērs. Jūs sakāt: ceru, ka kādreiz man to prasīs." },
+      "1": { "result": "Atrod 1916. gada zābaku, lielgabala lodi, kurai neviens nevar noteikt vecumu, un ļoti daudz ūdens." },
+      "2": { "result": "Viens bunkurs ir gatavs. No tā paveras lielisks skats uz otru bunkuru." }
+    },
+    "variants": [
+      {
+        "id": "winter",
+        "label": "Aizgāzt ceļus ar kokiem",
+        "desc": "Zeme ir sasalusi, un rakt nevar neviens. Bet ceļu var aizgāzt arī tad.",
+        "result": "Visu nedēļu skan cirvji. Mežsargi saka, ka priežu žēl, un izmeklē labākās."
+      }
+    ]
+  },
+  {
+    "id": "inspect",
+    "label": "Pārbaudīt kādu pulku bez brīdinājuma",
+    "desc": "Šajā gājienā redzēsiet armiju, kāda tā ir. Redzēs arī pulka komandieris.",
+    "result": "Puse ložmetēju ir sarakstā, otra puse šķūnī. Jūs pārskaitāt visus. Pulkvedis skaita līdzi, mazliet atpaliekot.",
+    "more": {
+      "0": {
+        "result": "Šoreiz lielgabali ir visi. Zirgu nav. Pulkvedis saka, ka tie aizdoti ražas laikam un ka viņš tieši gribējis rakstīt."
+      }
+    }
+  },
+  {
+    "id": "quiet",
+    "label": "Iesaukt klusām",
+    "desc": "Pastkartes, ne plakāti. „Mācības.” Katru mēnesi tas maksā noskaņojumu un ražu, un to redz.",
+    "result": "Trīsdesmit seši tūkstoši pastkaršu. Pasts neko neprasa. Ciemos zirgi paliek stāvam pagalmos."
+  },
+  {
+    "id": "loud",
+    "label": "Mobilizēt",
+    "desc": "Visus. Visi baznīcu zvani. Neviens to nenoturēs ne par ko citu.",
+    "result": "Trešajā dienā septiņas divīzijas stāv tur, kur tām pēc saraksta jāstāv. Visvairāk pārsteigts ir saraksta autors.",
+    "headline": "MOBILIZĀCIJA",
+    "body": "No 1899. līdz 1918. gadam dzimušajiem ierasties ar karoti un maizi divām dienām."
+  },
+  {
+    "id": "standdown",
+    "label": "Laist viņus mājās",
+    "desc": "Jāsavāc siens.",
+    "result": "Šautenes viņi nodod, karotes patur.",
+    "variants": [
+      { "id": "winter", "desc": "Mājās neviens nav saskaldījis malku." },
+      { "id": "spring", "desc": "Laiks sēt." },
+      { "id": "autumn", "desc": "Kartupeļi vēl ir zemē." },
+      {
+        "id": "peace",
+        "label": "Vest viņus mājās",
+        "result": "Šautenes viņi nodod. Katrā stacijā ļaudis iet gar vilcienu un skatās vagonos, līdz pēdējam."
+      }
+    ]
+  },
+  { "id": "counter", "label": "Atņemt atpakaļ", "desc": "Ar visu, kas var paiet. Vienreiz gājienā." },
+  {
+    "id": "geneva",
+    "label": "Lūgt palīdzību Ženēvai",
+    "desc": "Viņi kādu izslēgs. Nekrologiem tas palīdzēs, un mazliet arī munīcijai.",
+    "result": "Tautu Savienība atzīst, ka jums uzbrukts. Pie tāda paša secinājuma bijāt nonākuši arī jūs.",
+    "headline": "ŽENĒVA NOSODA",
+    "body": "Nekā stiprāka Ženēvai nav, un tas bija vienbalsīgi."
+  },
+  {
+    "id": "volunteers",
+    "label": "Atvērt ieroču noliktavas brīvprātīgajiem",
+    "desc": "Sociāldemokrāti, skauti, viens koris. Iedot viņiem šautenes un cerēt, ka esat bijuši laba valdība.",
+    "result": "Rinda apliecas ap visu kvartālu. Priekšgalā stāv vīrs, ko jūs reiz likāt apcietināt. Viņš prasa kaut ko tālšāvīgāku.",
+    "headline": "PIE IEROČU NOLIKTAVĀM RINDAS",
+    "body": "Jaunākajam bija piecpadsmit, un viņu aizsūtīja mājās. Viņš atgriezās divreiz.",
+    "variants": [
+      {
+        "id": "saeima",
+        "result": "Rinda apliecas ap visu kvartālu. Priekšgalā stāv vīrs, kurš divdesmit gadu balsojis pret jums. Viņš prasa kaut ko tālšāvīgāku."
+      }
+    ]
+  },
+  {
+    "id": "gb-guns",
+    "label": "Pirkt no britiem, uz parāda",
+    "desc": "Lauka lielgabali un Vikersa ložmetēji, ja britu armija var atlicināt. Tai pašai sāk tos gribēties.",
+    "win": {
+      "result": "Jūs dabūjat divas baterijas, simt ložmetēju un neparasti laipnu rēķinu.",
+      "headline": "LIELGABALI NO LIELBRITĀNIJAS",
+      "body": "Tur ir divas baterijas, simt ložmetēju un ļoti laipns rēķins."
+    },
+    "lose": { "result": "Viņa Majestātes valdībai ļoti žēl. Ir saraksts, un Ēģipte tajā ir pirms jums." }
+  },
+  {
+    "id": "gb-bacon",
+    "label": "Palikt angļu brokastu galdā",
+    "desc": "Viņi ņems visu jūsu bekonu, ja jūs ņemsiet viņu ogles.",
+    "result": "Bekons iet uz vienu pusi, ogles uz otru. Ziemeļjūras vidū kuģi viens otru sveicina.",
+    "headline": "ANGLIJA ŅEMS MŪSU BEKONU"
+  },
+  {
+    "id": "ee-secrets",
+    "needs": "Viņiem tagad ir padomju viesi, un tie klausītos līdzi.",
+    "label": "Apmainīties ar noklausīto",
+    "desc": "Svešas radiogrammas lasāt jūs abi. Salīdzinājuši nekad neesat.",
+    "result": "Izrādās, jūs abi lasāt tās pašas padomju telegrammas un nepareizi uzminat tos pašus vārdus.",
+    "more": { "0": { "result": "Kopā jums tagad ir katrs otrais vārds. Tā ir vai nu pavēle tanku brigādei, vai zupas recepte." } },
+    "variants": [
+      {
+        "id": "war",
+        "desc": "Viņi dzird Ļeņingradas pusi, jūs Pleskavas pusi.",
+        "result": "Otrajā naktī ir jau viens galds, viena lampa un divas vārdnīcas."
+      }
+    ]
+  },
+  {
+    "id": "ee-week",
+    "label": "Rīkot draudzības nedēļu",
+    "desc": "Kori, futbols, kopīga siera izstāde.",
+    "result": "Futbolā jūs zaudējat, sierā uzvarat. Abas puses domā, ka bijušas augstsirdīgas.",
+    "more": {
+      "0": { "result": "Šoreiz futbolā uzvarat, sierā zaudējat. Par sieru notiek izmeklēšana." },
+      "1": {
+        "result": "Kori dzied viens otra dziesmas. Igauņi prasa, ko nozīmē „līgo”, un viņiem to skaidro, plaši, līdz rītam."
+      }
+    }
+  },
+  {
+    "id": "fi-officers",
+    "label": "Sūtīt desmit kapteiņus mācīties slēpot",
+    "desc": "Un visu pārējo, ko somi dara mežā.",
+    "result": "Mājās viņi atgriežas tievāki, klusāki, un mežā viņus grūti atrast."
+  },
+  {
+    "id": "fi-winter",
+    "label": "Palīdzēt somiem un klusēt",
+    "desc": "Zāles, segas un tas, ko jūsu klausītāji dzird naktīs.",
+    "needs": "Jums ir pašiem savs karš.",
+    "result": "Katru vakaru deviņos uz ziemeļiem aiziet ziņa: cik bumbvedēju pacēlušies un kad. Helsinkos sirēnas ieslēdz mazliet agrāk.",
+    "variants": [
+      { "id": "guests", "desc": "Zāles, segas un tas, ko jūsu klausītāji dzird no padomju bāzēm, kas nejauši ir jūsu pašu zemē." }
+    ]
+  },
+  {
+    "id": "se-guns",
+    "label": "Pirkt zviedru lielgabalus",
+    "desc": "Dārgi, labi un no tuvākā jūras krasta. Daļa atnāktu pat kara laikā.",
+    "result": "Lielgabalu izrāda, šaujot pa mērķi, ko velk lidmašīna. Pēc tam mērķa vairs nav, un sākas saruna par auklu.",
+    "headline": "ZVIEDRU MAŠĪNAS LATVIJAI",
+    "body": "Lauksaimniecības mašīnas, tādā nozīmē, ka tās stāvēs uz lauka.",
+    "more": {
+      "0": {
+        "result": "Inženieris, kas jūs izvadā, atvainojas par troksni. Viņš gribēja būvēt tiltus.",
+        "headline": "KASTES NO KARLSKŪGAS",
+        "body": "Tajās esot rezerves daļas kaut kam, kas vēl nav atnācis."
+      },
+      "1": {
+        "result": "Šoreiz neko nerāda. „Jūs jau redzējāt,” saka zviedrs. „Klusāks tas nav kļuvis.”",
+        "headline": "VĒL VIENS KUĢIS NO ZVIEDRIJAS",
+        "body": "Ūdenī tas gulēja dziļāk, nekā gulētu ar kokiem."
+      }
+    },
+    "variants": [
+      {
+        "id": "war",
+        "desc": "Dārgi, labi un no tuvākā jūras krasta. Šoreiz viņi zina, kam tas vajadzīgs.",
+        "result": "Neviens neko nerāda. Tos iekrauj tajā pašā vakarā, kuģī, kas bija atbraucis pēc kokiem.",
+        "headline": "LIELGABALI NO ZVIEDRIJAS",
+        "body": "Tie atnāca zem dēļiem. Arī dēļi ir gaidīti."
+      }
+    ]
+  },
+  {
+    "id": "se-loan",
+    "label": "Aizņemties vienpadsmit miljonus kronu",
+    "desc": "Aizsprostam, tā rakstīts papīrā. Trīs monētas tūlīt, viena gadā tik ilgi, kamēr būs gadi.",
+    "result": "Viņi aizdod. Katru pavasari atbrauc kāds zviedrs apskatīt upi, un upe uzvedas labi."
+  },
+  {
+    "id": "lt-smile",
+    "label": "Kaut kur nostāties viņu pusē",
+    "desc": "Tai nav jābūt Viļņai. Būtu labāk, ja tā būtu Viļņa.",
+    "result": "Jūs atklāti pasakāt, ka dažas robežas ir jaunākas nekā citas. Kauņā jūsu vārdā nosauc ielu, pagaidām."
+  },
+  {
+    "id": "pl-hands",
+    "needs": "Šogad jau par vēlu. Viņi jāaicina, pirms gatavs siens.",
+    "label": "Laist iekšā laukstrādniekus",
+    "desc": "Desmitiem tūkstošu poļu roku saimniecībām, kuru pašu dēli aizgājuši uz Rīgu par ierēdņiem.",
+    "result": "Jūnijā viņi atnāk ar sainīšiem un oktobrī aizbrauc ar velosipēdiem. Vairāki neaizbrauc, un ir kāzas."
+  },
+  {
+    "id": "pl-staff",
+    "label": "Runāt ar poļu štābu",
+    "desc": "Par to, ko katrs darītu pirmajā dienā. Sadusmos Kauņu, Berlīni un Maskavu, tādā secībā.",
+    "result": "Viņiem ir plāns karam ar Krieviju un plāns karam ar Vāciju. Jūs jautājat par abiem reizē. Kāds atver logu."
+  },
+  {
+    "id": "de-trade",
+    "label": "Pārdot Berlīnei vairāk no visa",
+    "desc": "Sviests, lini, finieris un ieradums, ka to visu vajag. Kas Berlīnei vajadzīgs, to tā negrib redzēt svešās rokās.",
+    "result": "Maksā iesaldētās markās, un par tām var pirkt vācu mašīnas, vācu aspirīnu un vācu padomus.",
+    "more": {
+      "0": { "result": "Viņi paņem visu un jautā, vai ir vēl. Ir. Viņi jautā, vai ir vairāk par to." },
+      "1": { "result": "Kāda delegācija skaita jūsu cūkas. Skaita divreiz, un otrajā reizē saskaita arī saimniekus." }
+    },
+    "variants": [
+      {
+        "id": "war",
+        "desc": "Pa jūru, naktī, garām mīnām. Atnāk apmēram puse. Kas Berlīnei vajadzīgs, to tā negrib redzēt svešās rokās.",
+        "result": "Par to, kas atnācis, viņi samaksā un saka, ka viņiem ļoti žēl. Kā žēl, to nesaka."
+      }
+    ]
+  },
+  {
+    "id": "de-cool",
+    "label": "Mazliet mazāk vajadzēt Berlīni",
+    "desc": "Sviestu pārdot citur un atrast citu aspirīnu.",
+    "result": "Berlīne jautā, vai kas noticis. Jūs atbildat, ka viss ir tālu no tā, un meklējat ko tālāku."
+  },
+  {
+    "id": "ru-trade",
+    "label": "Izpildīt Maskavas pasūtījumu",
+    "desc": "Dzelzceļa vagoni, cūkas un telefona centrāles. Maksā dienu dienā.",
+    "result": "Vagonus pieņem vīrs, kurš divreiz izmēra sliežu platumu un ieraksta to citā kladē.",
+    "variants": [
+      {
+        "id": "peace",
+        "label": "Parakstīt tirdzniecības līgumu ar Maskavu",
+        "desc": "Dzelzceļa vagoni un cūkas, kā agrāk. Maksā dienu dienā. Ko par to domā mājās, nevienam nav prasīts.",
+        "result": "Paraksta mazā istabā bez fotogrāfiem. Atbrauc tas pats vīrs un divreiz izmēra sliežu platumu."
+      }
+    ]
+  },
+  {
+    "id": "ru-border",
+    "label": "Ierosināt robežas starpgadījumu komisiju",
+    "desc": "Lai tad, kad tāds būs, būtu arī veidlapa.",
+    "result": "Maskava piekrīt. Komisija tiekas pie galda, kas pa pusei stāv katrā valstī. Ar krēsliem ir grūtības.",
+    "variants": [
+      {
+        "id": "peace",
+        "label": "Izveidot robežas komisiju",
+        "desc": "Līgums tādu paredz. Tā visu līniju noies kājām un strīdēsies par katru grāvi.",
+        "result": "Komisija tiekas pie galda, kas pa pusei stāv katrā valstī. Krēslus neviens nav paņēmis, lai būtu īsi. Īsi nav."
+      }
+    ]
+  }
+]

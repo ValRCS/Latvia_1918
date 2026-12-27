@@ -1,0 +1,23 @@
+{
+  "kurzeme": {
+    "name": "Kurzeme",
+    "town": "Liepāja",
+    "about": "Rietumu piekraste. Liepājas osta neaizsalst, un tas nozīmē maizi, šautenes un ceļu prom."
+  },
+  "zemgale": {
+    "name": "Zemgale",
+    "town": "Jelgava",
+    "about": "Līdzenā, treknā labības zeme aiz Daugavas. Viegli apstrādāt, grūti aizstāvēt."
+  },
+  "riga": { "name": "Rīga", "town": "Rīga", "about": "Galvaspilsēta. Kam ir Rīga, tas skaitās. Bet Rīga arī grib ēst." },
+  "vidzeme": {
+    "name": "Vidzeme",
+    "town": "Cēsis",
+    "about": "Pakalni un meži no Rīgas līdz Igaunijas robežai, un Valka ar savu dzelzceļa mezglu, par kuru jāstrīdas."
+  },
+  "latgale": {
+    "name": "Latgale",
+    "town": "Daugavpils",
+    "about": "Katoļu austrumi, kas ilgi dzīvojuši šķirti no pārējās Latvijas. Bez Latgales republika nav pabeigta."
+  }
+}

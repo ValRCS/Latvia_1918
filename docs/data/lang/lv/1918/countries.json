@@ -1,0 +1,76 @@
+{
+  "britain": {
+    "name": "Lielbritānija un sabiedrotie",
+    "capital": "Londona",
+    "about": "Karakuģi Baltijas jūrā, amerikāņu maize kuģu tilpnēs un miera konference Parīzē. Jums jūt līdzi un neko nesola.",
+    "offers": "Karakuģi, šautenes, amerikāņu milti, aizdevumi un balss Parīzē",
+    "envoyLabel": "Klauvēt pie durvīm Londonā un Parīzē",
+    "envoy": "Stāstīt par Latviju ministriem, avīzēm un katram miera konferences dalībniekam, kuram gadās brīva ceturtdaļstunda.",
+    "envoyWin": "Kāds ministra palīgs pats, bez priekšā teikšanas, atrod Latviju globusā. Lieta kustas.",
+    "envoyLose": "Delegācija augu dienu nosēž Parīzē gaitenī, kopā ar vēl sešām tautām."
+  },
+  "estonia": {
+    "name": "Igaunija",
+    "capital": "Tallina",
+    "about": "Karo ar to pašu Sarkano armiju un ir dažus mēnešus priekšā. Noderīgākais sabiedrotais, kas gan arī grib Valku.",
+    "offers": "Bruņuvilcieni un kopīga fronte, par cenu, ko sauc Valka",
+    "envoy": "Runāt ar Igaunijas valdību par kopīgu fronti.",
+    "envoyWin": "Tallina piekrīt, ka divas mazas armijas ir labāk nekā viena, un dod to rakstiski.",
+    "envoyLose": "Sūtni pacienā ar kafiju, līdzjūtību un karti, kurā Valka jau ir Igaunijā."
+  },
+  "germany": {
+    "name": "Vācija",
+    "capital": "Berlīne",
+    "about": "Rietumos sakauta, austrumos joprojām bruņota. Sabiedrotie grib, lai tās karaspēks valda Sarkano armiju. Tās virsniekiem ir pašiem savi plāni.",
+    "offers": "Ieroči un algoti karavīri, tikai jāskatās, kam vēl tie pieder",
+    "envoy": "Runāt ar Berlīni tieši, ģenerāļiem pāri galvām.",
+    "envoyWin": "Berlīne apgalvo, ka ģenerāļi klausot. Tieši to pašu ģenerāļi apgalvo Berlīnei.",
+    "envoyLose": "Berlīne jūs sūta pie vietējā komandiera. Vietējais komandieris jūs sūta uz Berlīni."
+  },
+  "lithuania": {
+    "name": "Lietuva",
+    "capital": "Kauņa",
+    "about": "Valda no Kauņas, un trūkst tur tā paša, kā jums. Ziemeļu pilsētiņas pilnas ar vāciešiem, kas mājās nav aizgājuši.",
+    "offers": "Palīdzība pret vāciešiem un tranzīta nauda Liepājai",
+    "envoy": "Salīdzināt ar Kauņu piezīmes par robežām, dzelzceļiem un vāciešiem.",
+    "envoyWin": "Kauņa ir laipna. Jūs esat vienisprātis par visu, tikai ne par to, kur ir robeža, un to atliekat.",
+    "envoyLose": "Sarunas iestrēgst pie muitas posteņa, kuru kartē nevar atrast ne viena, ne otra puse."
+  },
+  "poland": {
+    "name": "Polija",
+    "capital": "Varšava",
+    "about": "Tieši pāri Daugavai, pretī Daugavpilij, stāv lielākā pretlielinieku armija visā apkaimē. Ar Lietuvu tā ir uz nažiem.",
+    "offers": "Šautenes un armija tieši blakus Latgalei",
+    "envoy": "Nodibināt sakarus ar poļu virspavēlniecību.",
+    "envoyWin": "Poļu virspavēlniecību interesē Daugavpils, un jūs arī.",
+    "envoyLose": "Varšava ir pieklājīga un aizņemta ar lielāku karu."
+  },
+  "sweden": {
+    "name": "Zviedrija",
+    "capital": "Stokholma",
+    "about": "Neitrāla, turīga un piesardzīga. Tirgojas ar visiem, kas maksā.",
+    "offers": "Šautenes pret kokiem, un kredīts",
+    "envoy": "Meklēt Stokholmā labvēlību un, ja paveicas, arī kredītu.",
+    "envoyWin": "Stokholmas baņķieri uzdod gudrus jautājumus. Zviedriem tā ir aizrautība.",
+    "envoyLose": "Stokholma atgādina, ka ir neitrāla. Divreiz."
+  },
+  "finland": {
+    "name": "Somija",
+    "capital": "Helsinki",
+    "about": "Tikko neatkarīga un tikko izkūlusies no pilsoņu kara. Brīvprātīgie aizbraukuši uz Igauniju, bet kādu kredītu varētu dot.",
+    "offers": "Mazliet naudas un mazliet dūšas",
+    "envoy": "Atgādināt Helsinkiem, ka fronte iet arī caur jūsu zemi.",
+    "envoyWin": "Helsinki uzmundrina, ļoti nedaudz vārdos.",
+    "envoyLose": "Seko ilgs klusums. Sūtnis nesaprot, vai tas bija atteikums."
+  },
+  "russia": {
+    "name": "Padomju Krievija",
+    "capital": "Maskava",
+    "about": "Tās valdība saka, ka tautas drīkst pašas lemt savu likteni. Tās armijai ir citas pavēles, un daudzi no labākajiem pulkiem ir latviešu.",
+    "offers": "Strēlnieki, kas grib mājās, un kādreiz varbūt pamiers",
+    "envoyLabel": "Aptaustīt Maskavu",
+    "envoy": "Lai kāds privāts ceļinieks aizved uz austrumiem vienu piesardzīgu jautājumu.",
+    "envoyWin": "Atbilde ir gara un ideoloģiska, toties pēdējā rindkopa ir lietišķa.",
+    "envoyLose": "Atbilde ir gara un ideoloģiska. Pēdējās rindkopas nav."
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "kurzeme": {
+    "name": "Kurzeme",
+    "town": "Liepāja",
+    "about": "Rietumu piekraste un vienīgās ostas, kas neaizsalst. Pēdējā laikā tās interesē ļaudis, kas šeit nedzīvo.",
+    "work": {
+      "name": "Cukurs Liepājai",
+      "desc": "Trešā cukurfabrika. Bietes būs jāpierunā augt tik tuvu jūrai.",
+      "texts": [
+        "Lauks izraudzīts. Bietēm nav prasīts.",
+        "Pa jūru atved katlus, un tos apbrīno kaijas.",
+        "Pa pirmajam maisam aizsūta katram Kurzemes bērnudārzam. Sūdzības nāk no zobārstiem."
+      ],
+      "headline": "KURZEMEI SAVS CUKURS",
+      "body": "Liepājas kafija esot apmierināta.",
+      "record": "Pēc Jelgavas cukurfabrikas 30. gados uzcēla vēl divas, Krustpilī un Liepājā."
+    }
+  },
+  "zemgale": {
+    "name": "Zemgale",
+    "town": "Jelgava",
+    "about": "Labākā zeme valstī, pils ar trīssimt istabām, un neviena, kas uz to vēl pretendētu.",
+    "work": {
+      "name": "Pils zemniekiem",
+      "desc": "Hercogu pils Jelgavā stāv pustukša. Piepildīt to ar agronomiem.",
+      "texts": [
+        "Jumts salāpīts. Kādai pūcei uzteikts dzīvoklis.",
+        "Ceturtais spārns aizver pagalmu, ko hercogi tā arī nepabeidza.",
+        "Pa hercogu kāpnēm augšā iet lopkopības studenti. Hercogi zem grīdas apgriežas uz otriem sāniem."
+      ],
+      "headline": "HERCOGU PILĪ ATVERTA AKADĒMIJA",
+      "body": "Lekciju par kūtsmēsliem nolasīja troņa zālē. Akustika ir lieliska.",
+      "record": "Lauksaimniecības akadēmiju atjaunotajā un paplašinātajā Jelgavas pilī atklāja 1939. gadā."
+    }
+  },
+  "riga": {
+    "name": "Rīga",
+    "town": "Rīga",
+    "about": "Galvaspilsēta. Pusi no tās nojauc, lai var redzēt otru pusi.",
+    "work": {
+      "name": "Tiesu pils",
+      "desc": "Septiņi granīta stāvi tiesām. Tajā ieies ļoti daudz taisnības.",
+      "texts": [
+        "Nojauc četrdesmit māju. Īrniekiem saka, ka tas ir taisnības labad.",
+        "Granīts nāk no visas valsts tīrumiem, pa vienam laukakmenim.",
+        "Tiesneši ievācas. Nedēļu neviens nevar atrast izeju, un trīs sodus samazina."
+      ],
+      "headline": "TIESAI JAUNS NAMS",
+      "body": "Tas ir stiprākais nams Rīgā. Ceram, ka tas izrādīsies lieki.",
+      "record": "Rīgas Tiesu pili pabeidza 1938. gadā. Tagad tajā strādā Ministru kabinets."
+    }
+  },
+  "vidzeme": {
+    "name": "Vidzeme",
+    "town": "Cēsis",
+    "about": "Pakalni, skolas un kori. Robežas ar Krieviju tai nav. Pa vidu ir Latgales ziemeļi, lielākoties mežs, un tas svešās darīšanās nejaucas.",
+    "work": {
+      "name": "Ceļš, kas paliek uz vietas",
+      "desc": "Ceļš no Rīgas uz ziemeļaustrumiem katru aprīli pazūd. Uzbūvēt tādu, kas nepazūd.",
+      "texts": [
+        "Mērnieki veco ceļu atrod vairākās vietās, dažās diezgan dziļi.",
+        "Bezdarbnieki no Rīgas mācās skaldīt akmeņus. Akmeņi bez darba bija ilgāk.",
+        "Kāds automobilis no Rīgas līdz robežai aizbrauc vienā dienā. To sagaida koris un muita."
+      ],
+      "headline": "JAUNAIS CEĻŠ SASNIEDZ ZIEMEĻAUSTRUMUS",
+      "body": "Pa to var braukt arī tanki, norāda kāds pulkvedis. Viņu lūdz to norādīt citur."
+    }
+  },
+  "latgale": {
+    "name": "Latgale",
+    "town": "Daugavpils",
+    "about": "Ezeri, sīpolu torņi, četras valodas vienā tirgus laukumā un gara robeža ar Padomju Savienību. Neskatīties uz to visi jau iemācījušies.",
+    "work": {
+      "name": "Vienības nams",
+      "desc": "Teātris, viesnīca, peldbaseins, bibliotēka un veikals zem viena jumta Daugavpilī, ļaudīm, kam vilcienu sarakstu sola kopš 1920. gada.",
+      "texts": [
+        "Daugavpils vidū ar auklu apvelk veselu kvartālu.",
+        "Tā jau tagad ir lielākā ēka pilsētā, un logu tai vēl nav.",
+        "Nams ir vaļā. Teātris pilns, baseins pilns, un starp abiem kopš otrdienas apmaldījies kāds vīrs."
+      ],
+      "headline": "DAUGAVPILIJ SAVS VIENĪBAS NAMS",
+      "body": "Zem viena jumta tagad var lasīt, peldēt, pusdienot un noskatīties, kā dzied.",
+      "record": "Vienības namu Daugavpilī uzcēla 1936. un 1937. gadā. Tajā bija teātris, viesnīca, veikali, restorāns un peldbaseins, un tas stāv vēl šodien."
+    }
+  }
+}

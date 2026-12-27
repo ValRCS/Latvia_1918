@@ -1,0 +1,299 @@
+{
+  "envoy": "Sūtīt sūtni uz {capital.acc}",
+  "title": "Latvija 1934",
+  "blurb": "Palikuši seši gadi, un jūs to nezināt. Tas, kas spēlē, zina.",
+  "parties": {
+    "lzs": {
+      "name": "Latviešu Zemnieku savienība",
+      "native": "Latviešu Zemnieku savienība",
+      "abbr": "LZS",
+      "defaultLeader": "J. Kalniņš",
+      "difficulty": "Ieteicama sākumam",
+      "blurb": "Pēdējo kabinetu pirms smagajām mašīnām sastādījāt jūs, un tas joprojām ir jūsu. Katrs septītais deputāts ir jūsējais."
+    },
+    "dem": {
+      "name": "Demokrātiskais centrs",
+      "native": "Demokrātiskais centrs",
+      "abbr": "DC",
+      "defaultLeader": "A. Ozola",
+      "difficulty": "Maza, un visur gaidīta",
+      "blurb": "Advokāti un skolotāji, par kuriem vienā maija naktī atklājās, ka viņiem visā bijusi taisnība. Mīlēt viņus tāpēc vairāk nemīl."
+    },
+    "lsdsp": {
+      "name": "Sociāldemokrātiskā strādnieku partija",
+      "native": "Latvijas Sociāldemokrātiskā strādnieku partija",
+      "abbr": "LSDSP",
+      "defaultLeader": "R. Liepiņa",
+      "difficulty": "Lielākā partija, vismazāk draugu",
+      "blurb": "Viņiem bija saraksts, un tajā jūsu adrese. To sarakstu esat saglabājuši."
+    }
+  },
+  "sides": { "LV": { "name": "Latvijas Republika" }, "RED": { "name": "Padomju Savienība" } },
+  "blocs": {
+    "red": {
+      "name": "komunistu saraksti",
+      "short": "Komunisti",
+      "about": "Ceturtdien viņi saka to, ko Maskava teica otrdien, un piektdien, ka tā domājuši vienmēr."
+    },
+    "left": {
+      "name": "sociāldemokrāti",
+      "short": "Sociāldemokrāti",
+      "about": "Pilsētas strādnieku partija. Pirmos bija paredzēts apcietināt viņus, un, kas to bija paredzējis, viņi nav aizmirsuši. Kopā ar labējiem nesēdēs.",
+      "prices": { "0": { "label": "Vismaz 3 monētas gadā pilsētām" }, "1": { "label": "Katru gadu solis uz priekšu Ķegumā" } }
+    },
+    "latgale": {
+      "name": "Latgales saraksti",
+      "short": "Latgale",
+      "about": "Katoļu zemnieki un viņu prāvesti. Robežai viņi ir vistuvāk un piemin to visretāk.",
+      "prices": { "0": { "label": "Vismaz 3 monētas gadā skolām" }, "1": { "label": "Ministra biedrs un vilcienu saraksts" } }
+    },
+    "minor": {
+      "name": "minoritāšu saraksti",
+      "short": "Minoritātes",
+      "about": "Vācieši, ebreji, krievi un poļi. Kopš 1933. gada daži vācieši sākuši sveicināties citādi, un pārējie to ir ievērojuši. Kopā ar labējiem nesēdēs.",
+      "prices": { "0": { "label": "Vismaz 3 monētas gadā tirdzniecībai" }, "1": { "label": "Valsts kontroliera amats" } }
+    },
+    "centre": {
+      "name": "Demokrātiskais centrs",
+      "short": "Demokrātiskais centrs",
+      "about": "Advokāti, skolotāji un redaktori. Pēc piemēriem viņi skatās uz ziemeļiem, un no turienes velk.",
+      "prices": {
+        "0": { "label": "Vismaz 3 monētas gadā tirdzniecībai" },
+        "1": { "label": "Katru gadu solis uz priekšu pie ziemeļu durvīm" }
+      }
+    },
+    "small": {
+      "name": "jaunsaimnieki",
+      "short": "Jaunsaimnieki",
+      "about": "Ļaudis, kam zemi deva šī republika un kas gribētu par to samaksāt, pirms notiek kas cits.",
+      "prices": {
+        "0": { "label": "Katru gadu solis uz priekšu ar saimniecību parādiem" },
+        "1": { "label": "Vismaz 3 monētas gadā laukiem" }
+      }
+    },
+    "farmers": {
+      "name": "Zemnieku savienība",
+      "short": "Zemnieku savienība",
+      "about": "Vecsaimnieku partija, un gandrīz visu kabinetu partija arī. Maijā daži tās vecie vīri vienu nakti pārnāca ļoti vēlu, un neviens nav prasījis, kur bijuši.",
+      "prices": { "0": { "label": "Vismaz 3 monētas gadā laukiem" }, "1": { "label": "Zemkopības ministrija" } }
+    },
+    "right": {
+      "name": "labējie",
+      "short": "Labējie",
+      "about": "Virsnieki, mācītāji un namsaimnieki. Maijs, viņuprāt, bija laba doma, kas slikti sazvanīta. Kopā ar sociāldemokrātiem un minoritātēm nesēdēs.",
+      "prices": {
+        "0": { "label": "Vismaz 3 monētas gadā armijai" },
+        "1": { "label": "Katru gadu solis uz priekšu austrumu līnijā" }
+      }
+    }
+  },
+  "ministries": {
+    "agriculture": { "title": "Zemkopības ministrs", "name": "Zemkopība" },
+    "education": { "title": "Izglītības ministrs", "name": "Izglītība" },
+    "war": { "title": "Kara ministrs", "name": "Karš" },
+    "welfare": { "title": "Labklājības ministrs", "name": "Labklājība" },
+    "finance": { "title": "Finanšu ministrs", "name": "Finanses" },
+    "foreign": { "title": "Ārlietu ministrs", "name": "Ārlietas" }
+  },
+  "pillars": {
+    "army": { "name": "virsnieki", "short": "Virsnieki", "about": "Viņi jūs te ielika. Smagās mašīnas viņiem joprojām ir." },
+    "guard": {
+      "name": "aizsargi",
+      "short": "Aizsargi",
+      "about": "Zemnieki ar šautenēm katrā pagastā un priekšnieks, kurš gribētu, lai viņam biežāk prasa."
+    },
+    "farmers": {
+      "name": "zemnieki un kooperatīvi",
+      "short": "Zemnieki",
+      "about": "Viņi gribēja kārtību un cenu par sviestu. Kārtība viņiem ir."
+    },
+    "officials": { "name": "ierēdņi un kameras", "short": "Ierēdņi", "about": "Viņi jums piekrīt. Tāds ir viņu arods." },
+    "workers": {
+      "name": "pilsētas strādnieki",
+      "short": "Strādnieki",
+      "about": "Avīze viņiem slēgta, namam jauna izkārtne, un, ko viņi domā, nav zināms."
+    },
+    "minor": {
+      "name": "minoritātes",
+      "short": "Minoritātes",
+      "about": "Vācieši, ebreji, krievi, poļi. Katrs izlasījis jaunos saukļus un tajos meklējis sevi."
+    }
+  },
+  "chairs": {
+    "war": { "name": "Kara ministrs" },
+    "foreign": { "name": "Ārlietu ministrs" },
+    "interior": { "name": "Iekšlietu ministrs" },
+    "finance": { "name": "Finanšu ministrs" },
+    "affairs": { "name": "Sabiedrisko lietu ministrs" }
+  },
+  "names": [
+    { "id": "straume", "name": "Straume" },
+    { "id": "lapsa", "name": "Lapsa" },
+    { "id": "krastkalns", "name": "Krastkalns" },
+    { "id": "pupols", "name": "Pūpols" },
+    { "id": "ozolkaja", "name": "Ozolkāja" },
+    { "id": "zvirgzds", "name": "Zvirgzds" },
+    { "id": "bebris", "name": "Bebris" },
+    { "id": "cirulis", "name": "Cīrulis" },
+    { "id": "abele", "name": "Ābele" },
+    { "id": "dzenis", "name": "Dzenis" },
+    { "id": "sprogis", "name": "Sproģis" },
+    { "id": "vetra", "name": "Vētra" },
+    { "id": "lacis", "name": "Lāčkājis" },
+    { "id": "rudzitis", "name": "Rudzusala" },
+    { "id": "miglons", "name": "Miglons" },
+    { "id": "skudra", "name": "Skudra" }
+  ],
+  "lines": {
+    "farms": { "name": "Zeme un lauki", "gauge": "Lauki", "hint": "Sviests, bekons, kredīts, medaļa labākajai govij" },
+    "schools": { "name": "Skolas", "gauge": "Skolas", "hint": "Skolotāji, studenti, pils, pilna ar agronomiem" },
+    "army": {
+      "name": "Armija un robeža",
+      "gauge": "Armija",
+      "hint": "Vīri, lielgabali un zābaki. Jo labāki, jo dārgāk tos uzturēt"
+    },
+    "towns": {
+      "name": "Pilsētas un darbs",
+      "gauge": "Pilsētas",
+      "hint": "Dzīvokļi, slimnīcas, nojaukšana un tas, ko pēc tam ceļ"
+    },
+    "trade": {
+      "name": "Dzelzceļi un rūpniecība",
+      "gauge": "Tirdzniecība",
+      "hint": "Ostas, fabrikas, radioaparāti, ļoti mazi fotoaparāti"
+    }
+  },
+  "projects": {
+    "dam": {
+      "name": "Gaisma no Daugavas",
+      "desc": "Aizsprosts Ķegumā ar zviedru inženieriem un latviešu betonu. Seši soļi, sešas monētas, un pašās beigās slēdzis.",
+      "texts": [
+        "Gar upi staigā zviedru inženieri. Upi viņi atzīst par labu.",
+        "Līgums ir parakstīts. Tas ir trijās valodās, un katrā ir aizsprosts.",
+        "Lai par to samaksātu, pārdod zīmes. Gribētāju ir vairāk nekā zīmju.",
+        "Ielikts pamatakmens. Daugavai ir paziņots.",
+        "Aizver slūžas. Virs Ķeguma upe apstājas, apskatās apkārt un sāk pildīt ieleju.",
+        "Sāk griezties pirmā turbīna. Rīgā lampas kļūst mazliet gaišākas, un neviens to nevar pierādīt."
+      ],
+      "headline": "DAUGAVA DOD GAISMU",
+      "body": "Kopš 1922. gada to solījis katrs kabinets. Upe viņiem vairs neticēja.",
+      "record": "Ķeguma līgumu ar zviedru firmām parakstīja 1936. gada 1. augustā, pamatakmeni ielika 1937. gada 22. maijā, un pirmo turbīnu iedarbināja 1939. gada 15. oktobrī. Spēkstacija maksāja ap 52 miljoniem latu, un zīmes, ar kurām par to samaksāja, izpirka ar uzviju."
+    },
+    "constitution": {
+      "name": "Satversme, ko solījāt",
+      "desc": "Pirmajā rītā jūs teicāt, ka būs labāka Satversme. Ļaudis bija pārāk pieklājīgi, lai prasītu, kad. Četri soļi, un pašās beigās kāds jūs var izbalsot.",
+      "stepNeeds": {
+        "2": "Ne agrāk par 1935. gada vasaru un ne tik ilgi, kamēr Liepājā aiz dzeloņdrātīm sēž cilvēki.",
+        "3": "Profesori lūdz laiku līdz 1936. gada vasarai. Viņiem sācis patikt.",
+        "4": "Vēlēšanas ir jāsagatavo. Ne agrāk par 1937. gada vasaru."
+      },
+      "texts": [
+        "Iecelta profesoru komisija. Viņi lūdz istabu, krāsni un veco Satversmi, ko nodomājuši vispirms izlasīt.",
+        "Atkal vēlē pagastu padomes. Vienā pagastā ievēl to pašu vīru, ko atlaidāt jūs. Viņš liek sveicināt.",
+        "Projektu nodod tautai, un tā saka „jā” vai „nē”. „Jā” saka septiņdesmit viens procents. Jums teica, ka būs deviņdesmit deviņi.",
+        "Zālē noslauka putekļus. Ienāk simt cilvēku, sameklē savas vecās vietas un sāk kliegt. Izrādās, jums tā bija mazliet pietrūcis."
+      ],
+      "headline": "SAEIMA ATKAL SĒŽ",
+      "body": "To atklāja tas pats, kas slēdza. Uzklausīja klusumā, tad pārtrauca. Lielāks gods bija otrais.",
+      "record": "Jaunu Satversmi solīja 1934. gadā un pieminēja vēlreiz 1938. gada janvārī. 1940. gada pavasarī tā joprojām nebija gatava. Brīvi ievēlēta Saeima atkal sanāca tikai 1993. gadā."
+    },
+    "reform": {
+      "name": "Prezidents ar mugurkaulu",
+      "desc": "Reforma, kas smago mašīnu naktī gulēja komisijā: tautas vēlēts prezidents, kam ir vara rīkoties un nav varas palikt.",
+      "texts": [
+        "Pieņemta otrajā lasījumā. Pantu par Saeimas sūtīšanu mājās izņem un noglabā drošā vietā.",
+        "Pieņemta. Pirmais prezidents, ko ievēl visi, pirmajā nedēļā saņem sešus tūkstošus vēstuļu, lielākoties par ceļiem."
+      ],
+      "headline": "PREZIDENTU IEVĒLĒS TAUTA",
+      "body": "Lai vienotos, Saeimai vajadzēja četrpadsmit gadu un vienu ļoti sliktu nakti.",
+      "record": "Līdz 1934. gada maijam Saeima tautas vēlētu prezidentu bija pieņēmusi divos lasījumos. Apvērsums notika pirms trešā."
+    },
+    "staff": {
+      "name": "Viens štābs divām armijām",
+      "desc": "Latvija un Igaunija ir sabiedrotās kopš 1923. gada. Kartes vēl neviens nav salicis kopā. Ja Igaunijai kādreiz prasīs ko tādu, ko nevar atteikt, no šā būs atkarīgs, vai tā vispirms piezvanīs jums.",
+      "stepNeeds": {
+        "3": "Tallinai nav omas. Vispirms jāuzlabo attiecības ar Igauniju (45).",
+        "4": "Ne agrāk par 1937. gadu. Ģenerāļi grib pierast pie trešā soļa."
+      },
+      "texts": [
+        "Kartes noliek blakus. Starp abām armijām ir četrdesmit kilometru robs. Katra domāja, ka tur stāv otra.",
+        "Robu aizver. Uz papīra, pārbīdot kādu ezeru.",
+        "Starp abiem štāba priekšniekiem ievelk telefonu. Katru piektdienu to pārbauda. Viņi runā par makšķerēšanu.",
+        "Ir viens plāns, viens šifrs un viens vilcienu saraksts. Abi ģenerāļi joprojām viens otram nepatīk. Tas vairs nav vajadzīgs."
+      ],
+      "headline": "MANEVRI ABPUS VALKAI",
+      "body": "Pirmoreiz abas armijas par otras manevriem zināja jau iepriekš.",
+      "record": "No 1923. gada savienības kopīgs plāns neradās. Pēdējās kopīgās štāba mācības notika Valgā 1934. gada decembrī, kā raksta kāds pētījums, neuzticības gaisotnē. Igauņi domāja, ka starp abām armijām radīsies robs."
+    },
+    "north": {
+      "name": "Ziemeļu durvis",
+      "desc": "Somijai un Zviedrijai Baltijas valstis ir caurvējš. Pārliecināt tās, ka tur ir durvis.",
+      "stepNeeds": { "3": "Helsinki tam nav gatavi. Vispirms jāuzlabo attiecības ar Somiju (25)." },
+      "texts": [
+        "Virsnieki brauc cits pie cita civildrēbēs. Stacijā viņiem visi salutē.",
+        "Somi parāda jums savu mežu. Par to viņi jau kādu laiku ir domājuši.",
+        "Nekas nav parakstīts. Tas ir saprasts. Ar somiem tas ir vairāk."
+      ],
+      "headline": "HELSINKI IR TUVĀK, NEKĀ IZSKATĀS",
+      "body": "Astoņdesmit kilometrus aiz Tallinas, pāri jūrai, kāds sācis atbildēt uz vēstulēm.",
+      "record": "30. gadu vidū Somija pagriezās pret Skandināviju. 1938. gada sarunas starp Somijas un Igaunijas štābiem pie praktiskas sadarbības nenoveda. Latvija stāvēja vēl tālāk."
+    },
+    "east": {
+      "name": "Apgriezt karti",
+      "desc": "Visi plāni skatās uz rietumiem, pret Vāciju. Pirmais solis tos apgriež. Nākamie kaut ko ierok zemē. Maskava to redzēs un arī pateiks.",
+      "texts": [
+        "Štābs savu lielāko galdu pagriež par deviņdesmit grādiem. Divi pulkveži atkāpjas. Trešais jautā, kāpēc to neizdarīja 1920. gadā.",
+        "Starp austrumu ezeriem zemē lej betonu. Ezeri tur jau bija, un tie ir par velti.",
+        "Tilti ir sagatavoti, ceļi izmērīti, un katrā pagastā gar Aivieksti kāds zina, kur ir atslēga."
+      ],
+      "headline": "AUSTRUMOS LIELI DARBI",
+      "body": "Ministrija saka, ka tā esot meliorācija. Ļoti dziļa meliorācija.",
+      "record": "Vēsturnieks Kārlis Dambītis raksta, ka Latvijas aizsardzības plāni bija vērsti pret Vāciju, nevis pret Padomju Savienību."
+    },
+    "arsenal": {
+      "name": "Ražots Rīgā",
+      "desc": "Kas prot taisīt radioaparātus un ļoti mazus fotoaparātus, tas prot arī degļus, lauka telefonus un šāviņus. Starp jums un šo fabriku neviens nevar aizslēgt jūru.",
+      "texts": [
+        "Gaiteņa galā atver nodaļu. Uz durvīm rakstīts „Velosipēdi”.",
+        "Pārbaudīts pirmais tūkstotis šāviņu. Otrais tūkstotis ir labāks.",
+        "Strādā trijās maiņās. Kaimiņiem teikts, ka latvieši ļoti mīl velosipēdus."
+      ],
+      "headline": "ELEKTROTEHNISKĀ FABRIKA PĀRSNIEDZ PLĀNU",
+      "body": "Kādu plānu, nav teikts.",
+      "record": "Valsts elektrotehniskā fabrika VEF ražoja radioaparātus, telefona centrāles un no 1938. gada arī fotoaparātu „Minox”. Tā būvēja arī lidmašīnas. Armija tomēr bija atkarīga no ārzemju lielgabaliem un šāviņiem, un 1939. gada septembrī tās vadība teica, ka nepietiek ne vienu, ne otru."
+    },
+    "debts": {
+      "name": "Saimniecību parādi",
+      "desc": "Katra otrā saimniecība pieder zemniekam un bankai. Banka ceļas vēlāk.",
+      "texts": [
+        "Ūtrupes apturētas. Kāds tiesu izpildītājs Zemgalē redzēts palīdzam pie siena.",
+        "Procenti samazināti, gadi pagarināti. Bērni mantos saimniecību un diezgan garu vēstuli."
+      ],
+      "headline": "PAR PARĀDIEM NEPĀRDOS NEVIENU SAIMNIECĪBU",
+      "body": "Apriņķa ūtrupnieka āmurs uzdāvināts muzejam.",
+      "record": "Pēc 1934. gada saimniecību piespiedu ūtrupes atlika un zemnieku parādiem samazināja procentus. Lauksaimniecības mašīnas atbrīvoja no muitas."
+    },
+    "suitcase": {
+      "name": "Koferis, ja nu",
+      "desc": "Kas valstij būtu vajadzīgs, ja kādu laiku nāktos dzīvot ārzemēs: šifri, zelts, kuģi un kāds, kam ir tiesības parakstīt. Kabinetā to nepiemin. Ārpus kabineta arī ne.",
+      "texts": [
+        "Šifru noraksti brauc uz Londonu un Vašingtonu somā ar uzrakstu „Dziesmu svētki”.",
+        "Zelts jau tāpat lielākoties ir Londonā. Tagad tas viss ir tur, no kurienes nevienam nevar pavēlēt to atsūtīt.",
+        "Katram kapteinim ir aploksne. Tā jāatver, ja radio pavēl braukt mājās balsī, kas viņam nepatīk."
+      ],
+      "headline": "ĀRLIETU MINISTRIJA IEPĒRK KOFERUS",
+      "body": "Tas esot lētāk, viņi paskaidro, nekā īrēt.",
+      "record": "1939. gada sākumā Londonā glabājās zelts ap 68 miljonu latu vērtībā, Ņujorkā 4 miljonu, Parīzē 6 miljonu vērtībā. 1940. gadā Londona un Vašingtona atteicās Latvijas zeltu atdot Padomju Savienībai, un astoņi latviešu tvaikoņi nepaklausīja pavēlei atgriezties. Tie brauca sabiedroto labā, un sešus no tiem nogremdēja."
+    }
+  },
+  "risks": { "0": { "0": "Pulkveži ar telefoniem" } },
+  "economy": {
+    "rows": {
+      "0": { "0": "Ko uzcēla 20. gados" },
+      "1": { "0": "Un uzcēla labi" },
+      "2": { "0": "Lētāks lats, dārgāks sviests" },
+      "3": { "0": "Kuģi, kas netiek ārā no Baltijas jūras" },
+      "4": { "0": "Uzņēmumi, kas tagad pieder valstij" }
+    }
+  }
+}

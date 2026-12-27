@@ -1,0 +1,809 @@
+{
+  "title": "Republikas Diena",
+  "tagline": "Agrāk „Rīts”. Neatkarīga, kad vien iespējams",
+  "note": "„Republikas Diena” ir izdomāta avīze, kas raksta par jūsu spēli. „No ārzemēm” un „Kā bija patiesībā” ir īsta vēsture.",
+  "politics": {
+    "walkout": [
+      {
+        "head": "{BLOC} AIZIET, DURVIS AIZCĒRTOT",
+        "body": "Runa bija par tiltu. Kamēr visi izskaidrojās, runa jau bija par visu."
+      },
+      { "head": "PARTNERIS ATSTĀJ KABINETU", "body": "„Vēlam viņiem visu labu,” saka {bloc}. Tonis visiem pazīstams." },
+      {
+        "head": "PIE KABINETA GALDA MAZĀK KRĒSLU",
+        "body": "Ministri, ko deleģēja {bloc}, iztukšojuši rakstāmgaldus. Viens paņēma arī galdu."
+      }
+    ],
+    "fallen": [
+      {
+        "head": "KABINETS KRITIS",
+        "body": "Tas krita trešajā stundā, kamēr debatēja par kaut ko citu. {leader} aizgāja ar portfeli un puķupodu."
+      },
+      { "head": "{LEADER} VAIRS NE", "body": "Saeima izteikusi neuzticību. Līdz šim tai nebija zināms, ka tā būtu uzticējusies." },
+      {
+        "head": "KABINETU IZBALSO PIRMS PUSDIENĀM",
+        "body": "Pēc tam abas puses pusdienoja. Pie tiem pašiem galdiem, kā parasti."
+      }
+    ],
+    "rivalfell": [
+      { "head": "VĒL VIENS KABINETS PAGALAM", "body": "Prezidents sācis pieņemt partiju līderus. Krēslus prom vairs nenes." },
+      { "head": "VALDĪBA ATKĀPJAS", "body": "Iemeslus publicēs, tiklīdz partijas par tiem vienosies." },
+      {
+        "head": "VIENAS BALSS VAIRĀKUMS, LĪDZ TĀ VIENA AIZGĀJA MĀJĀS",
+        "body": "Deputāts vilciena dēļ nokavēja balsojumu. Vilciens komentārus nesniedz."
+      }
+    ]
+  },
+  "front": [
+    {
+      "id": "f0",
+      "head": "KLUSS JANVĀRIS",
+      "body": "Saeimas vestibilā dzirdēti divi kungi, kas bijuši vienisprātis. Abi to noliedz."
+    },
+    {
+      "id": "f1",
+      "head": "SAEIMA SANĀK, IZRUNĀJAS, IZKLĪST",
+      "body": "Publikas balkons bija tukšs, izņemot vienu vīru, kurš bija ienācis sasildīties. Pirms balsošanas viņš aizgāja."
+    },
+    { "id": "f2", "head": "KABINETS VĒL TURPAT", "body": "Vairāki lasītāji raksta un jautā, vai te nav kāda kļūda." },
+    { "id": "f3", "head": "NEKAS NAV NOTICIS", "body": "Avīze to pārbaudījusi divreiz. Apsveicam visus iesaistītos." },
+    {
+      "id": "f4",
+      "head": "„GAN JAU IZTIKSIM”",
+      "body": "Tā kāda atraitne Limbažos pateikusi vīram, kurš bija atnācis nodokļu dēļ. Kopš tā laika šos vārdus par saviem sauc trīs partijas."
+    },
+    { "id": "f5", "head": "SVIESTS!", "body": "Osta ir pilna ar to. Kuģi stāv rindā, un kaijas kļuvušas izvēlīgas." },
+    { "id": "f6", "head": "ZEMNIEKI IET UZ RĪGU, APSTĀJAS PUSDIENĀS", "body": "Lūgumrakstu iesniedza trijos. Uz tā ir mērce." },
+    {
+      "id": "f7",
+      "head": "STUDENTU VAIRĀK NEKĀ KRĒSLU",
+      "body": "Rektors lūdz Latvijas jauniešus interesēties par visu mazliet mazāk."
+    },
+    { "id": "f8", "head": "SKOLA SLĒGTA, NAV MALKAS", "body": "Nākamajā dienā bērni atnesa savu. Tā bija svētdiena." },
+    { "id": "f9", "head": "CELTŅI GRIEŽAS", "body": "Visi septiņi vienā dienā. Veci rīdzinieki nāca uz Daugavmalu skatīties." },
+    { "id": "f10", "head": "OSTĀ KLUSUMS", "body": "Šonedēļ ienāca viens kuģis. Tam bija nepareiza adrese." },
+    {
+      "id": "f11",
+      "head": "DEVIŅI CILVĒKI VIENĀ ISTABĀ",
+      "body": "Mūsu reportierim piedāvāja krēslu. To vienīgo. Namsaimnieka vārds ceturtajā lappusē."
+    },
+    {
+      "id": "f12",
+      "head": "PIRMAIS TRAMVAJS UZ JAUNAJĀM MĀJĀM",
+      "body": "Vadītājam katrā pieturā deva puķes, un galapunktā viņš iebrauca kā kāzās."
+    },
+    {
+      "id": "f13",
+      "head": "MANEVROS ARMIJA ATROD PATI SEVI",
+      "body": "Zilie ar sarkanajiem nejauši satikās kādā Daugavpils maiznīcā."
+    },
+    {
+      "id": "f14",
+      "head": "LATVIJA ĀRZEMJU AVĪZĒS",
+      "body": "Mūs pieminējusi kāda Parīzes avīze un kartē ielikusi pareizajā vietā."
+    },
+    {
+      "id": "f15",
+      "head": "PREZIDENTS IZIET PASTAIGĀTIES",
+      "body": "Viņš aizgāja līdz tiltam un nāca atpakaļ. To uzskata par paziņojumu."
+    },
+    {
+      "id": "f16",
+      "head": "DEPUTĀTS RUNĀ PIECAS STUNDAS",
+      "body": "Viņš bija pret. Pret ko, nav skaidrs, jo to atsauca jau otrajā stundā."
+    },
+    {
+      "id": "f17",
+      "head": "LABS GADS",
+      "body": "Klētis var aizvērt tikai ar varu. Vecauces pagastā kāds saimnieks redzēts smaidām, un kaimiņi prasījuši, kas noticis."
+    },
+    {
+      "id": "f18",
+      "head": "VALSTS IR MAKSĀTSPĒJĪGA",
+      "body": "Finanšu ministrs to šonedēļ teicis trīs reizes. Pēc trešās ļaudis sāka interesēties."
+    },
+    {
+      "id": "f19",
+      "head": "MINISTRIJA: NAUDAS NAV",
+      "body": "Tai prasīja, kas to iztērējis. Tā prasīja laiku atbildei un aploksni."
+    },
+    {
+      "id": "f20",
+      "head": "DZELZCEĻŠ TIEK TĀLĀK",
+      "body": "No Rīgas tagad var tikt līdz jūrai, līdz mežam un līdz lietas būtībai. Tā ir pie Jēkabpils."
+    },
+    { "id": "f21", "head": "ŽENĒVA: MINORITĀTES APMIERINĀTAS", "body": "Pajautājām tām pašām. Tās sastādījušas sarakstu." },
+    {
+      "id": "f22",
+      "head": "JAUTĀJUMS NO ŽENĒVAS",
+      "body": "Tas ir par skolām un pārsūtīts ministrijai. Ministrija meklē atvilktni."
+    },
+    { "id": "f23", "head": "DIVDESMIT PIECAS PARTIJAS VIENISPRĀTIS", "body": "Par dienu, kurā sākas vasaras brīvlaiks." },
+    {
+      "id": "f24",
+      "head": "UZ IELAS PŪLIS",
+      "body": "Ļaudis bija sanākuši apskatīt autobusu. Vakarā autobuss atbrauca apskatīt viņus."
+    },
+    { "id": "f25", "head": "ZIEMA KĀ SENĀK", "body": "Ogrē dzirdēti vilki. Lūgts viņus iet tālāk." },
+    { "id": "f26", "head": "ZĀLE BIJA PILNA", "body": "Par budžetu klausīties atnāca seši simti. Izrādījās, zāli kurina." }
+  ],
+  "prices": [
+    { "head": "MAIZE ATKAL DĀRGĀKA", "body": "Maiznieks cenu uz loga vairs neraksta. Taupa krītu." },
+    { "head": "PAPĪRA RUBĻUS SVER, NEVIS SKAITA", "body": "Kādā veikalā Avotu ielā uz letes tagad stāv otri svari." },
+    {
+      "head": "ALGU MAKSĀ DIVREIZ NEDĒĻĀ",
+      "body": "Ceturtdien, saka strādnieki, pirmdienas algai vairs ir tikai vēsturiska vērtība."
+    }
+  ],
+  "empty": [
+    { "head": "REZERVE TUKŠA", "body": "Finanšu ministrs durvis atvēra pats, lai neviens neteiktu, ka viņš nav skatījies." },
+    { "head": "VALSTS MAKSĀ AR SOLĪJUMIEM", "body": "Tie nodrukāti uz laba papīra." }
+  ],
+  "slump": [
+    { "head": "BRĪVĪBAS IELĀ AIZVER VĒL TRĪS VEIKALUS", "body": "Viena skatlogā zīmīte: „Būsim atpakaļ, kad jūs būsiet.”" },
+    { "head": "KOKZĀĢĒTAVĀS KLUSUMS", "body": "Baļķiem pateikts, ka tas tikai uz sezonu. Vīriem arī." },
+    { "head": "BALLES ZĀLĒ ZUPAS VIRTUVE", "body": "Lustras atstāja. Ļaudis labāk gribot redzēt, uz kurieni iet." }
+  ],
+  "pretexts": [
+    ["tiltu pie Krustpils", "tiltu"],
+    ["zušu eksporta cenu", "viņu cenu"],
+    ["vagonu bez krāsns", "krāsni"],
+    ["vietām Operā", "pirmo rindu"],
+    ["skolu bez jumta", "jumtu"],
+    ["muitu galošām", "muitu"],
+    ["veterinārinspektora vietu Madonā", "inspektoru"],
+    ["ceļu, kas beidzas purvā", "atlikušo ceļu"],
+    ["stundu, kurā pienāk Rēzeknes vilciens", "citu vilcienu"],
+    ["fotogrāfiju, kurā viņi nogriezti", "jaunu fotogrāfiju un ostas celtni"],
+    ["kādas ielas rakstību", "ielu"],
+    ["bietēm", "biešu komisiju"],
+    ["bāku, kas spīd uz nepareizo pusi", "bāku"],
+    ["valsts spirta rūpnīcu", "daļu no tās"],
+    ["zvanu, ko Maskava nav atdevusi", "jaunu zvanu"],
+    ["aizsargu orķestri", "vienpadsmit trombonus"],
+    ["to, kurš izgudroja tautasdziesmu", "folkloras katedru"],
+    ["ostu bez laivām", "dažas laivas"],
+    ["medību atļaujas cenu", "atļauju"],
+    ["ministra biedru, kurš svilpo", "citu viņa vietā"],
+    ["meliorāciju", "grāvi un pēc tam vēl vienu"],
+    ["pulksteni uz strēlnieku kazarmām", "pulksteni"],
+    ["diviem ciemiem ar vienu nosaukumu", "otru nosaukumu"],
+    ["sviestu", "sviestu"]
+  ],
+  "dinners": [
+    "Vispirms {bloc} piekrīt otrai porcijai, pēc tam arī visam pārējam.",
+    "Līdz pusnaktij {bloc} stāsta par mazbērniem. Nekas nav sarunāts, un viss ir vieglāk.",
+    "Kārtīs uzvar {bloc}. Jūs zaudējāt tīšām. Viņi to zina un prot novērtēt.",
+    "Līdaka ir lieliska. Kad palikušas tikai asakas, {bloc} jūs jau uzrunā vārdā.",
+    "Atklājas, ka 1906. gadā esat sēdējuši vienā cietumā, tikai ne vienlaikus. {bloc} stāsta par zupu, jūs arī.",
+    "Starp siļķi un kafiju {bloc} izklāsta savu programmu. Tā ir īsāka, nekā baidījāties.",
+    "Līst, prāmis stāv, un {bloc} paliek pa nakti. No rīta visi ir ļoti saprātīgi.",
+    "Tosts par republiku, tosts, ko uzsauc {bloc}, un tosts, par kuru vairs neviens nevar atcerēties, par ko tas bija.",
+    "Jūsu grāmatplauktu apbrīno {bloc}. Aizdodat grāmatu, pie kuras viņi stāv. Varbūt pat izlasīs.",
+    "Ar jums par sēnēm runā {bloc}. Katrs atklāj, kurā pusē apmēram ir viņa vieta. Tā ir īsta uzticēšanās.",
+    "Zupa ir auksta, vīns vēl sliktāks, un {bloc} sen nav tik labi pavadījuši laiku.",
+    "Ar sarakstu rokā ierodas {bloc}. Pie saldā ēdiena saraksts jau atkal ir kabatā."
+  ],
+  "local": [
+    { "id": "l0", "head": "PAZAUDĒTS", "body": "Tramvajā runa. Atradējs drīkst paturēt." },
+    { "id": "l1", "head": "ATKLĀTA JAUNA ŠOSEJA", "body": "Tā iet no Rīgas līdz vietai, kur beidzās nauda." },
+    { "id": "l2", "head": "VISLATVIJAS SLAUKŠANAS SACENSĪBĀS UZVAR GOVS", "body": "Saimniece teica īsu runu. Govs ne." },
+    { "id": "l3", "head": "TELEFONS SASNIEDZ RŪJIENU", "body": "Pirmajā zvanā jautāja, vai strādā. Otrais bija sūdzība." },
+    { "id": "l4", "head": "LAIKS", "body": "Lietus, uz vēlēšanām noskaidrosies." },
+    { "id": "l5", "head": "TEĀTRIS", "body": "Jaunā komēdija par kādu ministru no skatuves noņemta. Ministrs pazinis mēbeles." },
+    { "id": "l6", "head": "MĀJAS NOSAUC PAR „CERĪBĀM”", "body": "Apriņķī jau četrpadsmitās. Pastnieks lūdz izdot likumu." },
+    { "id": "l7", "head": "ŠAHS", "body": "Cēsu čempions kopš svētdienas spēlē pats pret sevi. Neizskatās, ka uzvarēs." },
+    { "id": "l8", "head": "DIVI DEPUTĀTI SAROKOJAS", "body": "Fotogrāfiju izsniedz pēc pieprasījuma." },
+    { "id": "l9", "head": "PĀRDOD", "body": "Smokingu, valkājuši trīs ārlietu ministri. Kabatās dažas runas." },
+    { "id": "l10", "head": "STĀRĶIS ATGRIEŽAS FINANŠU MINISTRIJĀ", "body": "Ligzda ir uz skursteņa. Līdz augustam nekurinās." },
+    {
+      "id": "l11",
+      "head": "PIRMAIS SATIKSMES KĀRTĪBNIEKS",
+      "body": "Visu rītu ar baltu zizli stāvēja uz Brīvības ielas stūra. Pēcpusdienā bija automobilis."
+    },
+    { "id": "l12", "head": "JAUNĀ RAKSTĪBA", "body": "Kāds lasītājs sūdzas, ka vairs nevarot saprast, vai viņu apvaino." },
+    { "id": "l13", "head": "SĒRKOCIŅI TURPMĀK VIENĀ KRĀSĀ", "body": "Zviedri saka, tā esot labākā krāsa." },
+    {
+      "id": "l14",
+      "head": "RADIO",
+      "body": "Klausītājs no Talsiem raksta, ka vakara koncerts bijis labs un ka viņš tam atbildējis."
+    },
+    { "id": "l15", "head": "PIE ALŪKSNES REDZĒTS LĀCIS", "body": "Domā, ka atnācis ciemos." },
+    {
+      "id": "l16",
+      "head": "VALSTS LOTERIJA",
+      "body": "Galveno laimestu vinnējuši vienpadsmit nodokļu inspektori kopā. Komentāru nav."
+    },
+    {
+      "id": "l17",
+      "head": "JAUNS ŠĶŪNIS, VECS STRĪDS",
+      "body": "Tas stāv tieši uz robežas. Katrs saimnieks nokrāsojis savu pusi."
+    },
+    { "id": "l18", "head": "GRĀMATAS", "body": "Dzejnieku Rīgā tagad vairāk nekā ormaņu. Ormaņi lūdz pabalstu." },
+    { "id": "l19", "head": "PIANISTS BEZ DARBA UZSKAŅO KŪDRAS MAŠĪNU", "body": "Tā tagad iet sol mažorā." },
+    {
+      "id": "l20",
+      "head": "ASTOŅDESMIT KANDIDĀTU UZ VIENU VIETU",
+      "body": "Vajag laternu iededzēju. Trīs kandidāti ir zinātņu doktori, un vienam ir kāpnes."
+    },
+    {
+      "id": "l21",
+      "head": "KUNDZEI 103 GADI",
+      "body": "Tik ilgi nodzīvojusi, jo nekad neesot lasījusi avīzes. Tik un tā apsveicam."
+    },
+    { "id": "l22", "head": "ROŅI", "body": "Salacgrīvas zvejnieki sūdzas par roņiem. Roņi nebija sasniedzami." },
+    { "id": "l23", "head": "GAISMA", "body": "Ogrē elektrība dega visu svētdienu. Ļaudis gāja ārā paskatīties uz to no ārpuses." },
+    {
+      "id": "l24",
+      "head": "SVIESTS",
+      "body": "Londonā mūsu sviestam otrā vieta. Pirmajā vietā mūsu sviests, ko pārdod par dāņu."
+    },
+    { "id": "l25", "head": "AIZSPROSTS", "body": "Ciems, kam jāpārceļas, izraudzījies pakalnu. Izraudzījies arī orķestri." },
+    {
+      "id": "l26",
+      "head": "DIRIŽABĻA ANGĀRS ATBRAUC PA DZELZCEĻU",
+      "body": "Tas pienāca 1900 gabalos. Uz viena ir zīmīte: „Ar šo pusi uz augšu”."
+    },
+    {
+      "id": "l27",
+      "head": "SPORTS",
+      "body": "Latviešu riteņbraucējs Parīzē bija četrdesmit pirmais un pirmais no tiem, kas turp arī aizbrauca ar riteni."
+    },
+    { "id": "l28", "head": "REDZĒTS SAEIMĀ", "body": "Viens termoss, trīs romāni un otrajā rindā adīklis." },
+    {
+      "id": "l29",
+      "head": "PĒRKONS",
+      "body": "Marijas ielā pie veikala dziedāja jauni vīri pelēkos kreklos. Veikalnieks, 1916. gada strēlnieks, izlaboja vārdus."
+    },
+    { "id": "l30", "head": "ŠAURSLIEŽU DZELZCEĻŠ", "body": "Ainažu vilcienu apdzinis suns. Suns to sagaidīja nākamajā stacijā." },
+    { "id": "l31", "head": "ATRASTS", "body": "Saeimas garderobē viens cimds. Īpašnieku lūdz atnākt ar otru roku." },
+    { "id": "l32", "head": "TIRGUS DIENA", "body": "Kāds Bauskā vienu zirgu pārdevis divreiz. Abas reizes tas pārnāca mājās." },
+    { "id": "l33", "head": "KĀZAS", "body": "Kuldīgā zvanīja ne tam pārim. Tas nolēmis dienu paturēt." },
+    {
+      "id": "l34",
+      "head": "JAUNA IZKĀRTNE",
+      "body": "Veikalu uz stūra tagad sauc „Jaunais veikals”. Vecais tam pretī tagad ir „Vecais veikals”, un tas ir pilns."
+    },
+    { "id": "l35", "head": "UGUNSDZĒSĒJI", "body": "Ieradās četrās minūtēs. Ugunsgrēku gaida ceturtdien." },
+    { "id": "l36", "head": "SKOLAS TEĀTRIS", "body": "Vilku tēloja inspektors. Neviens viņam to nebija lūdzis." },
+    { "id": "l37", "head": "KONKURSS", "body": "Labākajai pelēko zirņu receptei pieteikti divi simti. Visas vienādas." },
+    {
+      "id": "l38",
+      "head": "SALABOTS PULKSTENIS",
+      "body": "Cēsu rātsnama pulkstenis atkal iet. Ļaudis jau bija pieraduši, ka ir divdesmit pāri četriem."
+    },
+    {
+      "id": "l39",
+      "head": "VĒSTULE NO AMERIKAS",
+      "body": "Nākusi piecas nedēļas, un tajā teikts, ka tur viss ir lielāks. Atvēra visa iela kopā."
+    },
+    { "id": "l40", "head": "JAUNS TENORS", "body": "Dzirdams Operā, uz ielas pie Operas un, ja vējš ir pareizs, arī Pārdaugavā." },
+    {
+      "id": "l41",
+      "head": "RITEŅBRAUKŠANAS SACĪKSTES",
+      "body": "Uzvarēja maiznieka zellis, kurš nebija pieteicies. Viņam bija jāizvadā maizītes."
+    },
+    { "id": "l42", "head": "KONCERTS", "body": "Kvartets apstājās pēc otrās daļas, jo kāds zālē krāca tonī." },
+    { "id": "l43", "head": "MEKLĒ", "body": "Pelēku zosi, atsaucas uz vārdu „Ministre”. Saimnieks lūdz neizdarīt secinājumus." },
+    {
+      "id": "l44",
+      "head": "MILTU VILCIENS",
+      "body": "Cauri Rēzeknei tas izgāja naktī, četrdesmit vagonu garš. Bērni bija aizsūtīti gulēt un stāvēja pie loga."
+    },
+    {
+      "id": "l45",
+      "head": "DIVI ČEMPIONI",
+      "body": "Viņus aicina sacensties Majoros, orķestra paviljonā. Orķestris lūgts pārtraukt."
+    },
+    { "id": "l46", "head": "PA LEDU", "body": "Kāds vīrs no Salacgrīvas uz Pērnavu slidoja ar vēstuli. Tas bija rēķins." },
+    { "id": "l47", "head": "ELKOŅI", "body": "Policija atgādina, ka soļošana nav skriešana. Valmierā policiju apdzina." },
+    {
+      "id": "l48",
+      "head": "KARAĻA KRĒSLS",
+      "body": "Restorāns to norobežojis ar auklu. Kāds kungs no Bauskas par pasēdēšanu samaksāja piecus latus un bija vīlies."
+    },
+    {
+      "id": "l49",
+      "head": "RAINIS",
+      "body": "Jelgavas bibliotēkā pēc deviņiem gadiem atdotas viņa lugas. Lasītājs lūdz tās atpakaļ."
+    },
+    {
+      "id": "l50",
+      "head": "DUNGOŠANA",
+      "body": "Kāds kungs izlikts no 6. tramvaja, jo dungoja vakara koncertu. Viņš teica, ka par to esot maksājis."
+    },
+    { "id": "l51", "head": "PIEROBEŽAS SATIKSME", "body": "Latviešu kūtī atrasta lietuviešu govs. Neko nav pieprasījusi." },
+    {
+      "id": "l52",
+      "head": "JAUNĀ MONĒTA",
+      "body": "Kāds Tukuma veikalnieks iekodās latā, lai redzētu, vai ir īsts. Bija. Zobs nebija."
+    },
+    {
+      "id": "l53",
+      "head": "PREZIDENTS PASTAIGĀJAS",
+      "body": "Riteņbraucējs jaunajam prezidentam pajautāja, cik pulkstenis, un prezidents pateica."
+    },
+    { "id": "l54", "head": "PĀRI MĀKOŅIEM", "body": "Zilupes ļaudis kopš septembra skatās gaisā. Divi pakļuvuši zem ratiem." },
+    { "id": "l55", "head": "LĀCIS", "body": "Redzēts vestibilā, prasot savu honorāru." },
+    { "id": "l56", "head": "GRAMATIKA", "body": "Kāda Smiltenes klase ministrijai aizrakstījusi vēstuli nākotnes formā." },
+    { "id": "l57", "head": "JAUNA SKOLA", "body": "Tai ir deviņi logi. Bērnus no vecās, kurai bija divi, atrada durvīs skaitām." },
+    {
+      "id": "l58",
+      "head": "KURPES",
+      "body": "Pārdaugavas kurpnieks vienu un to pašu pāri salabojis trim brāļiem. Uz darbu viņi iet maiņās."
+    },
+    {
+      "id": "l59",
+      "head": "KARSTAIS ŪDENS",
+      "body": "Jaunajās mājās tas nāk no sienas. Kāda vecmāmiņa jautā, kas stāv otrā pusē."
+    },
+    {
+      "id": "l60",
+      "head": "VĒLS AUTOMOBILIS",
+      "body": "Ministra automobilis līdz astoņiem stāvēja pie maiznīcas. Ministrs bija pie drēbnieka."
+    },
+    { "id": "l61", "head": "PATEICĪBA", "body": "Kādam nodokļu inspekcijas ierēdnim uzdāvinātas puķes. Notiek izmeklēšana." },
+    {
+      "id": "l62",
+      "head": "VAGONI",
+      "body": "Būvēs vienpadsmit simtus. Pirmajam nav durvju, lai visi redzētu, ka tas ir gatavs."
+    },
+    {
+      "id": "l63",
+      "head": "TŪKSTOŠ DIVI SIMTI LĀPSTU",
+      "body": "Tās pievestas būvlaukumā pie upes. Pieveda arī tūkstoš divi simti četrus vīrus."
+    },
+    { "id": "l64", "head": "FOTOGRĀFS", "body": "Piedāvājās nofotografēt visu Saeimu. Tā neturējās mierā." },
+    { "id": "l65", "head": "MEDUS", "body": "Vecpiebalgas bites ievākušās kancelē. Sprediķis bija īss." },
+    {
+      "id": "l66",
+      "head": "ATRASTS SIĻĶĒ",
+      "body": "Gredzens ar uzrakstu „Mūžam, Otto”. Zvejnieka sieva neko neprasa. Zvejnieku nesauc Otto."
+    },
+    {
+      "id": "l67",
+      "head": "KARPA",
+      "body": "Lielāko karpu Alūksnes dīķī pilsētas galva noķēris jau trešo reizi. Tā esot sākusi pierast."
+    },
+    {
+      "id": "l68",
+      "head": "PAPAGAILIS",
+      "body": "Kāds kapteinis to novēlējis Rīgas notāram. Abas puses pret papagaili jau iebilst."
+    },
+    { "id": "l69", "head": "MAIJĀ SNIEGS", "body": "Ābeles ziedēja. Lūgts, lai atkārto." },
+    {
+      "id": "l70",
+      "head": "PŪTĒJU ORĶESTRIS",
+      "body": "Rūjienas orķestrim pazudusi tuba. Tā ir liela un dzeltena un viena pati tālu nebūs tikusi."
+    },
+    {
+      "id": "l71",
+      "head": "GARAS KĀZAS",
+      "body": "Dundagā tās sākās piektdien. Pagasts cer, ka līdz trešdienai zirgi būs atpakaļ."
+    },
+    { "id": "l72", "head": "ZOBĀRSTS", "body": "Jaunais zobārsts Ludzā strādā bez sāpēm. Pacienti to noliedz." },
+    {
+      "id": "l73",
+      "head": "GODĪGS ATRADĒJS",
+      "body": "Nodeva policijā naudas maku un pēc tam atgriezās pēc cimdiem, cepures un maka."
+    },
+    { "id": "l74", "head": "TORNIS", "body": "Pētera baznīcas tornis izmērīts vēlreiz. Tikpat garš." },
+    { "id": "l75", "head": "ZOSS", "body": "Zoss, kurai gadatirgū bija jābūt pirmajai balvai, skaistuma konkursā ieguvusi otro." },
+    {
+      "id": "l76",
+      "head": "REKORDS",
+      "body": "Pasta ierēdnis vienā dienā apzīmogojis vienpadsmit tūkstošus vēstuļu. Kur tās ir, vēl neviens nezina."
+    },
+    { "id": "l77", "head": "PĀRDOD KLAVIERES", "body": "Trūkst viena taustiņa. Īpašnieks pieradis un piedzied." },
+    { "id": "l78", "head": "DIVI FRIZIERI", "body": "Kuldīgā dzīvo viens otram pretī, un katram ir sliktāka frizūra." },
+    { "id": "l79", "head": "DŪMI", "body": "Liepājas fabrika atvainojas par dūmiem. Dūmi nosēdušies uz atvainošanās." },
+    { "id": "l80", "head": "LABOJUMS", "body": "Ziņā par ugunsgrēku Bauskā vārds „izdevies” lietots nevietā." },
+    {
+      "id": "l81",
+      "head": "VECĀKAIS VĒLĒTĀJS",
+      "body": "Viņam ir simt viens gads, un nobalsoja viņš pirms brokastīm. Līdz 1919. gadam vēl esot svārstījies."
+    },
+    {
+      "id": "l82",
+      "head": "PĒC VĒLĒŠANĀM",
+      "body": "Aiz spiestuves atrasta kaste ar neizlietotiem solījumiem. Tos samals, un atgriezīsies tie kā plakāti."
+    },
+    {
+      "id": "l83",
+      "head": "AUTOSACĪKSTES",
+      "body": "Pirmais automobilis pie Siguldas noskrēja no ceļa, otrais brauca tam pakaļ palīdzēt, un trešais uzvarēja."
+    },
+    {
+      "id": "l84",
+      "head": "DĀMU FUTBOLS",
+      "body": "Skatījās deviņi simti kungu. Pēc spēles neviens nevarēja pateikt, kas uzvarēja."
+    },
+    {
+      "id": "l85",
+      "head": "JAUNA DEJA",
+      "body": "Tā nāk no Amerikas un prasa ļoti daudz vietas. Cēsīs to pārcēla uz ugunsdzēsēju depo."
+    },
+    { "id": "l86", "head": "SKAŅU FILMAS", "body": "Tās ir Rīgā. Kāda dāma trešajā rindā atbildēja." },
+    {
+      "id": "l87",
+      "head": "TELEFONA GRĀMATA",
+      "body": "Iznākusi. Kungs, kura numurs ir nepareizs, ieguvis ļoti daudz jaunu draugu."
+    },
+    {
+      "id": "l88",
+      "head": "ESKALATORS",
+      "body": "Jaunajā veikalā ir kāpnes, kas kustas. Policija lūdz pēc astoņiem tām apstāties."
+    },
+    {
+      "id": "l89",
+      "head": "GOLFA BIKSES",
+      "body": "Kāds bankas ierēdnis tajās atnāca uz darbu. Banka nākusi klajā ar paziņojumu."
+    },
+    {
+      "id": "l90",
+      "head": "KRUSTVĀRDU MĪKLAS",
+      "body": "Londona par tām ir kā traka. Vienu nodrukāsim nākamnedēļ, un atrisinājumu, kad to būsim atraduši."
+    },
+    {
+      "id": "l91",
+      "head": "ZUPA",
+      "body": "Matīsa ielas virtuve izdalīja deviņi simti šķīvju. Pavāre gandrīz visus pazina vārdā. Viņa tiem bijusi skolotāja."
+    },
+    {
+      "id": "l92",
+      "head": "IEĶĪLĀTS",
+      "body": "Kāds kungs atnāca pēc savas vijoles, desmit minūtes paspēlēja un ieķīlāja to atkal."
+    },
+    { "id": "l93", "head": "KŪDRA", "body": "Tā ir melna, slapja un patriotiska un smaržo pēc visa trijā." },
+    {
+      "id": "l94",
+      "head": "LĒTAS KĀZAS",
+      "body": "Kūku abi dalīja ar vēl vienu pāri. Bija tikai viena, un neviens neskatījās uz vārdiem."
+    },
+    {
+      "id": "l95",
+      "head": "VĒSTULE NO BRAZĪLIJAS",
+      "body": "Izceļotājs raksta, ka apelsīni tur aug ceļmalā un ka par vienu siļķi viņš atdotu veselu vezumu."
+    },
+    {
+      "id": "l96",
+      "head": "STATISTIKA",
+      "body": "Uz katru automobili tagad ir deviņi velosipēdi, un uz katru velosipēdu divarpus viedokļu."
+    },
+    {
+      "id": "l97",
+      "head": "KLUSS KAIMIŅŠ",
+      "body": "Izrādījies, ka kungs trešajā stāvā ir vaska figūra. Īre vienmēr samaksāta laikā."
+    },
+    {
+      "id": "l98",
+      "head": "PULKSTENIS UZ STŪRA",
+      "body": "To uzlicis kāds šokolādes uzņēmums. Ļaudis sākuši nākt laikā un, gaidot tos, kas nenāk, ēst šokolādi."
+    },
+    {
+      "id": "l99",
+      "head": "ATDOTA GRĀMATA",
+      "body": "Vācu valodas gramatika, paņemta 1914. gadā. Iekšā bija tramvaja biļete un tramvajs."
+    },
+    { "id": "l100", "head": "SPĒKAVĪRS", "body": "Talsu gadatirgū pacēlis zirgu. Zirgs lūdza viņa vārdu neminēt." },
+    { "id": "l101", "head": "MIGLA", "body": "Mangaļu prāmis izgāja deviņos un pienāca deviņos. Tajā pašā krastā." },
+    { "id": "l102", "head": "ZĪLNIECE", "body": "Darbu beigusi neparedzētu apstākļu dēļ." },
+    {
+      "id": "l103",
+      "head": "AIZ PĀRSKATĪŠANĀS",
+      "body": "Kungu, kurš otrdien paņēma valsts kontroliera lietussargu, lūdz to atnest. Tas ir saskaitīts."
+    }
+  ],
+  "voices": [
+    { "id": "v0", "from": "Opozīcijas avīze", "text": "„Valdībai ir plāns. Mēs to redzējām. Tas ir vainīgo saraksts.”" },
+    {
+      "id": "v1",
+      "from": "Opozīcijas avīze",
+      "text": "„Valdības galva vakar teica, ka viss esot kustībā. Cik saprotam, runa bija par mēbelēm.”"
+    },
+    {
+      "id": "v2",
+      "from": "Valdības avīze",
+      "text": "„Opozīcija prasa jaunas domas. Tai piedāvāja vairākas, un tā tās nepazina.”"
+    },
+    {
+      "id": "v3",
+      "from": "Kāda Maskavas avīze",
+      "text": "„Buržuju Rīgā ir divdesmit piecas partijas. Maskavā pietiek ar vienu, un pat uz to ir rinda.”"
+    },
+    { "id": "v4", "from": "Vācu ceļotājs", "text": "„Viss ir tīrs, visi lasa, un apkrāpj četrās valodās.”" },
+    {
+      "id": "v5",
+      "from": "Angļu ceļotājs",
+      "text": "„Latvieši ir nopietna tauta. Lai to pierādītu, viņi man izstāstīja vairākus jokus.”"
+    },
+    { "id": "v6", "from": "Zemnieku kalendārs", "text": "„Pupas sēj, kad mainās valdība. Būs trīs ražas.”" },
+    {
+      "id": "v7",
+      "from": "Kāda Berlīnes biržas avīze",
+      "text": "„Lats ir tikpat labs kā zelts, un tikt pie tā ir krietni grūtāk.”"
+    },
+    {
+      "id": "v8",
+      "from": "Kāda igauņu avīze",
+      "text": "„Mēs ļoti cienām savus dienvidu kaimiņus un vēlreiz esam pārskaitījuši Valku.”"
+    },
+    { "id": "v9", "from": "Skolnieka domraksts, Ventspils", "text": "„Uz Saeimu sūta tos vīrus, kas kāzās runā.”" },
+    {
+      "id": "v10",
+      "from": "Lasītāja vēstule",
+      "text": "„Godātais redaktor! Es balsoju par Miera un kārtības partiju. Kad tie sāksies?”"
+    },
+    {
+      "id": "v11",
+      "from": "Zviedru inženieris",
+      "text": "„Man prasīja, cik ilgi tas būs. Teicu: seši gadi. Tad man prasīja, cik ilgi, ja nebūtu vēlēšanu.”"
+    },
+    { "id": "v12", "from": "Kāda Kauņas avīze", "text": "„Latvija ir mūsu māsa. Māsai par Viļņu nestāsta visu.”" },
+    {
+      "id": "v13",
+      "from": "Skrejlapa bez spiestuves nosaukuma",
+      "text": "„Viena tauta, viena griba, viena roka.” Apakšā kāds pierakstījis: „Vienas smadzenes?”"
+    },
+    { "id": "v14", "from": "Saeimas garderobiste", "text": "„Es zinu, kad kabinets kritīs. Viņi vairs neatstāj lietussargus.”" },
+    {
+      "id": "v15",
+      "from": "Korespondents Ženēvā",
+      "text": "„Trīs Baltijas delegāti ir vienisprātis par visu, tikai ne par to, kurš no viņiem ir kurš.”"
+    },
+    { "id": "v16", "from": "Dāņu piensaimnieks", "text": "„Visu, ko varējām iemācīt, viņi ir iemācījušies. Sākam to nožēlot.”" },
+    {
+      "id": "v17",
+      "from": "Kāda Parīzes avīze",
+      "text": "„Latvija: 2 miljoni iedzīvotāju, 25 partijas, viena opera. Opera ir uzskaņota.”"
+    },
+    { "id": "v18", "from": "Kāda Varšavas avīze", "text": "„Rīga ir burvīga pilsēta. Gribētos zināt, ko tā domā.”" },
+    {
+      "id": "v19",
+      "from": "Kāda Helsinku avīze",
+      "text": "„Mūsu dienvidu draugi valda pa septiņiem mēnešiem. Somijā to sauktu par ciemošanos.”"
+    },
+    {
+      "id": "v20",
+      "from": "Kāds Latgales prāvests",
+      "text": "„Šonedēļ nokristīju četrus bērnus un vienu laternas stabu. Mums ir elektrība.”"
+    },
+    {
+      "id": "v21",
+      "from": "Pastkarte no Majoriem",
+      "text": "„Jūra auksta, piens silts, un ministrs blakus krēslā guļ. Paliekam līdz svētdienai.”"
+    },
+    {
+      "id": "v22",
+      "from": "Amerikāņu ceļvedis",
+      "text": "„Rīga: gultas tīras. Svešiniekiem ļaudis nesmaida, toties ar pazaudētu cimdu skrien pakaļ.”"
+    },
+    {
+      "id": "v23",
+      "from": "Skolotājas dienasgrāmata",
+      "text": "„Šodien sešdesmit viens bērns. Piecdesmit deviņiem bija kurpes. Esmu pierakstījusi kurpju vārdus.”"
+    },
+    {
+      "id": "v24",
+      "from": "Kāds Maskavas nedēļas laikraksts",
+      "text": "„Latviešu strādnieks vaid. Mūsu delegācija to skaidri dzirdēja, ēdot otro porciju.”"
+    },
+    { "id": "v25", "from": "Stacijas priekšnieks", "text": "„Kā valstij iet, to redz pēc bagāžas. Šogad viņi to nes paši.”" },
+    {
+      "id": "v26",
+      "from": "Stokholmas tirgotājs",
+      "text": "„Te vispirms piedāvā krēslu, tad kafiju un tikai tad nosauc cenu. Cenas dēļ ir tas krēsls.”"
+    },
+    {
+      "id": "v27",
+      "from": "Saeimas stenogrāfiste",
+      "text": "„Man ir zīme aplausiem kreisajā pusē un zīme smiekliem. Esmu lūgusi vēl vienu nopūtām.”"
+    },
+    {
+      "id": "v28",
+      "from": "Kāda vācbaltiešu kundze",
+      "text": "„Klavieres mums palika. Šūmani var spēlēt arī uz piecdesmit hektāriem.”"
+    },
+    {
+      "id": "v29",
+      "from": "Strēlnieku salidojumā",
+      "text": "„Dzērām uz tiem, kas atgriezās, un uz tiem, kas atgriezās otrā pusē.”"
+    },
+    { "id": "v30", "from": "Bankas izsūtāmais", "text": "„Soma man tā pati, kas pērn. Tā kļuvusi daudz vieglāka.”" },
+    {
+      "id": "v31",
+      "from": "Šaha nodaļa",
+      "text": "„Baltajiem labāka pozīcija, vairāk figūru un gājiens. Politikā to sauc par krīzi.”"
+    },
+    {
+      "id": "v32",
+      "from": "Kāds Tallinas nedēļas laikraksts",
+      "text": "„Latvija uzbūvējusi tiltu bez ceļa. Apsveicam un esam to izmērījuši savai pusei.”"
+    },
+    { "id": "v33", "from": "Kāda Kēnigsbergas avīze", "text": "„Rīgā vācu valodu dzird uz katra stūra. Runā to ar nopūtu.”" },
+    { "id": "v34", "from": "Skolnieks Daugavpilī", "text": "„Saeimā ir simt deputātu, lai būtu, pret ko balsot.”" },
+    {
+      "id": "v35",
+      "from": "Vēstule redaktoram",
+      "text": "„Godātais redaktor! Man ir septiņdesmit, un šī ir pirmā valdība, uz kuru es varu bļaut un netikt cietumā. Lūdzu, pasakiet tai paldies.”"
+    },
+    { "id": "v36", "from": "Kāds Vīnes feļetonists", "text": "„Rīgā pat baloži izskatās tā, it kā sēdētu komisijā.”" },
+    { "id": "v37", "from": "Bākas žurnāls", "text": "„Neko neredzēju. Mani neredzēja. Laba nakts.”" },
+    { "id": "v38", "from": "Viesu grāmata Siguldā", "text": "„Skaistas drupas. Mums mājās ir jaunākas. Kāds beļģis.”" }
+  ],
+  "world": {
+    "1920-09": "Sarkanā armija atsista no Varšavas, un Polija un Padomju Krievija gatavas runāt.",
+    "1920-11": "Par ASV prezidentu ievēlēts Vorens G. Hārdings. Ženēvā pirmoreiz sanāk Tautu Savienība.",
+    "1921-03": "Pret revolūciju sacēlušies un apspiesti Kronštates matroži, kas reiz bija tās lepnums. Ļeņins pasludina jauno ekonomisko politiku.",
+    "1921-07": "Pievolgā bads. Krievija lūdz kapitālistiem maizi un to dabū.",
+    "1921-12": "Londona un īru vadītāji parakstījuši līgumu, un būs Īrijas Brīvvalsts.",
+    "1922-04": "Vācija un Padomju Krievija Rapallo parakstījušas līgumu, un pārsteigti ir visi, kas tās bija aicinājuši pavisam citā lietā.",
+    "1922-10": "Benito Musolīni melnkrekli iet uz Romu. Karalis lūdz viņu sastādīt valdību.",
+    "1922-12": "Maskavā nodibināta Padomju Sociālistisko Republiku Savienība.",
+    "1923-01": "Franču un beļģu karaspēks ieiet Rūrā. Mēmelē pilsētu pārņem lietuviešu brīvprātīgie.",
+    "1923-11": "Minhenē kāda Hitlera kunga puča mēģinājums pēc vienas dienas beidzas pie Karavadoņu halles. Berlīnē maizes klaips maksā 200 miljardu marku.",
+    "1924-01": "Miris Ļeņins. Petrogradu sauks par Ļeņingradu.",
+    "1924-02": "Lielbritānijā pirmā leiboristu valdība, un tā atzīst Padomju Savienību.",
+    "1924-08": "Pieņemts Dausa plāns. Ar amerikāņu naudu Vācija maksās Francijai, un tā maksās Amerikai.",
+    "1925-04": "Par Vācijas prezidentu ievēlēts feldmaršals fon Hindenburgs.",
+    "1925-10": "Lokarno rietumu lielvalstis cita citai garantē robežas. Austrumu robežas neviens negarantē.",
+    "1926-05": "Lielbritānijā ģenerālstreiks. Varšavā varu pārņem maršals Pilsudskis.",
+    "1926-09": "Vācija iestājas Tautu Savienībā.",
+    "1926-12": "Kauņā virsnieki padzinuši Lietuvas Seimu.",
+    "1927-05": "Čārlzs Lindbergs viens pats trīsdesmit trijās ar pusi stundās pārlidojis no Ņujorkas uz Parīzi.",
+    "1927-11": "No komunistiskās partijas izslēgts Trockis.",
+    "1928-05": "Uz ledus pie Ziemeļpola avarējis itāļu dirižablis ar ģenerāli Nobili.",
+    "1928-08": "Parīzē piecpadsmit valstis parakstījušas paktu, ar ko atsakās no kara kā politikas līdzekļa.",
+    "1929-02": "Trocki ieliek kuģī uz Turciju.",
+    "1929-10": "Ņujorkas biržā sabrukušas cenas. Baņķieri saka, ka pamatos viss esot veselīgi.",
+    "1930-03": "Mahatma Gandijs iet uz jūru vārīt sāli.",
+    "1930-09": "Hitlera kunga partijai Vācijas parlamentā 12 vietu vietā tagad ir 107.",
+    "1931-04": "Spānija ir republika. Karalis aizbraucis ar automobili.",
+    "1931-05": "Bankrotējusi „Creditanstalt”, lielākā Austrijas banka.",
+    "1931-09": "Lielbritānija atteikusies no zelta standarta. Japāņu karaspēks ieņēmis Mukdenu.",
+    "1932-05": "Grāmatu tirgū nošauts Francijas prezidents Pols Dumērs.",
+    "1932-11": "Par ASV prezidentu ievēlēts Franklins D. Rūzvelts.",
+    "1933-01": "Par Vācijas kancleru iecelts Ādolfs Hitlers.",
+    "1933-03": "Vācijas parlaments nobalsojis atdot savu varu.",
+    "1933-10": "Vācija izstājas no Tautu Savienības.",
+    "1933-12": "Savienotajās Valstīs atcelts sausais likums.",
+    "1934-01": "Vācija un Polija parakstījušas deklarāciju par neuzbrukšanu.",
+    "1934-02": "Vīnē četras dienas pilsoņu kara. Sociāldemokrāti aizliegti.",
+    "1934-03": "Igaunijā ārkārtas stāvoklis. Vēlēšanu nebūs.",
+    "1934-04": "Paši savu paktu izmēģina Grieķija, Dienvidslāvija, Rumānija un Turcija.",
+    "1934-05": "Prēriju putekļi aizpūsti līdz pat Ņujorkai."
+  },
+  "ads": [
+    { "id": "a0", "head": "KURPES", "body": "Pārdzīvojuši četras valdības, papēži likti tikai tagad." },
+    { "id": "a1", "head": "RADIOAPARĀTI", "body": "Ar diviem austiņu pāriem, lai var strīdēties, ko klausīties." },
+    { "id": "a2", "head": "VELOSIPĒDI", "body": "Uz nomaksu. Zvans tūlīt, priekšējais rats martā." },
+    { "id": "a3", "head": "ĀRSTS", "body": "Pieņem ar nerviem. Deputātus līdz desmitiem." },
+    { "id": "a4", "head": "SANATORIJA", "body": "Priedes, jūras gaiss, klusums un skats uz finanšu ministru." },
+    { "id": "a5", "head": "RAKSTĀMMAŠĪNAS", "body": "Ar visiem jaunajiem burtiem. Vecie burti par puscenu." },
+    {
+      "id": "a6",
+      "head": "KANĀRIJPUTNIŅI",
+      "body": "Divi. Dzied abi. Saimnieks pārceļas uz mazāku dzīvokli un gribētu dzirdēt arī sevi."
+    },
+    { "id": "a7", "head": "RUNAS", "body": "Kāzām, bērēm un uzticības balsojumiem. Aplausi pēc vienošanās." },
+    { "id": "a8", "head": "APDROŠINĀŠANA", "body": "Pret uguni, krusu un reformām." },
+    { "id": "a9", "head": "MANUFAKTŪRA", "body": "Izpārdošana pirms slēgšanas. Astotais gads." },
+    { "id": "a10", "head": "KLEPUS KONFEKTES „RUNĀTĀJS”", "body": "Balsīm, kam jāpārkliedz deviņdesmit deviņas citas." },
+    { "id": "a11", "head": "AUTOMOBILIS", "body": "Lietojis tikai viens ministrs. Septiņus mēnešus." },
+    { "id": "a12", "head": "CIMDI", "body": "Aizmirsti Operā desmit sezonās. Pa pāriem vai gandrīz." },
+    { "id": "a13", "head": "DEJU SKOLA", "body": "Fokstrots sešos vakaros, tango deviņos, ar paša sievu divpadsmitos." },
+    { "id": "a14", "head": "MEKLĒ ĪRNIEKU", "body": "Klusu, tīrīgu, no jebkuras partijas, kam mazāk par trim vietām." },
+    { "id": "a15", "head": "PARŪKAS", "body": "Operas piegādātājs. Arī privātām traģēdijām." },
+    { "id": "a16", "head": "SVIESTS", "body": "Mūsējo ēd Anglijas karalis. Ko viņš par to domā, nav prasīts." },
+    { "id": "a17", "head": "DIVDESMIT HEKTĀRU", "body": "Viss līdzens, lielākoties sauss." },
+    { "id": "a18", "head": "LOMBARDS", "body": "Vijoles vairs neņemam." },
+    {
+      "id": "a19",
+      "head": "PASTMARKAS",
+      "body": "Pērk un pārdod, klusumu garantē. Kungus, kas saderinājušies ar grāfieni, lūdz nākt pa sētas durvīm."
+    }
+  ],
+  "serialTitle": "KULDĪGAS GRĀFIENE",
+  "serial": [
+    {
+      "id": "s1",
+      "text": "Grāfiene stāvēja pie pils loga. Pa aleju uz balta zirga jāja svešinieks. Viņš bija no Zemes komisijas. Zirgs bija grāfienes."
+    },
+    {
+      "id": "s2",
+      "text": "„Cienītā,” teica svešinieks, „piecdesmit hektāru drīkstat paturēt.” „Un jūs?” nočukstēja grāfiene. Viņš nosarka. Citās muižās neviens viņam to nebija prasījis."
+    },
+    { "id": "s3", "text": "Tajā naktī zem trešā ozola viņa apraka dzimtas sudrabu. Aiz otrā ozola kāds skaitīja." },
+    {
+      "id": "s4",
+      "text": "Tas bija barons Otto, kurš kārtīs bija paspēlējis visu, izņemot ūsas. „Precieties ar mani,” viņš nošņāca, „vai es izstāstīšu par karotēm!”"
+    },
+    {
+      "id": "s5",
+      "text": "Viņa raka līdz rītausmai. Kur bija bijis sudrabs, tur gulēja zīmīte krievu valodā, 1913. gada rublis un dzīva vista."
+    },
+    {
+      "id": "s6",
+      "text": "Vista knābāja zīmītē dažus burtus. „L, A, T,” izdvesa sulainis. „Latgale!” iesaucās grāfiene. „Vai lati,” teica sulainis, kuram sen nebija maksāts."
+    },
+    {
+      "id": "s7",
+      "text": "Nakts vilcienā uz Rēzekni otrajā klasē brauca dāma ar plīvuru un trešajā vista. Tunelī nodzisa lampa. (Tuneļa tur nav, raksta kāds lasītājs. Autoram paziņosim.)"
+    },
+    {
+      "id": "s8",
+      "text": "Kad lampu iededza, vistas vairs nebija. Tās vietā sēdēja kungs no Zemes komisijas, aizelsies un ar spalvu uz apkakles."
+    },
+    {
+      "id": "s9",
+      "text": "„Es varu paskaidrot,” viņš teica. Tajā brīdī vilciens apstājās. Uz perona stāvēja barons Otto ar pistoli, divām biļetēm un iesnām."
+    },
+    { "id": "s10", "text": "Pistole izšāva. Kad dūmi izklīda, barona cepure bija pagalam." },
+    {
+      "id": "s11",
+      "text": "Virs kādas aptiekas viņa noīrēja istabu ar uzvārdu Kalniņa. Otrdien mājā bija vēl četri Kalniņi, visi ar ūsām."
+    },
+    {
+      "id": "s12",
+      "text": "„Es neesmu tas, par ko jūs mani turat,” teica kungs no Zemes komisijas. „Zinu,” teica grāfiene. „Jūs nokavējāt.” Lejā pagalmā kāds grieza automobiļa kloķi."
+    },
+    {
+      "id": "s13",
+      "text": "Automobilis piederēja kādam holandietim, kurš bija atbraucis pirkt linus un nekad tādus nebija redzējis. Grāfiene iekāpa. Holandietis izkāpa."
+    },
+    { "id": "s14", "text": "Pie stūres viņa sēdēja pirmo reizi. Pēc trešā ciema tā bija arī pēdējā." },
+    {
+      "id": "s15",
+      "text": "Daugavpils slimnīcā viņa atvēra acis. Pār viņu liecās ārsts ar barona acīm, sulaiņa rokām un kāda cita diplomu."
+    },
+    { "id": "s16", "text": "„Jūs esat zaudējusi atmiņu,” viņš maigi teica. „Nē,” atbildēja grāfiene, „bet es labprāt.”" },
+    {
+      "id": "s17",
+      "text": "Viņa izbēga caur veļas mazgātavu, pārģērbusies par palagu. Blakus uz auklas karājās vēl viens palags. Tas nošķaudījās."
+    },
+    { "id": "s18", "text": "Tajā ziemā aizsala jūra. Grāfiene pārlaidās tai pāri ar sparku, aizmugurē vilki, priekšā muita." },
+    {
+      "id": "s19",
+      "text": "„Vai ir kas deklarējams?” jautāja muitnieks. „Mīlestība,” teica grāfiene. Viņš pašķirstīja tarifus. Deviņi procenti."
+    },
+    {
+      "id": "s20",
+      "text": "Vēstule bija nosūtīta 1914. gadā un kopš tā laika gāja viņai pakaļ. „Brauciet tūlīt,” tur bija rakstīts. „Es atradu to” – un pārējo bija apēdusi vista."
+    },
+    {
+      "id": "s21",
+      "text": "Tātad vista ir dzīva! Grāfiene raudāja. Tad paskatījās uz pastmarku, pārstāja raudāt un palūdza lupu."
+    },
+    { "id": "s22", "text": "Marka bija dārgāka par pili. Vakarā viņa jau bija saderinājusies ar trim filatēlistiem." },
+    {
+      "id": "s23",
+      "text": "Pirmdien banka, kurā glabājās marka, aizvēra durvis. Otrdien tās mazliet pavērās, un ārā izskrēja direktors."
+    },
+    {
+      "id": "s24",
+      "text": "Viņa mazgāja svešu veļu. Neviens, kas viņu redzēja pie ruļļa, nebūtu uzminējis, kas viņa ir, ja vien blakus negludinātu sulainis."
+    },
+    { "id": "s25", "text": "Uz viena krekla bija ģerbonis. Viņas pašas. Pagalmā stāvēja vīrietis un gaidīja, kad tas izžūs." },
+    { "id": "s26", "text": "Tas bija grāfs, viņas vīrs, kurš 1905. gadā izgāja paskatīties, kas tur par troksni." },
+    {
+      "id": "s27",
+      "text": "„Es varu paskaidrot,” teica grāfs. „To var visi,” atbildēja grāfiene. Un zem trešā ozola kaut kas sāka kladzināt."
+    },
+    {
+      "id": "s28",
+      "text": "Raka visi: grāfs, barons, ārsts, sulainis un kungs no Zemes komisijas. Lāpsta atsitās pret dzelzi. Tā bija lāde. Uz vāka bija rakstīts"
+    },
+    {
+      "id": "s29",
+      "text": "„Valsts īpašums”. „Kuras valsts?” jautāja grāfiene. Divdesmit astoņos turpinājumos tas bija pirmais prātīgais jautājums."
+    },
+    {
+      "id": "s30",
+      "text": "Atslēga bija vistā, un vista bija uz jumta. Lejā stāvēja viss ciems un turēja palagu. „Lec!” iesaucās grāfiene. Vista, kas to bija gaidījusi kopš 1920. gada, pavēra knābi un teica"
+    },
+    {
+      "id": "s31",
+      "text": "Diemžēl mūsu romāna nobeigumu šodien nodrukāt nevaram. Otrdienas naktī to no spiestuves aizveda divi kungi smagajā mašīnā un kvīti neiedeva."
+    }
+  ]
+}
