@@ -8,7 +8,7 @@ Status: **proposal**, 27 December 2026, on version 0.9.0 (`c0cf01c`). Nothing in
 | --- | --- | --- | --- |
 | **A** | 3% in Latgale with 12,000 against 14,000 | The rules worked as written, but the screen showed other numbers than the ones that fought. In the game’s own formula, 12 against 14 would be 33% | Show the real calculation. Soften the lowest odds a little |
 | **B** | Chapter 2 opens with numbers that do not match chapter 1 | His chapter 1 did count, but nothing says so, the same names mean other things, and much of it is dropped or soon forgotten | A page “What you bring with you”. Let more of chapter 1 count, and for longer |
-| **C** | | Three small faults found on the way | Repair |
+| **C** | The flags in the first picture are too narrow | They are almost square. Three more small faults were found on the way | Repair |
 
 ## A. The odds in Latgale
 
@@ -120,11 +120,12 @@ By the second election nobody can tell how the war was won. In his own game the 
 4. **A lead that lasts longer.** Half of what the party won in the war stays as habit and fades until 1931. Tried: 26.5 in 1922 and 25.7 in 1925 for his party, 14.9 and 17.7 for the weak one. The final score stays the same.
 5. **The same page from chapter 2 to chapter 3,** where the army turns into men and rifles and a reserve above 8 coins is cut without a word.
 
-## C. Small faults found on the way
+## C. Small faults
 
 1. **English in the Latvian game.** The first screen of chapter 2 calls his Latvia “Valdis Saule’s” (`main.js`, line 210). The tests did not see it, because the card appears only after a finished chapter 1.
 2. **The wrong Latvia is selected.** Whoever opens chapter 2 from the first screen finds “Īsto” chosen, even with an own campaign waiting. The latest own one should be.
 3. **Losing Latgale helps the party.** The same result without Latgale opens with 29.6 instead of 28, because the assembly shrinks. The page would show this to everybody.
+4. **The flags of the proclamation are too narrow** (noticed by Valdis). The three flags above the stage are 44 wide and 46 high, almost square. The Latvian flag is twice as wide as high, so 92 by 46, and there is room for three of them. The stripes should be 2:1:2, as he says. They are drawn as 19:8:19, with the white a little thin, and become 18.4 : 9.2 : 18.4. To change: `proclamation()` in `tools/engrave.mjs`, then draw the engravings again. The waving flags in the other pictures already have about the right shape.
 
 ## Order of work
 
@@ -145,7 +146,7 @@ By the second election nobody can tell how the war was won. In his own game the 
 
 | | Question | Recommendation | Alternative |
 | --- | --- | --- | --- |
-| **1** | Your notes go from “first” to “third”. What was the second? | | |
+| **1** | Your notes go from “first” to “third”. What was the second? | **Answered:** the flags, now C4 | |
 | **2** | Can you send the finished chapter 1? Choose 1918–1920 on the first screen, and the finished game stands under “Kā beidzās iepriekšējā spēle”, with “Saglabāt” beside it. It is there if it is the same browser and you have not begun another chapter 1 | Yes. It shows the exact month and every part of the 3% | Without it, the explanation above stays “most likely” |
 | **3** | Odds in Latgale: explain only, or soften too? | Both: 7% instead of 3% in your case | Explain only. History can defend strong Soviet reserves |
 | **4** | Should more of chapter 1 count? | Yes, the three facts in B3. The other 38 answers belong to a later version, as dispatches that remember | The page only |
