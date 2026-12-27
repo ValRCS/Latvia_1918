@@ -361,6 +361,8 @@ A finished campaign is reduced to a **result**: facts in a shape that does not d
 | `thirties.test.mjs`, `thirties-interface.test.mjs` | Chapter 3: data and wording fit together, every ending can be reached, the chances shown are the chances rolled, the truth is always inside the range, balance, advice |
 | `thirties-logic.test.mjs` | Chapter 3 does not contradict itself. Many campaigns are played, and whatever could be read or done is held against war or peace, the season, and who holds which region. Nothing private is printed. Every possible winter leads to a border that could exist |
 
+| `explained.test.mjs` | The explained odds, the list of fronts, the page between chapters and the use of projects say what the engine does |
+| `prices.test.mjs` | Every answer and every button is tried on a copy: nothing takes money, men, rifles or food that was not printed |
 | `golden.test.mjs`, `arrivals.test.mjs`, `repeats.test.mjs` | Old campaigns replay under their own rules; when dispatches come; how much a second campaign repeats |
 | `pages.test.mjs`, `press.test.mjs`, `screen.test.mjs` | Pages built with a stand-in for a document; what the newspaper may print; every engraving has a dispatch and a description, dark neighbours, the lines of the desk |
 

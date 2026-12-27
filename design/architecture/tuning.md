@@ -78,7 +78,8 @@ These need no knowledge of the code.
 | → `economy` | `baseIncome` 1.5, `baseCost` 0.6, `costPerThousand` 0.46, `costPerRegion` 0.35, `season` (harvest by month) |
 | → `tables.red` `ger` `est` | Strength of the outside armies by month |
 | → `tables.redCommit` … | How much of each army attacks, and `redTargets`, on how many fronts |
-| → `tables.attackShare` 0.65, `occupierShare`, `redReserves` | How much of an army can attack or defend at once |
+| → `tables.attackShare` 0.65, `occupierShare`, `redReserves` | How much of an army can attack or defend at once. `redReserves` was 1.9 and 1.8 before 0.9.1, now 1.5 until December 1919 |
+| → `tables.attackCurve` 4 | How steep the odds of an own offensive are: `1 / (1 + (theirs / ours)^4)`. Without it, the rules before 0.9.1 apply. Attacks on the player keep the old formula |
 | → `signs.worth` 3 | How many thousand men one sign on the map stands for. It changes the picture, not the odds |
 | → `election.baseline` | The real result of 1920 |
 | `regions.json` | `income`, `food`, `mouths`, `recruits`, `terrain`, `flagShare` for each region |

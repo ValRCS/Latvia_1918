@@ -1,6 +1,6 @@
 # Build plan for 0.9.1: what can be done before chapter 2 is played
 
-Status: **proposal**, 27 December 2026, 18:07. Nothing has been built. It takes from the [plan for 0.9.1](version-0.9.1-plan.md) everything that Valdis has already decided and that his playthrough of chapter 2 cannot change. The reasons and figures are there. The letters (A1, B1 …) are the same.
+Status: **built and published as 0.9.1** on 27 December 2026. [What came of it](#results) is at the end; the rest is the plan as it was proposed at 18:07. It takes from the [plan for 0.9.1](version-0.9.1-plan.md) everything that Valdis had decided and that his playthrough of chapter 2 cannot change. The reasons and figures are there. The letters (A1, B1 …) are the same.
 
 ## In short
 
@@ -140,3 +140,45 @@ A page between two chapters:
 | --- | --- | --- | --- |
 | **1** | What is it called? | **0.9.1 now, 0.9.2 after your chapter 2.** The tools behind the game need three numbers, so “0.9.05” is not possible | Keep 0.9.1 for the whole package and publish this without a new number |
 | **2** | Publish it while your game is running? | **Yes.** Your chapter 2 keeps its rules, and you can already judge the prices and the project hints while you play | Finish first, and nothing on the screen changes in between |
+
+## Results
+
+All six steps are in. Questions 1 to 3 were answered as recommended.
+
+| | What the player sees | Where it is made |
+| --- | --- | --- |
+| **C1, C2, C4** | “Savu: Valdis Saule” instead of an English ending. The latest own campaign is chosen on the first screen. Wider flags on the proclamation, 92×46 | `main.js`, `tools/engrave.mjs` |
+| **A1–A4, A6** | “How these odds are made”, folded, under every offensive and every threatened region. The enemy in the region with his reserves beside his number in the whole country. Under 35% the commander says that it may be too early, and why. The Polish offer names its 8,000 men | `offenceParts()` and `holdParts()` in `engine/war.js`, `ui/why.js` |
+| **A7, A8** | “Where the army stands” on the Situation and Army tabs, with odds, the main front, and what an offensive takes from the others. Recruiting says how many men have no rifles already | `posts()` in `engine/war.js` |
+| **A5** | Softer odds for own offensives in chapter 1 | `tables.attackCurve` and `redReserves` in `data/1918/scenario.json` |
+| **B1, B2, B5** | “What you bring with you”, before the first dispatch of chapters 2 and 3, and always on the Situation tab. “/100” beside the figures in the header where there is room | `engine/handover.js`, `ui/brought.js` |
+| **D1–D3** | The price on every answer and button. What projects and regional works are good for, and what they harm | `engine/losses.js`, `ui/prices.js`, `engine/useful.js`, `ui/useful.js` |
+
+**Balance of chapter 1,** 1,200 campaigns for each figure:
+
+| Whole country at the end | 0.9.0 | 0.9.1 |
+| --- | --- | --- |
+| Sensible | 90.7% | 89.2% |
+| As in history | 87.9% | 87.5% |
+| At random | 40.5% | 38.8% |
+
+The limit was 3 points, so the reserves went in with the curve.
+
+**What turned out differently from the plan**
+
+- **The last step.** It brings most of the good in nearly every project, so the list says it once, at the top. A region says it beside its own building.
+- **“Good for”** became “Iegūst” (gains) and “Cieš” (suffers) in Latvian, because those take the names of the figures as they are.
+- **The peace treaty** is on the page between chapters as a fact. In chapter 2 it changes no figure at the opening. The promise of citizenship is not on the page, because the opening makes no use of it.
+- **A leader without a parliament** reads “trained men” as a price, without a number, and ranges on the page into chapter 3. Nobody tells him exactly.
+- **What a battle costs is not printed.** Nobody knows it beforehand.
+
+**Checked**
+
+- 169 tests, ten of them new. They hold the explanations against the dice in every position of 16 campaigns, and try every answer and every button of the three chapters on a copy, to compare what is gone with what was printed.
+- The four saved games of Valdis replay word for word. His chapter 2 opens in a browser without a question about rules, has the link to the new page, and ends its turn.
+- By mouse, in both languages: the beginning of chapter 1, its end, on into chapter 2, its end, on into chapter 3.
+- 360, 390, 1024 and 1366 points wide in Latvian. Nothing is cut off.
+
+**Not checked:** a real telephone, and Google Drive itself, which cannot be reached from where the tests run. Nothing in saving was changed.
+
+**A chapter 1 that was begun in 0.9.0** keeps its rules and asks once whether it should change to the new ones.
