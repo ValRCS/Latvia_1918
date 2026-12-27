@@ -34,9 +34,21 @@ If Vidzeme is threatened in the same month, part of the army stays there, and 7 
 - **The map contradicts the desk.** The desk says 14,000 in the whole country. The map draws five rifles in Latgale alone, which is 15,000, because it counts the reserves.
 - **It is common.** In 900 automatic campaigns, 428 had a turn with an army at 85 to 100% of the Red Army shown. The odds were 3% in 85% of those turns.
 
-### Why it was suddenly better
+### His own campaign
 
-Most likely the Poles. The pact of 30 December 1919 adds a flat 8,000 to every attack on Latgale, and in the same month the Soviet reserves fall from ×1.8 to ×1.25. With 12,000 against 14,000 this turns **3% into 87%**, or into 49% if the Red Army has grown to 20,000. Without the Poles it would still be 3%. The dispatch promises only “strong help”.
+Confirmed from the finished chapter 1 in his Google Drive, played again command by command. It comes out the same, word for word. Odds of an offensive in Latgale at the end of his decisions:
+
+| 1919 | Men | Rifles | Red Army on the desk | Latvia can attack with | Stands in Latgale | Odds | |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| August | 14,500 | 13,600 | 12,000 | 8.9 | 13.5 | 5% | |
+| **September** | **13,900** | **13,300** | **14,000** | **8.5** | **14.8** | **3%** | Closest to what he describes. Figures before his decisions |
+| October | 22,300 | 12,900 | 15,000 | 4.2 | 16.0 | 3% | Bermondt before Rīga. 7,000 new men, no rifles for them |
+| November | 20,500 | 19,400 | 16,000 | 13.1 | 17.2 | 20% | British rifles |
+| **December** | 24,000 | 18,100 | 17,000 | 8.6 + 8 Poles | 12.5 | **81%** | Attacked, and took Latgale |
+
+**Two hidden things turned December, and it needed both.** When he gave the order it was 78%. Without the Poles it would have been 3%. With the Poles, but with the Soviet reserves of November, 38%. The desk showed neither: there the Red Army had even grown. The dispatch about the Poles promises only “strong help”.
+
+October shows one more thing worth a line on the screen: men without rifles hardly count.
 
 ### Was 3% realistic?
 
@@ -61,6 +73,8 @@ These figures come from two popular articles, and not all of them are dated. A h
 | Curve only | 4% | 12% | 26% | 89 / 89 / 40% |
 | **Curve and reserves (recommended)** | **7%** | **20%** | **38%** | 89 / 89 / 40% |
 | Floor of 8% for every battle | 8% | 8% | 21% | 79 / 81 / 35% |
+
+In his own September the recommended weights would give about 18% instead of 3%, the curve alone 10%. In December 73% instead of 78%.
 
 600 campaigns for each figure. Differences of 2 to 4 points are chance. The last line shows why the floor is not simply raised for everybody: the Red Army would profit most.
 
@@ -147,8 +161,8 @@ By the second election nobody can tell how the war was won. In his own game the 
 | | Question | Recommendation | Alternative |
 | --- | --- | --- | --- |
 | **1** | Your notes go from “first” to “third”. What was the second? | **Answered:** the flags, now C4 | |
-| **2** | Can you send the finished chapter 1? Choose 1918–1920 on the first screen, and the finished game stands under “Kā beidzās iepriekšējā spēle”, with “Saglabāt” beside it. It is there if it is the same browser and you have not begun another chapter 1 | Yes. It shows the exact month and every part of the 3% | Without it, the explanation above stays “most likely” |
-| **3** | Odds in Latgale: explain only, or soften too? | Both: 7% instead of 3% in your case | Explain only. History can defend strong Soviet reserves |
+| **2** | Can you send the finished chapter 1? | **Answered:** found in Google Drive, see “His own campaign” | |
+| **3** | Odds in Latgale: explain only, or soften too? | Both: about 18% instead of 3% in your September | Explain only. History can defend strong Soviet reserves |
 | **4** | Should more of chapter 1 count? | Yes, the three facts in B3. The other 38 answers belong to a later version, as dispatches that remember | The page only |
 | **5** | How long should a party live on its war record? | Half of the lead, fading until 1931 | As now, forgotten by 1925 |
 | **6** | Roubles into coins: a real exchange rate? | No. The page says that the reserve is counted anew. A real rate would leave everybody with nothing | Change what a coin is worth |
