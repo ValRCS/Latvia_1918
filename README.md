@@ -68,7 +68,7 @@ Opening `docs/index.html` directly from disk does not work, because browsers do 
 - [Chapter 3, 1934–1940](design/chapter-3-1934-1940.md): how it works, what it is based on, and how likely each ending is
 - [Plan for version 0.8](design/version-0.8-plan.md): a second campaign worth playing. What was proposed, what was built, and what came out of it
 - [Plan for version 0.9](design/version-0.9-plan.md): the whole game in Latvian and English, and what came of it. [How the languages work](design/architecture/languages.md)
-- [Plan for version 0.9.1](design/version-0.9.1-plan.md): numbers that explain themselves. A proposal, open for more notes
+- [Plan for version 0.9.1](design/version-0.9.1-plan.md): numbers that explain themselves. Agreed, and open for more notes until chapter 2 is played
 - [Google Drive](design/google-drive.md): how saving there works, and how to switch it on
 - [Playtests](design/playtests/): feedback from people, and [how to run a test](design/playtests/how-to-test.md)
 

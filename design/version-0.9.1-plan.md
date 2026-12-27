@@ -1,6 +1,6 @@
 # Plan for version 0.9.1: numbers that explain themselves
 
-Status: **proposal**, 27 December 2026, on version 0.9.0 (`c0cf01c`). Nothing in the game has been changed yet. It follows from [Valdis’s notes](playtests/2026-12-27-valdis-0.9.md) on his playthrough in Latvian, which is still going on, so the list is open.
+Status: **agreed by Valdis on 27 December 2026, not begun.** All seven questions are answered. He first plays chapter 2 to its end in 0.9.0. His notes from it are added here, and then 0.9.1 is built in one package. Nothing in the game has been changed yet. The plan is based on version 0.9.0 (`c0cf01c`) and follows from [his notes](playtests/2026-12-27-valdis-0.9.md).
 
 ## In short
 
@@ -176,10 +176,10 @@ By the second election nobody can tell how the war was won. In his own game the 
 | **1** | Your notes go from “first” to “third”. What was the second? | **Answered:** the flags, now C4 | |
 | **2** | Can you send the finished chapter 1? | **Answered:** found in Google Drive, see “His own campaign” | |
 | **3** | Odds in Latgale: explain only, or soften too? | **Answered:** both, with a nudge when it is too early (A6) and the split of the army (A7) | |
-| **4** | Should more of chapter 1 count? | Yes, the three facts in B3. The other 38 answers belong to a later version, as dispatches that remember | The page only |
-| **5** | How long should a party live on its war record? | Half of the lead, fading until 1931 | As now, forgotten by 1925 |
-| **6** | Roubles into coins: a real exchange rate? | No. The page says that the reserve is counted anew. A real rate would leave everybody with nothing | Change what a coin is worth |
-| **7** | When should 0.9.1 be built? | After you have finished chapter 2, with all notes together. Your present game loses nothing | At once, step 1 first |
+| **4** | Should more of chapter 1 count? | **Answered:** yes, the three facts in B3. The other 38 answers wait for a later version, as dispatches that remember | |
+| **5** | How long should a party live on its war record? | **Answered:** half of the lead, fading until 1931 (B4) | |
+| **6** | Roubles into coins: a real exchange rate? | **Answered:** no. The page says that the reserve is counted anew | |
+| **7** | When should 0.9.1 be built? | **Answered:** after he has finished chapter 2 in 0.9.0 and added his notes, all in one package | |
 
 ## How this was measured
 
