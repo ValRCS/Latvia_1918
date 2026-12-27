@@ -1,6 +1,6 @@
 # Plan for version 0.9.1: numbers that explain themselves
 
-Status: **agreed by Valdis on 27 December 2026, not begun.** All ten questions are answered. He first plays chapter 2 to its end in 0.9.0. His notes from it are added here, and then 0.9.1 is built in one package. Nothing in the game has been changed yet. The plan is based on version 0.9.0 (`c0cf01c`) and follows from [his notes](playtests/2026-12-27-valdis-0.9.md).
+Status: **agreed by Valdis on 27 December 2026, not begun.** All ten questions are answered. **What can be built before that** is in the [build plan](version-0.9.1-build-plan.md), a proposal. He first plays chapter 2 to its end in 0.9.0. His notes from it are added here, and then 0.9.1 is built in one package. Nothing in the game has been changed yet. The plan is based on version 0.9.0 (`c0cf01c`) and follows from [his notes](playtests/2026-12-27-valdis-0.9.md).
 
 ## In short
 
