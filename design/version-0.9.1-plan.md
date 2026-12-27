@@ -1,6 +1,6 @@
 # Plan for version 0.9.1: numbers that explain themselves
 
-Status: **agreed by Valdis on 27 December 2026, not begun.** All seven questions are answered. He first plays chapter 2 to its end in 0.9.0. His notes from it are added here, and then 0.9.1 is built in one package. Nothing in the game has been changed yet. The plan is based on version 0.9.0 (`c0cf01c`) and follows from [his notes](playtests/2026-12-27-valdis-0.9.md).
+Status: **agreed by Valdis on 27 December 2026, not begun.** Questions 1–7 are answered. Section D and questions 8–10 came later and are open. He first plays chapter 2 to its end in 0.9.0. His notes from it are added here, and then 0.9.1 is built in one package. Nothing in the game has been changed yet. The plan is based on version 0.9.0 (`c0cf01c`) and follows from [his notes](playtests/2026-12-27-valdis-0.9.md).
 
 ## In short
 
@@ -8,6 +8,7 @@ Status: **agreed by Valdis on 27 December 2026, not begun.** All seven questions
 | --- | --- | --- | --- |
 | **A** | 3% in Latgale with 12,000 against 14,000 | The rules worked as written, but the screen showed other numbers than the ones that fought. In the game’s own formula, 12 against 14 would be 33% | Show the real calculation. Soften the lowest odds a little |
 | **B** | Chapter 2 opens with numbers that do not match chapter 1 | His chapter 1 did count, but nothing says so, the same names mean other things, and much of it is dropped or soon forgotten | A page “What you bring with you”. Let more of chapter 1 count, and for longer |
+| **D** | Some decisions cost money unannounced, and it is unclear what projects bring | 30 answers in three chapters take money for certain without printing it. Regional projects say nothing about their use | Print every price, say what a project is good for. Later a strategy guide |
 | **C** | The flags in the first picture are too narrow | They are almost square. Three more small faults were found on the way | Repair |
 
 ## A. The odds in Latgale
@@ -154,9 +155,61 @@ By the second election nobody can tell how the war was won. In his own game the 
 3. **Losing Latgale helps the party.** The same result without Latgale opens with 29.6 instead of 28, because the assembly shrinks. The page would show this to everybody.
 4. **The flags of the proclamation are too narrow** (noticed by Valdis). The three flags above the stage are 44 wide and 46 high, almost square. The Latvian flag is twice as wide as high, so 92 by 46, and there is room for three of them. The stripes should be 2:1:2, as he says. They are drawn as 19:8:19, with the white a little thin, and become 18.4 : 9.2 : 18.4. To change: `proclamation()` in `tools/engrave.mjs`, then draw the engravings again. The waving flags in the other pictures already have about the right shape.
 
+## D. What a choice costs, and what it is good for
+
+Added on 27 December 2026 at 15:52, **for discussion.** Valdis noticed that some decisions cost money without saying so, and that a newcomer cannot tell what the regional projects bring. The theme of the game is that nobody can do everything. That only works if one knows what is being chosen.
+
+### Prices that are not shown
+
+He is right. The game has two ways to take something: a **price**, which is printed on the button, and an **effect**, which is not. Chapter 1 prints no prices on its dispatches at all.
+
+| Answers to dispatches that take from the treasury | Printed | Certain, not printed | Possible, not printed |
+| --- | --- | --- | --- |
+| Chapter 1 | 0 | **11** (1 to 5 million) | 3 (2 to 4 million) |
+| Chapter 2 | 38 | **16** (1 coin each) | 0 |
+| Chapter 3 | 9 | **3** (1 or 2 coins) | 1 |
+
+- **Some give a hint in words** (“Expensive, popular, and hard to stop”), others none: “It melts either way”, for butter on every school lunch.
+- **He met two of them in chapter 1:** paying the strikers (3 million) and the ships of the *Imanta* on credit, which went wrong (2 million).
+- **Men, rifles and food** go the same way. Six answers in chapter 1 take food for certain, and the public kitchens take 7 beside their printed price.
+
+### Regional projects
+
+The panel shows a name, a joke, three dots and the price. What it brings is not said. Each takes three decisions and three coins:
+
+| | Mostly | Also | All three steps together |
+| --- | --- | --- | --- |
+| Kurzeme, Liepāja railway | Trade | Farms | Trade 13.5, farms 6 |
+| Zemgale, sugar factory | Farms | Trade, towns | Farms 12.5, trade 6, towns 2 |
+| Rīga, Central Market | Trade, towns | Mood | Trade 11, towns 11, mood 3 |
+| Vidzeme, power from small rivers | Farms | Towns, trade | Farms 11, towns 3, trade 3 |
+| Latgale, villages into farms | Farms, Latgale’s deputies | Schools, mood | Farms 12, schools 6, mood 3, the deputies’ goodwill 31 |
+
+Figures from the rules, before the game dampens what is already high. **The last step brings nearly two thirds of the whole,** so an unfinished project is a poor bargain. Nothing says that either. He has one step in Kurzeme.
+
+### Rifles, as an example
+
+His finding from chapter 1 is correct. One decision brings:
+
+| Source | If it goes well | If not | Price |
+| --- | --- | --- | --- |
+| **Britain** | **6,000** | 1,000 | None, but the relations must be good enough |
+| Poland | 4,500, certain | | 4 million |
+| Sweden | 3,500 | No rifles, half of the money back | 3 million |
+| Germany, until April 1919 | 3,200 | 800 | 3 million |
+| The countryside | 1,300 | 400 | None |
+
+### Proposal
+
+1. **Every certain loss is printed on the button,** in the same place as a price: money, men, rifles, food. A possible loss reads “may cost”. Only the label changes, not the rules. (Turning the effects into prices would block these answers when the treasury is empty.)
+2. **“Good for: trade, farms”** on every national and regional project, in words and without figures, with “most of it comes with the last step”.
+3. **A test** that no answer can take from the treasury without saying so. Then it cannot come back with new dispatches.
+4. **Later, a strategy guide:** a page of its own, in both languages, linked from the help. What feeds what, which goals exist, which choices exclude each other, a few ways to play, and the common mistakes. The figures come from the data files, so that the guide does not grow old. Spoilers are folded away. A lost game stays a good game, and the guide says so.
+5. **Later, hints on or off.** The nudges of the advisers (such as A6) can be switched off by those who know the game.
+
 ## Order of work
 
-1. C, and the explanations (A1–A4, A6, A7, B1, B2, B5). No odds change.
+1. C, and the explanations (A1–A4, A6, A7, B1, B2, B5), and D1–D3 if agreed. No odds change.
 2. The new weights (A5, B3, B4), measured again with the full balance runs.
 
 **Campaigns under way keep their rules.** The new weights go into the data files, and where they are missing the old ones apply. So old saves can still be replayed and still change language.
@@ -180,6 +233,9 @@ By the second election nobody can tell how the war was won. In his own game the 
 | **5** | How long should a party live on its war record? | **Answered:** half of the lead, fading until 1931 (B4) | |
 | **6** | Roubles into coins: a real exchange rate? | **Answered:** no. The page says that the reserve is counted anew | |
 | **7** | When should 0.9.1 be built? | **Answered:** after he has finished chapter 2 in 0.9.0 and added his notes, all in one package | |
+| **8** | How much should a choice tell in advance? | The exact price, and in words what it is good for. No figures for gains, or it becomes a cheat sheet | Figures for gains as well |
+| **9** | Strategy guide: when, and how open? | A version of its own after 0.9.1, with spoilers folded away. Your own chapter 2 will show what belongs in it | A short page already in 0.9.1 |
+| **10** | Hints on or off? | Together with the guide, switched on at first. In 0.9.1 the nudges are simply there | A switch already in 0.9.1 |
 
 ## How this was measured
 
