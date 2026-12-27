@@ -133,3 +133,8 @@ The [architecture](architecture/README.md) was analysed on 25 December 2026. Wha
 8. Going on: Valdis plays 0.9 in Latvian. His first notes, on 27 December 2026, led to the [plan for 0.9.1](version-0.9.1-plan.md), agreed the same day. It is built after he has finished chapter 2 and added his notes.
 9. Next: he plays the rest in both languages and notes what can be said better. A historian reads May 1934 and June 1940, now also in Latvian. “One door to the engine” waits for a later version.
 10. After 0.9.1, a version of its own: the strategy guide and a switch for hints ([D4 and D5](version-0.9.1-plan.md#d-what-a-choice-costs-and-what-it-is-good-for)).
+11. **Around version 1, or after it: a version for playing on a phone.** Wish of Valdis, 27 December 2026. Not for 0.9.1. It need not be as handsome as on a computer, but a whole campaign should be reasonable to play, with a layout and controls of its own where needed.
+    - **What exists:** a narrow layout since 0.8.2, tried in browser windows 360 and 390 points wide. Valdis has not tested it, and no real phone with Google Drive has been tried.
+    - **Known weak points:** on small screens the desk begins below the middle, the row of tabs has no room to spare, and 0.9.1 adds more to show (the odds, the split of the army, the page between chapters).
+    - **First step, before any design:** one chapter on a real phone, with notes on where it hurts. Then decide between improving the present layout and a separate one.
+    - **Perhaps with it:** the [installable web page](architecture/evolution.md), which would also allow play without a connection.
