@@ -53,17 +53,30 @@ export function replay(saved, contentFor, told = () => {}) {
   return s;
 }
 
-const short = (x) => hashSeed(JSON.stringify(x)).toString(36);
-/** What happened in a campaign, without a word of how it was told: one print for each turn, and one for the end. */
-export function facts(s) {
+/** What a campaign comes to, without a word of how it was told. */
+function bare(s) {
   const { rumours, metAbroad, ...flags } = s.flags; // headlines, and a note of the screen
   const { t, turn, phase, office, rng, stats, rel, regions, done, cool, blocs, pillars, projects, chairs, forces } = s;
   const promises = s.cabinet?.promises && Object.fromEntries(Object.entries(s.cabinet.promises).map(([id, list]) => [id, list.map(({ label, ...p }) => p)]));
   const cabinet = promises ? { ...s.cabinet, promises } : s.cabinet;
   return {
-    turns: s.history.map((x) => short([x.t, x.office, x.motif, x.stats])),
-    end: short({ t, turn, phase, office, rng, stats, rel, regions, done, cool, blocs, pillars, projects, chairs, forces, cabinet, flags, score: s.over?.score ?? null }),
+    turns: s.history.map((x) => [x.t, x.office, x.motif, x.stats]),
+    end: { t, turn, phase, office, rng, stats, rel, regions, done, cool, blocs, pillars, projects, chairs, forces, cabinet, flags, score: s.over?.score ?? null },
   };
+}
+const short = (x) => hashSeed(JSON.stringify(x)).toString(36);
+/** The same in short: one print for each turn, and one for the end. */
+export const facts = (s) => { const { turns, end } = bare(s); return { turns: turns.map(short), end: short(end) }; };
+
+/**
+ * Whether two campaigns came to the same. Browsers do not agree on the sixteenth digit of a power, and a campaign may have been played
+ * on a telephone and be opened on a desk, or be older than the last update of its browser. So a hair's breadth does not count.
+ */
+const alike = (a, b, hair) => (typeof a === 'number' && typeof b === 'number' ? Math.abs(a - b) <= hair
+  : a && b && typeof a === 'object' && typeof b === 'object' ? Object.keys(a).length === Object.keys(b).length && Object.keys(a).every((k) => k in b && alike(a[k], b[k], hair)) : a === b);
+export function same(one, other) {
+  const [a, b] = [one, other].map((s) => JSON.parse(JSON.stringify(bare(s))));
+  return alike(a.end, b.end, 1e-6) && alike(a.turns, b.turns, 0.11); // the figures of the past are kept rounded, and may have been rounded the other way
 }
 
 /**
@@ -76,7 +89,7 @@ export function retell(saved, contentFor) {
   if (whyNot(saved)) return null;
   const last = {}; let s;
   try { s = replay(saved, contentFor, (x, out) => { last[x.do === 'act' ? 'acted' : ['decide', 'respond'].includes(x.do) ? 'answered' : 'other'] = { x, out }; }); } catch { return null; }
-  if (JSON.stringify(facts(s)) !== JSON.stringify(facts(saved))) return null;
+  if (!same(s, saved)) return null;
   if (saved.flags.metAbroad) s.flags.metAbroad = true;
   return { s: Object.assign(s, { build: saved.build, begun: saved.begun }), acted: last.acted, answered: last.answered };
 }

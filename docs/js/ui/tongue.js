@@ -22,6 +22,12 @@ export async function use(code) {
 }
 export const remember = (code) => kept(code);
 
+/** Whoever came by an address with ?lang= has chosen by it. It leaves the address, or it would overrule the switch when the page is loaded again. */
+export function settle() {
+  const at = new URL(location.href); if (!at.searchParams.has('lang')) return;
+  kept(language()); at.searchParams.delete('lang'); history.replaceState(null, '', at);
+}
+
 /** Drawn here, because the flags among the letters of a computer are missing on Windows. */
 const FLAG = {
   lv: () => [svg('rect', { width: 24, height: 14, fill: '#9d2235' }), svg('rect', { y: 5.6, width: 24, height: 2.8, fill: '#fff' })],

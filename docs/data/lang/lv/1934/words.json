@@ -154,9 +154,9 @@
       "party": "Izvēlieties partiju"
     },
     "role": {
-      "leader": "Valdības galva bez parlamenta",
+      "leader": "Valda bez parlamenta",
       "both": "Prezidents un valdības galva",
-      "restored": "Valsts galva pēc Satversmes",
+      "restored": "Vada pēc Satversmes",
       "war": "karā"
     },
     "when": {

@@ -160,7 +160,7 @@ small.up, .gauge .up { color: var(--good); } small.down { color: var(--bad); }
 .back { font-size: 13px; margin-bottom: 8px; }
 .relation { margin-bottom: 12px; font-weight: 600; } .rel-track { position: relative; height: 8px; background: var(--night); margin-bottom: 6px; } .rel-track::after { content: ''; position: absolute; left: 50%; top: -3px; width: 2px; height: 14px; background: var(--mist); }
 .rel-track i { position: absolute; top: 0; height: 100%; } .rel-track .pos { background: var(--good); } .rel-track .neg { background: var(--bad); }
-.election li { display: grid; grid-template-columns: 118px 1fr 30px 58px; gap: 8px; align-items: center; font-size: 13.5px; padding: 3px 0; }
+.election li { display: grid; grid-template-columns: 118px 1fr 30px 64px; gap: 8px; align-items: center; font-size: 13.5px; padding: 3px 0; }
 .telegram .election { margin-top: 20px; }
 .e-bar { height: 13px; background: rgba(125, 145, 148, .22); } .e-bar i { display: block; height: 100%; background: #7f999d; } .mine .e-bar i { background: var(--carmine); } .mine .e-name { font-weight: 600; }
 .e-n { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; } .e-real { font-size: 12px; opacity: .8; white-space: nowrap; }
@@ -295,4 +295,4 @@ dialog .link { color: var(--carmine); } dialog h3 { color: inherit; } dialog :fo
   .tongues [aria-pressed='true'], .tongues span { display: none; } .tongues button { width: 42px; padding: 3px 0 0; justify-content: center; } .tongues button .flag-of { opacity: 1 !important; } .top .tongues { margin-left: -5px; } .tongues.afloat { top: 9px; right: 12px; } .start-title .tongues { margin-top: 2px; }
   .tokens { gap: 4px; } .tokens i { width: 12px; height: 12px; } .top { gap: 9px; } .menu-btn { padding-inline: 9px; font-size: 14px; } .tabs { overflow-x: auto; scrollbar-width: none; } .tabs::-webkit-scrollbar { display: none; }
 }
-@media (max-width: 380px) { .date strong { font-size: 20px; white-space: nowrap; } }
+@media (max-width: 380px) { .date strong { font-size: 20px; white-space: nowrap; } :lang(lv) .date strong { font-size: 18px; } }

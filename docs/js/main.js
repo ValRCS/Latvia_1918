@@ -8,7 +8,7 @@ import { againSheet, menuSheet, numbers, oldPaperSheet, restartSheet, rulesSheet
 import { moment } from './ui/format.js';
 import { makeSaving } from './ui/saving.js';
 import { content, contentOf, inThisLanguage } from './ui/library.js';
-import { languageSwitch, otherLanguage, preferred, remember, use } from './ui/tongue.js';
+import { languageSwitch, otherLanguage, preferred, remember, settle, use } from './ui/tongue.js';
 import { BUILD, COMMITTED } from './engine/version.js';
 import { play as play1918 } from './ui/play-1918.js';
 import { play as play1920 } from './ui/republic/play.js';
@@ -63,7 +63,7 @@ async function switchTo(code) {
     remember(code);
     const c = s ? await contentOf(s) : await content(id);
     const told = s && await inThisLanguage(s);
-    if (told) { app.s = told.s; app.s.told = code; Save.store(app.s); }
+    if (told) { app.s = told.s; app.s.tongue = code; Save.store(app.s); }
     const { picks, lines, open: unfolded } = view;
     put(id, c);
     Object.assign(view, { picks, lines }, unfolded && { open: unfolded });
@@ -158,7 +158,7 @@ async function resume(s) {
   if (!await chapter(id, c)) return;
   reset();
   // It may have been played in the other language, here or on another computer.
-  if ((s.told ?? 'en') !== language()) { const again = await inThisLanguage(s); if (again) s = again.s; else notice(tr('page.half')); s.told = language(); }
+  if ((s.tongue ?? 'en') !== language()) { const again = await inThisLanguage(s); if (again) s = again.s; else notice(tr('page.half')); s.tongue = language(); }
   app.s = book.resume(s);
   const { print } = await content(id);
   if (c.print !== print && !s.over && s.begun?.offered !== print) view.modal = 'rules';
@@ -172,7 +172,7 @@ async function chapter(id, c) {
 }
 
 function commit() {
-  app.s.told ??= language();
+  app.s.tongue ??= language();
   Save.store(app.s);
   book.keep();
   render();
@@ -239,7 +239,7 @@ function startScreen() {
     old && h('p', { class: 'before' }, saved ? tr('start.theOneBeforeIt') : tr('start.yourLastCampaignIs'), h('button', { type: 'button', class: 'link', 'data-action': 'bring-back', onclick: common.bringBack }, `${old.leader}, ${Save.reached(old)}`)),
     h('form', { onsubmit: common.begin }, from,
       h('fieldset', { id: 'own-party', hidden: noParty }, h('legend', {}, tr('start.chooseYourParty')),
-        Object.entries(P).map(([id, p]) => card('party', id, id === view.party, () => { view.party = id; $('#leader').placeholder = p.defaultLeader; }, h('strong', {}, p.name), p.native !== p.name && h('em', { lang: 'lv' }, p.native), h('span', {}, p.blurb), h('b', {}, p.difficulty)))),
+        Object.entries(P).map(([id, p]) => card('party', id, id === view.party, () => { view.party = id; $('#leader').placeholder = p.defaultLeader; }, h('strong', {}, p.name), language() !== 'lv' && p.native !== p.name && h('em', { lang: 'lv' }, p.native), h('span', {}, p.blurb), h('b', {}, p.difficulty)))),
       h('div', { class: 'start-row' }, h('label', { class: 'leader', id: 'leader-field', hidden: noName }, tr('start.yourNameInPolitics'), h('input', { id: 'leader', name: 'leader', maxlength: 40, placeholder: choose?.asks.name ?? P[view.party].defaultLeader, autocomplete: 'off' })),
         h('button', { type: 'submit', class: 'primary' }, saved ? tr('start.startANewCampaign') : tr('start.begin')),
         h('button', { type: 'button', onclick: () => common.modal('help') }, tr('start.howToPlay')), h('button', { type: 'button', onclick: () => common.modal('sources') }, tr('start.sources')), h('button', { type: 'button', onclick: () => common.modal('menu') }, tr('start.loadAFile')),
@@ -325,7 +325,7 @@ function failed(err) {
 }
 
 async function start() {
-  await use(preferred());
+  await use(preferred()); settle();
   await saving.ready();
   const wanted = new URLSearchParams(location.search).get('chapter') ?? Save.lastChapter();
   if (!await chapter(wanted in BOOKS ? wanted : '1918')) return;

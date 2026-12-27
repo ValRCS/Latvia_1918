@@ -151,7 +151,7 @@ export function makeSaving(app, put) {
     return paper(tr('saving.openFromGoogleDrive'),
       files.length ? h('ul', { class: 'campaigns' }, files.slice(0, SHOWN).map(entry)) : h('p', {}, tr('saving.thereAreNoCampaigns')),
       files.length > SHOWN && h('p', {}, tr('saving.theseAreTheNewest', { SHOWN, length: files.length })),
-      h('p', { class: 'small-print' }, account ? tr('saving.theGoogleDriveOf', { account }) : '', folder && h('a', { href: folder, target: '_blank', rel: 'noopener' }, tr('saving.openTheFolder')), folder && tr('saving.youMayRenameIt'), tr('saving.theGameSeesOnly'), h('a', { href: 'privacy.html', target: '_blank', rel: 'noopener' }, tr('saving.whatTheGameKeeps')), '.'),
+      h('p', { class: 'small-print' }, account ? tr('saving.theGoogleDriveOf', { account }) : '', folder && h('a', { href: folder, target: '_blank', rel: 'noopener' }, tr('saving.openTheFolder')), folder && tr('saving.youMayRenameIt'), tr('saving.theGameSeesOnly'), h('a', { href: tr('saving.privacyPage'), target: '_blank', rel: 'noopener' }, tr('saving.whatTheGameKeeps')), '.'),
       h('div', { class: 'sheet-actions' }, h('button', { type: 'button', onclick: () => open({ choose: true }) }, tr('saving.anotherAccount')), h('button', { type: 'button', onclick: stop }, tr('saving.stopUsingDriveHere')), back()));
   }
   function stop() { drive.forget(); target('file'); view.modal = 'menu'; app.render(); }

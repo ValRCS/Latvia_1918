@@ -12,6 +12,7 @@ import { fill, formless, inCase, language, LANGUAGES, listing, percentSign, thou
 import { facts, replay, retell } from '../docs/js/engine/replay.js';
 import { preferred } from '../docs/js/ui/tongue.js';
 import { Node } from './fake-dom.mjs';
+import { validate } from '../docs/js/ui/save.js';
 import { keys } from '../docs/js/ui/keys.js';
 
 const MANY = Number(process.env.MANY ?? 1); // MANY=20 node --test tests/languages.test.mjs plays 450 campaigns in each language
@@ -127,6 +128,16 @@ for (const code of others) test(`${code}: no page has kept an English line, and 
     own.forEach((t, j) => { seen++; if (/undefined|\[object|NaN|\{\w+\}/.test(t)) left.add(`a hole: ${t.slice(0, 120)}`); else if ((t === en[j] && /\p{L}{3}/u.test(t) && !names.test(t)) || /\b(the|and|of|with|you|your|has|have|was|were|from|this|that)\b/i.test(t)) left.add(t.slice(0, 120)); });
   }
   assert.ok(seen > 20000, String(seen)); assert.deepEqual([...left], []);
+});
+
+test('a campaign remembers in which language it was printed, and is still accepted with that mark', () => {
+  for (const chapter of ['1918', '1920', '1934']) for (const i of [1, 2]) { const s = play[chapter](readContent(chapter), i); assert.ok(!('tongue' in s), `${chapter}: the engine has a field of that name`); assert.ok(validate(JSON.parse(JSON.stringify({ ...s, tongue: 'lv' }))), chapter); }
+});
+
+test('a campaign that was played in another browser can be told again, and one that was tampered with cannot', () => {
+  const c = readContent('1934'); const s = JSON.parse(JSON.stringify(play[1934](c, 1))); const changed = (work) => { const x = structuredClone(s); work(x); return retell(x, () => c); };
+  assert.ok(changed((x) => { for (const k of Object.keys(x.stats)) x.stats[k] *= 1 + 2e-16 * 4; x.stats.lines += 7e-15; })); // the last digits of a power differ from one browser to the next
+  assert.equal(changed((x) => { x.stats.people += 1; }), null); assert.equal(changed((x) => { x.over.score += 1; }), null); assert.equal(changed((x) => { x.log.pop(); x.log.pop(); }), null);
 });
 
 test('which language is spoken first: the address, then what was chosen before, then the browser', () => {
