@@ -20,6 +20,7 @@ const folder = new URL('../docs/data/lang/', import.meta.url);
 const files = (code, dir = '') => readdirSync(new URL(`${code}/${dir}`, folder), { withFileTypes: true }).flatMap((f) => (f.isDirectory() ? files(code, `${f.name}/`) : [dir + f.name])).sort();
 const others = LANGUAGES.filter((x) => x !== 'en');
 const blanks = (t) => [...new Set([...t.matchAll(/\{(\w+)/g)].map((m) => m[1]))].sort().join();
+const speaking = language;
 const inIt = (code, work) => { const before = language(); speakNode(code); try { return work(); } finally { speakNode(before); } };
 
 /** What a language may have for itself: the endings of names, foreign towns, and how many forms a counted word has. */
@@ -86,7 +87,7 @@ for (const code of others) test(`${code}: the same decisions lead to the same La
   assert.deepEqual([...formless], [], 'names that are used in a case, but have no forms');
 });
 
-for (const code of others) test(`${code}: at any moment a campaign can be told again in the other language, and back`, () => {
+for (const code of others) test(`${code}: at any moment a campaign can be told again in the other language, and back`, (t) => {
   let moments = 0; const text = Object.fromEntries(['1918', '1920', '1934'].map((x) => [x, { en: readContent(x, null, 'en'), [code]: inIt(code, () => readContent(x, null, code)) }])); const snap = (s) => JSON.parse(JSON.stringify(s));
   const there = (chapter, s) => {
     const own = inIt(code, () => retell(snap(s), () => text[chapter][code])); assert.ok(own, `${chapter}, turn ${s.turn}, ${s.phase}`);
@@ -98,7 +99,7 @@ for (const code of others) test(`${code}: at any moment a campaign can be told a
     k = 0; play[1934](text[1934].en, i, (s) => { if (k++ % 25 === 0) there('1934', s); });
     there('1920', play[1920](text[1920].en, i));
   }
-  assert.ok(moments >= 20, String(moments));
+  assert.ok(moments >= 20, String(moments)); t.diagnostic(`${moments} moments`);
 });
 
 for (const code of others) test(`${code}: no page has kept an English line, and none has a hole in it`, async () => {
@@ -128,6 +129,15 @@ for (const code of others) test(`${code}: no page has kept an English line, and 
     own.forEach((t, j) => { seen++; if (/undefined|\[object|NaN|\{\w+\}/.test(t)) left.add(`a hole: ${t.slice(0, 120)}`); else if ((t === en[j] && /\p{L}{3}/u.test(t) && !names.test(t)) || /\b(the|and|of|with|you|your|has|have|was|were|from|this|that)\b/i.test(t)) left.add(t.slice(0, 120)); });
   }
   assert.ok(seen > 20000, String(seen)); assert.deepEqual([...left], []);
+});
+
+for (const code of others) test(`${code}: the picture to send has no English on it either`, async () => {
+  const { draw } = await import('../docs/js/ui/keepsake.js'); const said = [];
+  const pen = new Proxy({}, { get: (o, k) => (k === 'fillText' ? (t) => said.push(t) : k === 'measureText' ? () => ({ width: 10 }) : o[k] ?? (() => {})), set: (o, k, v) => { o[k] = v; return true; } });
+  Node.prototype.getContext = () => pen; globalThis.Path2D ??= class {};
+  const lines = async (language) => { said.length = 0; const before = speaking(); speakNode(language); try { const c = { ...readContent('1920'), map: readData('map.json') }; await draw(play[1920](c, 1), c); } finally { speakNode(before); } return [...said]; };
+  const en = await lines('en'); const own = await lines(code); assert.ok(en.length >= 6);
+  for (const t of own) assert.ok(!en.includes(t) || /^\d+$|^\p{L}\. \p{L}+$/u.test(t), t);
 });
 
 test('a campaign remembers in which language it was printed, and is still accepted with that mark', () => {

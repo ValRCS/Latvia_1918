@@ -169,6 +169,8 @@
     "rigaRadio": "Rīgas radiofons"
   },
   "keepsake": {
+    "where": "Latvija, {years}",
+    "address": "valrcs.github.io/Latvia_1918/lv",
     "held": "{when}: turam {list.acc}",
     "nothing": "{when}: neturam neko",
     "turn": "Gājiens",

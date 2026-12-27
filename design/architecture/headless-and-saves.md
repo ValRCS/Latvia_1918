@@ -115,7 +115,7 @@ The trial needed one function of five lines and one changed call in each chapter
 
 This is also why chapter 2 could not be replayed across 0.5.0 and 0.5.2. Between them its newspaper changed, and not one rule of its politics.
 
-**4. The last digit can depend on the JavaScript engine,** and browsers do not all use the same one. The language does not fix the last digit of `Math.exp` and `Math.pow`. In a second JavaScript engine (QuickJS) 89 of 90 campaigns were identical. In one, a figure differed in its sixteenth digit (41.05786668710969 and …968). Compare rounded figures when a campaign comes from another browser. A roll that falls exactly between two such numbers is possible in theory and was not seen.
+**4. The last digit can depend on the JavaScript engine,** and browsers do not all use the same one. The language does not fix the last digit of `Math.exp` and `Math.pow`. In a second JavaScript engine (QuickJS) 89 of 90 campaigns were identical. In one, a figure differed in its sixteenth digit (41.05786668710969 and …968). Between Node 22 and Chrome it happened again while 0.9.0 was tested, in one of the four campaigns looked at. So `same()` in `engine/replay.js` allows a hair’s breadth. A roll that falls exactly between two such numbers is possible in theory and was not seen.
 
 ### Smaller findings
 

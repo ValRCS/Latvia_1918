@@ -66,7 +66,7 @@ export async function draw(s, c) {
   g.restore();
   // what became of it
   g.fillStyle = C.carmine; g.fillRect(48, 48, 464, 8); g.fillRect(48, 64, 464, 8); g.fillStyle = '#fff'; g.fillRect(48, 56, 464, 8);
-  g.fillStyle = C.mist; g.font = '600 21px "Libre Franklin", Arial'; g.fillText(`Latvia, ${c.chapter.years}`, 48, 112);
+  g.fillStyle = C.mist; g.font = '600 21px "Libre Franklin", Arial'; g.fillText(tr('keepsake.where', { years: c.chapter.years }), 48, 112);
   g.fillStyle = C.linen; const size = s.over.title.length > 26 ? 66 : 82; g.font = `${size}px "League Gothic", Impact`; const y = write(g, s.over.title, 48, 118 + size, 470, size);
   g.fillStyle = C.mist; g.font = 'italic 26px "Old Standard", serif'; g.fillText(s.leader, 48, y - size + 46);
   g.fillStyle = C.linen; g.font = '104px "League Gothic", Impact'; const score = String(s.over.score); g.fillText(score, 48, 462); const w = g.measureText(score).width;
@@ -76,7 +76,7 @@ export async function draw(s, c) {
   g.fillStyle = '#20393f'; g.fillRect(0, top, W, tall); g.fillStyle = C.linen; g.fillRect(0, top, Math.min(W, n * cell + 6), tall); g.fillStyle = C.carmine;
   for (let x = 2; x < Math.min(W, n * cell) - 2; x += 9) { g.fillRect(x, top + 3, 4.5, 4.5); g.fillRect(x, H - 40 - 7.5, 4.5, 4.5); }
   s.history.forEach((x, i) => PATTERNS[x.motif].forEach((row, r) => { for (let q = 0; q < 9; q++) if (row[q] === 'X') g.fillRect(i * cell + cell * 0.15 + 3 + q * px, top + (tall - 9 * px) / 2 + r * px, px + 0.4, px + 0.4); }));
-  g.fillStyle = C.mist; g.font = '600 17px "Libre Franklin", Arial'; g.fillText('valrcs.github.io/Latvia_1918', 48, H - 13);
+  g.fillStyle = C.mist; g.font = '600 17px "Libre Franklin", Arial'; g.fillText(tr('keepsake.address'), 48, H - 13);
   return canvas;
 }
 

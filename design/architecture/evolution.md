@@ -8,7 +8,7 @@ What the plans for the game ask of the architecture: how far it is ready, what i
 | --- | --- | --- | --- |
 | Tune weights by hand | Everything in `docs/data`. Chapter 3 completely | About 650 numbers of chapters 1 and 2 are in code | Medium |
 | New look | Styles are separate from logic | 134 fixed colours; screen structure is in JavaScript | Small for a theme, large for a new layout |
-| Latvian and English | Fonts, ids for everything, browser support for Latvian numbers and plurals | Separation of wording in chapters 1 and 2, grammatical forms of names, language-free saves | **Large**, mostly writing: about 87,000 words |
+| Latvian and English | **Built in 0.9.0:** see [languages.md](languages.md) | Reading by people | Done |
 | Chapter 3 | Built | A third scenario, as adviser to Ulmanis | Medium |
 | Desktop application | The site needs no server logic, so it can be put into a wrapper unchanged | Trying it out; saving to a real file | Small |
 | Another engine, such as Godot or Unity | Rules and data run outside a browser | A written interface to the rules; advice and goals moved out of the screens | Medium to large |
@@ -41,7 +41,9 @@ What the plans for the game ask of the architecture: how far it is ready, what i
 
 ## 3. Latvian and English
 
-**Where the words are**
+**This was the analysis of 25 December 2026. It was built in 0.9.0, with one difference: instead of keeping finished sentences out of saves (point 3), a campaign is told again from its own record. How it works now is in [languages.md](languages.md).**
+
+**Where the words were**
 
 | Place | Words | Share |
 | --- | --- | --- |
@@ -188,6 +190,6 @@ Steps 2 to 4 change no rule and no picture. Each can be proved harmless by repla
 ## 9. Questions for Valdis
 
 1. **How far should the settings file go?** Recommended: the 60 to 80 weights a designer would want for each chapter, not all 650 numbers.
-2. **What should old newspapers do after a change of language?** Recommended: appear in the new language like everything else. Leaving them in the language of printing is charming, but the last page would mix two languages.
-3. **Who writes the Latvian?** About 87,000 words with many jokes. Recommended: draft by Claude, final wording by a native writer, as already noted in [strategy.md](../strategy.md).
+2. ~~**What should old newspapers do after a change of language?**~~ They are told again in the new language, since 0.9.0. The recommendation was: appear in the new language like everything else. Leaving them in the language of printing is charming, but the last page would mix two languages.
+3. ~~**Who writes the Latvian?**~~ Claude wrote it for 0.9.0, and Valdis corrects it while playing. The question was: about 87,000 words with many jokes. Recommended: draft by Claude, final wording by a native writer, as already noted in [strategy.md](../strategy.md).
 4. **Is a desktop version a wish or a plan?** Until it is a plan, recommended: keep the rules free of browser code, as now, and build nothing for it.

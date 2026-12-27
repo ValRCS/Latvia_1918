@@ -1,8 +1,38 @@
 # Plan for version 0.9: the whole game in Latvian and English
 
-Status: **proposal**, 27 December 2026, based on version 0.8.2 (`0c3dfac`). It waits for the answers of Valdis at the [end](#questions-for-valdis). Nothing in the game has been changed. The pictures are mock-ups drawn over the real screens.
+Status: **built and published as 0.9.0** on 27 December 2026. The plan below is as it was proposed, on version 0.8.2 (`0c3dfac`), except where a line says otherwise. What came of it is under [Results](#results). The pictures are mock-ups drawn over the real screens.
 
 **The task:** a switch between Latvian and English on every page and at any moment of a campaign. Everything that can be read is translated, with the same wit, and not word for word. No new feature, no new rule, no other odds.
+
+## Results
+
+**What Valdis decided** (27 December 2026): translate everything for 0.9 and publish. He plays both versions and notes what can be better. All other questions as recommended. On the ten samples: *“Tone reads like direct machine translation from English into Latvian … not incorrect but slightly awkward and thus less funny.”*
+
+So the samples below are not how it was done. The rule became: **say it as somebody would who has never seen the English.** No borrowed sentence structure, no needless *tas ir*, *kāds* or *jūs*, the point at the end, and Latvian idioms where English had its own. Facts, numbers and hints about consequences are exact. June 1940, the arrests and the dead are told plainly.
+
+| Planned | What came of it |
+| --- | --- |
+| **Nothing is missing** | 10,747 different texts in Latvian. 127,000 English words became 95,000: Latvian needs fewer, not shorter sentences |
+| **No English is left** | Every page of played campaigns in three chapters is compared with its English one, line by line, screen-reader texts included. In a browser: 44 situations |
+| **Same game** | 440 campaigns are identical in both languages, figure by figure, with newspapers of the same length |
+| **There and back** | More than 1,000 moments in tests, and 44 situations in Chrome: with an open dispatch, a result, a half-made coalition, a half-made budget |
+| **Spelling** | 18,200 different words against a Latvian dictionary. 320 were unknown to it, nearly all of them names; a handful were corrected |
+| **Nothing is cut** | At 360, 390, 1024 and 1366 points. Five labels were shortened, and on the narrowest telephone the Latvian date is a little smaller |
+| **A person has read it** | **Not yet.** That is the next step |
+
+**Two mistakes that only a browser showed**
+
+- The mark for the language had the name of a field that chapter 3 uses for something else. After a switch, a campaign of chapter 3 would have been refused when the page was loaded again. It has another name now, and a test.
+- Browsers do not agree on the sixteenth digit of some figures. A campaign played on one computer and opened on another could not always be told again. A hair’s breadth no longer counts.
+
+**Different from the plan**
+
+- Published in one step, and not in five. The switch was finished before the texts were.
+- Two more forms than expected: after *uz* (*uz Rīgu*, but *uz Cēsīm*), and with a small letter (*finanšu ministrs*).
+- English changed in three small ways: the arrests of 1934, a few capitals at the beginning of a sentence, and “1 600” instead of “1600”.
+- The privacy page exists in Latvian too, at `lv/privacy.html`.
+
+How it works, how to correct a text and how to add a language: [Languages](architecture/languages.md).
 
 ## In short
 
@@ -86,6 +116,8 @@ With texts 6% longer, the layout holds at 360, 390, 1024 and 1366 points, with *
 
 ## How it should sound
 
+**These samples were rejected, rightly.** See [Results](#results). The rules below the table stayed.
+
 **The rule: the same joke, the same length, the same straight face.** If an English joke depends on English, it is replaced by one that works in Latvian at the same spot. Facts, numbers and hints about consequences stay exact, because people decide by them.
 
 | English | Latvian | What was done |
@@ -155,6 +187,8 @@ Until 0.9.0 the unfinished translation can be opened only with `?lang=lv`, so vi
 A third language, voices, the old orthography, other names for the newspapers, translated design documents, new events. “One door to the engine”, once meant for 0.9, moves to a later version, because nothing here needs it.
 
 ## Questions for Valdis
+
+Answered on 27 December 2026: (1) no, the samples sound translated; (6) publish, and correct while playing; the rest as recommended.
 
 | | Question | Recommendation | Alternative |
 | --- | --- | --- | --- |

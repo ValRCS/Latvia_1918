@@ -8,6 +8,7 @@ An analysis of version 0.3 (commit `4101376`), 25 December 2026. It describes th
 | [state.md](state.md) | Every field of the saved state, and what is kept where |
 | [tuning.md](tuning.md) | Where each weight lives, how to change it, and which ones matter most |
 | [evolution.md](evolution.md) | What Latvian, chapter 3, a new look or a desktop version would need, what is weak today, and in which order to proceed |
+| [languages.md](languages.md) | Version 0.9.0: how two languages work, how to correct a text, how to add a language |
 | [engine.md](engine.md) | Version 0.6.1: the whole engine in one place. Rule language, dispatches, turns, the rules of each chapter, every command, and what is Latvian in the code |
 | [general-engine.md](general-engine.md) | What it would take to make an engine that knows no country and gets everything from its rules, with trials |
 | [headless-and-saves.md](headless-and-saves.md) | Version 0.6.1: how completely a save can be replayed, playing without a screen, and how far regions, countries and histories can be bent |
@@ -23,11 +24,11 @@ An analysis of version 0.3 (commit `4101376`), 25 December 2026. It describes th
 | Loading of content is separate | One function fetches the files, another assembles them. The tests use the second without the first | **Yes** |
 | State is explicit and preserved | One plain object holds the whole campaign, including the random generator. It is saved after every decision | **Yes** |
 | Anybody can look inside and change it | Nothing is compiled or hidden. The published files are the source files | **Yes** |
-| Ready for a Latvian and English switch | The fonts have the letters. All three chapters keep their wording apart (since 0.8.0). The labels on the screens of chapters 1 and 2 are still in code, about 13% of their words | **Mostly** |
+| Latvian and English switch | Since 0.9.0. No sentence for players is left in the code. A campaign is told again when the language changes: [languages.md](languages.md) | **Yes** |
 | Chapters are independent | Each has its own rules, data and screens behind one shell. Chapters 2 and 3 share one turn cycle, chapter 1 still has its own | **Mostly** |
 | Could move to another front end | The rules and data, yes. The advisers’ judgement and all goals shown to the player live in the interface and would be left behind | **Mostly** |
 
-The two largest gaps between the plan and the code are the weights and the languages. Both are described, with a way to close them, in [evolution.md](evolution.md).
+The largest gap between the plan and the code is the weights. It is described, with a way to close it, in [evolution.md](evolution.md).
 
 ## 2. The parts
 
@@ -35,7 +36,7 @@ The two largest gaps between the plan and the code are the weights and the langu
 flowchart TB
   subgraph DATA["docs/data · JSON: what the game says, and most of its numbers"]
     D1["Rules<br/>1918/ · 1920/ · 1934/"]
-    D2["Wording, same ids<br/>lang/en/1918/ · 1920/ · 1934/"]
+    D2["Wording, same ids<br/>lang/en/ · lang/lv/<br/>1918/ · 1920/ · 1934/ · common.json"]
     DS["chapters.json · map.json"]
   end
   subgraph ENGINE["docs/js/engine · the rules, no browser code (4,500 lines)"]
@@ -111,7 +112,7 @@ Because `c` is not saved, **a change to an event or a weight takes effect at onc
 | **Separate rules for each chapter** | A war and a parliament have little in common. A general engine would have fitted neither | The turn cycle exists twice: once for chapter 1, once for chapters 2 and 3 |
 | **Screens drawn by hand, without a framework** | Small, and no build. The whole visible page is redrawn after each action, so it cannot disagree with the state | Focus and scroll position must be restored by hand. Large lists would become slow |
 | **The map is SVG** | Sharp at any size, every region can be selected, reached by keyboard and styled | Label positions are set by hand for each region, in code |
-| **Text beside the rules in the same JSON** | Fastest way to write and read an event | A second language has to be laid over it |
+| **Wording in files of its own, by language** | Translators and editors see only words | A new event is written in three places: rules, English, Latvian |
 
 ## 4. Opening the page
 
@@ -375,15 +376,17 @@ There is no automatic test of how the screens look in the repository. They were 
 
 | To … | Change | Code needed |
 | --- | --- | --- |
-| Correct a text, a date or an odds figure | The entry in `docs/data/<chapter>/` | No |
-| Add an event | A new entry in `events.json`. It appears by itself when its window comes | No |
+| Correct a text | The entry in `docs/data/lang/<language>/<chapter>/`, or in `common.json` there: [how](languages.md#1-correcting-a-text) | No |
+| Correct a date or an odds figure | The entry in `docs/data/<chapter>/` | No |
+| Add an event | A new entry in `events.json`, with its wording under the same id in `lang/en/` and `lang/lv/`. It appears by itself when its window comes | No |
 | Add something the player can do in a country | A new entry in `actions.json` with `"group": "country:sweden"` | No. In chapter 1, add a score in `ai.js` if rival cabinets should use it |
-| Add small news, a voice or an advertisement | A new entry at the **end** of its list in `news.json`: the rule and an id in `data/<chapter>/`, the wording under the same id in `data/lang/en/<chapter>/` | No |
+| Add small news, a voice or an advertisement | A new entry at the **end** of its list in `news.json`: the rule and an id in `data/<chapter>/`, the wording under the same id in `data/lang/en/<chapter>/` and `lv/`. Lists must be equally long in both | No |
 | Give a dispatch a picture | `picture` in its wording: what can be seen, for people who cannot see it. The drawing is `assets/engravings/<id>.svg`. The present ones are drawn by `tools/engrave.mjs`: a new scene there, then `node tools/engrave.mjs` | Only for the drawing |
 | Let a neighbour go dark | `shut` in `countries.json`: the first month without a parliament. `shutNote` in its wording is the line below its name | No |
 | Add a national project | `projects` in `scenario.json` of chapter 2 | No |
 | Give an event an effect that must be calculated | A named function in `special.js`, called with `["fn", …]` | A few lines |
-| Add an adviser’s remark or change a label | `advice()` or the label in the `panels.js` of the chapter | Yes, text only |
+| Change a label | `data/lang/<language>/common.json`, in chapter 3 `1934/words.json` | No |
+| Add an adviser’s remark | `advice()` in the `panels.js` of the chapter, and its words in both languages | Yes, a line |
 | Add a figure, such as “health” | `STATS`, the rule that moves it, its gauge in `play.js`, its name in `words.js` or `format.js`. Older saves become invalid | Yes |
 | Add a phase to the turn | `settle()`, a command, a sheet, and `validate()` | Yes |
 | Add a chapter | See [evolution.md](evolution.md#4-chapter-3) | Yes |

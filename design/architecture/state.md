@@ -275,6 +275,6 @@ Campaigns begun before version 0.3.1 have short entries for standing actions onl
 
 ## 10. Finished text inside the state
 
-Most of the state is language-free: ids and numbers. These fields hold finished English sentences, which matters for [a second language](evolution.md#3-latvian-and-english):
+Most of the state is language-free: ids and numbers. These fields hold finished sentences. `tongue` says in which language (`en` or `lv`; missing in saves from before 0.9.0, which are English). After a switch the campaign is told again from its record, and they are written anew: see [languages.md](languages.md#4-changing-the-language-in-the-middle-of-a-campaign).
 
 `paper` · `papers` · `kept` · `notes` · `history[].head` · `over` (title, text, rank, names of the parts) · `score.rows` · `cabinetName` (chapter 1) · `cabinet.promises[].label` (chapter 2)

@@ -192,6 +192,8 @@
     "rigaRadio": "Rīga Radio"
   },
   "keepsake": {
+    "where": "Latvia, {years}",
+    "address": "valrcs.github.io/Latvia_1918",
     "held": "{when}: {list} held",
     "nothing": "{when}: nothing held",
     "turn": "Turn",

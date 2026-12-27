@@ -2,7 +2,7 @@
 
 A turn-based political simulation of Latvia between 1918 and 1940, played in the browser.
 
-**Play: https://valrcs.github.io/Latvia_1918/**
+**Play: https://valrcs.github.io/Latvia_1918/** · **Latviski: https://valrcs.github.io/Latvia_1918/lv/**
 
 | Chapter | Years | Status |
 | --- | --- | --- |
@@ -17,6 +17,8 @@ In **1920–1934** you try to govern it. No party ever has a majority, every par
 In **1934–1940** you have six years’ warning. Either the Saeima has been closed and you sit in the leader’s chair, where nobody contradicts you and nobody tells you anything. Or the Saeima was saved, and a hundred people have to agree on what to do about Moscow and Berlin. A campaign is 28 turns, faster as 1940 comes nearer. An independent Latvia at the end of it is unlikely, and possible for a player with a plan. What becomes of Latvia and what becomes of you are told separately. You can begin from history, or from your own chapter 2.
 
 Where armies are in the field, the map shows them in signs that can be counted: every sign weighs the same, so equal rows are about an even chance. Every number of the newspaper is kept and can be read again, with what it did not know printed below it.
+
+The game speaks **English and Latvian**. The two flags in the upper right corner, or the key L, change the language at any moment. What has been printed so far, old newspapers included, is told again in the other one. The Latvian is written for people who live there, not converted word for word.
 
 The browser keeps your campaign after every decision, and the one before it. **Save** writes all of it to a readable file, which can be loaded on any other computer. It can also save to [your Google Drive](design/google-drive.md) and open campaigns from there.
 
@@ -34,6 +36,7 @@ npm run balance:1920     # chapter 2: the same with 2,200
 npm run balance:1934     # chapter 3: 200 campaigns for each kind of player, both ways
 node tools/replay.mjs campaign.json   # plays a saved campaign again from its file, and compares
 node tools/engrave.mjs   # draws the engravings again, after a change in that file
+node tools/words.mjs     # what the Latvian still owes the English, after a change in the texts
 node tools/repeats.mjs   # how much of a second campaign is new, for each chapter
 npm run hooks            # once per clone: commits then stamp the version and time shown on the first screen
 ```
@@ -47,7 +50,8 @@ Opening `docs/index.html` directly from disk does not work, because browsers do 
 | `docs/` | The game. GitHub Pages serves this folder as it is, so anything here is public. |
 | `docs/data/` | The list of chapters and the map. |
 | `docs/data/1918/`, `1920/`, `1934/` | The rules of each chapter, as JSON: when a dispatch comes, what an answer does, what it costs, the odds. |
-| `docs/data/lang/en/1918/`, `1920/`, `1934/` | Everything that is said in it: the same files with the same ids, and no numbers. This is what a translator or an editor needs. |
+| `docs/data/lang/en/`, `lang/lv/` | Everything that is said, in English and Latvian: the same files with the same ids, and no numbers. `1918/`, `1920/` and `1934/` for the chapters, `common.json` for buttons, menus and help. This is what a translator or an editor needs: [how to correct a text](design/architecture/languages.md#1-correcting-a-text). |
+| `docs/lv/` | The address for Latvian links. It leads to the same game. |
 | `docs/js/engine/` | The rules. No browser code, so it also runs in Node. Chapter 2 is in `republic/`, chapter 3 in `thirties/`. |
 | `docs/js/ui/` | The map, panels and sheets, with the same two folders. |
 | `design/` | Notes on the game, the simulation model, the architecture and the history. |
@@ -63,6 +67,7 @@ Opening `docs/index.html` directly from disk does not work, because browsers do 
 - [Chapter 2, 1920–1934](design/chapter-2-1920-1934.md): how it works, and what it is based on
 - [Chapter 3, 1934–1940](design/chapter-3-1934-1940.md): how it works, what it is based on, and how likely each ending is
 - [Plan for version 0.8](design/version-0.8-plan.md): a second campaign worth playing. What was proposed, what was built, and what came out of it
+- [Plan for version 0.9](design/version-0.9-plan.md): the whole game in Latvian and English, and what came of it. [How the languages work](design/architecture/languages.md)
 - [Google Drive](design/google-drive.md): how saving there works, and how to switch it on
 - [Playtests](design/playtests/): feedback from people, and [how to run a test](design/playtests/how-to-test.md)
 

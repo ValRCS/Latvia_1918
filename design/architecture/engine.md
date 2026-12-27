@@ -310,7 +310,7 @@ Everything that happens leaves a note with a weight in `s.notes`. `buildPaper` s
 | Flags | 94 different names, 54 of them also used by the data |
 | Dispatches | A few of chapters 1 and 2, about 30 of chapter 3 |
 | Standing decisions | 30 of 47 in chapter 1, because the rival cabinet scores them by name |
-| Sentences | about 100, nearly all in chapters 1 and 2 |
+| Sentences | None since 0.9.0. Before, about 100, nearly all in chapters 1 and 2 |
 
 ### Country by country
 

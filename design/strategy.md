@@ -102,14 +102,16 @@ Decided by Valdis on 26 December 2026, for 0.7: it can print a public version, a
 ### Languages
 
 **F1. When?**
-Not done before chapter 2, which was asked for first. Chapter 3 keeps all its wording, labels and advice included, in `docs/data/lang/en/1934/`. A Latvian version of it is a second folder. In chapters 1 and 2 the wording still has to be separated, and the shell (first screen, menu, saving) has English in its code.
+Done in 0.9.0, 27 December 2026, all three chapters at once: [plan and result](version-0.9-plan.md), [how it works](architecture/languages.md).
+Before that: not done before chapter 2, which was asked for first. Chapter 3 keeps all its wording, labels and advice included, in `docs/data/lang/en/1934/`. A Latvian version of it is a second folder. In chapters 1 and 2 the wording still has to be separated, and the shell (first screen, menu, saving) has English in its code.
 
 **F2. Who writes the Latvian?**
+Decided on 27 December 2026: Claude writes all of it for 0.9.0, and Valdis notes improvements while he plays both versions. His first remark, on ten samples: they read like a machine translation, correct but slightly awkward, and therefore less funny. So the rule became: say it as somebody would who has never seen the English.
 Recommended: draft by Claude, final wording by a native writer. The jokes will need rewriting, not translating. Headlines assembled from parts, such as “{TOWN} is lost”, do not work in Latvian, where the name changes with its case.
 
 ### Architecture and process
 
-The [architecture](architecture/README.md) was analysed on 25 December 2026. What it still needs for Latvian, tuning by hand and a desktop version, in which order, and four questions for Valdis, are in [evolution.md](architecture/evolution.md).
+The [architecture](architecture/README.md) was analysed on 25 December 2026. What it still needs for tuning by hand and a desktop version, in which order, and the open questions for Valdis, are in [evolution.md](architecture/evolution.md).
 
 **G1. Look and feel.** Colours and type are variables in one stylesheet. Question for Valdis: what would you like to change?
 
@@ -124,7 +126,8 @@ The [architecture](architecture/README.md) was analysed on 25 December 2026. Wha
 1. ~~Release 0.2. Foundation for chapters. Agree the outline of chapter 2. Build it.~~ Done on 25 December 2026.
 2. Play chapters 2 and 3, then test all three with someone new. Chapter 3 was played on 26 December 2026. The [improvement plan](chapter-3-improvement-plan.md) follows from it: 0.5.2, 0.6.0 (war, peace and the summer after), 0.6.1 (polish) and 0.7.0 (armies in pictograms, public versions of private stories, old newspapers: [plan and result](version-0.7-plan.md)) are done. Next: a play-through of 0.7 by Valdis, and then somebody new. See [how to test](playtests/how-to-test.md).
 3. Correct what they find. A historian reads May 1934 and June 1940.
-4. Language files (F1), then Latvian.
+4. ~~Language files (F1), then Latvian.~~ Done in 0.9.0.
 5. ~~Plan chapter 3, and build it.~~ Done on 26 December 2026.
 6. ~~Version 0.8.~~ Done on 26 December 2026, in four releases: repairs, engine, content, screen. [Plan and results](version-0.8-plan.md#results). The words of all three chapters are now in files of their own, so (4) has become a matter of writing.
-7. Next: a person plays 0.8, chapter 2 above all. Then 0.9: one door to the engine, and chapter 1 in Latvian as a trial.
+7. ~~Version 0.9: the whole game in Latvian and English.~~ Done on 27 December 2026. [Plan and results](version-0.9-plan.md#results).
+8. Next: Valdis plays 0.9 in both languages and notes what can be said better. A historian reads May 1934 and June 1940, now also in Latvian. “One door to the engine” waits for a later version.
