@@ -1,0 +1,160 @@
+# Plan for version 0.9.1: numbers that explain themselves
+
+Status: **proposal**, 27 December 2026, on version 0.9.0 (`c0cf01c`). Nothing in the game has been changed yet. It follows from [Valdis’s notes](playtests/2026-12-27-valdis-0.9.md) on his playthrough in Latvian, which is still going on, so the list is open.
+
+## In short
+
+| | What he noticed | What the analysis found | Proposal |
+| --- | --- | --- | --- |
+| **A** | 3% in Latgale with 12,000 against 14,000 | The rules worked as written, but the screen showed other numbers than the ones that fought. In the game’s own formula, 12 against 14 would be 33% | Show the real calculation. Soften the lowest odds a little |
+| **B** | Chapter 2 opens with numbers that do not match chapter 1 | His chapter 1 did count, but nothing says so, the same names mean other things, and much of it is dropped or soon forgotten | A page “What you bring with you”. Let more of chapter 1 count, and for longer |
+| **C** | | Three small faults found on the way | Repair |
+
+## A. The odds in Latgale
+
+![August 1919 with 12,000 men against 14,000](images/plan-0.9.1-latgale.png)
+
+*A scene set up with his numbers in 0.9.0.*
+
+### Where the 3% comes from
+
+12,000 men, morale 60, no other front:
+
+| Step | Latvia | Red Army | Odds | Does the screen say it? |
+| --- | --- | --- | --- | --- |
+| As displayed | 12.0 | 14.0 | 33% | Yes |
+| Morale | 13.1 | 14.0 | 43% | Not as a factor |
+| Only 65% of an army can attack | 8.5 | 14.0 | 3% | **No** |
+| Only 60% of the Red Army stands in Latgale | 8.5 | 8.4 | 52% | **No** |
+| Reserves from Russia: ×1.9 from May, ×1.8 from September, ×1.25 from December | 8.5 | 16.0 | **3%** | A hint in the objective, no figure |
+
+If Vidzeme is threatened in the same month, part of the army stays there, and 7 attack instead of 8.5.
+
+- **3% is the floor.** Nothing lower exists, so 3% can mean “nearly” or “hopeless”. Alone and with 14,000 against him, a player leaves the floor at about 17,000 men in October and reaches 50% at 26,000.
+- **The map contradicts the desk.** The desk says 14,000 in the whole country. The map draws five rifles in Latgale alone, which is 15,000, because it counts the reserves.
+- **It is common.** In 900 automatic campaigns, 428 had a turn with an army at 85 to 100% of the Red Army shown. The odds were 3% in 85% of those turns.
+
+### Why it was suddenly better
+
+Most likely the Poles. The pact of 30 December 1919 adds a flat 8,000 to every attack on Latgale, and in the same month the Soviet reserves fall from ×1.8 to ×1.25. With 12,000 against 14,000 this turns **3% into 87%**, or into 49% if the Red Army has grown to 20,000. Without the Poles it would still be 3%. The dispatch promises only “strong help”.
+
+### Was 3% realistic?
+
+**Low odds were right, 3% was not.** The Latvian command did not want to attack alone either:
+
+- Latvia had [about 15,000 men on the eastern front](https://www.lsm.lv/latgales-atbrivosana) and looked for an ally. Of the 30,000 Poles agreed on, perhaps 15,000 took part.
+- [LV portāls](https://lvportals.lv/norises/273922-polijas-armijas-atbalsts-latgales-atbrivosana-arvalstu-armijas-latvijas-neatkaribas-kara-ii-2015) gives the Soviet 15th Army 26,000 bayonets on 25 December 1919, with 6,620 infantry facing the Latvians and 7,700 facing the Poles. So strong reserves are not invented. But a front of two to one is not hopeless.
+
+These figures come from two popular articles, and not all of them are dated. A historian should see them.
+
+### Proposal
+
+1. **“How these odds are made”** under every offensive and every threatened region: who can attack, who must stay behind, morale, allies, what stands there, reserves. One line each, in thousands, from the same function that rolls the dice.
+2. **One number for the enemy,** the same on the map and on the desk: “in Latgale 16,000 with reserves, 14,000 in the whole country without them”.
+3. **What would help,** in one sentence: more men, the Poles, or waiting until December.
+4. **The Polish offer names its size:** about 8,000 men.
+5. **Softer odds for own offensives.** A curve without a floor, `1 / (1 + (D / A)⁴)`, and reserves of ×1.5 instead of ×1.9 and ×1.8:
+
+| Alone, October 1919 | 12 against 14 | 16 against 14 | 20 against 14 | Whole country kept: sensible / history / random player |
+| --- | --- | --- | --- | --- |
+| Now | 3% | 3% | 21% | 91 / 89 / 40% |
+| Curve only | 4% | 12% | 26% | 89 / 89 / 40% |
+| **Curve and reserves (recommended)** | **7%** | **20%** | **38%** | 89 / 89 / 40% |
+| Floor of 8% for every battle | 8% | 8% | 21% | 79 / 81 / 35% |
+
+600 campaigns for each figure. Differences of 2 to 4 points are chance. The last line shows why the floor is not simply raised for everybody: the Red Army would profit most.
+
+## B. From chapter 1 to chapter 2
+
+### His own case
+
+| Chapter 1 ended with | Chapter 2 opened with | From history it would have been | Rule in 0.9.0 |
+| --- | --- | --- | --- |
+| Treasury 64.9 million roubles | Reserve **5** coins | 4 | One coin for 13 million, 1 to 7 |
+| Army 25,000 men | Army **44** | 50 | Thousands of men × 1.6, then six tenths of the distance from 50. Rifles and morale do not count |
+| Public mood 70 | Public mood **62** | 59 | Six tenths of the distance from 50 |
+| Standing abroad 80 | Standing abroad **64** | 66 | 45% of the distance from 50 |
+| Party 61, and 53 of 150 seats | Party **28**, and the same 53 seats | 17, and 26 seats | From the seats: 35% of the assembly, moved four tenths of the way to the usual 17 |
+| Britain 56, Estonia 57, Russia −33 | 31, 31, −18 | 51, 34, 3 | 55% |
+
+**So he was not reset.** But he had every reason to suspect it:
+
+- **No screen says anything.** The last page of chapter 1 promises “borders, promises and grudges included”. The next thing one sees is the coalition talks.
+- **Same name, other meaning.** “Armija 25 000” becomes “Armija 44”. “Jūsu partija 61” becomes “28”, while the talks speak of 53 seats. In chapter 1 the party figure is a mood, in chapter 2 it is seats in a hundred.
+- **The money cannot be converted.** A coin is “about 16 million lats”, and a lats was 50 roubles. Taken at its word, 65 million roubles would be a twelfth of one coin.
+
+### How much chapter 1 really counts
+
+One fact at a time was changed in his result, and chapter 2 was opened again.
+
+| Counts | Does not count at all |
+| --- | --- |
+| Men, treasury, public mood, standing abroad, relations, seats, regions, treaty, inflation, promises of land and a university, Valka | **Rifles, morale, food, confidence of the council,** the party figure, the score |
+| **3 of his 41 answers:** citizenship, mutiny, coalition | The other 38 |
+
+Towns, trust, and fairness to minorities open at 38, 54 and 50 for everybody. Farms, schools and trade move only with a promise or a lost region.
+
+**And it wears off.** Average support for the Farmers’ Union in 300 automatic campaigns each, with the same player in chapter 2:
+
+| Began from | Sept. 1920 | 1922 | 1925 | 1928 | Final score |
+| --- | --- | --- | --- | --- | --- |
+| Valdis’s chapter 1 (53 seats) | 28 | 21.8 | 20.6 | 21.3 | 72 |
+| History (26 seats) | 17 | 18.6 | 20.2 | 21.7 | 70 |
+| A weak chapter 1 (14 seats) | 12 | 17.2 | 20.1 | 21.2 | 67 |
+
+By the second election nobody can tell how the war was won. In his own game the party fell from 28 to 21 in three years of good government. That is mostly this rule at work, with the wear of office, and not a mistake of his.
+
+### Proposal
+
+1. **A page “What you bring with you”** between the two chapters. Each line shows the old figure, the new one, the reason in half a sentence, and what history would have given. Below it stands what stays behind. With his numbers:
+
+   | Ko ņemat līdzi | Karš beidzās | Republika sākas | Vēsturē |
+   | --- | --- | --- | --- |
+   | Kase → rezerve | 64,9 milj. rubļu | 5 monētas | 4 |
+   | Armija | 25 000 vīru | 44 no 100 | 50 |
+   | Jūsu partija | 53 vietas no 150 | 28 no 100 | 17 |
+
+   It can be opened again from the Situation tab, also in campaigns already under way, because the result of chapter 1 is in every file since 0.8.0. **His own game will get it too.**
+2. **Units beside the figures** of chapter 2: “44 no 100”, “28 vietas no 100”.
+3. **Three more facts count:** confidence of the council moves trust in the Saeima, food moves farms, rifles and morale move the army. Measured from history, so that **an opening from history does not change by a point.** Tried on his result: trust 58 instead of 54, farms 48 instead of 45, army 43 instead of 44.
+4. **A lead that lasts longer.** Half of what the party won in the war stays as habit and fades until 1931. Tried: 26.5 in 1922 and 25.7 in 1925 for his party, 14.9 and 17.7 for the weak one. The final score stays the same.
+5. **The same page from chapter 2 to chapter 3,** where the army turns into men and rifles and a reserve above 8 coins is cut without a word.
+
+## C. Small faults found on the way
+
+1. **English in the Latvian game.** The first screen of chapter 2 calls his Latvia “Valdis Saule’s” (`main.js`, line 210). The tests did not see it, because the card appears only after a finished chapter 1.
+2. **The wrong Latvia is selected.** Whoever opens chapter 2 from the first screen finds “Īsto” chosen, even with an own campaign waiting. The latest own one should be.
+3. **Losing Latgale helps the party.** The same result without Latgale opens with 29.6 instead of 28, because the assembly shrinks. The page would show this to everybody.
+
+## Order of work
+
+1. C, and the two explanations (A1–A4, B1, B2, B5). No odds change.
+2. The new weights (A5, B3, B4), measured again with the full balance runs.
+
+**Campaigns under way keep their rules.** The new weights go into the data files, and where they are missing the old ones apply. So old saves can still be replayed and still change language.
+
+## When it is finished
+
+- Every line of the new page comes from the function that opens the chapter. A test compares them.
+- The odds shown, the lines that explain them and the dice use one calculation.
+- An opening from history is the same as in 0.9.0, figure by figure.
+- The saved test campaigns and Valdis’s file come out as before.
+- Both languages, at 360, 390, 1024 and 1366 points.
+
+## Questions for Valdis
+
+| | Question | Recommendation | Alternative |
+| --- | --- | --- | --- |
+| **1** | Your notes go from “first” to “third”. What was the second? | | |
+| **2** | Can you send the finished chapter 1? Choose 1918–1920 on the first screen, and the finished game stands under “Kā beidzās iepriekšējā spēle”, with “Saglabāt” beside it. It is there if it is the same browser and you have not begun another chapter 1 | Yes. It shows the exact month and every part of the 3% | Without it, the explanation above stays “most likely” |
+| **3** | Odds in Latgale: explain only, or soften too? | Both: 7% instead of 3% in your case | Explain only. History can defend strong Soviet reserves |
+| **4** | Should more of chapter 1 count? | Yes, the three facts in B3. The other 38 answers belong to a later version, as dispatches that remember | The page only |
+| **5** | How long should a party live on its war record? | Half of the lead, fading until 1931 | As now, forgotten by 1925 |
+| **6** | Roubles into coins: a real exchange rate? | No. The page says that the reserve is counted anew. A real rate would leave everybody with nothing | Change what a coin is worth |
+| **7** | When should 0.9.1 be built? | After you have finished chapter 2, with all notes together. Your present game loses nothing | At once, step 1 first |
+
+## How this was measured
+
+- On commit `c0cf01c` with Node 22 and Chrome, with scripts outside the repository. All 159 tests pass on it.
+- Variants were played in a copy of the code. The figures under B3 and B4 come from a prototype and will move a little.
+- Automatic players do not get suspicious. Whether the page explains enough, only a person can say.
