@@ -61,7 +61,8 @@ const SCENES = {
   // The hall from the back stalls: the curtain is open, three flags, a table with people who have just become a state.
   proclamation() {
     let o = sky(16, 128, 5, glow(320, 74, 210, 0.08, 0.72), { x0: 128, x1: 512, wave: 0.6 });
-    for (const x of [208, 320, 432]) o += box(x - 22, 18, 44, 19, RED) + box(x - 22, 37, 44, 8) + box(x - 22, 45, 44, 19, RED) + cut(`M${x - 22} 18h44v46h-44z`, 1, INK, 0.5);
+    // twice as wide as high, and the stripes two, one and two parts
+    for (const x of [208, 320, 432]) o += box(x - 46, 18, 92, 18.4, RED) + box(x - 46, 36.4, 92, 9.2) + box(x - 46, 45.6, 92, 18.4, RED) + cut(`M${x - 46} 18h92v46h-92z`, 1, INK, 0.5);
     o += box(120, 128, 400, 13, DEEP) + cut('M120 128H520', 2);
     const row = [[186, 'none'], [214, 'none'], [242, 'none'], [270, 'none'], [372, 'none'], [400, 'none'], [428, 'none'], [456, 'none']];
     for (const [x, hat] of row) o += at(x, 134, 0.46, person({ hat, coat: DEEP, legs: DEEP, line: PALE }));

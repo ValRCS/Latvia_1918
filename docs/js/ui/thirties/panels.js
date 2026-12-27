@@ -1,4 +1,7 @@
 // The desk beside the map in the last years before the war: six tabs, the regions and the neighbours.
+import { broughtLink } from '../brought.js';
+import { goodFor } from '../useful.js';
+import { priceOfAction } from '../prices.js';
 import { h } from '../dom.js';
 import { trends } from '../trends.js';
 import * as G from '../../engine/thirties/turn.js';
@@ -40,7 +43,7 @@ function kit(s, c, on) {
     const cost = [count('decisions', ap), x.cost ? coins(x.cost) : null].filter(Boolean).join(' + ');
     return h('button', { class: 'action', type: 'button', 'data-action': x.target ? `${a.id}:${x.target}` : a.id, disabled: !x.enabled, onclick: () => on.act(a.id, x.target) },
       h('span', { class: 'action-top' }, h('strong', {}, text ?? a.label), h('span', { class: 'cost' }, cost)), (desc ?? a.desc) && h('span', { class: 'action-desc' }, desc ?? a.desc),
-      x.enabled ? [x.odds !== null && odds(x), shows(x)] : h('span', { class: 'why' }, x.reason));
+      priceOfAction(s, c, a.special === 'counter' ? G.COUNTER : a), x.enabled ? [x.odds !== null && odds(x), shows(x)] : h('span', { class: 'why' }, x.reason));
   };
   const actions = (group, target = null, keep = () => true) => { const l = G.listActions(s, c, group, target).filter(keep); return l.length ? h('div', { class: 'actions' }, l.map((x) => button(x))) : null; };
   return { t, link, button, actions, words: (k) => list(c, k) };
@@ -60,7 +63,7 @@ function situation(s, c, on, K) {
     h('section', { class: 'objective' }, h('h2', {}, title), h('p', {}, text)),
     s.turn === 1 && s.phase === 'act' && h('section', { class: 'first' }, h('h3', {}, t('first.title')), h('p', {}, fill(first[0], { n: s.ap }), link(t('tabs.projects'), 'projects'), first[1], link(t(`tabs.${tabsOf(s)[1]}`), tabsOf(s)[1]), first[2], link(t('tabs.abroad'), 'abroad'), first[3], link(t('tabs.defence'), 'defence'), first[4])),
     h('section', {}, h('h3', {}, t('advice.title')), h('ul', { class: 'advice' }, advice(s, c).map((a) => h('li', {}, h('p', {}, a.text), h('span', { class: 'who' }, a.who), a.links.map(([x, target]) => link(x, target)))))),
-    h('section', {}, h('h3', {}, t('health.title')), bars([[t('health.unity'), t('health.unityTitle'), u[0], u[1]], known('law'), known('fair'), known('recog'), ...(s.way === 'saeima' ? [known('trust')] : [])])),
+    h('section', {}, h('h3', {}, t('health.title')), bars([[t('health.unity'), t('health.unityTitle'), u[0], u[1]], known('law'), known('fair'), known('recog'), ...(s.way === 'saeima' ? [known('trust')] : [])]), broughtLink(s, c, on)),
     course(s, c),
   ];
 }
@@ -132,8 +135,8 @@ function projects(s, c, on, K) {
   const promised = new Set(s.way === 'saeima' && s.office === 'pm' ? Object.values(s.cabinet.promises).flat().filter((q) => q.type === 'project').map((q) => q.project) : []);
   const names = (ids) => ids.map((b) => S.blocs[b].short).join(', ');
   return [
-    h('section', {}, h('h2', {}, t('projects.title')), h('p', { class: 'lede' }, t(s.office === 'pm' ? 'projects.lede' : 'projects.ledeOut')), s.way === 'saeima' && !P.lastSpring(s) && h('p', { class: 'small' }, t('projects.bills'))),
-    h('ul', { class: 'projects' }, open.map(({ id, p, n, x }) => h('li', { class: promised.has(id) ? 'promised' : '' }, h('div', { class: 'bloc-top' }, h('strong', {}, p.name), pips(n, p.steps)), h('p', { class: 'action-desc' }, p.desc),
+    h('section', {}, h('h2', {}, t('projects.title')), h('p', { class: 'lede' }, t(s.office === 'pm' ? 'projects.lede' : 'projects.ledeOut')), h('p', { class: 'small' }, tr('useful.lasts')), s.way === 'saeima' && !P.lastSpring(s) && h('p', { class: 'small' }, t('projects.bills'))),
+    h('ul', { class: 'projects' }, open.map(({ id, p, n, x }) => h('li', { class: promised.has(id) ? 'promised' : '' }, h('div', { class: 'bloc-top' }, h('strong', {}, p.name), pips(n, p.steps)), h('p', { class: 'action-desc' }, p.desc), goodFor(c, p, list(c, 'names')),
       s.way === 'saeima' && h('p', { class: 'small' }, promised.has(id) && h('b', { class: 'warn' }, t('projects.promised')), p.likes?.length ? t('projects.pleases', { who: names(p.likes) }) : '', p.dislikes?.length ? t('projects.annoys', { who: names(p.dislikes) }) : ''),
       K.button(x, { label: t(n === 0 ? 'projects.begin' : n === p.steps - 1 ? 'projects.finish' : 'projects.next'), desc: '' })))),
     done.length > 0 && h('section', {}, h('h3', {}, t('projects.finished')), h('ul', { class: 'done' }, done.map(({ p }) => h('li', {}, p.name)))),
@@ -224,7 +227,7 @@ function region(s, c, id, on, K) {
     h('section', {}, h('h2', {}, r.name), h('p', {}, r.about)),
     s.war && s.phase === 'act' && h('button', { type: 'button', class: `focus-btn ${s.flags.mainFront === id ? 'on' : ''}`, 'data-action': `focus:${id}`, onclick: () => on.focus(id) }, t(s.flags.mainFront === id ? 'defence.main' : 'defence.make')),
     h('section', { class: 'work' }, h('div', { class: 'bloc-top' }, h('strong', {}, w.name), pips(x.works, 3)), h('p', { class: 'action-desc' }, x.works >= 3 ? t('region.done') : w.desc),
-      x.works < 3 && (build ? K.button(build, { label: t(x.works === 0 ? 'region.begin' : x.works === 2 ? 'region.finish' : 'region.on'), desc: '' }) : h('p', { class: 'small' }, t('region.only'))),
+      x.works < 3 && goodFor(c, w, list(c, 'names'), x.works), x.works < 3 && (build ? K.button(build, { label: t(x.works === 0 ? 'region.begin' : x.works === 2 ? 'region.finish' : 'region.on'), desc: '' }) : h('p', { class: 'small' }, t('region.only'))),
       x.works >= 3 && h('p', { class: 'note-record' }, w.record ? [h('b', {}, t('region.real')), w.record] : t('region.invented'))),
     K.actions('region', id, (a) => a.action.id !== 'work'),
   ];

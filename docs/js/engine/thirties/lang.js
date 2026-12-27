@@ -108,7 +108,7 @@ const lang = makeLanguage({
   watch: (s) => ['callup', ...Object.keys(s.pillars).map((p) => `mood.${p}`), ...Object.keys(s.blocs).map((b) => `bloc.${b}`)],
 });
 
-export const { get, test, apply, chance, resolve, register, isRegistered, knows } = lang;
+export const { get, test, apply, chance, resolve, register, isRegistered, knows, foresee } = lang;
 export { clamp, heldBy };
 
 export const seatsOf = (s, ids) => ids.reduce((a, b) => a + s.blocs[b].seats, 0);

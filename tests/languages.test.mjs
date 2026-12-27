@@ -105,7 +105,7 @@ for (const code of others) test(`${code}: at any moment a campaign can be told a
 for (const code of others) test(`${code}: no page has kept an English line, and none has a hole in it`, async () => {
   globalThis.matchMedia ??= () => ({ matches: false, addEventListener() {} });
   const books = { 1918: (await import('../docs/js/ui/play-1918.js')).play, 1920: (await import('../docs/js/ui/republic/play.js')).play, 1934: (await import('../docs/js/ui/thirties/play.js')).play };
-  const { menuSheet, oldPaperSheet, restartSheet, againSheet } = await import('../docs/js/ui/sheets.js'); const { reportSheet } = await import('../docs/js/ui/report.js');
+  const { menuSheet, oldPaperSheet, restartSheet, againSheet } = await import('../docs/js/ui/sheets.js'); const { reportSheet } = await import('../docs/js/ui/report.js'); const { broughtSheet } = await import('../docs/js/ui/brought.js');
   const tabs = { 1918: ['situation', 'army', 'abroad', 'home', 'council'], 1920: ['situation', 'parliament', 'projects', 'abroad', 'budget'], leader: ['situation', 'regime', 'projects', 'abroad', 'defence', 'budget'], saeima: ['situation', 'parliament', 'projects', 'abroad', 'defence', 'budget'] };
   const read = (x) => (x instanceof Node ? [...['aria-label', 'title', 'placeholder'].map((a) => x.attributes[a]).filter(Boolean), x.kids.filter((k) => !(k instanceof Node)).join(''), ...x.kids.flatMap(read)] : Array.isArray(x) ? x.flatMap(read) : []);
   const on = { saves: () => [], openDrive: () => null, open: () => false };
@@ -120,7 +120,7 @@ for (const code of others) test(`${code}: no page has kept an English line, and 
       return { book, add };
     };
     let k = 0; const s = play[chapter](c, i, (x) => show(x, k++ % 4 === 0)); const { book, add } = show(s, true);
-    for (const x of [book.help(), book.sources(), menuSheet(s, on), reportSheet(s, c, on), restartSheet(on), againSheet(s, on, () => null), ...s.papers.map((p) => oldPaperSheet(s, c, on, p.no))]) add(x);
+    for (const x of [book.help(), book.sources(), menuSheet(s, on), reportSheet(s, c, on), restartSheet(on), againSheet(s, on, () => null), broughtSheet(s, c, on), ...s.papers.map((p) => oldPaperSheet(s, c, on, p.no))]) add(x);
     return [...out, book.title, book.blurb, book.foot];
   };
   const names = /^(Hermanis Matisons|Jānis Daliņš|Saeima|Republikas (Rīts|Diena)|LSDSP|OPERA|RAINIS|Helsinki)$|Latvija|\p{L}\. \p{Lu}\p{Ll}+|^\p{Lu}[\p{L}]+!?$/u; const left = new Set(); let seen = 0;

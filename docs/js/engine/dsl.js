@@ -170,7 +170,14 @@ export function makeLanguage({ stats, soft, curve = soften, read, write, shown =
     };
   }
 
-  return { stats, get, test, apply, chance, resolve, register, isRegistered, knows };
+  /** What these effects alone would do to the figures of the given names, without doing it. Registered functions are left out. */
+  function foresee(s, effects, names) {
+    const x = Object.fromEntries(names.map((k) => [k, s.stats[k]]));
+    for (const e of effects) if (names.includes(e[0]) && typeof e[1] === 'number') x[e[0]] += soft.has(e[0]) ? curve(x[e[0]], e[1]) : e[1];
+    return Object.fromEntries(names.map((k) => [k, x[k] - s.stats[k]]));
+  }
+
+  return { stats, get, test, apply, chance, resolve, register, isRegistered, knows, foresee };
 }
 
 // ---------------------------------------------------------------- chapter 1
@@ -203,4 +210,4 @@ const war = makeLanguage({
     return true;
   },
 });
-export const { get, test, apply, chance, resolve, register, isRegistered, knows } = war;
+export const { get, test, apply, chance, resolve, register, isRegistered, knows, foresee } = war;

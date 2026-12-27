@@ -48,7 +48,7 @@ const lang = makeLanguage({
   watch: (s) => Object.keys(s.blocs).map((b) => `mood.${b}`),
 });
 
-export const { get, test, apply, chance, resolve, register, isRegistered, knows } = lang;
+export const { get, test, apply, chance, resolve, register, isRegistered, knows, foresee } = lang;
 export { clamp, heldBy };
 
 export const seatsOf = (s, ids) => ids.reduce((a, b) => a + s.blocs[b].seats, 0);

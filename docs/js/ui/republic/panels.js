@@ -1,4 +1,6 @@
 // The desk beside the map in the parliamentary years.
+import { broughtLink } from '../brought.js';
+import { goodFor } from '../useful.js';
 import { h } from '../dom.js';
 import { trends } from '../trends.js';
 import * as G from '../../engine/republic/turn.js';
@@ -110,7 +112,7 @@ function situation(s, c, on) {
     h('section', {}, h('h3', {}, tr('peace.whatYourPeopleSay')), h('ul', { class: 'advice' }, advice(s, c).map((a) => h('li', {}, h('p', {}, a.text), h('span', { class: 'who' }, a.who), a.links.map(([t, target]) => goLink(t, target, c, on)))))),
     h('section', {}, h('h3', {}, tr('peace.theHealthOfThe')), h('ul', { class: 'bars' },
       bar(NAMES.trust, s.stats.trust, tr('peace.whetherPeopleWouldMiss')),
-      bar(NAMES.recog, s.stats.recog, tr('peace.howSeriouslyOtherCountries')), bar(NAMES.fair, s.stats.fair, tr('peace.howTheGermansJews')))),
+      bar(NAMES.recog, s.stats.recog, tr('peace.howSeriouslyOtherCountries')), bar(NAMES.fair, s.stats.fair, tr('peace.howTheGermansJews'))), broughtLink(s, c, on)),
     course(s),
   ];
 }
@@ -167,10 +169,10 @@ function projects(s, c, on) {
   const names = (ids) => ids.map((b) => S.blocs[b].short).join(', ');
   return [
     h('section', {}, h('h2', {}, tr('peace.projects')), h('p', { class: 'lede' }, s.office === 'pm' ? tr('peace.eachDecisionMovesOne') : tr('peace.youAreNotHead')),
-      h('p', { class: 'small' }, tr('peace.stepsThatAreTaken'))),
+      h('p', { class: 'small' }, tr('peace.stepsThatAreTaken'), ' ', tr('useful.lasts'))),
     h('ul', { class: 'projects' }, open.map(({ id, p, n, x }) => h('li', { class: promised.has(id) ? 'promised' : '' },
       h('div', { class: 'bloc-top' }, h('strong', {}, p.name), pips(n, p.steps)),
-      h('p', { class: 'action-desc' }, p.desc),
+      h('p', { class: 'action-desc' }, p.desc), goodFor(c, p, NAMES),
       h('p', { class: 'small' }, promised.has(id) && h('b', { class: 'warn' }, tr('peace.promisedToAPartner')), p.likes?.length ? tr('peace.pleases', { names: names(p.likes) }) : '', p.dislikes?.length ? tr('peace.annoys', { names: names(p.dislikes) }) : ''),
       button(x, on, { label: n === 0 ? tr('peace.begin') : n === p.steps - 1 ? tr('peace.finishIt') : tr('peace.nextStep'), desc: '' })))),
     done.length > 0 && h('section', {}, h('h3', {}, tr('peace.finished')), h('ul', { class: 'done' }, done.map(({ p }) => h('li', {}, p.name)))),
@@ -226,7 +228,7 @@ function region(s, c, id, on) {
   return [
     h('section', {}, h('h2', {}, r.name), h('p', {}, r.about)),
     h('section', { class: 'work' }, h('div', { class: 'bloc-top' }, h('strong', {}, w.name), pips(x.works, 3)), h('p', { class: 'action-desc' }, x.works >= 3 ? tr('peace.finishedAndInUse') : w.desc),
-      x.works < 3 && (build ? button(build, on, { label: x.works === 0 ? tr('peace.beginBuilding') : x.works === 2 ? tr('peace.finishIt') : tr('peace.goOnBuilding'), desc: '' }) : h('p', { class: 'small' }, tr('peace.onlyAHeadOf'))),
+      x.works < 3 && goodFor(c, w, NAMES, x.works), x.works < 3 && (build ? button(build, on, { label: x.works === 0 ? tr('peace.beginBuilding') : x.works === 2 ? tr('peace.finishIt') : tr('peace.goOnBuilding'), desc: '' }) : h('p', { class: 'small' }, tr('peace.onlyAHeadOf'))),
       x.works >= 3 && h('p', { class: 'note-record' }, h('b', {}, tr('peace.inReality2')), w.record)),
     actions(list.filter((a) => a.action.id !== 'work'), on),
   ];

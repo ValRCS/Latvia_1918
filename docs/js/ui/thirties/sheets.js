@@ -90,7 +90,7 @@ export function beginChoices(c, results) {
     const way = wayOf(r); const same = samePerson(r);
     const gone = Object.entries(r.regions).filter(([, x]) => x.owner !== 'LV').map(([k]) => c.regions[k].name);
     const text = same ? t(way === 'leader' ? 'start.ownLeader' : 'start.ownSaved') : t(way === 'leader' ? 'start.ownNew' : 'start.ownArrested', { leader: r.leader });
-    return { id: r.campaign, title: t('start.own', { leader: r.leader }), text: `${text}${gone.length ? ` ${t('start.lost', { region: listing(gone) })}` : ''}`, note: r.score !== null ? t('start.ownScore', { score: r.score }) : old.years, asksParty: false, asksName: !same, name: same ? null : newcomer(c, r) };
+    return { id: r.campaign, own: true, title: t('start.own', { leader: r.leader }), text: `${text}${gone.length ? ` ${t('start.lost', { region: listing(gone) })}` : ''}`, note: r.score !== null ? t('start.ownScore', { score: r.score }) : old.years, asksParty: false, asksName: !same, name: same ? null : newcomer(c, r) };
   });
   return { legend: t('start.which'), hint: own.length ? null : t('start.hint'), cards: [
     { id: 'history', title: t('start.leaderTitle'), text: t('start.leaderText'), note: t('start.leaderNote'), asksParty: false, asksName: true, name: c.scenario.parties.lzs.defaultLeader },

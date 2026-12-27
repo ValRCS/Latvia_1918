@@ -8,7 +8,7 @@ import { h, $ } from '../dom.js';
 import { drawPeace } from '../map.js';
 import { belt, MEANING_1920 } from '../belt.js';
 import { eventSheet, outcomeSheet, paperSheet } from '../sheets.js';
-import { gauge, menuButtons, tokens, position } from '../play-1918.js';
+import { gauge, ofHundred, menuButtons, tokens, position } from '../play-1918.js';
 import { percent, signed } from '../format.js';
 import { renderPanel, chips } from './panels.js';
 import { results } from './chamber.js';
@@ -72,7 +72,7 @@ export function play(app) {
   function header() {
     const { s, c } = app; const st = s.stats; const S = c.scenario;
     const end = s.phase === 'over' ? s.history.at(-1) : s; // the calendar stops with the campaign
-    const line = (k, title) => { const d = lineEffect(st[k], s.budget.lines[k]); return gauge(S.lines[k].gauge, Math.round(st[k]), st[k] / 100, tr('peace.theArrowShowsWhat', { title }), st[k] < 30 ? 'low' : '', Math.abs(d) >= 0.5 ? signed(d, 1) : null); };
+    const line = (k, title) => { const d = lineEffect(st[k], s.budget.lines[k]); return gauge(S.lines[k].gauge, Math.round(st[k]), st[k] / 100, ofHundred(tr('peace.theArrowShowsWhat', { title })), st[k] < 30 ? 'low' : '', Math.abs(d) >= 0.5 ? signed(d, 1) : null, '/100'); };
     const seat = s.cabinet ? cabinetSeats(s) : 0;
     const role = !s.cabinet ? tr('peace.betweenCabinets') : s.office === 'pm' ? roleOf(s) : s.office === 'minister' ? S.ministries[s.cabinet.ministry].title : tr('peace.leaderOfTheOpposition');
     const p = s.office === 'pm' && s.cabinet ? P.risk(s, c) : null;
@@ -86,8 +86,8 @@ export function play(app) {
         gauge(s.office === 'pm' ? tr('peace.yourMajority') : tr('peace.cabinetSeats'), s.cabinet ? `${seat}/${s.chamber.size}` : '–', s.cabinet ? seat / s.chamber.size : 0, !p ? tr('peace.seatsBehindTheCabinet') : tr('peace.seatsBehindYouChance', { p: percent(p) }), s.cabinet && seat < majority(s) ? 'low' : p > 0.3 ? 'low' : '', !p ? null : tr('peace.risk', { p: percent(p) })),
         gauge(tr('peace.reserve'), Math.floor(st.money), st.money / 10, tr('peace.coinsPutAsideThey'), st.money < 1 ? 'low' : ''),
         line('farms', tr('peace.howTheCountrysideIs')), line('schools', tr('peace.schoolsUniversityBooks')), line('towns', tr('peace.workHousingAndHealth')), line('trade', tr('peace.harboursRailwaysFactoriesExports')), line('army', tr('peace.theArmyAndThe')),
-        gauge(tr('peace.publicMood'), Math.round(st.people), st.people / 100, tr('peace.howPeopleFeelAbout'), st.people < 32 ? 'low' : ''),
-        gauge(tr('peace.yourParty'), Math.round(st.party), st.party / 46, tr('peace.seatsOutOfA'), '')),
+        gauge(tr('peace.publicMood'), Math.round(st.people), st.people / 100, ofHundred(tr('peace.howPeopleFeelAbout')), st.people < 32 ? 'low' : '', null, '/100'),
+        gauge(tr('peace.yourParty'), Math.round(st.party), st.party / 46, tr('peace.seatsOutOfA'), '', null, '/100')),
     ];
   }
 

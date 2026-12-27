@@ -9,10 +9,10 @@ import { belt, MEANING } from './belt.js';
 import { reached, storageWorks } from './save.js';
 import { signKey } from './signs.js';
 import { picture, playback } from './keepsake.js';
+import { price } from './prices.js';
 
 const monthName = (key) => label(parseMonth(key));
 const fillText = (t, s) => fill(t, { mySeats: s.flags.mySeats ?? 0 });
-const price = (o) => (o.cost ? h('span', { class: 'price' }, tr('sheets.fromTheReserve', { n: count('coins', o.cost) })) : null);
 
 /** G is the chapter's turn engine. odds: how to show the chances of an option, if not as one figure. */
 export function eventSheet(s, c, on, G, { odds = null } = {}) {
@@ -28,12 +28,12 @@ export function eventSheet(s, c, on, G, { odds = null } = {}) {
     e.text.map((t) => h('p', {}, fillText(t, s))),
     e.voices?.length ? h('ul', { class: 'voices' }, e.voices.map(([who, says]) => h('li', {}, h('q', {}, says), h('span', {}, who)))) : null,
     mine
-      ? h('div', { class: 'options' }, opts.map((x) => h('button', { type: 'button', disabled: !x.enabled, 'data-option': x.option.id, onclick: () => on.decide(x.option.id) }, h('strong', {}, x.option.label), h('span', { class: 'hint' }, x.enabled ? x.option.hint : x.why ?? tr('sheets.notPossibleAsThings')), x.enabled && price(x.option), x.enabled && (odds ? odds(x) : oddsLine(x)))))
+      ? h('div', { class: 'options' }, opts.map((x) => h('button', { type: 'button', disabled: !x.enabled, 'data-option': x.option.id, onclick: () => on.decide(x.option.id) }, h('strong', {}, x.option.label), h('span', { class: 'hint' }, x.enabled ? x.option.hint : x.why ?? tr('sheets.notPossibleAsThings')), x.enabled && price(s, c, x.option), x.enabled && (odds ? odds(x) : oddsLine(x)))))
       : h('div', { class: 'options opposition' },
-        h('p', { class: 'leaning' }, tr('sheets.thisIsTheCabinets'), h('strong', {}, leaning.label), '.'),
+        h('p', { class: 'leaning' }, tr('sheets.thisIsTheCabinets'), h('strong', {}, leaning.label), '.'), price(s, c, leaning),
         h('button', { type: 'button', 'data-stance': 'back', onclick: () => on.respond('back') }, h('strong', {}, tr('sheets.standWithTheCabinet')), h('span', { class: 'hint' }, tr('sheets.steadiesTheGovernmentYou'))),
         h('button', { type: 'button', 'data-stance': 'denounce', onclick: () => on.respond('denounce') }, h('strong', {}, tr('sheets.denounceIt')), h('span', { class: 'hint' }, tr('sheets.weakensTheGovernmentPays'))),
-        opts.filter((x) => x.option.id !== lean && x.enabled).map((x) => h('button', { type: 'button', 'data-stance': 'lobby', onclick: () => on.respond('lobby', x.option.id) }, h('strong', {}, tr('sheets.lobbyFor', { label: x.option.label })), h('span', { class: 'hint' }, x.option.hint), h('span', { class: 'odds' }, tr('sheets.theyListen', { odds: oddsWord(G.lobbyChance(s, c)), p: percent(G.lobbyChance(s, c)) }))))));
+        opts.filter((x) => x.option.id !== lean && x.enabled).map((x) => h('button', { type: 'button', 'data-stance': 'lobby', onclick: () => on.respond('lobby', x.option.id) }, h('strong', {}, tr('sheets.lobbyFor', { label: x.option.label })), h('span', { class: 'hint' }, x.option.hint), price(s, c, x.option), h('span', { class: 'odds' }, tr('sheets.theyListen', { odds: oddsWord(G.lobbyChance(s, c)), p: percent(G.lobbyChance(s, c)) }))))));
 }
 
 export function outcomeSheet(s, c, out, on, { chips = deltaChips(out.deltas, c), extra = null } = {}) {

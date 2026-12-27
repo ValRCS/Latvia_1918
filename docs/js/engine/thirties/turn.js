@@ -38,6 +38,9 @@ const text = (c, key, map = {}) => c.say(`engine.${key}`, map);
 /** Anything with variants, as it is worded in the present situation. */
 export const dressed = (s, item) => dress(item, (v) => test(s, v.if));
 
+/** What a counterattack does, written as the rules write it. */
+export const COUNTER = { odds: {}, win: { effects: [['people', 6], ['men', -3], ['arms', -2]] }, lose: { effects: [['people', -2], ['men', -5], ['arms', -5]] } };
+
 /** from: a finished chapter 2, or history in the same shape. way: 'leader' or 'saeima'. */
 export function newGame(c, { from, way, seed = String(Date.now()) }) {
   const S = c.scenario;
@@ -315,7 +318,7 @@ function perform(s, c, a, target, chances) {
     s.flags.dead = Math.round(((s.flags.dead ?? 0) + 0.8) * 10) / 10;
     if (won) { s.regions[target].owner = 'LV'; s.marks.push('star'); }
     const name = c.regions[target].name;
-    return { won, risky: true, title: a.label, deltas: apply(s, c, won ? [['people', 6], ['men', -3], ['arms', -2]] : [['people', -2], ['men', -5], ['arms', -5]]), text: text(c, won ? 'counterWon' : 'counterLost', { region: name }), headline: text(c, won ? 'counterWonHead' : 'counterLostHead', { REGION: name.toUpperCase() }), weight: 88, ...(won ? {} : { body: text(c, 'counterLostBody') }) };
+    return { won, risky: true, title: a.label, deltas: apply(s, c, (won ? COUNTER.win : COUNTER.lose).effects), text: text(c, won ? 'counterWon' : 'counterLost', { region: name }), headline: text(c, won ? 'counterWonHead' : 'counterLostHead', { REGION: name.toUpperCase() }), weight: 88, ...(won ? {} : { body: text(c, 'counterLostBody') }) };
   }
   if (a.special === 'motion') {
     const won = rand(s) < motionChance(s);

@@ -4,7 +4,9 @@ import { h } from './dom.js';
 import * as G from '../engine/turn.js';
 import { monthlyBalance } from '../engine/economy.js';
 import { heldBy } from '../engine/dsl.js';
-import { offensiveOdds, reachable, HOSTILE } from '../engine/war.js';
+import { occupier, offensiveOdds, reachable, HOSTILE } from '../engine/war.js';
+import { priceOfAction } from './prices.js';
+import { tooEarly, whereItStands, whyAttack, whyHold } from './why.js';
 import { label, parseMonth } from '../engine/calendar.js';
 import { describeDeltas, men, moodWord, oddsWord, percent, relWord, signed } from './format.js';
 import { count, decimal, listing, tr } from '../engine/language.js';
@@ -33,15 +35,17 @@ export function deltaChips(deltas, c) {
   return list.length ? h('ul', { class: 'chips' }, list.map((d) => h('li', { class: d.good ? 'up' : 'down' }, d.text))) : null;
 }
 
-function actionButton(x, on) {
+/** Does this decision bring in more men? */
+const recruits = (a) => (a.effects ?? []).some((e) => ['recruit', 'conscript'].includes(e[1]));
+function actionButton(s, c, x, on, warning) {
   const a = x.action;
   const cost = [count('decisions', a.ap ?? 1), a.cost ? tr('war.roubles', { n: a.cost }) : null].filter(Boolean).join(' + ');
   return h('button', { class: 'action', type: 'button', 'data-action': a.id, disabled: !x.enabled, onclick: () => on.act(a.id, x.region) },
     h('span', { class: 'action-top' }, h('strong', {}, a.label), h('span', { class: 'cost' }, cost)),
-    h('span', { class: 'action-desc' }, a.desc),
+    h('span', { class: 'action-desc' }, a.desc), priceOfAction(s, c, a), warning && h('span', { class: 'beware' }, warning),
     x.enabled ? (x.odds !== null && h('span', { class: 'odds' }, `${oddsWord(x.odds)}, ${percent(x.odds)}`)) : h('span', { class: 'why' }, x.reason));
 }
-const actions = (list, on) => h('div', { class: 'actions' }, list.map((x) => actionButton(x, on)));
+const actions = (s, c, list, on) => h('div', { class: 'actions' }, list.map((x) => actionButton(s, c, x, on)));
 
 export function note(view, c) {
   const n = view.note;
@@ -136,7 +140,7 @@ function situation(s, c, on) {
   return [
     h('section', { class: 'objective' }, h('h2', {}, title), h('p', {}, text)),
     s.turn === 1 && s.phase === 'act' && h('section', { class: 'first' }, h('h3', {}, tr('war.yourFirstMonth')), h('p', {}, tr('war.youHaveToSpend', { n: count('decisions', s.ap) }), inline(tr('war.army'), 'army', ',', c, on), tr('war.negotiateUnder'), inline(tr('war.abroad'), 'abroad', ',', c, on), tr('war.governUnder'), goLink(tr('war.tabs.home'), 'home', c, on), tr('war.and'), inline(tr('war.politics'), 'council', ',', c, on), tr('war.orSelectAnyRegion'))),
-    threats.length ? h('section', {}, h('h3', {}, tr('war.expectedAttacks')), h('ul', { class: 'threats' }, threats.map((x) => h('li', {},
+    s.phase === 'act' && s.office === 'pm' ? whereItStands(s, c, on, (text, target) => goLink(text, target, c, on)) : threats.length ? h('section', {}, h('h3', {}, tr('war.expectedAttacks')), h('ul', { class: 'threats' }, threats.map((x) => h('li', {},
       h('button', { type: 'button', class: 'link', onclick: () => on.region(x.region) }, tr('war.against', { side: c.sides[x.side].name, region: c.regions[x.region].name })),
       h('span', { class: x.hold >= 0.65 ? 'good' : x.hold >= 0.4 ? 'warn' : 'bad' }, tr('war.toHold', { p: percent(x.hold) })))))) : null,
     h('section', {}, h('h3', {}, tr('war.whatYourPeopleSay')), h('ul', { class: 'advice' }, advice(s, c).map((a) => h('li', {}, h('p', {}, a.text), h('span', { class: 'who' }, a.who), a.links.map(([text, target]) => goLink(text, target, c, on)))))),
@@ -166,7 +170,8 @@ function army(s, c, on) {
     h('section', {}, h('h2', {}, tr('war.theArmy')), h('p', { class: 'lede' }, tr(armed >= 1 ? 'war.armyArmed' : 'war.armyPartly', { n: men(st.men), p: percent(armed), mood: moodWord(st.morale) })),
       h('p', { class: 'small' }, tr('war.selectARegionOn'), inline(tr('war.abroadMidSentence'), 'abroad', '.', c, on))),
     s.orders.offensive && h('div', { class: 'order' }, h('span', {}, tr('war.offensiveOrderedChance', { region: c.regions[s.orders.offensive].name, p: percent(offensiveOdds(s, c, s.orders.offensive)) })), !s.flags.ordered && s.office === 'pm' && h('button', { type: 'button', class: 'link', onclick: on.cancelOffensive }, tr('war.callItOff'))),
-    s.office === 'pm' ? actions(G.listActions(s, c, 'army'), on) : h('p', { class: 'small' }, tr('war.theArmyAnswersTo')),
+    s.office === 'pm' && s.phase === 'act' && whereItStands(s, c, on, (text, target) => goLink(text, target, c, on)),
+    s.office === 'pm' ? h('div', { class: 'actions' }, G.listActions(s, c, 'army').map((x) => actionButton(s, c, x, on, recruits(x.action) && st.men - st.arms >= 0.5 && tr('why.noRifles', { n: men(st.men - st.arms) })))) : h('p', { class: 'small' }, tr('war.theArmyAnswersTo')),
   ];
 }
 /** One word on what a country is worth trying for now: how many of its decisions are open. */
@@ -193,7 +198,7 @@ function home(s, c, on) {
   return [
     h('section', {}, h('h2', {}, tr('war.homeAffairs')), h('p', { class: 'lede' }, tr(b.net >= 0 ? 'war.homeGains' : 'war.homeLoses', { mood: moodWord(s.stats.people), n: decimal(s.stats.treasury, 1), x: decimal(Math.abs(b.net), 1) })),
       (s.flags.inflation ?? 0) > 12 && h('p', { class: 'small' }, tr('war.pricesAreClimbingEvery'))),
-    s.office === 'pm' ? actions(G.listActions(s, c, 'home'), on) : h('p', { class: 'small' }, tr('war.theseAreTheCabinets')),
+    s.office === 'pm' ? actions(s, c, G.listActions(s, c, 'home'), on) : h('p', { class: 'small' }, tr('war.theseAreTheCabinets')),
   ];
 }
 function council(s, c, on) {
@@ -203,8 +208,8 @@ function council(s, c, on) {
     h('section', {}, h('h2', {}, pm ? tr('war.thePeoplesCouncil') : tr('war.theOppositionBenches')),
       h('p', { class: 'lede' }, pm ? tr('war.confidenceInYourCabinet', { mood: moodWord(s.stats.conf) }) : tr('war.rivalLede', { who: s.cabinetName ?? tr('war.rivalCabinet'), mood: moodWord(s.stats.conf) })),
       h('p', { class: 'small' }, tr('war.supportAgainstAUsual', { name: P.name, abbr: P.abbr, n: Math.round(s.stats.party), baseline: P.baseline }))),
-    !pm && actions(G.listActions(s, c, 'bench'), on),
-    actions(G.listActions(s, c, 'council'), on),
+    !pm && actions(s, c, G.listActions(s, c, 'bench'), on),
+    actions(s, c, G.listActions(s, c, 'council'), on),
   ];
 }
 
@@ -217,15 +222,20 @@ function region(s, c, id, on) {
   const force = { RED: s.forces.red, GER: s.forces.ger, WRA: s.forces.wra, EST: s.forces.est }[o];
   const attacks = s.phase === 'act' ? s.plan.filter((m) => m.target === id) : [];
   const list = G.listActions(s, c, 'region', id);
+  const mine = s.phase === 'act' && s.office === 'pm';
+  const foe = HOSTILE.includes(o) || o === 'GER' ? occupier(s, c, id) : null;
+  const attack = mine && (reachable(s, c, id) || s.orders.offensive === id); const early = attack && tooEarly(s, c, id);
   const canFocus = s.phase === 'act' && s.office === 'pm' && (o === 'LV' && attacks.some((m) => HOSTILE.includes(m.side)));
   return [
     h('section', {}, h('h2', {}, r.name), h('p', { class: `holder ${o}` }, o === 'GER' && s.stance === 'withdrawing' ? tr('war.germanOccupationTroopsOn') : tr('war.heldBy', { side: c.sides[o].name })), h('p', {}, r.about),
-      o !== 'LV' && force !== undefined && h('p', { class: 'small' }, tr('war.inTheWholeCountry', { side: c.sides[o].name, strength: strength(force) })),
+      o !== 'LV' && force !== undefined && h('p', { class: 'small' }, foe && [tr(foe.reserves >= 0.5 ? 'why.hereWithReserves' : 'why.here', { strength: strength(foe.there + foe.reserves) }), ' '], tr('war.inTheWholeCountry', { side: c.sides[o].name, strength: strength(force) })),
       s.regions[id].fort > 0 && h('p', { class: 'small' }, tr('war.fortifiedLevelOf3', { fort: s.regions[id].fort }))),
     attacks.map((m) => h('p', { class: 'order' }, tr(m.side === 'RED' || m.side === 'WRA' ? 'war.expected' : 'war.plans', { side: c.sides[m.side].name, strength: strength(m.power) }))),
     o === 'GER' && ['ally', 'truce'].includes(s.stance) && s.office === 'pm' && h('p', { class: 'small' }, tr('war.attackingGermanTroopsEnds')),
     canFocus && h('button', { type: 'button', class: `focus-btn ${s.focus === id ? 'on' : ''}`, 'aria-pressed': String(s.focus === id), onclick: () => on.focus(id) }, s.focus === id ? tr('war.thisIsTheMain') : tr('war.makeThisTheMain')),
-    s.office === 'pm' ? actions(list, on) : h('p', { class: 'small' }, tr('war.theCabinetCommandsThe')),
+    mine && attacks.some((m) => HOSTILE.includes(m.side)) && o !== 'EST' && whyHold(s, c, id, on),
+    attack && h('div', { class: 'before-attack' }, early && h('p', { class: 'early' }, early, h('span', { class: 'who' }, tr('war.commanderOfDefence'))), whyAttack(s, c, id, on)),
+    s.office === 'pm' ? actions(s, c, list, on) : h('p', { class: 'small' }, tr('war.theCabinetCommandsThe')),
   ];
 }
 
@@ -236,7 +246,7 @@ function country(s, c, id, on) {
       h('p', {}, k.about),
       id === 'britain' && (s.flags.fleetUntil ?? 0) >= s.t && h('p', { class: 'order' }, tr('war.theSquadronIsOn', { when: label(s.flags.fleetUntil) })),
       s.office !== 'pm' && h('p', { class: 'small' }, tr('war.outOfOfficeYou2'))),
-    actions(G.listActions(s, c, `country:${id}`), on),
+    actions(s, c, G.listActions(s, c, `country:${id}`), on),
   ];
 }
 

@@ -9,7 +9,7 @@ import { label, parseMonth as T } from '../../engine/calendar.js';
 import { h, $ } from '../dom.js';
 import { belt } from '../belt.js';
 import { eventSheet, outcomeSheet, paperSheet } from '../sheets.js';
-import { gauge, menuButtons, tokens, position } from '../play-1918.js';
+import { gauge, ofHundred, menuButtons, tokens, position } from '../play-1918.js';
 import { percent, signed } from '../format.js';
 import { results } from '../republic/chamber.js';
 import { talksSheet, joinSheet, budgetSheet } from '../republic/sheets.js';
@@ -74,8 +74,8 @@ export function play(app) {
     const { s, c } = app; const st = s.stats; const S = c.scenario; const N = list(c, 'names'); const leader = s.way === 'leader';
     const end = s.phase === 'over' ? s.history.at(-1) : s;
     const when = s.war ? 'war' : s.flags.peace && s.t < T('1940-07') ? 'peace' : s.t < T('1938-01') ? 'quiet' : s.t < T('1939-07') ? 'map' : s.t >= T('1940-07') && !s.flags.fallen ? 'after' : 'demand';
-    const line = (k) => { const d = effect(s, c, k, s.budget.lines[k]); return gauge(N[k], Math.round(st[k]), st[k] / 100, S.lines[k].name, st[k] < 30 ? 'low' : '', Math.abs(d) >= 0.5 ? signed(d, 1) : null); };
-    const seen = (k, title) => { const r = report(s, c, k); return ranged(N[k], figure(s, c, k), r.lo, r.hi, r.exact ? title : `${title} ${t('gauges.range')}`, r.hi < 32 ? 'low' : ''); };
+    const line = (k) => { const d = effect(s, c, k, s.budget.lines[k]); return gauge(N[k], Math.round(st[k]), st[k] / 100, ofHundred(S.lines[k].name), st[k] < 30 ? 'low' : '', Math.abs(d) >= 0.5 ? signed(d, 1) : null, '/100'); };
+    const seen = (k, title) => { const r = report(s, c, k); return ranged(N[k], figure(s, c, k), r.lo, r.hi, r.exact ? ofHundred(title) : `${title} ${t('gauges.range')}`, r.hi < 32 ? 'low' : ''); };
     const role = leader ? t(s.flags.saeima ? 'role.restored' : s.done.castle === 'both' ? 'role.both' : 'role.leader') : !s.cabinet ? tr('last.betweenCabinets') : s.office === 'pm' ? roleOf(s) : s.office === 'minister' ? S.ministries[s.cabinet.ministry].title : tr('last.leaderOfTheOpposition');
     const seat = leader ? 0 : cabinetSeats(s); const p = leader ? palaceRisk(s, c) : s.office === 'pm' && s.cabinet ? P.risk(s, c) : null;
     const first = leader ? gauge(t('gauges.chair'), p < 0.005 ? t('gauges.safe') : t('gauges.risk', { p: chanceText(p) }), 1 - p * 4, t('gauges.chairTitle'), p > 0.1 ? 'low' : '')
@@ -90,7 +90,7 @@ export function play(app) {
       h('div', { class: 'gauges' }, first,
         gauge(N.money, Math.floor(st.money), st.money / 10, tr('last.coinsPutAsideThey'), st.money < 1 ? 'low' : ''),
         line('farms'), sumIsOpen(s) ? moscow() : line('schools'), line('towns'), line('trade'), seen('army', t('gauges.army')), seen('people', tr('last.howPeopleFeel')),
-        leader ? gauge(t('gauges.told'), Math.round(st.candour), st.candour / 100, t('gauges.toldTitle'), st.candour < 30 ? 'low' : '') : gauge(N.party, Math.round(st.party), st.party / 46, t('gauges.partyTitle'), '')),
+        leader ? gauge(t('gauges.told'), Math.round(st.candour), st.candour / 100, ofHundred(t('gauges.toldTitle')), st.candour < 30 ? 'low' : '', null, '/100') : gauge(N.party, Math.round(st.party), st.party / 46, t('gauges.partyTitle'), '', null, '/100')),
     ];
   }
 

@@ -12,8 +12,11 @@ import { men, signed } from './format.js';
 import { count, tr } from '../engine/language.js';
 import * as Save from './save.js';
 
-export function gauge(name, value, fraction, title, tone, trend) {
-  return h('div', { class: `gauge ${tone ?? ''}`, title }, h('span', { class: 'g-name' }, name), h('span', { class: 'g-value' }, value, trend && h('small', { class: trend.startsWith('−') ? 'down' : 'up' }, trend)), h('span', { class: 'g-bar' }, h('i', { style: { width: `${Math.max(2, Math.min(100, fraction * 100))}%` } })));
+/** The title of a figure that runs from 0 to 100. */
+export const ofHundred = (title) => tr('brought.ofHundred', { title: /[.?!…”]$/.test(title) ? title : `${title}.` });
+/** unit: what the figure is out of, where there is room for it. The title says it in any case. */
+export function gauge(name, value, fraction, title, tone, trend, unit) {
+  return h('div', { class: `gauge ${tone ?? ''}`, title }, h('span', { class: 'g-name' }, name), h('span', { class: 'g-value' }, value, unit && h('span', { class: 'unit' }, unit), trend && h('small', { class: trend.startsWith('−') ? 'down' : 'up' }, trend)), h('span', { class: 'g-bar' }, h('i', { style: { width: `${Math.max(2, Math.min(100, fraction * 100))}%` } })));
 }
 /** Your position, under the date on a telephone. There is room for one half of a long one. */
 export const position = (role) => h('span', { class: 'role', title: role }, role.length > 34 ? role.split(',')[0] : role);
@@ -27,6 +30,7 @@ export const menuButtons = (app) => h('div', { class: 'menu-btns' }, app.saving.
 export function play(app) {
   const { view } = app;
   const situation = { type: 'tab', id: 'situation' };
+  Object.assign(view, { open: new Set() }); // the explanations that are unfolded
   /** What came of a decision, as it stands at the top of the desk. */
   const noteOf = (out) => ({ title: out.action.label, text: out.text, deltas: out.deltas, won: out.won });
   const on = {
@@ -38,6 +42,8 @@ export function play(app) {
       $('#panel .panel-body')?.scrollTo({ top: 0 });
     },
     focus: (id) => { G.setFocus(app.s, id); app.commit(); },
+    open: (id) => view.open.has(id),
+    toggled(id, is) { if (is) view.open.add(id); else view.open.delete(id); },
     cancelOffensive: () => { G.cancelOffensive(app.s, app.c); view.note = null; app.commit(); },
     decide(id) { view.outcome = G.decide(app.s, app.c, id); app.commit(); },
     respond(stance, id) { view.outcome = G.respond(app.s, app.c, stance, id); app.commit(); },

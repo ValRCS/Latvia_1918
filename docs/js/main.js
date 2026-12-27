@@ -14,6 +14,8 @@ import { play as play1918 } from './ui/play-1918.js';
 import { play as play1920 } from './ui/republic/play.js';
 import { play as play1934 } from './ui/thirties/play.js';
 import { reportSheet } from './ui/report.js';
+import { broughtSheet } from './ui/brought.js';
+import { broughtOver } from './engine/handover.js';
 import { keys } from './ui/keys.js';
 import { watchForNewer } from './ui/newer.js';
 import * as Save from './ui/save.js';
@@ -21,7 +23,7 @@ import { language, listing, table, tr } from './engine/language.js';
 
 const BOOKS = { 1918: play1918, 1920: play1920, 1934: play1934 };
 const fresh = () => ({ panel: { type: 'tab', id: 'situation' }, note: null, outcome: null, modal: null, confirmEnd: false });
-const view = { ...fresh(), party: 'lzs', from: 'history' };
+const view = { ...fresh(), party: 'lzs', from: null }; // from: which Latvia was chosen on the first screen, null as long as nobody has chosen
 const app = { s: null, c: null, view, on: {}, commit, render, contentOf };
 const saving = app.saving = makeSaving(app, resume);
 let book = null;
@@ -38,6 +40,7 @@ async function open(id, c = null) {
   c ??= await content(id);
   if (app.c === c) return;
   reset();
+  view.from = null;
   put(id, c);
   Save.lastChapter(id);
 }
@@ -135,6 +138,7 @@ const common = {
       app.s = book.begin({ seed, from: own ?? openingFrom(app.c.start, { party, leader: leader || P.defaultLeader, office: P.office }) });
     } else app.s = book.begin({ seed, party, leader });
     reset();
+    if (broughtOver(app.s, app.c)) view.modal = 'brought'; // whoever comes with a campaign of their own is told what became of it
     commit();
   },
   /** From the end of one chapter to the first screen of the next, with this campaign chosen. */
@@ -199,7 +203,8 @@ const card = (name, value, checked, onchange, ...body) => h('label', { class: 'p
 
 /** Chapter 2 and later: begin from history, or from a campaign of your own. */
 function beginFrom(results) {
-  if (!results.some((r) => r.campaign === view.from)) view.from = 'history';
+  // Whoever has a campaign of their own came to go on with it: the latest one is chosen, until somebody chooses otherwise.
+  if (view.from !== 'history' && !results.some((r) => r.campaign === view.from)) view.from = results[0]?.campaign ?? 'history';
   if (!results.length) return h('p', { class: 'start-hint' }, tr('start.youBeginFromThe'));
   const pickFrom = (id) => () => { view.from = id; $('#own-party').hidden = id !== 'history'; $('#leader-field').hidden = id !== 'history'; };
   const name = (id) => app.c.regions[id].name;
@@ -207,7 +212,7 @@ function beginFrom(results) {
     card('from', 'history', view.from === 'history', pickFrom('history'), h('strong', {}, tr('start.theRealOne')), h('span', {}, tr('start.thePositionOfSeptember'))),
     results.slice(0, 5).map((r) => {
       const gone = Object.entries(r.regions).filter(([, o]) => o === 'RED').map(([k]) => name(k));
-      return card('from', r.campaign, view.from === r.campaign, pickFrom(r.campaign), h('strong', {}, `${r.leader}’s`),
+      return card('from', r.campaign, view.from === r.campaign, pickFrom(r.campaign), h('strong', {}, tr('start.yours', { leader: r.leader })),
         h('span', {}, `${tr(r.office === 'pm' ? 'start.inOffice' : 'start.inOpposition', { party: app.c.scenario.parties[r.party].name })} ${gone.length ? tr('start.lostTo', { list: listing(gone) }) : tr('start.whole')} ${r.treaty ? '' : tr('start.noTreaty')}`),
         r.score !== null && h('b', {}, tr('start.finished19181920With', { score: r.score })));
     }));
@@ -215,7 +220,7 @@ function beginFrom(results) {
 
 /** Chapter 3: the chapter says what there is to choose from, and what else has to be asked. */
 function beginWith({ legend, hint, cards }) {
-  if (!cards.some((x) => x.id === view.from)) view.from = 'history';
+  if (!cards.some((x) => x.id === view.from)) view.from = cards.find((x) => x.own)?.id ?? 'history';
   const ask = (x) => { $('#own-party').hidden = !x.asksParty; $('#leader-field').hidden = !x.asksName; $('#leader').placeholder = x.name ?? app.c.scenario.parties[view.party].defaultLeader; };
   return { asks: cards.find((x) => x.id === view.from), node: h('fieldset', { class: 'from' }, h('legend', {}, legend),
     cards.map((x) => card('from', x.id, view.from === x.id, () => { view.from = x.id; ask(x); }, h('strong', {}, x.title), h('span', {}, x.text), h('b', {}, x.note))), hint && h('p', { class: 'start-hint' }, hint)) };
@@ -256,6 +261,7 @@ function sheet() {
   if (view.modal === 'sources') return ['sources', book.sources()];
   if (view.modal === 'papers' && numbers(app.s).length) return [`papers-${view.number}`, oldPaperSheet(app.s, app.c, app.on, view.number)];
   if (view.modal === 'report' && app.s) return ['report', reportSheet(app.s, app.c, app.on)];
+  if (view.modal === 'brought' && broughtOver(app.s, app.c)) return ['brought', broughtSheet(app.s, app.c, app.on)];
   if (view.modal === 'rules' && app.s) return ['rules', rulesSheet(app.s, app.on)];
   if (view.modal === 'restart') return ['restart', restartSheet(app.on)];
   if (view.modal === 'again' && asked) return ['again', againSheet(asked.own, app.on, saving.keep)];
