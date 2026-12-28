@@ -255,6 +255,29 @@
     "real": "Ieradums velk partiju turp, kur tā būtu bez jums: {real} {real:vieta,vietas,vietu} no 100. Katru pusgadu piekto daļu ceļa.",
     "shared": "Ieradums velk partiju uz {base} vietām no 100, katru pusgadu piekto daļu ceļa. {rest} no tā ir rezultāts, kāds partijai būtu bez jums ({real}), un {share} jūsu pašu pēdējais rezultāts ({own})."
   },
+  "votes": {
+    "short": "Divas trešdaļas ir {need} {need:balss,balsis,balsu}. Pagaidām ir {n}.",
+    "title": "Par būtu {n} no {size}. Vajag {need}.",
+    "for": "par",
+    "wants": "līdz „jā” trūkst {n}",
+    "never": "pret",
+    "favour": "Katrs lasījums apēd daļu labvēlības. Vakariņas to atdod.",
+    "ready": "Satversmei šobrīd ir {n} {n:balss,balsis,balsu}, un vajag {need}. Es balsotu, pirms kāds sāk domāt.",
+    "call": "Satversmei līdz divām trešdaļām trūkst {k} {k:balss,balsu,balsu}. Vistuvāk ir {bloc}. Tur der vakariņas.",
+    "far": "Satversmei līdz divām trešdaļām trūkst {k} {k:balss,balsu,balsu}. Tik daudz vakariņu pavasarī vairs neietilps."
+  },
+  "later": {
+    "relief": "Darba apgādē cilvēki cits citu jau sauc vārdā. Dodiet viņiem lāpstas.",
+    "levy": "Krīzes nodoklis",
+    "sources": "Trīsdesmito gadu sākums: ",
+    "tervete": "Tērvetes sanatorija",
+    "kalsnava": "Kalsnavas raidītājs",
+    "krustpils": "Krustpils cukurfabrika",
+    "alsunga": "šaursliežu līnija uz Alsungu",
+    "tax": "krīzes nodoklis",
+    "treaties": "1933. un 1934. gada līgumi",
+    "readings": "divi lasījumi 1934. gada maijā"
+  },
   "steps": {
     "late": "Līdz 1934. gada maijam to vairs nepaspēs pabeigt.",
     "last": "Līdz 1934. gada maijam vēl var paspēt, ja sper soli katrā gājienā.",

@@ -2,6 +2,7 @@
 import { clamp, heldBy } from './lang.js';
 import { monthKey } from '../calendar.js';
 import { tr } from '../language.js';
+import { finishedWorks } from './works.js';
 
 const part = (x, most, lo = 25, hi = 88) => Math.round(clamp((x - lo) / (hi - lo), 0, 1) * most);
 
@@ -9,14 +10,14 @@ export function tally(s, c) {
   const st = s.stats;
   const P = c.scenario.projects;
   const done = Object.entries(P).filter(([id, p]) => (s.projects[id] ?? 0) >= p.steps).length;
-  const works = Object.values(s.regions).filter((r) => r.owner === 'LV' && r.works >= 3).length;
+  const works = finishedWorks(s, c); const W = c.scenario.score ?? { project: 1.15, first: 0.95, second: 0 };
   const held = heldBy(s, 'LV').length;
   const rows = [
     [tr('score.farms'), part(st.farms, 11), 11],
     [tr('score.schools'), part(st.schools, 11), 11],
     [tr('score.townsAndWork'), part(st.towns, 9, 20, 75), 9],
     [tr('score.tradeAndMoney'), part(st.trade, 6, 15, 70) + Math.round(clamp(st.money, 0, 6) * 0.5), 9],
-    [tr('score.thingsBuiltAndFinished'), Math.min(16, Math.round(done * 1.15 + works * 0.95)), 16],
+    [tr('score.thingsBuiltAndFinished'), Math.min(16, Math.round(done * W.project + works.first * W.first + works.second * W.second)), 16],
     [tr('score.standingAbroad'), part(st.recog, 8), 8],
     [tr('score.minoritiesTreatedFairly'), part(st.fair, 8), 8],
     [tr('score.healthOfParliament'), part(st.trust, 11, 20, 80), 11],
@@ -45,7 +46,7 @@ export function resultOf1920(s) {
     rel: Object.fromEntries(Object.entries(s.rel).map(([k, v]) => [k, Math.round(v)])),
     seats: Object.fromEntries(Object.entries(s.blocs).map(([k, b]) => [k, b.seats])), moods: Object.fromEntries(Object.entries(s.blocs).map(([k, b]) => [k, Math.round(b.mood)])),
     projects: { ...s.projects }, choices: { ...s.done },
-    treaties: { peace: !!s.flags.treaty, alliance: !!s.flags.alliance, soviet: !!s.flags.sovietTrade, pact: !!s.flags.pact, bases: !!s.flags.bases, parity: !!s.flags.parity },
+    treaties: { peace: !!s.flags.treaty, alliance: !!s.flags.alliance, soviet: !!s.flags.sovietTrade, pact: !!s.flags.pact, bases: !!s.flags.bases, parity: !!s.flags.parity, ...(s.flags['did_ee-alliance'] ? { renewed: true } : {}) },
     debt: s.flags.debt ?? 0, thunder: s.flags.thunder ?? 0, loyal: Math.round(s.flags.loyal ?? 0), regained: s.flags.regained ?? null,
     from: s.from, score: s.over?.score ?? null,
   };

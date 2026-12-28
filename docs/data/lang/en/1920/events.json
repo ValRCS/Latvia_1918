@@ -3097,6 +3097,21 @@
         "headline": "STATE OF EMERGENCY",
         "body": "The Saeima is suspended. Several ministers keep their posts."
       }
+    ],
+    "variants": [
+      {
+        "id": "amended",
+        "voices": [
+          [
+            "The general",
+            "It will be quiet by morning."
+          ],
+          [
+            "Your secretary",
+            "You amended that constitution in three readings. I typed all three."
+          ]
+        ]
+      }
     ]
   },
   {
@@ -3144,6 +3159,21 @@
         "result": "You sleep badly. In the morning it is quiet, exactly as they promised.",
         "headline": "STATE OF EMERGENCY",
         "body": "The Saeima is suspended. The public is calm."
+      }
+    ],
+    "variants": [
+      {
+        "id": "amended",
+        "voices": [
+          [
+            "The officer",
+            "The new constitution? The general has not got to it yet."
+          ],
+          [
+            "Your driver",
+            "I can have you at the Saeima in four minutes. Three, on the pavement."
+          ]
+        ]
       }
     ]
   },

@@ -37,6 +37,24 @@
       ["trust", 1.5]
     ]
   },
+  {
+    "id": "levy",
+    "group": "parliament",
+    "office": "pm",
+    "cool": 12,
+    "from": "1932-01",
+    "to": "1933-12",
+    "effects": [
+      ["money", 2],
+      ["trade", -3],
+      ["mood.right", -9],
+      ["mood.minor", -8],
+      ["mood.centre", -5],
+      ["mood.left", -2],
+      ["mood.farmers", 3]
+    ],
+    "weight": 60
+  },
   { "id": "members", "group": "parliament", "office": "any", "cool": 6, "effects": [["party", 1.1]] },
   {
     "id": "defend",
@@ -248,5 +266,106 @@
       "weight": 50
     },
     "lose": { "effects": [["rel.russia", -3]] }
+  },
+  {
+    "id": "gb-herring",
+    "group": "country:britain",
+    "office": ["pm", "minister"],
+    "once": true,
+    "from": "1933-07",
+    "cost": 1,
+    "effects": [
+      ["farms", 4],
+      ["trade", 3],
+      ["rel.britain", 9],
+      ["people", -2]
+    ],
+    "weight": 62
+  },
+  {
+    "id": "de-bank",
+    "group": "country:germany",
+    "office": ["pm", "minister"],
+    "once": true,
+    "from": "1932-07",
+    "if": ["rel.germany", ">=", -15],
+    "effects": [
+      ["trade", 4],
+      ["farms", 1.5],
+      ["rel.germany", 6],
+      ["recog", -2],
+      ["rel.britain", -3]
+    ],
+    "weight": 56
+  },
+  {
+    "id": "ru-trade",
+    "group": "country:russia",
+    "office": ["pm", "minister"],
+    "once": true,
+    "from": "1933-12",
+    "if": ["flag.treaty", "==", true],
+    "effects": [
+      ["trade", 3],
+      ["towns", 1.5],
+      ["rel.russia", 10],
+      ["mood.right", -4]
+    ],
+    "weight": 58
+  },
+  {
+    "id": "lt-trade",
+    "group": "country:lithuania",
+    "office": ["pm", "minister"],
+    "once": true,
+    "from": "1933-12",
+    "effects": [
+      ["trade", 2],
+      ["farms", 1.5],
+      ["rel.lithuania", 12]
+    ],
+    "weight": 52
+  },
+  {
+    "id": "ee-alliance",
+    "group": "country:estonia",
+    "office": ["pm", "minister"],
+    "once": true,
+    "from": "1934-02",
+    "if": ["project.baltic", ">=", 2],
+    "effects": [
+      ["army", 3],
+      ["recog", 3],
+      ["rel.estonia", 14]
+    ],
+    "weight": 64
+  },
+  {
+    "id": "pl-harvest",
+    "group": "country:poland",
+    "office": ["pm", "minister"],
+    "once": true,
+    "from": "1928-01",
+    "to": "1933-12",
+    "effects": [
+      ["farms", 4],
+      ["towns", -2],
+      ["rel.poland", 8],
+      ["mood.farmers", 4]
+    ],
+    "weight": 48,
+    "variants": [
+      {
+        "id": "crisis",
+        "if": ["date", ">=", "1931-01"],
+        "effects": [
+          ["farms", 4],
+          ["towns", -5],
+          ["rel.poland", 8],
+          ["mood.farmers", 4],
+          ["mood.left", -10]
+        ]
+      }
+    ]
   }
 ]

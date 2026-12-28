@@ -89,7 +89,10 @@ These need no knowledge of the code.
 | Where | What |
 | --- | --- |
 | `scenario.json` → `economy` | `base` 4, `perTrade` 0.07, `perFarms` 0.045, months of inflation and crisis, `trend` (what the world does to trade, farms and towns each half-year) |
-| → `projects.<id>` | `steps`, `cost` per step, `from`, who `likes` and `dislikes` it, effects of `each` step and of the `finish` |
+| → `projects.<id>` | `steps`, `cost` per step, `from`, who `likes` and `dislikes` it, effects of `each` step and of the `finish`. `show`: a condition for its being listed at all |
+| → `projects.readings.vote` | A law that needs more than a majority: `share` of the house, the `goodwill` that each party asks for (the first list whose `if` holds), how much less a partner asks (`inside` 10), and what a vote costs (`favour` 7). A party that is not in the list never votes for it |
+| → `projects.<id>.rivals` | How far (`most`), from when (`from`) and how readily (`weight`) other cabinets push it |
+| → `score` | Points on the last page for each finished `project`, `first` and `second` work, at most 16 together |
 | → `blocs.<id>` | `prices`, `never` (will not sit with), `wary` (wants more goodwill), `leads` |
 | → `leadWeight` | How likely each bloc is to head a rival cabinet, per seat |
 | → `elections` | Real results, by bloc, and turnout |
@@ -97,7 +100,7 @@ These need no knowledge of the code.
 | → `politics.habit` 0.4, `record` 0.04 | How much of the party’s habit is its own last result and not history’s, and what a point of public mood above or below 50 is worth to it in half a year. Also in chapter 3 |
 | → `opening` | What chapter 1 does to trust (`conf`), farms (`food`) and the army (`armed`, `morale`). Each has the value that history had and the weight of a point more or less |
 | → `envoyBase` 0.5, `envoyRest` 12 | Chance of a successful envoy, and months between them |
-| `regions.json` → `work` | Earliest date and effects of what can be built there |
+| `regions.json` → `work`, `second` | Earliest date and effects of what can be built there first, and after that. The second has its own number of `steps` |
 | `start.json` | The historical position of September 1920 |
 
 **Chapter 3**, `docs/data/1934/`

@@ -7,7 +7,8 @@ import { trends } from '../trends.js';
 import * as G from '../../engine/republic/turn.js';
 import * as P from '../../engine/republic/parliament.js';
 import { LINES, income, lineEffect } from '../../engine/republic/economy.js';
-import { cabinetSeats, majority } from '../../engine/republic/lang.js';
+import { cabinetSeats, majority, test } from '../../engine/republic/lang.js';
+import { FIRST, finishedAt, votes, workAt } from '../../engine/republic/works.js';
 import { label, monthOf, parseMonth, yearOf } from '../../engine/calendar.js';
 import { oddsWord, percent, relWord, signed } from '../format.js';
 import { hemicycle, swatch } from './chamber.js';
@@ -85,13 +86,23 @@ export function advice(s, c) {
     if (st.money >= 4 && next) add(56, tr('peace.financeMinister'), tr('peace.thereAreInThe', { coins: coins(Math.floor(st.money)) }), [tr('peace.buildIn', { name: next[1].name }), next[0]]);
     const dam = S.projects.dam.steps - (s.projects.dam ?? 0);
     if (s.t >= T('1930-01') && dam > 0 && [0, 1].includes(spare(s, c, 'dam')) && doable(s, c, 'project', 'project', 'dam')) add(72, tr('peace.financeMinister'), tr('steps.call', { n: dam }), [tr('peace.goToProjects'), 'projects']);
-    if (st.money < 1) add(s.t >= T('1930-01') ? 88 : 62, tr('peace.financeMinister'), tr('peace.theReserveIsEmpty'), doable(s, c, 'country:britain', 'gb-loan') && [tr('peace.tryTheCityOf'), 'britain'], [tr('peace.seeTheBudget'), 'budget']);
+    if (st.money < 1) add(s.t >= T('1930-01') ? 88 : 62, tr('peace.financeMinister'), tr('peace.theReserveIsEmpty'), doable(s, c, 'parliament', 'levy') && [tr('later.levy'), 'parliament'], doable(s, c, 'country:britain', 'gb-loan') && [tr('peace.tryTheCityOf'), 'britain'], [tr('peace.seeTheBudget'), 'budget']);
+    if (s.t < T('1934-01') && st.towns < 45 && doable(s, c, 'project', 'project', 'relief')) add(71, tr('peace.welfareMinister'), tr('later.relief'), [tr('peace.goToProjects'), 'projects']);
   } else if (s.office === 'opposition' && !P.lastSpring(s)) {
     const m = G.motionChance(s); const seen = P.askChance(s, c, 'motion');
     add(80, tr('peace.partySecretary'), m > 0.42 ? tr('peace.theCabinetIsWobbling', { p: percent(m), p2: percent(seen) }) : tr('peace.theCabinetWouldSurvive', { p: percent(m) }), [tr('peace.goToTheSaeima'), 'parliament']);
   } else if (s.office === 'minister') {
     add(74, tr('peace.yourDeputy'), tr('peace.theDeskIsYours', { ministry: S.ministries[s.cabinet.ministry].name }), [tr('peace.goToProjects'), 'projects']);
     if (s.cabinet.strength < 32 && !P.lastSpring(s)) add(82, tr('peace.yourDeputy'), tr('peace.thisCabinetWillNot'), [tr('peace.goToTheSaeima'), 'parliament']);
+  }
+  if (S.projects.readings && test(s, S.projects.readings.show) && (s.projects.readings ?? 0) < S.projects.readings.steps && !s.flags.workedThisTurn.readings && s.ap > 0 && spare(s, c, 'readings') >= 0) {
+    const v = votes(s, c, 'readings'); const k = v.need - v.yes; const near = v.list.filter((x) => x.wants).sort((a, b) => a.wants - b.wants)[0];
+    if (k <= 0) add(83, tr('peace.partyWhip'), tr('votes.ready', { n: v.yes, need: v.need }), [tr('peace.goToProjects'), 'projects']);
+    else if (near) add(79, tr('peace.partyWhip'), near.wants <= 26 ? tr('votes.call', { k, bloc: S.blocs[near.id].name }) : tr('votes.far', { k }), [tr('peace.inviteThemToDinner'), 'parliament'], [tr('peace.goToProjects'), 'projects']);
+  }
+  if (s.office !== 'opposition') { // what has only just become possible abroad
+    const fresh = c.actions.filter((a) => a.call && s.t + s.span - 1 >= T(a.from) && s.t < T(a.from) + 7 && !s.flags[`did_${a.id}`] && doable(s, c, a.group, a.id));
+    if (fresh.length) add(63, tr('peace.foreignMinister'), fresh.map((a) => a.call).join(' '), ...fresh.map((a) => a.group.slice(8)).map((id) => [c.countries[id].name, id]));
   }
   if ((s.projects.lats ?? 0) < 3 && s.t >= T('1921-01')) add(s.t >= T('1922-01') ? 87 : 66, tr('peace.financeMinister'), tr('peace.pricesHaveGoneUp'), doable(s, c, 'project', 'project', 'lats') && [tr('peace.pushItThrough'), 'projects']);
   const worst = LINES.slice().sort((a, b) => st[a] - st[b])[0];
@@ -171,10 +182,18 @@ function inTime(s, c, id) {
   return h('p', { class: 'small in-time' }, x < 0 && h('b', { class: 'warn' }, tr('steps.late'), ' '), (x === 0 || x === 1) && h('b', { class: 'warn' }, tr('steps.last'), ' '), id === 'dam' && tr('steps.carries'));
 }
 
+/** Who would vote for a law that needs more than a majority, and what is missing. */
+function whipCount(s, c, id) {
+  const v = votes(s, c, id); const S = c.scenario; const rank = (x) => (x.for ? 0 : x.wants === null ? 1000 : x.wants);
+  return h('div', { class: 'whip-count' }, h('p', { class: 'small' }, h('b', { class: v.yes >= v.need ? 'good' : 'warn' }, tr('votes.title', { n: v.yes, size: v.size, need: v.need }))),
+    h('ul', {}, [...v.list].sort((a, b) => rank(a) - rank(b)).map((x) => h('li', { class: x.for ? 'yes' : '' }, swatch(x.id), h('span', {}, `${cap(S.blocs[x.id].short)}, ${x.seats}`), h('span', {}, x.for ? tr('votes.for') : x.wants === null ? tr('votes.never') : tr('votes.wants', { n: x.wants }))))),
+    h('p', { class: 'small' }, tr('votes.favour')));
+}
+
 const pips = (n, of) => h('span', { class: 'pips', role: 'img', 'aria-label': tr('peace.ofSteps', { n, of }) }, Array.from({ length: of }, (_, i) => h('i', { class: i < n ? 'on' : '' })));
 function projects(s, c, on) {
   const S = c.scenario;
-  const list = Object.entries(S.projects).map(([id, p]) => ({ id, p, n: s.projects[id] ?? 0, x: G.listActions(s, c, 'project', id)[0] }));
+  const list = Object.entries(S.projects).filter(([, p]) => test(s, p.show)).map(([id, p]) => ({ id, p, n: s.projects[id] ?? 0, x: G.listActions(s, c, 'project', id)[0] }));
   const open = list.filter((x) => x.n < x.p.steps).sort((a, b) => (b.x.enabled - a.x.enabled) || b.n / b.p.steps - a.n / a.p.steps);
   const done = list.filter((x) => x.n >= x.p.steps);
   const promised = new Set(s.office === 'pm' ? Object.values(s.cabinet.promises).flat().filter((q) => q.type === 'project').map((q) => q.project) : []);
@@ -184,11 +203,15 @@ function projects(s, c, on) {
       h('p', { class: 'small' }, tr('peace.stepsThatAreTaken'), ' ', tr('useful.lasts'))),
     h('ul', { class: 'projects' }, open.map(({ id, p, n, x }) => h('li', { class: promised.has(id) ? 'promised' : '' },
       h('div', { class: 'bloc-top' }, h('strong', {}, p.name), pips(n, p.steps)),
-      h('p', { class: 'action-desc' }, p.desc), goodFor(c, p, NAMES), inTime(s, c, id),
+      h('p', { class: 'action-desc' }, p.desc), goodFor(c, p, NAMES), p.vote && whipCount(s, c, id), inTime(s, c, id),
       h('p', { class: 'small' }, promised.has(id) && h('b', { class: 'warn' }, tr('peace.promisedToAPartner')), p.likes?.length ? tr('peace.pleases', { names: names(p.likes) }) : '', p.dislikes?.length ? tr('peace.annoys', { names: names(p.dislikes) }) : ''),
       button(x, on, { label: n === 0 ? tr('peace.begin') : n === p.steps - 1 ? tr('peace.finishIt') : tr('peace.nextStep'), desc: '' })))),
     done.length > 0 && h('section', {}, h('h3', {}, tr('peace.finished')), h('ul', { class: 'done' }, done.map(({ p }) => h('li', {}, p.name)))),
-    h('section', {}, h('h3', {}, tr('peace.builtInTheRegions')), h('ul', { class: 'done links' }, Object.entries(c.regions).map(([id, r]) => h('li', {}, goLink(`${r.name}: ${r.work.name}`, id, c, on), s.regions[id].owner === 'LV' ? pips(s.regions[id].works, 3) : h('span', { class: 'bad' }, tr('peace.gone')))))),
+    h('section', {}, h('h3', {}, tr('peace.builtInTheRegions')), h('ul', { class: 'done links' }, Object.entries(c.regions).flatMap(([id, r]) => {
+      const ours = s.regions[id].owner === 'LV'; const at = workAt(s, c, id);
+      const line = (w, n, of) => h('li', {}, goLink(`${r.name}: ${w.name}`, id, c, on), ours ? pips(n, of) : h('span', { class: 'bad' }, tr('peace.gone')));
+      return [line(r.work, Math.min(s.regions[id].works, FIRST), FIRST), at.second && line(at.work, at.n, at.steps)].filter(Boolean);
+    }))),
   ];
 }
 
@@ -232,16 +255,18 @@ function country(s, c, id, on) {
     actions(G.listActions(s, c, `country:${id}`), on),
   ];
 }
+const real = (w) => h('p', { class: 'note-record' }, h('b', {}, tr('peace.inReality2')), w.record);
 function region(s, c, id, on) {
-  const r = c.regions[id]; const x = s.regions[id]; const w = r.work;
+  const r = c.regions[id]; const x = s.regions[id]; const at = workAt(s, c, id); const w = at.work; const before = finishedAt(s, c, id).filter((y) => y !== w);
   const list = G.listActions(s, c, 'region', id);
   const build = list.find((a) => a.action.id === 'work');
   if (x.owner !== 'LV') return [h('section', {}, h('h2', {}, r.name), h('p', { class: `holder ${x.owner}` }, tr('peace.heldBySovietRussia')), h('p', {}, r.about), h('p', { class: 'small' }, tr('peace.theArmyCannotBring')), s.flags.q ? h('p', { class: 'order' }, tr('peace.ofFourLocksOpened', { q: s.flags.q })) : null)];
   return [
     h('section', {}, h('h2', {}, r.name), h('p', {}, r.about)),
-    h('section', { class: 'work' }, h('div', { class: 'bloc-top' }, h('strong', {}, w.name), pips(x.works, 3)), h('p', { class: 'action-desc' }, x.works >= 3 ? tr('peace.finishedAndInUse') : w.desc),
-      x.works < 3 && goodFor(c, w, NAMES, x.works), x.works < 3 && (build ? button(build, on, { label: x.works === 0 ? tr('peace.beginBuilding') : x.works === 2 ? tr('peace.finishIt') : tr('peace.goOnBuilding'), desc: '' }) : h('p', { class: 'small' }, tr('peace.onlyAHeadOf'))),
-      x.works >= 3 && h('p', { class: 'note-record' }, h('b', {}, tr('peace.inReality2')), w.record)),
+    h('section', { class: 'work' }, h('div', { class: 'bloc-top' }, h('strong', {}, w.name), pips(at.n, at.steps)), h('p', { class: 'action-desc' }, at.done ? tr('peace.finishedAndInUse') : w.desc),
+      !at.done && goodFor(c, w, NAMES, at.n), !at.done && (build ? button(build, on, { label: at.n === 0 ? tr('peace.beginBuilding') : at.n === at.steps - 1 ? tr('peace.finishIt') : tr('peace.goOnBuilding'), desc: '' }) : h('p', { class: 'small' }, tr('peace.onlyAHeadOf'))),
+      at.done && real(w)),
+    before.map((y) => h('section', { class: 'work' }, h('div', { class: 'bloc-top' }, h('strong', {}, y.name), pips(FIRST, FIRST)), h('p', { class: 'action-desc' }, tr('peace.finishedAndInUse')), real(y))),
     actions(list.filter((a) => a.action.id !== 'work'), on),
   ];
 }

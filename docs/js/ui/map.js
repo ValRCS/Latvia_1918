@@ -1,4 +1,5 @@
 // The map: Latvia in the middle, everyone else around it.
+import { workAt } from '../engine/republic/works.js';
 import { svg } from './dom.js';
 import { forces1918 } from '../engine/forces.js';
 import { percent, relWord } from './format.js';
@@ -223,6 +224,16 @@ const FINISHED = {
 };
 const BUILT_AT = { riga: [516, 452], kurzeme: [391, 459], zemgale: [681, 541], vidzeme: [748, 396], latgale: [853, 516] };
 
+// The second work of a region: a narrow line up the coast, a house with balconies, a factory with a wireless set, a mast between two towers, a second chimney.
+const NEXT = {
+  kurzeme: 'M-14 -2H14M-14 3H14M-11 -5V6M-5.5 -5V6M0 -5V6M5.5 -5V6M11 -5V6',
+  zemgale: 'M-15 8V-6H15V8ZM-12 -3V0H-6V-3ZM-3 -3V0H3V-3ZM6 -3V0H12V-3ZM-12 3V6H-6V3ZM-3 3V6H3V3ZM6 3V6H12V3Z',
+  riga: 'M-14 8V-4H14V8ZM-10 2A4 4 0 1 0 -2 2A4 4 0 1 0 -10 2ZM2 -1V1H11V-1ZM2 3V5H11V3ZM8 -4L14 -13L15.4 -12L10.2 -4Z',
+  vidzeme: 'M-13 9L-10 -13H-8L-5 9H-7.4L-8 4H-10L-10.6 9ZM5 9L8 -13H10L13 9H10.6L10 4H8L7.4 9ZM-9 -12Q0 -6 9 -12V-10.4Q0 -4.4 -9 -10.4Z',
+  latgale: 'M-14 8V-3H-2V8ZM1 8V-14H5V8ZM8 8V0H14V8ZM-11 0H-8V4H-11ZM-7 0H-4V4H-7Z',
+};
+const NEXT_AT = { riga: [588, 430], kurzeme: [340, 452], zemgale: [490, 514], vidzeme: [664, 464], latgale: [776, 540] };
+
 /** Whether the region at this place is ours. The drawn regions know. */
 function at(s, c, x, y) {
   const p = root.createSVGPoint?.(); if (!p) return true; p.x = x; p.y = y;
@@ -244,6 +255,12 @@ export function drawPeace(s, c, selected) {
     const x0 = s.regions[id];
     g.append(svg('text', { x, y: y - 6, class: `region-name ${x0.owner === 'LV' ? 'on-light' : ''}` }, r.name));
     if (x0.owner !== 'LV' || !x0.works) continue;
+    const next = workAt(s, c, id);
+    if (next.second && next.n) {
+      const [nx, ny] = NEXT_AT[id];
+      g.append(svg('g', { class: `built ${next.done ? 'done' : ''}`, transform: `translate(${nx} ${ny}) scale(1.1)`, 'data-next': id }, svg('title', {}, next.work.name), svg('path', { d: NEXT[id], class: id === 'kurzeme' ? 'track' : '' }),
+        !next.done && Array.from({ length: next.steps }, (_, i) => svg('rect', { x: -next.steps * 4.5 + i * 9 + 1, y: 12, width: 7, height: 4, class: i < next.n ? 'on' : 'off' }))));
+    }
     const [bx, by] = BUILT_AT[id];
     g.append(svg('g', { class: `built ${x0.works >= 3 ? 'done' : ''}`, transform: `translate(${bx} ${by}) scale(1.6)` }, svg('title', {}, r.work.name), svg('path', { d: BUILT[id], class: id === 'kurzeme' ? 'track' : '' }),
       x0.works < 3 && [0, 1, 2].map((i) => svg('rect', { x: -13 + i * 9, y: 12, width: 7, height: 4, class: i < x0.works ? 'on' : 'off' }))));

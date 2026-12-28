@@ -98,6 +98,10 @@ The files are in `docs/js/engine/republic/`, `docs/data/1920/` (rules) and `docs
 
 **Cabinets** (`parliament.js`). A bloc with goodwill of 45 or more joins for one of its two prices, from 25 for both, below that not at all. The Farmers’ Union and the Social Democrats want ten more from each other. The President wants at least 40% of the seats behind you. The chance of losing office in half a year is the sum of the reasons listed on the Saeima tab: missing seats, number of partners, time in office, public mood, the crisis. A partner below 26 may walk out. A rival cabinet falls more easily the lower its `strength`.
 
+**Two thirds** (`votes` in `works.js`). An amendment of the constitution needs 67 of 100 votes in each of three readings. A party votes for it if its goodwill reaches what `vote` in `scenario.json` asks of it, and then gives 7 of that goodwill away. Nothing is rolled.
+
+**Works in the regions** (`workAt` in `works.js`). Three steps for the first, two for the second. `works.<region>` counts them together, from 0 to 5.
+
 **Budget** (`economy.js`). A line needs `1 + figure / 50` coins a year to stand still. Income is about ten coins, moved by trade, farms, prices, loans, ministries given away and lost regions. A partner’s promise about a line is judged when the budget is passed (+11 or −17), a promise about a project once a year.
 
 **Elections.** Real results are the starting point for every bloc except the player’s, and the state of the country moves them by a few seats. The player’s bloc gets what `party` says. Then the President looks for a head of government. One whose cabinet kept its majority, with partners who have not cooled, is asked first in 92% of cases. For everybody else the chance depends on the size of the party, its support, the standing abroad and the time out of office. The dispatch of the election states it beforehand.

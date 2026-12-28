@@ -25,7 +25,9 @@ export const rulesetOf = (raw, chapter) => Object.fromEntries(RULE_FILES[chapter
 /** Older rules may speak of something that has no wording any more, and older rules do not know of what has been written since. Both are left out. */
 const worded = (parts, kept) => ({
   ...parts,
-  events: parts.events.map((e) => ({ ...e, options: e.options.filter((o) => o.label) })).filter((e) => e.title && e.options.length),
+  scenario: parts.scenario.projects ? { ...parts.scenario, projects: Object.fromEntries(Object.entries(parts.scenario.projects).filter(([, p]) => p.steps)) } : parts.scenario,
+  regions: Object.fromEntries(Object.entries(parts.regions).map(([id, { second, ...r }]) => [id, second?.steps ? { ...r, second } : r])),
+  events: parts.events.map((e) => ({ ...e, options: e.options.filter((o) => o.label), ...(e.variants ? { variants: e.variants.filter((v) => v.if) } : {}) })).filter((e) => e.title && e.options.length),
   actions: parts.actions.filter((a) => a.label),
   news: Object.fromEntries(Object.entries(parts.news).map(([k, list]) => [k, Array.isArray(list) && list[0]?.id ? (kept.news[k] ? list.filter((x) => x.head || x.text) : []) : list])),
 });

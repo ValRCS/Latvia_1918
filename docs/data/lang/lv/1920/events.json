@@ -3070,6 +3070,21 @@
         "headline": "IZSLUDINĀTS KARA STĀVOKLIS",
         "body": "Saeimas darbība apturēta. Vairāki ministri savus amatus patur."
       }
+    ],
+    "variants": [
+      {
+        "id": "amended",
+        "voices": [
+          [
+            "Ģenerālis",
+            "Līdz rītam būs klusi."
+          ],
+          [
+            "Jūsu sekretāre",
+            "To Satversmi jūs grozījāt trijos lasījumos. Es pārrakstīju visus trīs."
+          ]
+        ]
+      }
     ]
   },
   {
@@ -3117,6 +3132,21 @@
         "result": "Jūs guļat slikti. No rīta ir klusi, tieši tā, kā solīts.",
         "headline": "IZSLUDINĀTS KARA STĀVOKLIS",
         "body": "Saeimas darbība apturēta. Sabiedrībā valda miers."
+      }
+    ],
+    "variants": [
+      {
+        "id": "amended",
+        "voices": [
+          [
+            "Virsnieks",
+            "Jaunā Satversme? Līdz tai ģenerālis vēl nav ticis."
+          ],
+          [
+            "Jūsu šoferis",
+            "Pie Saeimas varu būt četrās minūtēs. Pa trotuāru trijās."
+          ]
+        ]
       }
     ]
   },

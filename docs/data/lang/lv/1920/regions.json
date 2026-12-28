@@ -14,6 +14,17 @@
       "headline": "PIRMAIS PAŠU DZELZCEĻŠ",
       "body": "Tas iet no Liepājas līdz Glūdai un ne reizi neatstāj valsti. Nevienam vilcienam tas līdz šim nebija izdevies.",
       "record": "Liepājas–Glūdas līnija, 164 kilometrus gara, bija pirmā, ko uzbūvēja Latvijas valsts. Darbi sākās 1925. gada pavasarī, un līniju atklāja 1929. gada 25. septembrī."
+    },
+    "second": {
+      "name": "Bānītis uz Alsungu",
+      "desc": "Šauras sliedes cauri piekrastes pagastiem līdz Alsungai, kur joprojām valkā to pašu, ko vecmāmiņas, un nesaprot, kāpēc būtu kaut kur jābrauc.",
+      "texts": [
+        "Sliedes guļ septiņdesmit piecu centimetru platumā. Lokomotīvi atved ratos, un visi to notur par krāsni.",
+        "Pirmais bānītis ir Alsungā. Četrdesmit sievas sarkanos brunčos to sagaida ar dziesmu, un vienpadsmit panti ir par mašīnistu. No trešā panta viņš ir sarkanāks par brunčiem."
+      ],
+      "headline": "BĀNĪTIS IR ALSUNGĀ",
+      "body": "Ātrāks par labu zirgu tas nav, toties pa ceļam neēd.",
+      "record": "Liepājas–Alsungas šaursliežu līnija, 67 kilometrus gara, bija gatava 1932. gada 14. augustā."
     }
   },
   "zemgale": {
@@ -31,6 +42,17 @@
       "headline": "LATVIJAI SAVS CUKURS",
       "body": "Tēja esot sākusi garšot neatkarīgāk.",
       "record": "Jelgavas fabrika darbu sāka 1926. gada 14. novembrī. Tā strādāja ar zaudējumiem, un drīz to nācās pārņemt valstij. Trīsdesmitajos gados sekoja vēl divas, Krustpilī un Liepājā."
+    },
+    "second": {
+      "name": "Tērvetes sanatorija",
+      "desc": "Dilonis nogalina klusāk nekā karš, un mieru ar to neviens nav noslēdzis. Sarkanais Krusts priedēs celtu gaismas un gaisa namu, ja valsts palīdzētu ar ceļu un rēķinu.",
+      "texts": [
+        "Starp priedēm aug baltas sienas ar balkoniem ielas garumā. Daļu samaksā spēļu kārtis: uz tām ir Sarkanā Krusta zīmogs.",
+        "Divsimt piecdesmit gultas izripina saulē. Ārsts aizliedz spēlēt kārtis. Viņam pieklājīgi atgādina, par ko šis nams uzcelts."
+      ],
+      "headline": "SAULE PĒC RECEPTES",
+      "body": "Tērvetes sanatorija ir atvērta. Gaisu lieto trīsreiz dienā pēc ēšanas.",
+      "record": "Tērvetes sanatoriju no 1930. līdz 1932. gadam uzcēla Latvijas Sarkanais Krusts pēc Aleksandra Klinklāva projekta. Ar 250 vietām tā bija lielākā Baltijā."
     }
   },
   "riga": {
@@ -48,6 +70,17 @@
       "headline": "DIRIŽABĻU ANGĀROS ATVER TIRGU",
       "body": "Lielākais un modernākais tirgus Eiropā pirmajā rītā smaržo tikai pēc zivīm.",
       "record": "Rīgas Centrāltirgu būvēja no 1924. gada jūnija līdz 1930. gada rudenim, izmantojot vācu cepelīnu angāru karkasus no Vaiņodes. Pa vidu izbeidzās nauda, un no 1926. līdz 1928. gadam darbi stāvēja."
+    },
+    "second": {
+      "name": "Pasta darbnīca",
+      "desc": "Savus telefonus pasts labo darbnīcā, kas 1919. gadā sāka ar pieciem mehāniķiem. Tagad tā prasa fabriku.",
+      "texts": [
+        "Darbnīca pārceļas uz fabrikas korpusu. Telefoni ir sajūsmā un zvana visu dienu.",
+        "No darbgalda nokāpj pirmais radioaparāts. Tas spēlē valsi, tad nolasa cūku cenas, tad atkal spēlē valsi."
+      ],
+      "headline": "VALSTS FABRIKA TAISA RADIO",
+      "body": "Fabriku sauc VEF. Daudzi domā, ka tādu skaņu izdod aparāts.",
+      "record": "Pasta un telegrāfa darbnīcas sāka 1919. gadā ar pieciem mehāniķiem. 1932. gadā tās kļuva par Valsts elektrotehnisko fabriku, VEF, un tajā pašā gadā tur izveidoja radio nodaļu."
     }
   },
   "vidzeme": {
@@ -65,6 +98,17 @@
       "headline": "PAKALNOS GAISMA",
       "body": "Pieslēgtas četrdesmit pienotavas. Govīm ir paziņots.",
       "record": "Uz Vidzemes upēm mazas spēkstacijas cēla 20. gados. Kārļu spēkstaciju uz Amatas sāka būvēt 1924. gadā un atklāja 1927. gadā."
+    },
+    "second": {
+      "name": "Raidītājs Kalsnavā",
+      "desc": "Valsts austrumos Rīgu dzird tikai tad, kad līst. Uzceliet raidītāju pie Aiviekstes spēkstacijas, un viņi dzirdēs visu.",
+      "texts": [
+        "Desmit vīri no priedēm uzceļ divus torņus, simt sešpadsmit metru augstus. Tik garas būt priedes vairs nebija cerējušas.",
+        "Starp torņiem iekar divsimt piecdesmit metru antenas. Rīgu tagad dzird arī Zilupē, un arī to, ko diktors saka par Zilupi."
+      ],
+      "headline": "RĪGA RUNĀ UZ AUSTRUMIEM",
+      "body": "Austrumi pieklājīgi uzklausīja un tagad gribētu kaut ko pateikt atpakaļ.",
+      "record": "Kalsnavas raidītāju, ko sauca par Madonas radiostaciju, atklāja 1932. gada 18. novembrī. Antena karājās starp diviem ap 116 metrus augstiem koka torņiem, un strāvu deva Aiviekstes spēkstacija."
     }
   },
   "latgale": {
@@ -82,6 +126,17 @@
       "headline": "LATGALEI PAŠAI SAVA ZEME",
       "body": "Kur bija sādžas, tur tagad ir viensētas, un kur bija dubļi, tur tagad ir ceļš, un uz tā dubļi.",
       "record": "Sādžu sadalīšana viensētās bija liela daļa no agrārās reformas Latgalē, un līdz ar to lauki tur sāka izskatīties tādi paši kā pārējā Latvijā."
+    },
+    "second": {
+      "name": "Krustpils cukurfabrika",
+      "desc": "Latgalē aug lini, rudzi un parādi. Lai aug arī bietes, un cukuru no tām var vārīt Krustpilī, pie pašām sliedēm.",
+      "texts": [
+        "Fabrikai jābūt gatavai pēc sešiem mēnešiem. Sešos mēnešos te līdz šim uzcelta tikai sēta.",
+        "Skurstenis kūp tieši tajā dienā, kurā solīts. No trim pagastiem brauc skatīties, kā izskatās kaut kas laikā pabeigts."
+      ],
+      "headline": "KRUSTPILS VĀRA CUKURU",
+      "body": "Latgales bietes aizbrauca uz fabriku un atgriezās baltas.",
+      "record": "Krustpils cukurfabriku, otro Latvijā, uzbūvēja sešos mēnešos un atklāja 1932. gada 22. oktobrī."
     }
   }
 }

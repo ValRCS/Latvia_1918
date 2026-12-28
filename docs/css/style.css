@@ -303,3 +303,4 @@ dialog .link { color: var(--carmine); } dialog h3 { color: inherit; } dialog :fo
   .tokens { gap: 4px; } .tokens i { width: 12px; height: 12px; } .top { gap: 9px; } .menu-btn { padding-inline: 9px; font-size: 14px; } .tabs { overflow-x: auto; scrollbar-width: none; } .tabs::-webkit-scrollbar { display: none; }
 }
 @media (max-width: 380px) { .date strong { font-size: 20px; white-space: nowrap; } :lang(lv) .date strong { font-size: 18px; } }
+.whip-count { margin-block: 8px; } .whip-count ul { list-style: none; margin: 4px 0 6px; padding: 0; font-size: 13.5px; } .whip-count li { display: grid; grid-template-columns: 14px 1fr auto; gap: 8px; align-items: center; padding: 3px 0; border-top: 1px solid rgb(255 255 255 / 12%); opacity: .8; } .whip-count li.yes { opacity: 1; font-weight: 600; } .whip-count p { margin: 0; }

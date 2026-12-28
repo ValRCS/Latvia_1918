@@ -224,6 +224,40 @@
       "headline": "THE DAUGAVA GIVES LIGHT",
       "body": "It was said that no Latvian cabinet would live to finish it. Several did not.",
       "record": "A power station near Dole was widely discussed in the early 1920s. In October 1932 the government signed with the American Foundation Company for one on the Daugava, but the money never came. The dam at Ķegums was built from August 1936, and opened in 1939. Finishing one before 1934 is your own history, not Latvia’s."
+    },
+    "relief": {
+      "name": "Work for those without it",
+      "desc": "Roads, peat, forest. The pay is small and the cold is not, but in the evening there is something to talk about other than the queue.",
+      "texts": [
+        "The first gangs go out to the forest. They are given axes, boots, and a foreman who has met a tree.",
+        "A former bank director is at work in the bog. He says that he has stood on softer ground.",
+        "The road is finished, and leads somewhere. The men walk home along it."
+      ],
+      "headline": "SHORTER QUEUE AT THE EXCHANGE",
+      "body": "Some have been given work. Some have been given boots, and have gone to look for it.",
+      "record": "Registered unemployment in the towns peaked at 39,086 in January 1932. The state set aside money against unemployment and brought in a crisis tax. It paid for roads, peat-cutting and work in the forests."
+    },
+    "readings": {
+      "name": "The constitution, in three readings",
+      "desc": "A stronger President and shorter arguments. Two thirds of the Saeima must say yes three times over, and each time everybody remembers that it was a favour.",
+      "texts": [
+        "First reading. Everybody speaks, so as to be in the record. The record comes to four hundred pages.",
+        "Second reading, clause by clause. The comma in Article 35 is saved by one vote.",
+        "Third reading. The clerk counts the votes twice, because the first time nobody believes him."
+      ],
+      "news": [
+        {
+          "head": "FIRST READING: TWO THIRDS",
+          "body": "The other third asked for the floor, and had it until midnight."
+        },
+        {
+          "head": "SECOND READING PASSED",
+          "body": "Every clause has been discussed. Some have been discussed so thoroughly that they are gone."
+        }
+      ],
+      "headline": "THE CONSTITUTION IS AMENDED",
+      "body": "Three readings, two thirds, and nobody shouted after midnight. The stenographers have asked for a holiday.",
+      "record": "By 8 May 1934 the Saeima had agreed in two readings that the people should elect the President. The third was set for 18 May. The coup came on 15 May. The third reading is your own history, not Latvia’s."
     }
   }
 }

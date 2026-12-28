@@ -12,6 +12,7 @@ import { LINES, ceiling, clampAll, defaultBudget, driftParty, income, runSeason,
 import * as P from './parliament.js';
 import { cabinetLeaning, chooseProject } from './ai.js';
 import { settleOpening } from './start.js';
+import { votes, workAt } from './works.js';
 import './special.js';
 import { buildPaper } from './news.js';
 import { finalReport, tally } from './endings.js';
@@ -212,25 +213,28 @@ function special(s, c, a, target) {
   if (a.special === 'project') {
     if (isDone(s, c, target)) return tr('notes.finished');
     const p = c.scenario.projects[target];
+    if (!test(s, p.show)) return WORDS.conditions;
     if (p.from && s.t + s.span - 1 < T(p.from)) return WORDS.notBefore(label(T(p.from)));
     if (!test(s, p.if)) return p.needs;
     if (s.flags.workedThisTurn[target]) return s.span > 1 ? tr('notes.enoughForThisHalf') : tr('notes.enoughForThisMonth');
     if (Object.keys(s.flags.workedThisTurn).filter((x) => x in c.scenario.projects).length >= BILLS) return tr('notes.theSaeimaCannotDigest');
     if ((p.cost ?? 0) > s.stats.money) return WORDS.needsReserve(p.cost);
+    const v = votes(s, c, target);
+    if (v && v.yes < v.need) return tr('votes.short', { need: v.need, n: v.yes });
   }
   if (a.special === 'work') {
-    const r = s.regions[target];
-    if (r.owner !== 'LV') return tr('notes.youDoNotHold');
-    if (r.works >= 3) return tr('notes.finished');
+    const at = workAt(s, c, target);
+    if (s.regions[target].owner !== 'LV') return tr('notes.youDoNotHold');
+    if (at.done) return tr('notes.finished');
     if (s.flags.workedThisTurn[target]) return tr('notes.enoughForThisHalf');
     if (s.stats.money < 1) return WORDS.needsReserve(1);
-    if (s.t < T(c.regions[target].work.from)) return WORDS.notBefore(label(T(c.regions[target].work.from)));
+    if (s.t < T(at.work.from)) return WORDS.notBefore(label(T(at.work.from)));
   }
   return null;
 }
 function oddsOf(s, c, a, target) {
   if (a.special === 'motion') return motionChance(s);
-  if (a.special === 'project' && s.office !== 'pm') return sponsorChance(s, c, target);
+  if (a.special === 'project' && s.office !== 'pm') return c.scenario.projects[target].vote ? null : sponsorChance(s, c, target); // two thirds are two thirds, whoever brings the bill
   return null;
 }
 function costOf(s, c, a, target) { return a.special === 'project' ? c.scenario.projects[target].cost ?? 0 : a.special === 'work' ? 1 : null; }
@@ -253,25 +257,27 @@ export function stepProject(s, c, id, ctx = {}) {
   s.projects[id] = n;
   s.flags.workedThisTurn[id] = true;
   (s.flags.movedAt ??= {})[id] = s.t;
-  const effects = [...(p.each ?? []), ...(p.likes ?? []).map((b) => [`mood.${b}`, 5]), ...(p.dislikes ?? []).map((b) => [`mood.${b}`, -5])];
+  // Whoever votes for a law that needs more than a majority has done a favour, and knows it.
+  const favours = p.vote && !ctx.skip ? votes(s, c, id).list.filter((x) => x.for && x.id !== s.bloc).map((x) => [`mood.${x.id}`, -p.vote.favour]) : [];
+  const effects = [...favours, ...(p.each ?? []), ...(p.likes ?? []).map((b) => [`mood.${b}`, 5]), ...(p.dislikes ?? []).map((b) => [`mood.${b}`, -5])];
   const deltas = apply(s, c, effects, ctx);
   const finish = n >= p.steps;
   if (finish) {
     merge(deltas, apply(s, c, p.finish, ctx));
     s.notes.push({ w: 76, kind: 'home', head: p.headline, body: p.body });
     s.marks.push('star');
-  }
+  } else if (p.news?.[n - 1]) s.notes.push({ w: p.weight ?? 60, kind: 'home', ...p.news[n - 1] });
   return { deltas, text: p.texts[n - 1], finish };
 }
 function stepWork(s, c, region) {
-  const r = s.regions[region]; const w = c.regions[region].work;
+  const { work: w, n, steps } = workAt(s, c, region); const finish = n + 1 >= steps;
   s.stats.money -= 1;
-  r.works += 1;
+  s.regions[region].works += 1;
   s.flags.workedThisTurn[region] = true;
-  const deltas = apply(s, c, [...w.each, ...(r.works >= 3 ? w.finish : [])]);
-  if (r.works >= 3) { s.notes.push({ w: 70, kind: 'home', head: w.headline, body: w.body }); s.marks.push('star'); }
+  const deltas = apply(s, c, [...w.each, ...(finish ? w.finish : [])]);
+  if (finish) { s.notes.push({ w: 70, kind: 'home', head: w.headline, body: w.body }); s.marks.push('star'); }
   deltas.unshift({ path: 'money', from: s.stats.money + 1, to: s.stats.money });
-  return { deltas, text: w.texts[r.works - 1], finish: r.works >= 3 };
+  return { deltas, text: w.texts[n], finish };
 }
 
 function perform(s, c, a, target, chances) {
@@ -282,7 +288,7 @@ function perform(s, c, a, target, chances) {
     out = won ? { won: true, risky: odds !== null, ...stepProject(s, c, target) }
       : { won: false, risky: true, deltas: apply(s, c, [['party', 0.4]]), text: tr('notes.theBillIsSent') };
     out.title = c.scenario.projects[target].name;
-  } else if (a.special === 'work') { out = { won: true, risky: false, ...stepWork(s, c, target) }; out.title = c.regions[target].work.name; }
+  } else if (a.special === 'work') { const { work } = workAt(s, c, target); out = { won: true, risky: false, ...stepWork(s, c, target) }; out.title = work.name; }
   else if (a.special === 'dinner') {
     const name = c.scenario.blocs[target].name;
     out = { won: true, risky: false, deltas: apply(s, c, [[`mood.${target}`, s.office === 'pm' && s.cabinet.in.includes(target) ? 13 : 9]]), text: filled(c.news.dinners[pickFresh(s, c.news.dinners.length, 'dinners')], { bloc: name }), title: tr('notes.dinnerWith', { name }) };
@@ -331,7 +337,7 @@ function rivalWorks(s, c) {
   for (let i = 0; i < steps; i++) {
     const pickd = chooseProject(s, c, rand(s));
     if (!pickd) break;
-    if (pickd.region) { stepWork(s, c, pickd.region); done.push(c.regions[pickd.region].work.name); }
+    if (pickd.region) { const { work } = workAt(s, c, pickd.region); stepWork(s, c, pickd.region); done.push(work.name); }
     else { stepProject(s, c, pickd.project, { skip: ['party', 'mood.'] }); done.push(c.scenario.projects[pickd.project].name); }
   }
   if (done.length) s.notes.push({ w: 5, kind: 'cabinet', head: null, body: done.join('; ') });

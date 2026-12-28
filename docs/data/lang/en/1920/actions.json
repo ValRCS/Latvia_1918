@@ -135,5 +135,78 @@
     "needs": "There is no treaty to refer to.",
     "win": { "result": "Eleven wagons of machinery arrive, some of it from Latvia.", "headline": "MACHINES RETURN FROM THE EAST" },
     "lose": { "result": "Moscow replies that the machines have been working, unlike some people." }
+  },
+  {
+    "id": "levy",
+    "label": "Raise a crisis tax",
+    "desc": "Half as much again on houses in town and on incomes. The farms are let off. The Social Democrats ask why, and so do the houses.",
+    "result": "The money comes in, and with it the letters. The letters are longer than the cheques.",
+    "headline": "HOUSES WILL PAY FOR SHOVELS",
+    "body": "House-owners take the shovel personally."
+  },
+  {
+    "id": "gb-herring",
+    "label": "Exchange butter for herring",
+    "desc": "London will go on buying butter, bacon and eggs if you buy ten thousand tonnes of herring a year. That is five kilos a head, infants included.",
+    "result": "It is signed. There is herring in every shop. A minister is photographed enjoying it, at the third attempt.",
+    "headline": "TEN THOUSAND TONNES OF HERRING",
+    "body": "In return the English will eat our breakfast. Both sides believe that they have won.",
+    "call": "London will go on taking our butter, if we take its herring."
+  },
+  {
+    "id": "de-bank",
+    "label": "Settle accounts without money",
+    "desc": "Nobody has gold to give away. Let the two central banks simply write it down: their machines on one page, your butter on the other.",
+    "needs": "Relations with Berlin are too cold.",
+    "result": "Not a coin crosses the border. The goods do, and look round in surprise.",
+    "headline": "TRADE WITHOUT MONEY",
+    "body": "Berlin and Rīga will pay each other in arithmetic.",
+    "call": "The Reichsbank would like to settle accounts without money. That is within our means."
+  },
+  {
+    "id": "ru-trade",
+    "label": "Sign a new trade treaty",
+    "desc": "Moscow wants transit, quiet and a larger trade mission. You want to be paid.",
+    "needs": "A peace treaty would have to come first.",
+    "result": "It is signed in Moscow, over caviar. Both sides promise to buy. The dates are left open, like a window.",
+    "headline": "TREATY WITH MOSCOW",
+    "body": "It promises less than such treaties usually do, but more carefully.",
+    "call": "Moscow would sign about trade. It has brought its own pen."
+  },
+  {
+    "id": "lt-trade",
+    "label": "Conclude a trade treaty",
+    "desc": "Cousins who speak almost the same language and sell each other almost nothing. Both have flax, and both have pigs.",
+    "result": "Each side promises to buy what the other has too much of. It turns out to be the same thing.",
+    "headline": "TRADE TREATY WITH LITHUANIA",
+    "body": "The negotiators understood each other without an interpreter, and only then began to disagree.",
+    "call": "Kaunas is ready to sign about trade, and has not mentioned Vilnius yet."
+  },
+  {
+    "id": "ee-alliance",
+    "label": "Renew the alliance",
+    "desc": "Ten years are up. Renew it, and this time agree to meet twice a year, so that you would recognise each other in an emergency.",
+    "needs": "There is nothing to renew. The defence alliance was never signed.",
+    "result": "It is signed in Rīga, and left open for others. Nobody comes forward, but it was nice not to lock the door.",
+    "headline": "ALLIANCE WITH ESTONIA RENEWED",
+    "body": "The foreign ministers will meet twice a year. A calendar has been bought.",
+    "call": "The alliance with Estonia has run its ten years. Tallinn has a pen in its hand."
+  },
+  {
+    "id": "pl-harvest",
+    "label": "Send for farm hands",
+    "desc": "The farms are short of hands, and the young have gone to Rīga. Poland has hands, and sends them by the trainload.",
+    "result": "They arrive with accordions and leave with wages. Some do not leave, and in the spring there are weddings.",
+    "headline": "POLISH HANDS BRING IN THE HARVEST",
+    "body": "Our own young people have been invited to watch.",
+    "call": "The farms cannot find hands for the harvest. Warsaw has some to spare.",
+    "variants": [
+      {
+        "id": "crisis",
+        "desc": "The farms are still short of hands, and Poland still has them. So has the queue at the Labour Exchange, but the queue does not want to go to the country.",
+        "result": "The farms get their hands. Your own unemployed stand at the station and count how many get off.",
+        "body": "The queue at the Labour Exchange received the news in silence."
+      }
+    ]
   }
 ]

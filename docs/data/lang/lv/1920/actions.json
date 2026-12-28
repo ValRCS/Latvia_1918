@@ -138,5 +138,78 @@
     "needs": "Nav līguma, uz ko atsaukties.",
     "win": { "result": "Pienāk vienpadsmit vagoni mašīnu, dažas pat no Latvijas.", "headline": "MAŠĪNAS ATGRIEŽAS NO AUSTRUMIEM" },
     "lose": { "result": "Maskava atbild, ka mašīnas atšķirībā no dažiem cilvēkiem strādā." }
+  },
+  {
+    "id": "levy",
+    "label": "Ieviest krīzes nodokli",
+    "desc": "Pilsētas namiem un ienākumiem vēl pusi klāt pie parastā. Laukus neaiztiek. Sociāldemokrāti jautā, kāpēc. Nami arī.",
+    "result": "Nauda pienāk, un kopā ar to vēstules. Vēstules ir garākas par čekiem.",
+    "headline": "PAR LĀPSTĀM MAKSĀS NAMI",
+    "body": "Namsaimnieki lāpstu uztver personīgi."
+  },
+  {
+    "id": "gb-herring",
+    "label": "Mainīt sviestu pret siļķēm",
+    "desc": "Londona arī turpmāk pirks sviestu, bekonu un olas, ja jūs gadā nopirksiet desmit tūkstošus tonnu siļķu. Tas ir pa pieciem kilogramiem uz galvu, zīdaiņus ieskaitot.",
+    "result": "Parakstīts. Siļķes ir katrā veikalā. Kādu ministru nofotografē, kā viņam garšo. Izdodas ar trešo reizi.",
+    "headline": "DESMIT TŪKSTOŠI TONNU SIĻĶU",
+    "body": "Par to angļi ēdīs mūsu brokastis. Abas puses domā, ka ir uzvarējušas.",
+    "call": "Londona arī turpmāk ņems mūsu sviestu, ja mēs ņemsim tās siļķes."
+  },
+  {
+    "id": "de-bank",
+    "label": "Norēķināties bez naudas",
+    "desc": "Zelta, ko dot prom, nav nevienam. Lai abas bankas to vienkārši pieraksta: vienā lappusē viņu mašīnas, otrā jūsu sviests.",
+    "needs": "Attiecības ar Berlīni ir par vēsu.",
+    "result": "Pāri robežai neiet ne monēta. Iet preces un brīnās.",
+    "headline": "TIRGOSIES BEZ NAUDAS",
+    "body": "Berlīne un Rīga viena otrai maksās ar aritmētiku.",
+    "call": "Vācijas Valsts banka gribētu norēķināties bez naudas. Tas mums ir pa spēkam."
+  },
+  {
+    "id": "ru-trade",
+    "label": "Slēgt jaunu tirdzniecības līgumu",
+    "desc": "Maskava grib tranzītu, klusumu un lielāku tirdzniecības pārstāvniecību. Jūs gribat, lai samaksā.",
+    "needs": "Vispirms vajadzīgs miera līgums.",
+    "result": "To paraksta Maskavā pie kaviāra. Abas puses sola pirkt. Datumi atstāti vaļā kā logs.",
+    "headline": "LĪGUMS AR MASKAVU",
+    "body": "Tas sola mazāk nekā šādi līgumi parasti, toties uzmanīgāk.",
+    "call": "Maskava parakstītu par tirdzniecību. Pildspalva tai jau līdzi."
+  },
+  {
+    "id": "lt-trade",
+    "label": "Slēgt tirdzniecības līgumu",
+    "desc": "Brālēni, kas runā gandrīz vienā valodā un viens otram gandrīz neko nepārdod. Abiem ir lini, abiem ir cūkas.",
+    "result": "Katra puse sola pirkt to, kā otrai ir par daudz. Izrādās, ka tas ir viens un tas pats.",
+    "headline": "TIRDZNIECĪBAS LĪGUMS AR LIETUVU",
+    "body": "Sarunu vedēji saprata cits citu bez tulka un tikai tad sāka strīdēties.",
+    "call": "Kauņa gatava slēgt līgumu par tirdzniecību un Viļņu vēl nav pieminējusi."
+  },
+  {
+    "id": "ee-alliance",
+    "label": "Atjaunot savienību",
+    "desc": "Desmit gadi pagājuši. Atjaunojiet to un šoreiz norunājiet tikties divreiz gadā, lai nelaimē viens otru pazītu.",
+    "needs": "Nav ko atjaunot. Aizsardzības savienība tā arī netika parakstīta.",
+    "result": "Parakstīta Rīgā un atstāta vaļā arī citiem. Neviens nepiesakās, bet durvis neaizslēgt bija jauki.",
+    "headline": "SAVIENĪBA AR IGAUNIJU ATJAUNOTA",
+    "body": "Ārlietu ministri tiksies divreiz gadā. Kalendārs ir nopirkts.",
+    "call": "Savienībai ar Igauniju pagājuši desmit gadi. Tallinai pildspalva jau rokā."
+  },
+  {
+    "id": "pl-harvest",
+    "label": "Ataicināt laukstrādniekus",
+    "desc": "Laukos trūkst roku, un jaunie ir aizgājuši uz Rīgu. Polijā rokas ir, un tā tās sūta veseliem vilcieniem.",
+    "result": "Viņi atbrauc ar ermoņikām un aizbrauc ar algu. Daži neaizbrauc, un pavasarī ir kāzas.",
+    "headline": "RAŽU NOVĀC POĻU ROKAS",
+    "body": "Mūsu pašu jaunieši uzaicināti skatīties.",
+    "call": "Saimnieki ražai nevar atrast rokas. Varšavai ir liekas.",
+    "variants": [
+      {
+        "id": "crisis",
+        "desc": "Laukos joprojām trūkst roku, un Polijā tās ir. Rindā pie Darba apgādes tās ir arī, tikai rinda uz laukiem negrib.",
+        "result": "Saimnieki dabū strādniekus. Jūsu pašu bezdarbnieki stāv stacijā un skaita, cik izkāpj.",
+        "body": "Rinda pie Darba apgādes to uzņēma klusēdama."
+      }
+    ]
   }
 ]

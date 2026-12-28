@@ -1628,10 +1628,11 @@
       {
         "id": "works",
         "effects": [
-          ["towns", 9],
+          ["towns", 7],
           ["people", 5],
           ["trade", 2],
-          ["mood.left", 6]
+          ["mood.left", 6],
+          ["fn", "advance", "relief", 1]
         ],
         "historical": true,
         "cost": 2,
@@ -1899,7 +1900,8 @@
           ["mood.right", 9],
           ["mood.left", -14],
           ["mood.minor", -6],
-          ["flag.reform", true]
+          ["flag.reform", true],
+          ["fn", "advance", "readings", 1]
         ],
         "weight": 74
       },
@@ -2986,6 +2988,16 @@
         "lose": { "effects": [["fn", "after", "theirs", "outside"]], "weight": 99 }
       },
       { "id": "aside", "effects": [["fn", "after", "theirs", "minister"]], "weight": 99 }
+    ],
+    "variants": [
+      {
+        "id": "amended",
+        "if": ["flag.amended", "==", true],
+        "options": [
+          { "id": "lead", "odds": { "base": 0.84, "max": 0.95 } },
+          { "id": "stop", "odds": { "base": 0.21, "max": 0.43 } }
+        ]
+      }
     ]
   },
   {
@@ -3017,6 +3029,15 @@
       },
       { "id": "join", "effects": [["fn", "after", "theirs", "minister"]], "weight": 99 },
       { "id": "home", "effects": [["fn", "after", "theirs", "outside"]], "weight": 99 }
+    ],
+    "variants": [
+      {
+        "id": "amended",
+        "if": ["flag.amended", "==", true],
+        "options": [
+          { "id": "stop", "odds": { "base": 0.23, "max": 0.43 } }
+        ]
+      }
     ]
   },
   {
@@ -3062,6 +3083,16 @@
         "lose": { "effects": [["fn", "after", "theirs", "interned"]], "weight": 99 }
       },
       { "id": "away", "effects": [["fn", "after", "theirs", "abroad"]], "weight": 99 }
+    ],
+    "variants": [
+      {
+        "id": "amended",
+        "if": ["flag.amended", "==", true],
+        "options": [
+          { "id": "fight", "odds": { "base": 0.21, "max": 0.43 } },
+          { "id": "order", "odds": { "base": 0.12, "max": 0.43 } }
+        ]
+      }
     ]
   },
   {
@@ -3086,6 +3117,15 @@
         },
         "win": { "effects": [["fn", "after", "parliament", "saved"]], "weight": 99 },
         "lose": { "effects": [["fn", "after", "theirs", "outside"]], "weight": 99 }
+      }
+    ],
+    "variants": [
+      {
+        "id": "amended",
+        "if": ["flag.amended", "==", true],
+        "options": [
+          { "id": "stop", "odds": { "base": 0.16, "max": 0.43 } }
+        ]
       }
     ]
   },
@@ -3130,6 +3170,15 @@
         "lose": { "effects": [["fn", "after", "theirs", "outside"]], "weight": 99 }
       },
       { "id": "home", "effects": [["fn", "after", "theirs", "outside"]], "weight": 99 }
+    ],
+    "variants": [
+      {
+        "id": "amended",
+        "if": ["flag.amended", "==", true],
+        "options": [
+          { "id": "stop", "odds": { "base": 0.11, "max": 0.43 } }
+        ]
+      }
     ]
   },
   {
@@ -3168,6 +3217,15 @@
         "weight": 99
       },
       { "id": "boat", "effects": [["fn", "after", "theirs", "abroad"]], "weight": 99 }
+    ],
+    "variants": [
+      {
+        "id": "amended",
+        "if": ["flag.amended", "==", true],
+        "options": [
+          { "id": "strike", "odds": { "base": 0.13, "max": 0.43 } }
+        ]
+      }
     ]
   },
   {

@@ -8,6 +8,7 @@ import { clamp, heldBy, test } from './lang.js';
 import { yearOf, monthKey, parseMonth } from '../calendar.js';
 import { ministriesGiven } from './parliament.js';
 import { tr } from '../language.js';
+import { finishedWorks } from './works.js';
 
 export const LINES = ['farms', 'schools', 'army', 'towns', 'trade'];
 
@@ -26,7 +27,7 @@ export function income(s, c) {
   const rows = [[tr('income.customsTaxesAndTimber'), Math.round(clamp(E.base + st.trade * E.perTrade + st.farms * E.perFarms, 4, 15))]];
   const missing = Object.keys(s.regions).length - heldBy(s, 'LV').length;
   if (missing) rows.push([tr('income.regionsThatPayNobody'), -missing]);
-  const built = Object.values(s.regions).filter((r) => r.owner === 'LV' && r.works >= 3).length;
+  const works = finishedWorks(s, c); const built = works.first + works.second / 2;
   if (built >= 2) rows.push([tr('income.publicWorksThatHave'), Math.floor(built / 2)]);
   if (finished(s, c, 'dam')) rows.push([tr('income.electricityFromTheDaugava'), 1]);
   if (s.flags.sovietTrade && s.t < parseMonth(E.slumpFrom)) rows.push([tr('income.sovietOrders'), 1]);

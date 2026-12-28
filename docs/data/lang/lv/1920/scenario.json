@@ -227,6 +227,40 @@
       "headline": "DAUGAVA DOD GAISMU",
       "body": "Teica, ka neviens Latvijas kabinets līdz tam nenodzīvos. Vairāki arī nenodzīvoja.",
       "record": "Par spēkstaciju pie Doles daudz sprieda jau 20. gadu sākumā. 1932. gada oktobrī valdība par būvi Daugavā parakstīja līgumu ar amerikāņu firmu „Foundation Company”, bet naudas tā arī nebija. Ķeguma aizsprostu būvēja no 1936. gada augusta un atklāja 1939. gadā. Ja kāds aizsprosts gatavs jau pirms 1934. gada, tā ir jūsu vēsture, ne Latvijas."
+    },
+    "relief": {
+      "name": "Darbs tiem, kam tā nav",
+      "desc": "Ceļi, kūdra, mežs. Maksā maz, salst daudz, bet vakarā ir ko stāstīt, un ne jau par rindu.",
+      "texts": [
+        "Pirmie dodas mežā. Viņiem iedod cirvjus, zābakus un uzraugu, kas kokus jau ir redzējis.",
+        "Purvā strādā bijušais bankas direktors. Saka, esot stāvējis arī uz mīkstāka pamata.",
+        "Ceļš ir gatavs un kaut kur aizved. Vīri pa to iet mājās."
+      ],
+      "headline": "RINDA PIE DARBA APGĀDES ĪSĀKA",
+      "body": "Daži dabūjuši darbu. Daži dabūjuši zābakus un aizgājuši to meklēt.",
+      "record": "Visvairāk bezdarbnieku pilsētās reģistrēja 1932. gada janvārī: 39 086. Valsts piešķīra līdzekļus bezdarba apkarošanai un ieviesa krīzes nodokli. Par to būvēja ceļus, raka kūdru un strādāja mežā."
+    },
+    "readings": {
+      "name": "Satversme trijos lasījumos",
+      "desc": "Stiprāks prezidents un īsāki strīdi. Divām trešdaļām Saeimas jāpasaka „jā” trīs reizes, un katru reizi visi atceras, ka tas bija pakalpojums.",
+      "texts": [
+        "Pirmais lasījums. Runā visi, lai būtu protokolā. Protokols iznāk četrsimt lappušu biezs.",
+        "Otrais lasījums, pantu pa pantam. Komatu 35. pantā izglābj ar vienas balss pārsvaru.",
+        "Trešais lasījums. Sekretārs balsis skaita divreiz, jo pirmajā reizē neviens viņam netic."
+      ],
+      "news": [
+        {
+          "head": "PIRMAIS LASĪJUMS: DIVAS TREŠDAĻAS",
+          "body": "Trešā trešdaļa lūdza vārdu un runāja līdz pusnaktij."
+        },
+        {
+          "head": "OTRAIS LASĪJUMS PIEŅEMTS",
+          "body": "Apspriests katrs pants. Daži apspriesti tik pamatīgi, ka to vairs nav."
+        }
+      ],
+      "headline": "SATVERSME GROZĪTA",
+      "body": "Trīs lasījumi, divas trešdaļas, un pēc pusnakts neviens nekliedza. Stenogrāfistes lūdz atvaļinājumu.",
+      "record": "Līdz 1934. gada 8. maijam Saeima divos lasījumos bija pieņēmusi, ka prezidentu vēl tauta. Trešais lasījums bija nolikts 18. maijā. Apvērsums notika 15. maijā. Trešais lasījums ir jūsu vēsture, ne Latvijas."
     }
   }
 }

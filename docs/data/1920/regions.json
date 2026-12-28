@@ -12,6 +12,19 @@
         ["trade", 6],
         ["farms", 3]
       ]
+    },
+    "second": {
+      "steps": 2,
+      "from": "1929-07",
+      "each": [
+        ["farms", 1.5],
+        ["trade", 1.5]
+      ],
+      "finish": [
+        ["trade", 4],
+        ["farms", 2],
+        ["people", 3]
+      ]
     }
   },
   "zemgale": {
@@ -26,6 +39,19 @@
         ["farms", 5],
         ["trade", 3],
         ["towns", 2]
+      ]
+    },
+    "second": {
+      "steps": 2,
+      "from": "1930-01",
+      "each": [
+        ["people", 2],
+        ["towns", 1]
+      ],
+      "finish": [
+        ["people", 6],
+        ["towns", 2],
+        ["trust", 3]
       ]
     }
   },
@@ -43,6 +69,19 @@
         ["towns", 5],
         ["people", 3]
       ]
+    },
+    "second": {
+      "steps": 2,
+      "from": "1929-01",
+      "each": [
+        ["trade", 2],
+        ["towns", 1]
+      ],
+      "finish": [
+        ["trade", 6],
+        ["towns", 3],
+        ["recog", 2]
+      ]
     }
   },
   "vidzeme": {
@@ -56,6 +95,19 @@
       "finish": [
         ["farms", 5],
         ["trade", 3]
+      ]
+    },
+    "second": {
+      "steps": 2,
+      "from": "1931-07",
+      "each": [
+        ["schools", 2],
+        ["people", 1]
+      ],
+      "finish": [
+        ["schools", 5],
+        ["people", 3],
+        ["mood.latgale", 5]
       ]
     }
   },
@@ -73,6 +125,19 @@
         ["schools", 3],
         ["people", 3],
         ["mood.latgale", 10]
+      ]
+    },
+    "second": {
+      "steps": 2,
+      "from": "1931-07",
+      "each": [
+        ["farms", 1.5],
+        ["towns", 1.5]
+      ],
+      "finish": [
+        ["trade", 4],
+        ["farms", 3],
+        ["mood.latgale", 8]
       ]
     }
   }

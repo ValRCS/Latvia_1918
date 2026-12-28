@@ -202,6 +202,29 @@
     "real": "Habit pulls the party towards what it would win without you: {real} seats in 100. Each half-year a fifth of the way.",
     "shared": "Habit pulls the party towards {base} seats in 100, each half-year a fifth of the way. {rest} of that is what the party would win without you ({real}), {share} is your own last result ({own})."
   },
+  "votes": {
+    "short": "Two thirds are {need} votes. So far there are {n}.",
+    "title": "{n} of {size} would vote for it. It takes {need}.",
+    "for": "for",
+    "wants": "{n} short of “yes”",
+    "never": "against",
+    "favour": "Every reading uses up some goodwill. Dinners bring it back.",
+    "ready": "The constitution has {n} votes at the moment, and needs {need}. I would vote before anybody starts to think.",
+    "call": "The constitution is {k} {k:vote,votes} short of two thirds. Closest to “yes”: {bloc}. Dinner would help.",
+    "far": "The constitution is {k} {k:vote,votes} short of two thirds. There are not that many dinners left before the spring."
+  },
+  "later": {
+    "relief": "At the Labour Exchange they have begun to know each other by name. Give them shovels.",
+    "levy": "A crisis tax",
+    "sources": "The early thirties: ",
+    "tervete": "the sanatorium at Tērvete",
+    "kalsnava": "the transmitter at Kalsnava",
+    "krustpils": "the sugar factory at Krustpils",
+    "alsunga": "the narrow line to Alsunga",
+    "tax": "the crisis tax",
+    "treaties": "the treaties of 1933 and 1934",
+    "readings": "two readings in May 1934"
+  },
   "steps": {
     "late": "This can no longer be finished before May 1934.",
     "last": "It can still be finished before May 1934, with a step in every turn.",

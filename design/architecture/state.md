@@ -115,7 +115,7 @@ classDiagram
   }
   class Region {
     owner: LV or RED
-    works 0 to 3
+    works 0 to 5 (1–3 the first work, 4–5 the second, since 0.9.3)
   }
   State "1" --> "1" Stats
   State "1" --> "8" Bloc

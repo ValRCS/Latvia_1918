@@ -80,9 +80,10 @@ test('events and actions only refer to things that exist', () => {
     assert.equal(p.texts.length, p.steps, id);
     assert.ok((p.record || p.record === null) && p.headline && p.body, id);
     for (const b of [...(p.likes ?? []), ...(p.dislikes ?? [])]) assert.ok(S.blocs[b], id);
-    checkEffects(p.each, id); checkEffects(p.finish, id); if (p.if) { assert.ok(p.needs, id); checkCond(p.if, id); }
+    checkEffects(p.each, id); checkEffects(p.finish, id); checkCond(p.show, id); if (p.if) { assert.ok(p.needs, id); checkCond(p.if, id); }
+    if (p.vote) { assert.equal(p.news.length, p.steps - 1, id); for (const x of p.vote.wants) { checkCond(x.if, id); for (const b of Object.keys(x.goodwill)) assert.ok(S.blocs[b], id); } }
   }
-  for (const [id, r] of Object.entries(c.regions)) { assert.equal(r.work.texts.length, 3, id); assert.ok(r.work.record, id); checkEffects(r.work.each, id); checkEffects(r.work.finish, id); }
+  for (const [id, r] of Object.entries(c.regions)) { assert.equal(r.work.texts.length, 3, id); assert.ok(r.work.record, id); checkEffects(r.work.each, id); checkEffects(r.work.finish, id); assert.equal(r.second.texts.length, r.second.steps, id); assert.ok(r.second.record && r.second.headline && r.second.body && r.second.name !== r.work.name, id); checkEffects(r.second.each, id); checkEffects(r.second.finish, id); }
   for (const [flag, where] of read) assert.ok(written.has(flag) || flag.startsWith('did_') || ['q', 'debt', 'lats'].includes(flag), `${where} reads flag.${flag}, which nothing sets`);
 });
 
@@ -304,7 +305,7 @@ test('without a peace treaty the first dispatch is about the treaty, and the cam
 // ---------------------------------------------------------------- the last night
 
 const springs = [];
-for (const party of PARTIES) for (let seed = 1; seed <= 25; seed++) {
+for (const party of PARTIES) for (let seed = 1; seed <= 40; seed++) {
   const r = lcg(seed + 500);
   const s = G.newGame(c, { from: history(c, party), seed: `spring-${seed}` });
   while (s.phase !== 'over' && !(s.phase === 'event' && NIGHTS.includes(s.queue[0]))) step(s, c, seed % 3 ? 'sensible' : 'random', r);
@@ -318,7 +319,7 @@ test('parliament can be saved from every seat, at poor odds, and the score does 
     kinds.add(e.id);
     const saving = G.eventOptions(s, e).filter((o) => JSON.stringify(o.option.win?.effects ?? '').includes('"saved"'));
     assert.ok(saving.length, `${e.id}: no way to try`);
-    for (const o of saving) assert.ok(o.odds >= 0.03 && o.odds <= 0.36, `${e.id}: ${o.odds}`);
+    for (const o of saving) assert.ok(o.odds >= 0.03 && o.odds <= (s.flags.amended ? 0.43 : 0.36), `${e.id}: ${o.odds}` /* a parliament that has just mended itself is harder to close */);
     const scores = new Set(G.eventOptions(s, e).filter((o) => o.enabled).map((o) => {
       const x = structuredClone(s); const r = lcg(1);
       G.decide(x, c, o.option.id);

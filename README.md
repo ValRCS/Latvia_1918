@@ -70,7 +70,8 @@ Opening `docs/index.html` directly from disk does not work, because browsers do 
 - [Plan for version 0.9](design/version-0.9-plan.md): the whole game in Latvian and English, and what came of it. [How the languages work](design/architecture/languages.md)
 - [Plan for version 0.9.1](design/version-0.9.1-plan.md): numbers that explain themselves. The rest of it becomes 0.9.2, after chapter 2 is played
 - [Build plan for 0.9.1](design/version-0.9.1-build-plan.md): built and published, with [what came of it](design/version-0.9.1-build-plan.md#results)
-- [Plan for versions 0.9.2 and 0.9.3](design/version-0.9.2-plan.md): the later years of chapter 2. 0.9.2 is built and published, with [what came of it](design/version-0.9.2-plan.md#results). 0.9.3 comes next
+- [Plan for versions 0.9.2 and 0.9.3](design/version-0.9.2-plan.md): the later years of chapter 2. 0.9.2 is built and published, with [what came of it](design/version-0.9.2-plan.md#results)
+- [Version 0.9.3](design/version-0.9.3-plan.md): something to begin between 1928 and 1934. What was built, what came of it, and the sources
 - [Google Drive](design/google-drive.md): how saving there works, and how to switch it on
 - [Playtests](design/playtests/): feedback from people, and [how to run a test](design/playtests/how-to-test.md)
 

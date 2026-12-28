@@ -34,7 +34,7 @@ export function holdElection(s, c, no) {
   const mood = (x, k) => 1 + (x - 50) / k;
   const swing = {
     left: mood(100 - st.towns, 320), red: mood(100 - st.towns, 90), farmers: mood(st.farms, 420), small: mood(100 - st.farms, 400),
-    centre: mood(st.trade, 300), right: mood(100 - st.trust, 220) * (s.lost ? 1.15 : 1), latgale: mood(100 - (40 + 12 * s.regions.latgale.works), 500), minor: 1,
+    centre: mood(st.trade, 300), right: mood(100 - st.trust, 220) * (s.lost ? 1.15 : 1), latgale: mood(100 - (40 + 12 * Math.min(3, s.regions.latgale.works)), 500), minor: 1,
   };
   const weights = {};
   for (const id of blocIds(c)) {

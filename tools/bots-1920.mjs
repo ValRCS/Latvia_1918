@@ -4,6 +4,7 @@ import * as P from '../docs/js/engine/republic/parliament.js';
 import { ceiling, defaultBudget, income, LINES } from '../docs/js/engine/republic/economy.js';
 import { openingFrom } from '../docs/js/engine/chapters.js';
 import { test, seatsOf, majority } from '../docs/js/engine/republic/lang.js';
+import { votes } from '../docs/js/engine/republic/works.js';
 
 export const lcg = (seed) => { let x = (Number(seed) * 7919 + 17) >>> 0 || 1; return () => { x = (Math.imul(x, 1664525) + 1013904223) >>> 0; return x / 4294967296; }; };
 export const history = (c, party, more = {}) => openingFrom({ ...c.start, ...more }, { party, office: c.scenario.parties[party].office, leader: c.scenario.parties[party].defaultLeader });
@@ -69,6 +70,8 @@ export function playEvent(s, c, bot, r) {
 
 export function scoreAction(s, c, o) {
   const st = s.stats; const a = o.action;
+  // One dinner may bring the votes that a change of the constitution still lacks.
+  if (a.id === 'dinner' && s.flags.reform && c.scenario.projects.readings && (s.projects.readings ?? 0) < 3) { const v = votes(s, c, 'readings'); const x = v.list.find((y) => y.id === o.target); if (v.yes < v.need && x.wants > 0 && x.wants <= 13 && v.yes + x.seats >= v.need) return 8; }
   if (s.office === 'pm') {
     const share = seatsOf(s, s.cabinet.in);
     if (a.id === 'reshuffle') return share < majority(s) ? 13 : 0;
@@ -94,6 +97,8 @@ export function scoreAction(s, c, o) {
   if (a.id === 'repay') return st.money > 5 ? 5 : 0;
   if (a.id === 'visit') return 2.6;
   if (['gb-butter', 'de-treaty', 'se-phones', 'fi-notes'].includes(a.id)) return st.money > 2 || !a.cost ? 6 : 1;
+  if (a.call) return a.group === 'country:poland' && s.t >= 1931 * 12 ? 1 : a.cost && st.money < 2 ? 3 : 5.5;
+  if (a.id === 'levy') return st.money < 2 ? 5.5 : 1;
   if (a.id === 'ee-customs') return 4;
   if (a.id.endsWith('-envoy')) return 1.6;
   return 1.2;

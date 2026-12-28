@@ -8,12 +8,15 @@ export const wayOf = (r) => ({ mine: 'leader', theirs: 'leader', parliament: 'sa
 /** Does the player's own politician go on, or does somebody new take the chair? */
 export const samePerson = (r) => (wayOf(r) === 'leader' ? r.place === 'leader' : r.place === 'saved');
 
+/** What chapter 2 has been able to finish since 0.9.3, and in how many steps. */
+const LATER = [['readings', 3], ['relief', 3]];
+
 export function settleOpening(s, c, r) {
   const S = c.scenario; const O = c.rules.opening; const st = r.stats;
   const near = (x, k) => 50 + (x - 50) * k;
   for (const id of Object.keys(c.regions)) s.regions[id] = { owner: r.regions[id].owner === 'LV' ? 'LV' : 'RED', works: 0 };
   s.lost = ['latgale', 'vidzeme', 'zemgale', 'kurzeme'].find((x) => s.regions[x].owner !== 'LV') ?? null;
-  const built = Object.values(r.regions).filter((x) => x.works >= 3).length;
+  const built = Object.values(r.regions).reduce((a, x) => a + (x.works >= 3 ? 1 : 0) + (x.works >= 5 ? 1 : 0), 0) + LATER.filter(([id, steps]) => r.projects[id] >= steps).length;
 
   const leader = s.way === 'leader';
   s.stats = {
@@ -31,7 +34,8 @@ export function settleOpening(s, c, r) {
 
   // What was finished before 1934 does not have to be finished again.
   s.projects.dam = Math.min(r.projects.dam ?? 0, S.projects.dam.steps);
-  if ((r.projects.baltic ?? 0) >= 4) s.projects.staff = 1;
+  if ((r.projects.baltic ?? 0) >= 4 || r.treaties.renewed) s.projects.staff = 1;
+  if (!leader && (r.projects.readings ?? 0) >= 3) s.projects.reform = S.projects.reform.steps; // the constitution has been amended already
   s.flags = { built: built + Object.entries(r.projects).filter(([id, n]) => S.finishedBefore[id] && n >= S.finishedBefore[id]).length, dead: 0, honour: 0, debt: r.debt ?? 0, parity: !!r.treaties.parity, monument: r.choices?.monument !== 'wait' };
   if (r.treaties.bases) s.flags.oldBases = true;
 

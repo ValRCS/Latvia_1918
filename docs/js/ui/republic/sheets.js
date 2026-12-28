@@ -1,4 +1,5 @@
 // Sheets of chapter 2: coalition talks, an offer of a ministry, the budget, the ending, help and sources.
+import { finishedAt } from '../../engine/republic/works.js';
 import { h } from '../dom.js';
 import * as P from '../../engine/republic/parliament.js';
 import { LINES, ceiling, income, lineEffect } from '../../engine/republic/economy.js';
@@ -115,7 +116,7 @@ function onward(s, on) {
 export function endingSheet(s, c, on) {
   const o = s.over; const last = s.history.at(-1);
   const S = c.scenario;
-  const built = [...Object.entries(S.projects).filter(([id, p]) => (s.projects[id] ?? 0) >= p.steps).map(([, p]) => p.name), ...Object.entries(c.regions).filter(([id]) => s.regions[id].works >= 3).map(([, r]) => r.work.name)];
+  const built = [...Object.entries(S.projects).filter(([id, p]) => (s.projects[id] ?? 0) >= p.steps).map(([, p]) => p.name), ...Object.keys(c.regions).flatMap((id) => finishedAt(s, c, id).map((w) => w.name))];
   const pmTurns = s.history.filter((x) => x.office === 'pm').reduce((a, x) => a + x.span, 0);
   return h('article', { class: 'ending' },
     h('p', { class: 'folio' }, h('span', {}, label(last.t, last.span)), h('span', {}, `${s.leader}, ${S.parties[s.party].name}`)),
@@ -170,6 +171,7 @@ export function sourcesSheet(on) {
       h('li', {}, link('https://www.vestnesis.lv/ta/id/31932', tr('peace.latvijasVestnesisTheDam'))),
       h('li', {}, link('https://en.wikipedia.org/wiki/1931_Latvian_Riga_Cathedral_referendum', tr('peace.theCathedralReferendumOf'))),
       h('li', {}, link('https://www.jta.org/archive/disastrous-floods-in-jewish-towns-of-latvia-inhabitants-of-friedrichstadt-taken-refuge-in-synagogue', tr('peace.theFloodsOf1928'))),
+      h('li', {}, tr('later.sources'), link('https://www.infona.pl/resource/bwmeta1.element.cejsh-d63fef86-7dd3-455c-a175-d6eec7cedf13', tr('later.tervete')), ', ', link('https://www.visitmadona.lv/lv/box/files/Aiviekstes%20radio%20tornis.pdf', tr('later.kalsnava')), ', ', link('https://timenote.info/lv/events/Atklaj-Krustpils-cukurfabriku', tr('later.krustpils')), ', ', link('https://en.wikipedia.org/wiki/Liep%C4%81ja%E2%80%93Ventspils_Railway', tr('later.alsunga')), ', ', link('https://collection.sciencemuseumgroup.org.uk/people/cp132852', 'VEF'), ', ', link('https://lvportals.lv/norises/177170-latvija-19291938-2008', tr('later.tax')), ', ', link('https://www.vestnesis.lv/ta/id/82327', tr('later.treaties')), ', ', link('https://lvportals.lv/tiesas/175289', tr('later.readings'))),
       h('li', {}, tr('peace.theNeighbours'), link('https://cilj.co.uk/?p=4593', tr('peace.theAwardOnThe')), ', ', link('https://en.wikipedia.org/wiki/Klaip%C4%97da_Revolt', tr('peace.memel')), ', ', link('https://www2.mfa.gov.lv/en/stockholm/bilateral-relations-of-latvia-and-sweden/history-of-diplomatic-relations-1776-2005', tr('peace.sweden')), ', ', link('https://en.wikipedia.org/wiki/Theodor_Nette', tr('peace.theNightTrainFrom'))),
       h('li', {}, tr('peace.people'), link('https://memorialiemuzeji.lv/en/personalities/rainis/', tr('peace.rainis')), ', ', link('https://en.wikipedia.org/wiki/Hermanis_Matisons', tr('peace.hermanisMatisons')), ', ', link('https://www.olympedia.org/results/58015', tr('peace.janisDalins')), ', ', link('https://afsa.org/sites/default/files/flipping_book/0204/23/', tr('peace.theAmericanLegation')))),
     h('h2', {}, tr('peace.theMap')), h('p', {}, tr('peace.coastlinesComeFromNatural')),

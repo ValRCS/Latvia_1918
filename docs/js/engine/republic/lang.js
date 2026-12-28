@@ -39,7 +39,7 @@ const lang = makeLanguage({
       if (key === s.bloc) s.stats.party = clamp(s.stats.party + (value - s.blocs[key].mood) * 0.08, ...STATS.party);
       else s.blocs[key].mood = clamp(value, 0, 100);
     } else if (head === 'project') s.projects[key] = value;
-    else if (head === 'works') s.regions[key].works = clamp(value, 0, 3);
+    else if (head === 'works') s.regions[key].works = clamp(value, 0, 5);
     else if (head === 'region') s.regions[key].owner = value;
     else return false;
     return true;

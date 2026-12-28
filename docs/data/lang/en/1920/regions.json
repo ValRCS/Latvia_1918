@@ -14,6 +14,17 @@
       "headline": "FIRST RAILWAY OF OUR OWN",
       "body": "It runs from Liepāja to Glūda without leaving the country, which no train had managed before.",
       "record": "The Liepāja–Glūda line, 164 kilometres long, was the first built by the Latvian state. Work began in spring 1925 and it opened on 25 September 1929."
+    },
+    "second": {
+      "name": "The little train to Alsunga",
+      "desc": "Narrow track through the coastal parishes as far as Alsunga, where they still wear what their grandmothers wore, and see no reason to go anywhere.",
+      "texts": [
+        "Rails are laid seventy-five centimetres apart. The engine arrives on a cart, and is taken for a stove.",
+        "The first train reaches Alsunga. Forty women in red skirts sing a welcome, with eleven verses about the driver. From the third verse on he is redder than the skirts."
+      ],
+      "headline": "SMALL TRAIN REACHES ALSUNGA",
+      "body": "It is no faster than a good horse, but does not stop to eat.",
+      "record": "The narrow-gauge line from Liepāja to Alsunga, 67 kilometres long, was ready on 14 August 1932."
     }
   },
   "zemgale": {
@@ -31,6 +42,17 @@
       "headline": "LATVIA MAKES ITS OWN SUGAR",
       "body": "Tea is reported to taste more independent.",
       "record": "The Jelgava factory began work on 14 November 1926. It lost money, and the state soon had to take it over. Two more followed, at Krustpils and Liepāja, in the 1930s."
+    },
+    "second": {
+      "name": "The sanatorium at Tērvete",
+      "desc": "Consumption kills more quietly than war, and nobody has signed a peace with it. The Red Cross would build a house of light and air among the pines, if the state helped with the road and the bill.",
+      "texts": [
+        "White walls go up among the pines, with balconies the length of a street. Part of it is paid for by playing cards, which carry the stamp of the Red Cross.",
+        "Two hundred and fifty beds are rolled out into the sun. The doctor forbids cards. He is reminded, politely, what paid for the house."
+      ],
+      "headline": "SUNLIGHT ON PRESCRIPTION",
+      "body": "The sanatorium at Tērvete is open. Air is to be taken three times a day, after meals.",
+      "record": "The Latvian Red Cross built the Tērvete sanatorium between 1930 and 1932, to a design by Aleksandrs Klinklāvs. With 250 beds it was the largest in the Baltic states."
     }
   },
   "riga": {
@@ -48,6 +70,17 @@
       "headline": "MARKET OPENS IN AIRSHIP SHEDS",
       "body": "The largest and most modern market in Europe smells, on its first morning, entirely of fish.",
       "record": "Rīga’s Central Market was built from June 1924 to the autumn of 1930, reusing the frames of the German Zeppelin hangars at Vaiņode. Money ran out in between, and work stopped from 1926 to 1928."
+    },
+    "second": {
+      "name": "The Post Office workshop",
+      "desc": "The Post Office mends its telephones in a workshop that began in 1919 with five mechanics. It has now asked for a factory.",
+      "texts": [
+        "The workshop moves into a factory hall. The telephones are delighted, and ring all day.",
+        "The first radio set comes off the bench. It plays a waltz, then the price of pigs, then a waltz."
+      ],
+      "headline": "STATE FACTORY MAKES RADIOS",
+      "body": "The factory is called VEF. Many people believe that to be the sound the set makes.",
+      "record": "The workshops of the Post and Telegraph Department began in 1919 with five mechanics. In 1932 they became the State Electrotechnical Factory, VEF, which opened a radio department the same year."
     }
   },
   "vidzeme": {
@@ -65,6 +98,17 @@
       "headline": "LIGHT IN THE HILLS",
       "body": "Forty dairies are connected. The cows have been told.",
       "record": "Small power stations were built on Vidzeme’s rivers in the 1920s. The one at Kārļi on the Amata was begun in 1924 and opened in 1927."
+    },
+    "second": {
+      "name": "A transmitter at Kalsnava",
+      "desc": "In the east of the country Rīga can be heard only when it rains. Put a transmitter beside the power station on the Aiviekste, and they will hear everything.",
+      "texts": [
+        "Ten men build two towers of pine, a hundred and sixteen metres high. The pines had not expected to be that tall again.",
+        "Two hundred and fifty metres of aerial are hung between the towers. Rīga can now be heard in Zilupe, including what the announcer says about Zilupe."
+      ],
+      "headline": "RĪGA SPEAKS TO THE EAST",
+      "body": "The east has listened politely, and would now like to say something back.",
+      "record": "The transmitter at Kalsnava, known as Madona radio, opened on 18 November 1932. Its aerial hung between two wooden towers about 116 metres high, and the power station on the Aiviekste supplied the current."
     }
   },
   "latgale": {
@@ -82,6 +126,17 @@
       "headline": "LATGALE GETS ITS OWN GROUND",
       "body": "Where there were villages there are now farms, and where there was mud there is a road, with mud on it.",
       "record": "Dividing Latgale’s villages into separate farmsteads was a large part of the land reform there, and changed the look of the countryside to match the rest of Latvia."
+    },
+    "second": {
+      "name": "The Krustpils sugar factory",
+      "desc": "Latgale grows flax, rye and debts. Let it grow beet as well, and boil the sugar at Krustpils, right beside the railway.",
+      "texts": [
+        "The factory is to be ready in six months. So far the only thing built here in six months has been a fence.",
+        "The chimney smokes on the very day that was promised. People come from three parishes to see what something finished on time looks like."
+      ],
+      "headline": "KRUSTPILS BOILS SUGAR",
+      "body": "Latgale’s beet went to the factory, and came back white.",
+      "record": "The sugar factory at Krustpils, the second in Latvia, was built in six months and opened on 22 October 1932."
     }
   }
 }

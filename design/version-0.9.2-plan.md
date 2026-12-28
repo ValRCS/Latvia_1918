@@ -1,6 +1,6 @@
 # Plan for versions 0.9.2 and 0.9.3: the later years of chapter 2
 
-Status: **0.9.2 is built and published**, 28 December 2026: [what came of it](#results). 0.9.3 is agreed and not begun. Valdis accepted all four recommendations the same day. It follows from [his notes on 0.9.1](playtests/2026-12-28-valdis-0.9.1.md) and the saved campaign, and takes over what the [plan for 0.9.1](version-0.9.1-plan.md) left for 0.9.2 (B3, B4, C3). Written on version 0.9.1 (`c678036`), and the sections below describe that version unless they say otherwise.
+Status: **0.9.2 is built and published**, 28 December 2026: [what came of it](#results). 0.9.3 is built as well, and has [a page of its own](version-0.9.3-plan.md). Valdis accepted all four recommendations the same day. It follows from [his notes on 0.9.1](playtests/2026-12-28-valdis-0.9.1.md) and the saved campaign, and takes over what the [plan for 0.9.1](version-0.9.1-plan.md) left for 0.9.2 (B3, B4, C3). Written on version 0.9.1 (`c678036`), and the sections below describe that version unless they say otherwise.
 
 ## In short
 

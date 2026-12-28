@@ -10,6 +10,7 @@
   "order": ["red", "left", "latgale", "minor", "centre", "small", "farmers", "right"],
   "politics": { "kept": { "chance": 0.92, "mood": 45 }, "habit": 0.4, "record": 0.04 },
   "opening": { "conf": [51.8, 0.4], "food": [66.5, 0.12], "armed": [1, 20], "morale": [67.5, 0.15] },
+  "score": { "project": 0.95, "first": 0.75, "second": 0.5 },
   "envoyRest": 12,
   "envoyBase": 0.5,
   "leadWeight": { "farmers": 1.7, "centre": 2.6, "small": 1.1, "right": 0.9, "left": 0.35 },
@@ -263,6 +264,47 @@
         ["recog", 6],
         ["party", 2],
         ["flag.dam", true]
+      ]
+    },
+    "relief": {
+      "steps": 3,
+      "cost": 1,
+      "ministry": "welfare",
+      "likes": ["left"],
+      "from": "1932-01",
+      "show": ["date", ">=", "1931-07"],
+      "each": [
+        ["towns", 3],
+        ["people", 2]
+      ],
+      "finish": [
+        ["towns", 4],
+        ["people", 5],
+        ["trade", 2],
+        ["trust", 3],
+        ["flag.thunder", -8]
+      ]
+    },
+    "readings": {
+      "steps": 3,
+      "from": "1933-07",
+      "show": ["flag.reform", "==", true],
+      "vote": {
+        "share": 0.667,
+        "inside": 10,
+        "favour": 7,
+        "wants": [
+          { "if": ["done.reform", "==", "all"], "goodwill": { "farmers": 35, "right": 40, "small": 55, "latgale": 60, "centre": 70, "minor": 85, "left": 97 } },
+          { "goodwill": { "centre": 50, "small": 55, "farmers": 58, "latgale": 60, "right": 65, "minor": 68, "left": 75 } }
+        ]
+      },
+      "rivals": { "most": 2, "from": "1934-03", "weight": 2 },
+      "each": [["trust", 2]],
+      "finish": [
+        ["trust", 9],
+        ["people", 5],
+        ["recog", 2],
+        ["flag.amended", true]
       ]
     }
   },
