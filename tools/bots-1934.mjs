@@ -3,7 +3,8 @@
 import * as G from '../docs/js/engine/thirties/turn.js';
 import { get, seatsOf, majority } from '../docs/js/engine/thirties/lang.js';
 import { comeChance } from '../docs/js/engine/thirties/sum.js';
-import { juneChance } from '../docs/js/engine/thirties/front.js';
+import { targets, winterChance } from '../docs/js/engine/thirties/front.js';
+import { summerOdds } from '../docs/js/engine/thirties/summer.js';
 import { ceiling, defaultBudget, income, LINES } from '../docs/js/engine/republic/economy.js';
 import { bestCoalition, lcg } from './bots-1920.mjs';
 
@@ -69,9 +70,11 @@ function crisis(s, c, bot, id, open, r) {
     case 'kremlin': case 'kremlinold': {
       if (bot === 'guns') return has('refuse');
       const stood = s.flags.estonia === 'stood'; const p = comeChance(s, c, 'october');
-      if (plan && (stood || p < 0.35)) return has('refuse');
+      if (plan && stood) return has('refuse');
       if (bot !== 'sensible' && s.callup === 0 && has('consult')) return has('consult');
-      return p < 0.2 ? has('refuse') : has('bargain');
+      // Whoever has read the page knows what would come of a refusal, and how little can be hoped for once they are inside.
+      const through = 1 - p + p * winterChance(s, c) * 0.9;
+      return through > (bot === 'sensible' ? 0.6 : 0.35) ? has('refuse') : has('bargain');
     }
     case 'haggle': return open.filter((o) => o.odds !== null).sort((a, b) => b.odds - a.odds)[0]?.option ?? has('enough');
     case 'pen': return has('sign'); // whoever went to the table meant to sign: the others have said no before
@@ -80,7 +83,13 @@ function crisis(s, c, bot, id, open, r) {
     case 'may': return bot === 'history' ? has('trust') : fighter || bot === 'nobody' ? first('bells', 'horses') : bot === 'sensible' ? first(r() < 0.5 ? 'horses' : 'trust') : has('horses');
     case 'demob': return bot === 'random' ? null : bot === 'sensible' ? first(r() < 0.5 ? 'all' : 'half') : bot === 'history' ? has('all') : has('half');
     case 'june14': return has(fighter ? 'stand' : 'speak');
-    case 'june16': case 'june16_s': return (fighter || s.flags.peace) && juneChance(s, c) > 0.12 ? has('resist') : ['buyers', 'leashed'].includes(bot) && s.stats.stake >= 45 ? has('berlin') : first('speakno', 'protest');
+    case 'summer_first': return first('border');
+    case 'summer_day7': return has('world');
+    case 'summer_july': return has('shells');
+    case 'summer_august': return has('last');
+    case 'summer_end': return first('road', 'end');
+    case 'summer_note': return first('lease', 'east', 'both');
+    case 'june16': case 'june16_s': return bot !== 'sensible' && summerOdds(s, c).peace > (fighter ? 0.03 : 0.05) ? has('resist') : ['buyers', 'leashed'].includes(bot) && s.stats.stake >= 45 ? has('berlin') : first('speakno', 'protest');
     case 'monday': return bot === 'history' ? has('post') : s.flags.powers ? has('powers') : first('hiding');
     case 'berlin12': return bot === 'leashed' || (bot === 'buyers' && s.stats.stake < ENOUGH) ? has('butter') : has('world');
     case 'december_client': return has(r() < 0.5 ? 'no' : 'yes');
@@ -144,6 +153,7 @@ export function scoreAction(s, c, o, bot, r) {
   return value(s, c, a, w, o.odds);
 }
 export function playActions(s, c, bot, r) {
+  if (s.war?.summer && bot !== 'random') { const [at] = targets(s, c); if (at && s.flags.mainFront !== at) G.setFocus(s, at); }
   let guard = 0;
   while (s.phase === 'act' && s.ap > 0 && guard++ < 14) {
     const options = G.allActions(s, c).filter((o) => o.enabled);

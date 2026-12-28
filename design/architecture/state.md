@@ -155,9 +155,10 @@ Every phase has a promise about `cabinet` and `talks`: in `talks` there is a `ta
 | `told` | What was reported to the leader this turn, and how far it leaned. The truth is always inside |
 | `callup` | 0 nobody, 1 quietly, 2 everybody |
 | `orders` | Guns on their way, with the turn in which they are due |
-| `war` | `null`, or the war that has begun |
+| `war` | `null`, or the war that has begun. `summer` and `stage` (0 to 4 blows) belong to the war of 1940, since 0.9.5 |
 | `flags.guests` | Soviet bases: 1 few and far away, 2 as Moscow wished |
 | `flags.table` | The bargaining in the Kremlin, since 0.9.4: what was `got`, and what was `not` |
+| `flags.summer`, `flags.note`, `flags.weeks`, `flags.lithuania` | Since 0.9.5: the army was told to resist in June 1940; somebody has come to sign; how long Rīga was held (0 the first week, 4 until October); whether Lithuania `stood` or `signed` |
 | `flags.fallen`, `flags.fate`, `flags.honour` | How the state fell, what became of the player, and how he behaved |
 
 ## 4. What one chapter hands to the next

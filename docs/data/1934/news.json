@@ -60,25 +60,39 @@
     { "id": "n4", "if": [["war", "==", true], ["estonia", "==", "bases"], ["date", "==", "1939-10"]] },
     {
       "id": "n5",
-      "if": [["war", "==", true], ["estonia", "==", "bases"], ["region.vidzeme", "==", "LV"], ["date", ">=", "1939-12"]]
+      "if": [["war", "==", true], ["estonia", "==", "bases"], ["region.vidzeme", "==", "LV"], ["date", ">=", "1939-12"], ["date", "!=", "1940-06"]]
     },
-    { "id": "n6", "if": [["war", "==", true], ["date", ">=", "1939-12"]] },
-    { "id": "n7", "if": [["war", "==", true], ["region.zemgale", "==", "LV"], ["date", ">=", "1939-12"]] },
-    { "id": "n8", "if": [["signed", "==", true], ["flag.winter", "==", false], ["estonia", "==", "peace"]] },
-    { "id": "n9", "if": [["signed", "==", true], ["flag.winter", "==", false], ["estonia", "!=", "peace"]] },
+    { "id": "n6", "if": [["war", "==", true], ["date", ">=", "1939-12"], ["date", "!=", "1940-06"]] },
+    { "id": "n7", "if": [["war", "==", true], ["region.zemgale", "==", "LV"], ["date", ">=", "1939-12"], ["summer", "!=", true]] },
+    { "id": "n8", "if": [["signed", "==", true], ["flag.summer", "!=", true], ["flag.winter", "==", false], ["estonia", "==", "peace"]] },
+    { "id": "n9", "if": [["signed", "==", true], ["flag.summer", "!=", true], ["flag.winter", "==", false], ["estonia", "!=", "peace"]] },
     { "id": "n10", "if": [["signed", "==", true], ["flag.winter", ">", 0]] },
-    { "id": "n11", "if": ["date", "==", "1940-06"], "w": 92 }
+    {
+      "id": "n11",
+      "if": [["date", "==", "1940-06"], ["estonia", "!=", "fighting"], ["flag.lithuania", "!=", "stood"]],
+      "w": 92
+    },
+    { "id": "n12", "if": [["date", "==", "1940-06"], ["summer", "==", true], ["flag.lithuania", "==", "stood"]], "w": 92 },
+    {
+      "id": "n13",
+      "if": [["date", "==", "1940-06"], ["estonia", "==", "fighting"], ["flag.lithuania", "!=", "stood"]],
+      "w": 92
+    },
+    { "id": "n14", "if": [["date", ">=", "1940-07"], ["summer", "==", true], ["flag.lithuania", "==", "stood"]] },
+    { "id": "n15", "if": [["date", ">=", "1940-07"], ["summer", "==", true], ["estonia", "==", "fighting"]] },
+    { "id": "n16", "if": [["date", ">=", "1940-07"], ["summer", "==", true]] },
+    { "id": "n17", "if": [["date", ">=", "1940-07"], ["signed", "==", true]] }
   ],
   "wartime": [
-    { "id": "w1", "if": ["war", "==", true] },
+    { "id": "w1", "if": [["war", "==", true], ["summer", "!=", true]] },
     { "id": "w2", "if": ["war", "==", true] },
-    { "id": "w3", "if": ["war", "==", true] },
+    { "id": "w3", "if": [["war", "==", true], ["summer", "!=", true]] },
     { "id": "w4", "if": ["war", "==", true] },
     { "id": "w5", "if": ["war", "==", true] },
     { "id": "w6", "if": ["war", "==", true] },
     { "id": "w7", "if": ["war", "==", true] },
     { "id": "w8", "if": ["war", "==", true] },
-    { "id": "w9", "if": ["war", "==", true] },
+    { "id": "w9", "if": [["war", "==", true], ["summer", "!=", true]] },
     {
       "id": "w10",
       "if": [
@@ -94,11 +108,18 @@
       "if": [["war", "==", true], { "any": [["month.12", "==", true], ["month.1", "==", true], ["month.2", "==", true]] }]
     },
     { "id": "w15", "if": [["war", "==", true], ["month.12", "==", true]] },
+    { "id": "w21", "if": [["summer", "==", true], ["date", "<=", "1940-08"]] },
+    { "id": "w22", "if": [["summer", "==", true], ["date", "<=", "1940-08"]] },
+    { "id": "w23", "if": [["summer", "==", true], ["date", "<=", "1940-07"]] },
+    { "id": "w24", "if": [["summer", "==", true], ["date", "<=", "1940-07"]] },
+    { "id": "w25", "if": ["summer", "==", true] },
+    { "id": "w26", "if": ["summer", "==", true] },
+    { "id": "w27", "if": ["summer", "==", true] },
     { "id": "w16", "if": [["signed", "==", true], ["flag.winter", "==", false]] },
     { "id": "w17", "if": [["signed", "==", true], ["flag.winter", ">", 0]] },
     { "id": "w18", "if": ["signed", "==", true] },
     { "id": "w19", "if": ["signed", "==", true] },
-    { "id": "w20", "if": ["signed", "==", true] }
+    { "id": "w20", "if": [["signed", "==", true], ["flag.summer", "!=", true]] }
   ],
   "front": [
     { "id": "f1", "if": [["way", "==", "leader"], ["flag.saeima", "!=", true], ["war", "!=", true], ["candour", "<", 45]] },
@@ -236,7 +257,7 @@
     { "id": "l78", "if": [["flag.peace", "==", true], ["signed", "!=", true]] },
     { "id": "l79", "if": [["flag.peace", "==", true], ["signed", "!=", true]] },
     { "id": "l80", "if": [["flag.peace", "==", true], ["ceded", ">", 0], ["signed", "!=", true]] },
-    { "id": "l81", "if": [["flag.peace", "==", true], ["signed", "!=", true]] },
+    { "id": "l81", "if": [["flag.peace", "==", true], ["flag.summer", "!=", true], ["signed", "!=", true]] },
     {
       "id": "l82",
       "if": [
@@ -291,7 +312,7 @@
     { "id": "v21", "if": ["war", "==", true] },
     { "id": "v22", "if": ["war", "==", true] },
     { "id": "v23", "if": ["war", "==", true] },
-    { "id": "v24", "if": [["war", "==", true], ["date", ">=", "1939-12"]] },
+    { "id": "v24", "if": [["war", "==", true], ["summer", "!=", true], ["date", ">=", "1939-12"]] },
     { "id": "v25", "if": ["flag.peace", "==", true] },
     { "id": "v26", "if": [["flag.peace", "==", true], ["date", "<=", "1940-06"]] },
     { "id": "v27", "if": [["war", "!=", true], ["signed", "!=", true], ["date", ">=", "1940-01"], ["date", "!=", "1940-06"]] },

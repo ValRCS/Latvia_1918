@@ -1687,6 +1687,19 @@
         ]
       },
       {
+        "id": "inside",
+        "options": [
+          {
+            "id": "sign",
+            "hint": "Kā piedāvāts: divdesmit pieci tūkstoši, piekrastē, „uz kara laiku”. Kad viņi nāks ar nākamo jautājumu, viņi jau sēdēs mājā, un armijai aiz muguras."
+          },
+          {
+            "id": "betray",
+            "hint": "Ceturtdien viņi teica nē. Jūs teiktu jā viņu vietā. Un nākamajā reizē viņi jau sēdēs mājā, jūsu armijai aiz muguras."
+          }
+        ]
+      },
+      {
         "id": "called",
         "options": [
           {
@@ -3853,6 +3866,17 @@
         "hint": "Viņi ir pirkuši ļoti daudz sviesta. Ja neviens neatbildēs, nekam citam vairs neatliks laika.",
         "result": "Savieno sešos. Jums lūdz uzgaidīt. Klausulē skan mūzika."
       }
+    ],
+    "variants": [
+      {
+        "id": "summer",
+        "options": [
+          {
+            "id": "resist",
+            "hint": "Tas būs karš, un gandrīz noteikti tas beigsies slikti. Jautājums ir, cik ilgi un ko pa to laiku paspēs. Kritīs tūkstoši."
+          }
+        ]
+      }
     ]
   },
   {
@@ -3894,6 +3918,17 @@
         "label": "Vispirms piezvanīt Berlīnei",
         "hint": "Viņi ir pirkuši ļoti daudz sviesta. Ja neviens neatbildēs, nekam citam vairs neatliks laika.",
         "result": "Savieno sešos. Jums lūdz uzgaidīt. Klausulē skan mūzika. Arī zālē gaida simt cilvēku."
+      }
+    ],
+    "variants": [
+      {
+        "id": "summer",
+        "options": [
+          {
+            "id": "resist",
+            "hint": "Tas būs karš, un gandrīz noteikti tas beigsies slikti. Jautājums ir, cik ilgi un ko pa to laiku paspēs. Kritīs tūkstoši."
+          }
+        ]
       }
     ]
   },
@@ -4029,6 +4064,375 @@
           "headline": "OSTA IEŅEMTA",
           "body": "Valdība protestē."
         }
+      }
+    ]
+  },
+  {
+    "id": "kaunas_night",
+    "title": "Kauņa līdz rītam",
+    "place": "Kauņa, pa telefonu",
+    "date": "1940. gada 15. jūnijs, septiņi no rīta",
+    "text": [
+      "Prezidents Smetona visu nakti prasīja vienu: kaut vai pāris šāvienu, lai vēlāk neviens nevarētu teikt, ka tas bija labprātīgi. Daži ministri bija ar viņu. Pārējie skatījās galdā, un ģenerāļi arī.",
+      "Plāns, ko rakstījāt kopā, gulēja turpat, ar abu valstu zīmogiem. Septiņos no rīta Lietuva pieņēma. Prezidents krāmē koferi."
+    ],
+    "voices": [["Sūtnis Kauņā", "Viņš man pajautāja, cik tālu ir robeža. Teicu: kura?"]],
+    "archive": "Lietuvas valdība padomju ultimātu pieņēma 1940. gada 15. jūnija rītā. Prezidents Antans Smetona bija prasījis pretoties, kaut vai simboliski, un daži ministri viņu atbalstīja. Vairākums un armijas vadība bija pret. Tajā pašā dienā viņš atstāja valsti.",
+    "options": [
+      {
+        "id": "word",
+        "label": "Pateikties prezidentam",
+        "hint": "Viņš to gribēja. Kādam tas ir jāpieraksta.",
+        "result": "Viņš saka, ka nav par ko, un tā arī domā. Tad viņš pajautā, vai pie jums jau ir gaišs.",
+        "public": {
+          "head": "ZVANS NO KAUŅAS",
+          "body": "Tas ildzis četras minūtes. Pils saka, ka runāts par laiku. Laiks Kauņā esot skaidrs."
+        }
+      },
+      {
+        "id": "calm",
+        "label": "Plānā ierakstīt, ka dienvidi ir vaļā",
+        "hint": "Kāds to uzzinās drīz. Labāk, ja pirmais to zina jūsu štābs.",
+        "result": "Štāba priekšnieks izņem no kartes zilās adatas. Viņš tās saliek kastītē pa vienai un kastīti patur kabatā.",
+        "public": { "head": "KARTE", "body": "Armijas štābā mazgā logus. Karte pie sienas pagriezta otrādi, lai nesaulo." }
+      }
+    ],
+    "variants": [
+      {
+        "id": "stood",
+        "text": [
+          "Prezidents Smetona visu nakti prasīja vienu: kaut vai pāris šāvienu, lai vēlāk neviens nevarētu teikt, ka tas bija labprātīgi. Četros no rīta kāds ģenerālis piecēlās. Plāns ar Latviju ir, viņš teica, un viņam būtu kauns to atstāt atvilktnē.",
+          "Septiņos no rīta Lietuva atteica. Divas nedēļas, viņi saka, varbūt trīs. Kamēr viņi turas, no dienvidiem pie jums neviens netiks."
+        ],
+        "voices": [
+          ["Sūtnis Kauņā", "Vakar viņi strīdējās, kam Viļņā pieder tramvajs. Šorīt viņi tur ceļ barikādi. No tramvaja."]
+        ],
+        "archive": "Tā nenotika. Lietuvas valdība ultimātu pieņēma 1940. gada 15. jūnija rītā. Prezidents Antans Smetona bija prasījis pretoties, kaut vai simboliski, un daži ministri viņu atbalstīja. Vairākums un armijas vadība bija pret.",
+        "options": [
+          {
+            "id": "word",
+            "label": "Pateikt to radio, abās valodās",
+            "hint": "Lai mūsējie zina, ka nav vieni.",
+            "result": "Diktors lietuviski nekad nav runājis. Kauņā saka, ka bijis tieši tik labi, lai saprastu, un tik slikti, lai raudātu.",
+            "public": {
+              "head": "LIETUVA ATTEICA",
+              "body": "Ziņu nolasīja divreiz, otrreiz lietuviski. Pēc tam skanēja mūzika, un tā nebija priecīga, bet skaļa."
+            }
+          },
+          {
+            "id": "calm",
+            "label": "Aizsūtīt viņiem šāviņu vilcienu un neko neteikt",
+            "hint": "Viņi sapratīs. Citiem nav jāsaprot.",
+            "result": "Vilciens aiziet bez saraksta. Mašīnists saka, ka ceļu zinot: viņam tur dzīvo māsa.",
+            "public": {
+              "head": "VILCIENS ĀRPUS SARAKSTA",
+              "body": "Rīta vilciens uz dienvidiem aizgājis divas stundas pirms laika un bez pasažieriem. Dzelzceļš atvainojas."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "summer_first",
+    "title": "Pirmdiena",
+    "place": "Armijas štābs",
+    "date": "1940. gada 17. jūnijs, četri no rīta",
+    "text": [
+      "Viņi nāk pa visiem ceļiem, kas no turienes ved šurp, un gaisā ir tik skaļi, ka pie telefona jākliedz. Orķestra šoreiz nav. Pēc nedēļas ir Jāņi, un pēc visa spriežot, viņi grib paspēt agrāk.",
+      "Ģenerālis noliek uz kartes zīmuli. Vienā vietā mēs varam būt stipri, viņš saka. Divās mēs varam būt."
+    ],
+    "voices": [
+      ["Armijas komandieris", "Ja nedēļu noturēsimies, kāds sāks jautāt, kāpēc. Citas stratēģijas man nav."],
+      ["Kāda telefoniste", "Robeža atbild ik pēc desmit minūtēm. Es palūdzu, lai zvana arī tad, ja nav ko teikt."]
+    ],
+    "archive": "Tā nenotika. 1940. gada 17. jūnijā Sarkanā armija ienāca bez pretošanās. Pret trim Baltijas valstīm bija sagatavoti ap 435 000 karavīru un vairāk nekā 3000 tanku. Vairums vēsturnieku domā, ka toreiz pretoties bija par vēlu.",
+    "options": [
+      {
+        "id": "border",
+        "label": "Stāvēt uz robežas",
+        "hint": "Par katru ciemu. To sapratīs visi. Bet, ja tur pārraus, viņi brauks tālāk.",
+        "result": "Viņi stāv starp ezeriem un rudziem. Pirmajā dienā divi tanki iebrauc ezerā. Kartē tur bija ceļš. Karte bija mūsu.",
+        "headline": "KARŠ",
+        "body": "Šorīt četros. Armijai ir pavēlēts pretoties, un tā pretojas."
+      },
+      {
+        "id": "river",
+        "label": "Atkāpties uz Daugavu un turēt Rīgu",
+        "hint": "Zemi var dabūt atpakaļ. Armiju ne.",
+        "result": "Tiltus uzspridzina pēc saraksta. Pie pēdējā kāds palūdz piecas minūtes: pa to vēl nāk govis.",
+        "headline": "KARŠ",
+        "body": "Šorīt četros. Armija atiet uz upi, un tas ir pēc plāna. Lūdzam to pateikt arī kaimiņiem."
+      },
+      {
+        "id": "north",
+        "label": "Stāvēt ziemeļos",
+        "hint": "Igaunijā viņi jau ir, un no turienes uz Rīgu iet labs ceļš.",
+        "result": "Uz ziemeļu šosejas nozāģē visas liepas divdesmit kilometru garumā. Tās stādīja skolēni. Zāģē arī skolēni.",
+        "headline": "KARŠ",
+        "body": "Šorīt četros. Viņi nāk arī no ziemeļiem. Tur viņus gaidīja."
+      }
+    ],
+    "variants": [
+      {
+        "id": "latgale",
+        "options": [
+          {
+            "id": "border",
+            "label": "Stāvēt tur, kur robeža ir tagad",
+            "result": "Viņi stāv gar upi un rudziem. Pirmajā dienā divi tanki iebrauc purvā. Kartē tur bija ceļš. Karte bija mūsu."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "summer_day7",
+    "title": "Septītā diena",
+    "place": "Fronte",
+    "date": "1940. gada 23. jūnijs, Līgovakars",
+    "text": [
+      "Šodien visam bija jābūt galā. Tā teica viņi, un tā, ja godīgi, bija teicis arī mūsu štābs. Bija tilts, kas neuzsprāga, un bataljons, kas nezināja, ka ir ielenkts. Trīs dienas lija.",
+      "Armija vēl ir. Šovakar jūsu pusē kāds iekūris ugunskuru, un pēc brīža kāds iekur arī otrā pusē. Rīt viņi sāks no jauna, un viņu būs vairāk. Bet šovakar dzied."
+    ],
+    "voices": [["Kāda māsa", "Viņi man prasa, kāds šodien datums. Es pasaku. Viņi saka: tad jau būtu jālīgo."]],
+    "archive": "Tā nenotika. 1940. gada 20. jūnijā Rīgā darbu sāka jauna valdība, ko bija izraudzījusies Maskava.",
+    "options": [
+      {
+        "id": "ships",
+        "label": "Sūtīt projām zeltu, kuģus un zīmogu",
+        "hint": "Ja izturēsim, tie atnāks atpakaļ. Ja ne, būs vismaz tie.",
+        "result": "Naktī iziet deviņi kuģi, bez ugunīm. Uz pirmā ir ministrs ar zīmogu un viens klavieru krēsls, par ko neviens neuzņemas atbildību.",
+        "headline": "KUĢI IR JŪRĀ",
+        "body": "Cik un uz kurieni, nerakstām. Kam uz tiem ir kāds savējais, tas zina."
+      },
+      {
+        "id": "names",
+        "label": "Nolasīt radio visu kritušo vārdus",
+        "hint": "Tas aizņems visu nakti. Pēc tam vairs neviens neprasīs, par ko.",
+        "result": "Diktori mainās ik pēc stundas. Ap trijiem kāds no viņiem apstājas, izlasa vienu vārdu vēlreiz un tad lasa tālāk. Tas bija viņa brālis.",
+        "headline": "LĪGOVAKARS",
+        "body": "Radio lasīja vārdus no deviņiem vakarā līdz četriem rītā. Ugunskuri dega līdz galam."
+      },
+      {
+        "id": "world",
+        "label": "Telegramma Stokholmai, Helsinkiem un Vašingtonai",
+        "hint": "Divi vārdi: vēl esam. Kādam kādreiz būs jānes papīrs uz Maskavu.",
+        "result": "Stokholmā to izlasa trīs reizes un tad piezvana kādam, kurš martā jau vienreiz nesa papīru.",
+        "headline": "VĒL ESAM",
+        "body": "Tāda ir visa telegramma. Telegrāfs par to paņēma kā par desmit vārdiem."
+      }
+    ],
+    "variants": [
+      {
+        "id": "cut",
+        "text": [
+          "Šodien visam bija jābūt galā. Tā teica viņi, un tā, ja godīgi, bija teicis arī mūsu štābs. Austrumos uz mūsu ceļiem stāv viņu tanki, un vairāki no tiem tur stāvēs vēl ilgi.",
+          "Armija vēl ir. Šovakar jūsu pusē kāds iekūris ugunskuru, un pēc brīža kāds iekur arī otrā pusē. Rīt viņi sāks no jauna, un viņu būs vairāk. Bet šovakar dzied."
+        ]
+      },
+      {
+        "id": "estonia",
+        "voices": [
+          ["Kāda māsa", "Viņi man prasa, kāds šodien datums. Es pasaku. Viņi saka: tad jau būtu jālīgo."],
+          ["Balss no Tallinas", "Mēs arī vēl esam šeit. Ozolu mums maz, paņēmām bērzus."]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "summer_july",
+    "title": "Rudzi",
+    "place": "Rīga",
+    "date": "1940. gada jūlijs",
+    "text": [
+      "Ir trīsdesmit grādu, un bumbvedēji nāk katru dienu, jo mākoņu nav. Rudzi ir gatavi. Tie, kam tie jāpļauj, guļ lauka malā ar šautenēm.",
+      "Jūnija beigās Maskava paņēma Besarābiju, un divas divīzijas no mūsu frontes aizbrauca turp. Vietā atbrauca trīs. Dienā ir viens vilciens, un to jūs varat piekraut, ar ko gribat."
+    ],
+    "voices": [
+      ["Armijas komandieris", "Šāviņi. Es to teicu arī vakar."],
+      ["Kāda saimniece", "Pļaut var arī naktī. Tikai lai kāds pasaka, kurā pusē vēl ir mūsu lauks."]
+    ],
+    "archive": "Latvijā tā nebija. 1940. gada 26. jūnijā Maskava iesniedza ultimātu Rumānijai un 28. jūnijā sāka ieņemt Besarābiju. 14. un 15. jūlijā okupētajās Baltijas valstīs notika vēlēšanas ar vienu sarakstu.",
+    "options": [
+      {
+        "id": "hay",
+        "label": "Laist vīrus uz nedēļu pie rudziem",
+        "hint": "Pa kārtai. Armija ēd to pašu maizi, ko visi.",
+        "result": "Pļauj naktī, ar aizklātiem lukturiem. Viens rots atgriežas pilnā sastāvā un ar divām siena pantām vairāk.",
+        "headline": "RUDZI IR IEKŠĀ",
+        "body": "Gandrīz visi. Pārējos nopļāva tanki, un ne pārāk glīti."
+      },
+      {
+        "id": "shells",
+        "label": "Šāviņi",
+        "hint": "Visu pārējo var aizņemties.",
+        "result": "Vilcienu izkrauj četrdesmit minūtēs. Pēdējā kastē ir zābaki, visi kreisie. Arī tos izdala.",
+        "public": {
+          "head": "VILCIENS",
+          "quiet": true,
+          "body": "Naktī pienācis garš vilciens. Izkrauts tas ātrāk nekā jebkad. Zābaku īpašniekus lūdz pieteikties pēc labajiem."
+        }
+      },
+      {
+        "id": "doctors",
+        "label": "Ārsti un gulta katram",
+        "hint": "Kas zina, ka viņam atnāks pakaļ, tas paliek ilgāk.",
+        "result": "Slimnīcu iekārto operā. Akustika ir laba. Tāpēc visi runā čukstus.",
+        "public": { "head": "OPERĀ", "quiet": true, "body": "Izrāžu nebūs līdz tālākam paziņojumam. Lūdz nest palagus." }
+      }
+    ]
+  },
+  {
+    "id": "summer_note",
+    "title": "Zīmulis no Stokholmas",
+    "place": "Rīga",
+    "date": "1940. gada vasara",
+    "text": [
+      "Zviedru sūtnis lūdz piecas minūtes un paliek trīs stundas. Maskavai ir daudz divīziju, bet tai ir arī Rumānija, rudens un kaimiņš, kas Berlīnē sācis zīmēt jaunas kartes. Tā gribētu beigt, pirms kāds pajautā, kāpēc tas nebeidzās jūnijā.",
+      "Viņam ir līdzi karte. Gandrīz visu, ko viņi tur, viņi atdotu. Viņi grib austrumus vai ostu, kas neaizsalst, un, ja jūs esat piespiesti pie sienas, tad abus. Par paraugu somi aizdevuši savu marta līgumu. Uz tā ir kafijas traips."
+    ],
+    "voices": [
+      ["Armijas komandieris", "Man palikusi trešā daļa. Ja var kaut ko parakstīt, parakstiet."],
+      ["Zviedru sūtnis", "Es to tikai nesu. Bet nesu ātri."]
+    ],
+    "archive": "Tā nenotika. Somija mieru parakstīja Maskavā 1940. gada 12. martā un atdeva ap desmito daļu zemes un ostu Hanko. Tās sarunas bija sākušās caur Stokholmu.",
+    "options": [
+      {
+        "id": "lease",
+        "label": "Iznomāt viņiem Liepāju un paturēt visu zemi",
+        "hint": "Trīsdesmit gadu. Žogs, aiz tā daži tūkstoši vīru, un visi pārējie iet mājās.",
+        "result": "Jūs parakstāt uz bungām, jo galda nav. Tad ejat meklēt ģenerāli. Viņš guļ zemē ar cepuri uz acīm, un kāds viņam blakus nolicis ozollapu vainagu.",
+        "needs": "Pēc tādas vasaras viņi grib zemi.",
+        "headline": "JOPROJĀM ŠEIT",
+        "body": "Liepājā būs žogs. Pārējā Latvijā būs miers. Vārdus drukājam, kā tie pienāk."
+      },
+      {
+        "id": "east",
+        "label": "Atdot Latgali un paturēt ostu",
+        "hint": "Viss pārējais nāk atpakaļ. Simtiem tūkstošu cilvēku desmit dienās būs jāizvēlas.",
+        "result": "Desmit dienas pa ceļiem brauc rati, un uz tiem ir krāsnis, svētbildes un nepļautu rudzu kūlis. Rīgā katra ģimene uzņem vienu, dažas trīs.",
+        "needs": "Tāda cena bija pirms mēneša. Tagad viņi grib austrumus un ostu.",
+        "headline": "JOPROJĀM ŠEIT",
+        "body": "Visi karogi ir pusmastā. Bet karogi ir."
+      },
+      {
+        "id": "both",
+        "label": "Parakstīt: Latgale un osta",
+        "hint": "Tā ir cena armijai, kas stāv pie Rīgas. Pārējā valsts nāk atpakaļ.",
+        "result": "Jūs parakstāt divreiz, vienreiz par zemi un vienreiz par ostu. Zviedrs aizgriežas pret logu. Pildspalva ir viņa.",
+        "needs": "Austrumos vairs nav, ko atdot.",
+        "headline": "JOPROJĀM ŠEIT",
+        "body": "Visi karogi ir pusmastā. Bet karogi ir."
+      },
+      {
+        "id": "on",
+        "label": "Karot tālāk",
+        "hint": "Zīmulis var arī vairs neatnākt. Un var atnākt ar labāku karti.",
+        "result": "Zviedrs saliek karti četrās daļās. Viņš saka, ka vilciens uz ostu ejot arī rīt.",
+        "headline": "SŪTNIS AIZBRAUC",
+        "body": "Ko viņš atveda, nerakstām. Ko viņš aizveda, tas bija „nē”."
+      }
+    ],
+    "variants": [
+      {
+        "id": "again",
+        "text": [
+          "Zviedru sūtnis ir atpakaļ. Viņš saka, ka koferi nemaz nebija izkravājis. Kopš tās reizes abās pusēs ir vairāk kapu, kokos mazāk lapu, un Maskavā kāds sācis rēķināt, cik tas viss maksā.",
+          "Karte ir tā pati, salocīta četrās daļās. Līnija tajā ievilkta tur, kur armijas stāv tagad, ar zīmuli, lai to var izdzēst. Viņi grib austrumus vai ostu, kas neaizsalst, un, ja jūs esat piespiesti pie sienas, tad abus."
+        ]
+      },
+      { "id": "autumn", "date": "1940. gada oktobris" },
+      {
+        "id": "estonia",
+        "voices": [
+          ["Armijas komandieris", "Man palikusi trešā daļa. Ja var kaut ko parakstīt, parakstiet."],
+          [
+            "Igaunijas sūtnis",
+            "Mēs parakstām stundu pēc jums. Mums piedāvā palikt par valsti un ielaist viņus visus. Es vēl prātoju, kura no abām lietām ir taisnība."
+          ]
+        ]
+      },
+      {
+        "id": "vidzeme",
+        "options": [
+          { "id": "east", "label": "Atdot Vidzemi un paturēt ostu" },
+          { "id": "both", "label": "Parakstīt: Vidzeme un osta" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "summer_august",
+    "title": "Tukšs krēsls",
+    "place": "Maskava, avīzes fotogrāfijā",
+    "date": "1940. gada augusts",
+    "text": [
+      "Maskavā lielā zālē uzņem jaunas republikas. Lietuva jau ir uzņemta, visi piecēlās. Pirmajā rindā stāv krēsls ar zīmīti „Latvija”. Fotogrāfam lūdza to neuzņemt. Viņš uzņēma.",
+      "Pie mums joprojām ir fronte. Trūkst vīru. Pēc trim nedēļām jāsākas skolai. Armijas komandieris lūdz pēdējo gadagājumu, un viņš lūdz klusi."
+    ],
+    "voices": [
+      ["Armijas komandieris", "Septiņpadsmitgadīgos es negribu. Es gribu tos, kam ir piecdesmit. Viņi prot gulēt grāvī."],
+      ["Kāda skolotāja", "Piektajā klasē ir divpadsmit skolēnu un viens granātas robs jumtā. Varam sākt."]
+    ],
+    "archive": "Lietuvu PSRS uzņēma 1940. gada 3. augustā, Latviju 5. augustā un Igauniju 6. augustā.",
+    "options": [
+      {
+        "id": "chair",
+        "label": "Nodrukāt bildi visā pirmajā lappusē",
+        "hint": "Vairāk nekā neviena runa. To pārdrukās arī citi.",
+        "result": "Bildi pārdrukā četrpadsmit valstīs. Čikāgā kāds galdnieks atsūta jautājumu, cik šis krēsls ir augsts.",
+        "headline": "MŪSU VIETA IR TUKŠA",
+        "body": "Lūdzam to pie mums nenest. Mums ir uz kā sēdēt."
+      },
+      {
+        "id": "school",
+        "label": "2. septembrī sākt skolu",
+        "hint": "Kas sāk mācību gadu, tas domā to arī beigt.",
+        "result": "Zvana ar roku. Pirmajā stundā ir ģeogrāfija, un skolotāja sāk ar jūru, jo tā nav mainījusies.",
+        "headline": "SKOLAS SĀKAS",
+        "body": "Pirmdien deviņos. Līdzi jāņem penālis un, kam ir, ķivere."
+      },
+      {
+        "id": "last",
+        "label": "Iesaukt pēdējos",
+        "hint": "Piecdesmitgadīgie. Aiz viņiem vairs nav neviena.",
+        "result": "Viņi atnāk ar savām karotēm. Daži atnāk ar savām 1919. gada šautenēm, un tās strādā.",
+        "public": {
+          "head": "PIECDESMITGADĪGIE",
+          "quiet": true,
+          "body": "Pasta priekšā pulcējas kungi labos zābakos. Uz jautājumu, kurp, viņi atbild: turpat, kur toreiz."
+        }
+      }
+    ]
+  },
+  {
+    "id": "summer_end",
+    "title": "Neviens neatnāca",
+    "place": "Rīga",
+    "date": "1940. gada oktobris",
+    "text": [
+      "Četrus mēnešus katru rītu kāds no ārzemēm zvanīja uz Rīgu, lai pārbaudītu, vai tā atbild. Neviens neatnāca ar zīmuli. Viņi atnāca vēlreiz, ar visu, kas bija palicis pāri no Rumānijas, un otrdien mums beidzās šāviņi.",
+      "Tiltus uzspridzināja četros. Pa logu redz dūmus un tiem priekšā, pavisam skaidri, trīs zvaigznes. Ilgāk uz šā krasta neviens nav izturējis. Šonakt tas nepalīdz."
+    ],
+    "voices": [["Armijas komandieris", "Teicu viņiem, lai iet mājās. Viņi teica: vispirms savāksim kritušos."]],
+    "archive": "Tā nenotika. Neviena no trim Baltijas valstu armijām 1940. gadā nesaņēma pavēli pretoties.",
+    "options": [
+      {
+        "id": "end",
+        "label": "Nosūtīt sūtniecībām pēdējo telegrammu",
+        "hint": "Lai viņi to uzzina no jums, nevis no Maskavas.",
+        "result": "Tajā ir desmit vārdu. Telegrāfists tos aiz ieraduma saskaita un maksu neprasa.",
+        "headline": "RĪGA IR KRITUSI",
+        "body": "Rīt šī avīze neiznāks."
+      },
+      {
+        "id": "road",
+        "label": "Vēl vienu nakti turēt ceļu uz Ventspili",
+        "hint": "Kuģos ir vieta. Tiem, kas turēs ceļu, vietas nebūs.",
+        "result": "Līdz rītam iziet trīsdesmit viens kuģis un visas laivas, kas peld. Uz mola kāds līdz pēdējam brīdim atzīmē vārdus sarakstā. Savējo viņš ieraksta beigās un paliek.",
+        "headline": "RĪGA IR KRITUSI",
+        "body": "Ceļš uz Ventspili ir vaļā līdz rītam. Rīt šī avīze neiznāks."
       }
     ]
   },
@@ -4311,6 +4715,13 @@
           "Kaimiņiem bijušas vēlēšanas. Bija viens saraksts, un par to esot bijuši gandrīz visi: vienā valstī 92,8 procenti, otrā 99,2. Augustā abas lūgs, lai tās uzņem Padomju Savienībā, un tās uzņems.",
           "Katru nakti no igauņu salām nāk laivas un no Lietuvas caur mežu ļaudis. Daži igauņi ir tajos pašos mēteļos, kuros februārī kopā ar jums turēja ziemeļus. Viņi cīnījās tāpat kā jūs. Viņi parakstīja tāpat kā jūs. Tikai atdeva nepareizo ostu."
         ]
+      },
+      {
+        "id": "summer",
+        "text": [
+          "Lietuvā un Igaunijā ir bijušas vēlēšanas. Bija viens saraksts, un gandrīz visi esot bijuši par to: 99,2 procenti vienā valstī un 92,8 otrā. Augustā abas lūgs, lai viņas uzņem Padomju Savienībā, un viņas uzņems.",
+          "Katru nakti no Igaunijas salām nāk laivas. Dažiem mugurā ir tie paši mēteļi, kuros viņi vēl nesen turēja ziemeļus kopā ar jums. Viņi cīnījās tāpat kā jūs. Parakstīja tāpat kā jūs. Tikai viņiem nebija, ko atdot, izņemot visu."
+        ]
       }
     ]
   },
@@ -4578,6 +4989,13 @@
           "Berlīnē ar lielu delegāciju ieradies padomju ārlietu komisārs. Divas dienas viņš runā ar reihu, pēdējā laikā pagrabā, jo ieradušies arī briti. Runa ir par pasaules dalīšanu. Kaut kad otrajā dienā viņš teiks, ka ir divas valstis, kas pagājušajā ziemā iesāktas un nav pabeigtas: Somija un Latvija.",
           "Ko atbildēs, tas atkarīgs no tā, kas sešos gados teikts, pārdots un nosūtīts, un no tā, kas kopš marta atdots un atteikts. Laika pietiek vienai telegrammai."
         ]
+      },
+      {
+        "id": "summer",
+        "text": [
+          "Padomju ārlietu ministrs ar lielu delegāciju ieradies Berlīnē. Divas dienas viņš runā ar Reihu, pēdējā laikā pagrabā, jo bija atlidojuši arī briti. Runa ir par pasaules dalīšanu. Kaut kad otrajā dienā viņš teiks, ka ir divas valstis, kas šogad iesāktas un nav pabeigtas: Somija un Latvija.",
+          "Ko viņam atbildēs, būs atkarīgs no tā, kas sešos gados pateikts, pārdots un nosūtīts, un no tā, cik dārga viņiem bija šī vasara. Laika ir vienai telegrammai."
+        ]
       }
     ]
   },
@@ -4719,6 +5137,14 @@
           ]
         ],
         "options": [{ "id": "fight", "hint": "Kopš marta viņi gaida, zābakus nenovilkuši." }]
+      },
+      {
+        "id": "summer",
+        "text": [
+          "Berlīnē jautāja par Somiju un tad par jums. Bija klusuma brīdis. Par Somiju namatēvs teica, ka viņam vajadzīgs niķelis. Par jums viņš neteica neko, un tā to arī pierakstīja.",
+          "Šonakt viņi atnāca pa tiem pašiem ceļiem, kur vasarā. Līgumu neviens nepiemin. Ierakumos, kurus nepaspēja aizbērt, ir sniegs, un šoreiz sarakstā nav neviena cita. Jums bija daži miera mēneši. Rudzi tikko bija iesēti no jauna."
+        ],
+        "options": [{ "id": "fight", "hint": "Kopš vasaras viņi gaida, zābakus nenovilkuši." }]
       }
     ]
   },

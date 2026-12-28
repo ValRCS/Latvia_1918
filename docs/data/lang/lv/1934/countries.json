@@ -208,6 +208,16 @@
         "envoy": "Pievilkt Kauņu tuvāk kopīgai politikai. Viena tai jau ir, ar kādu citu.",
         "envoyWin": "Jums saka, ka jūs esat brāļi. Gaitenī kāds stāv, tāpēc to saka klusu.",
         "envoyLose": "Viņi labprāt parādītu Viļņu. Par citu labprāt nerunātu."
+      },
+      {
+        "id": "plan",
+        "use": "Draudzīga Lietuva mazliet skaitās Maskavas aprēķinā 1939. gada rudenim. Ja abiem štābiem būs plāns (Projekti), tā var skaitīties vēlreiz, kādu nakti."
+      },
+      {
+        "id": "fighting",
+        "offers": "Slēgti dienvidi",
+        "use": "Kamēr tā cīnās, no dienvidiem pie jums neviens netiek.",
+        "about": "Tā atteica vienu dienu pirms jums. Viļņā ir barikādes, Kauņā ir prezidents, kurš nav aizbraucis. Cik ilgi, neviens nejautā."
       }
     ]
   },
@@ -344,6 +354,10 @@
         "envoy": "Stikli ir saslaucīti. Ir jauns sūtnis, un viņam ir jauns pavārs.",
         "envoyWin": "Viņš saka, ka Maskava ļoti cienot katru, kas līgumu tur. Jūs atbildat, ka savējo turat atvilktnē, kuru nevar aizslēgt.",
         "envoyLose": "Viņš jums parāda filmu par traktoriem. Pēc tam jautā, kā patika beigas."
+      },
+      {
+        "id": "summer",
+        "about": "Šovasar jūs ar to esat karojuši, un ir līgums. Tajā ir vairāk pantu nekā iepriekšējā. Iepriekšējais bija draudzības līgums."
       }
     ]
   }

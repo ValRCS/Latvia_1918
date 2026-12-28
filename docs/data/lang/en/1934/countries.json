@@ -214,6 +214,16 @@
         "envoy": "Bring Kaunas closer to a common policy. It has one already, with somebody else.",
         "envoyWin": "You are told that you are brothers. There is somebody in the corridor, so it is said quietly.",
         "envoyLose": "They would like to show you Vilnius. They would rather not talk about anything else."
+      },
+      {
+        "id": "plan",
+        "use": "A friendly Lithuania counts for a little in Moscow’s sum for the autumn of 1939. If the two staffs have a plan (Projects), it may count once more, some night."
+      },
+      {
+        "id": "fighting",
+        "offers": "A closed south",
+        "use": "As long as it fights, nobody gets at you from the south.",
+        "about": "It refused a day before you did. There are barricades in Vilnius, and in Kaunas a president who has not left. Nobody asks for how long."
       }
     ]
   },
@@ -353,6 +363,10 @@
         "envoy": "The glass has been swept up. There is a new ambassador, and he has a new cook.",
         "envoyWin": "He says that Moscow has great respect for anybody who keeps a treaty. You say that you keep yours in a drawer that does not lock.",
         "envoyLose": "He shows you a film about tractors. Afterwards he asks what you thought of the ending."
+      },
+      {
+        "id": "summer",
+        "about": "This summer you have fought it, and there is a treaty. It has more articles than the last one. The last one was a treaty of friendship."
       }
     ]
   }

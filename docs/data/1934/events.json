@@ -858,6 +858,7 @@
     ],
     "variants": [
       { "id": "open", "if": ["date", ">=", "1939-10"], "options": [{ "id": "bargain" }] },
+      { "id": "inside", "if": ["date", ">=", "1939-10"], "options": [{ "id": "sign" }, { "id": "betray" }] },
       { "id": "called", "if": ["callup", ">=", 1], "options": [{ "id": "consult" }] }
     ]
   },
@@ -1884,7 +1885,7 @@
     "window": ["1940-08", "1940-09"],
     "priority": 82,
     "ministry": "finance",
-    "if": ["flag.peace", "==", true],
+    "if": [["flag.peace", "==", true], ["flag.summer", "!=", true]],
     "options": [
       {
         "id": "sign",
@@ -1987,9 +1988,10 @@
         ],
         "weight": 100
       },
-      { "id": "resist", "shows": "june", "effects": [["fn", "honour", 1], ["fn", "stand"]] },
+      { "id": "resist", "shows": "june", "also": "summer", "effects": [["fn", "honour", 1], ["fn", "stand"]] },
       { "id": "berlin", "shows": "berlin", "effects": [["recog", -3], ["fn", "askBerlin"]] }
-    ]
+    ],
+    "variants": [{ "id": "summer", "if": ["date", ">=", "1940-06"], "options": [{ "id": "resist" }] }]
   },
   {
     "id": "june16_s",
@@ -1999,9 +2001,10 @@
     "options": [
       { "id": "speakno", "shows": "house", "effects": [["fn", "honour", 3], ["fn", "rollcall", "no"]] },
       { "id": "speakyes", "shows": "house", "effects": [["fn", "honour", -1], ["fn", "rollcall", "yes"]] },
-      { "id": "resist", "shows": "june", "effects": [["fn", "honour", 1], ["fn", "stand"]] },
+      { "id": "resist", "shows": "june", "also": "summer", "effects": [["fn", "honour", 1], ["fn", "stand"]] },
       { "id": "berlin", "shows": "berlin", "effects": [["recog", -3], ["trust", -5], ["fn", "askBerlin"]] }
-    ]
+    ],
+    "variants": [{ "id": "summer", "if": ["date", ">=", "1940-06"], "options": [{ "id": "resist" }] }]
   },
   {
     "id": "rollcall_no",
@@ -2058,6 +2061,166 @@
     ]
   },
   {
+    "id": "kaunas_night",
+    "called": true,
+    "window": ["1940-06", "1940-06"],
+    "personal": true,
+    "options": [
+      { "id": "word", "effects": [["people", 1], ["fn", "honour", 1]] },
+      { "id": "calm", "effects": [["candour", 1], ["law", 1]] }
+    ],
+    "variants": [
+      {
+        "id": "stood",
+        "if": ["flag.lithuania", "==", "stood"],
+        "options": [
+          { "id": "word", "effects": [["people", 3], ["rel.lithuania", 10], ["mood.army", 4], ["fn", "honour", 1]] },
+          { "id": "calm", "effects": [["lines", 3], ["men", 1]] }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "summer_first",
+    "called": true,
+    "window": ["1940-06", "1940-06"],
+    "personal": true,
+    "options": [
+      {
+        "id": "border",
+        "effects": [["=", "flag.mainFront", "latgale"], ["fn", "spirit", 3], ["people", 3], ["men", -2], ["fn", "firstBlow"]],
+        "weight": 100
+      },
+      {
+        "id": "river",
+        "effects": [["=", "flag.mainFront", "riga"], ["lines", 6], ["people", -2], ["fn", "spirit", 1], ["fn", "firstBlow"]],
+        "weight": 100
+      },
+      {
+        "id": "north",
+        "show": ["estonia", "!=", "fighting"],
+        "effects": [["=", "flag.mainFront", "vidzeme"], ["men", 2], ["arms", 1], ["fn", "spirit", 1], ["fn", "firstBlow"]],
+        "weight": 100
+      }
+    ],
+    "variants": [
+      {
+        "id": "latgale",
+        "if": ["region.latgale", "!=", "LV"],
+        "options": [
+          {
+            "id": "border",
+            "effects": [["=", "flag.mainFront", "vidzeme"], ["fn", "spirit", 3], ["people", 3], ["men", -2], ["fn", "firstBlow"]]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "summer_day7",
+    "called": true,
+    "window": ["1940-06", "1940-06"],
+    "personal": true,
+    "options": [
+      {
+        "id": "ships",
+        "effects": [["=", "flag.gold", "safe"], ["flag.ships", true], ["flag.powers", true], ["recog", 5], ["people", -3], ["fn", "honour", 1]],
+        "weight": 92
+      },
+      { "id": "names", "effects": [["people", 5], ["fn", "spirit", 3], ["fn", "honour", 2]], "weight": 98 },
+      { "id": "world", "effects": [["recog", 12], ["rel.sweden", 6], ["rel.finland", 4], ["fn", "honour", 1]], "weight": 94 }
+    ],
+    "variants": [
+      { "id": "cut", "if": ["region.latgale", "!=", "LV"] },
+      { "id": "estonia", "if": ["estonia", "==", "fighting"] }
+    ]
+  },
+  {
+    "id": "summer_july",
+    "window": ["1940-07", "1940-07"],
+    "priority": 88,
+    "if": ["summer", "==", true],
+    "options": [
+      { "id": "hay", "effects": [["farms", 4], ["people", 4], ["mood.farmers", 8], ["men", -3]], "weight": 60 },
+      { "id": "shells", "effects": [["arms", 7], ["people", -2], ["fn", "spirit", 1]] },
+      { "id": "doctors", "effects": [["men", 4], ["people", 2], ["fn", "spirit", 2], ["fn", "honour", 1]] }
+    ]
+  },
+  {
+    "id": "summer_note",
+    "window": ["1940-07", "1940-10"],
+    "again": 1,
+    "priority": 97,
+    "personal": true,
+    "if": [["summer", "==", true], ["flag.note", "==", true]],
+    "options": [
+      {
+        "id": "lease",
+        "show": ["had.kurzeme", "==", true],
+        "if": { "any": [["terms", ">=", 3], ["cancede", "!=", true]] },
+        "effects": [["fn", "peace", "lease"], ["people", 2], ["recog", 6], ["law", 2]],
+        "weight": 100
+      },
+      {
+        "id": "east",
+        "show": ["cancede", "==", true],
+        "if": { "any": [["terms", ">=", 2], ["had.kurzeme", "!=", true]] },
+        "effects": [["fn", "peace", "east"], ["people", -5], ["fair", -3], ["recog", 8]],
+        "weight": 100
+      },
+      {
+        "id": "both",
+        "show": ["terms", "==", 1],
+        "if": [["cancede", "==", true], ["had.kurzeme", "==", true]],
+        "effects": [["fn", "peace", "both"], ["people", -8], ["fair", -3], ["men", -2], ["recog", 8]],
+        "weight": 100
+      },
+      {
+        "id": "on",
+        "show": ["date", "<", "1940-10"],
+        "effects": [["=", "flag.note", false], ["fn", "spirit", 2], ["people", -2], ["fn", "honour", 1]],
+        "weight": 90
+      }
+    ],
+    "variants": [
+      { "id": "again", "if": ["done.summer_note", "!=", false] },
+      { "id": "autumn", "if": ["date", ">=", "1940-10"] },
+      { "id": "estonia", "if": ["estonia", "==", "fighting"] },
+      { "id": "vidzeme", "if": ["had.latgale", "!=", true], "options": [{ "id": "east" }, { "id": "both" }] }
+    ]
+  },
+  {
+    "id": "summer_august",
+    "window": ["1940-08", "1940-09"],
+    "priority": 86,
+    "if": ["summer", "==", true],
+    "options": [
+      { "id": "chair", "effects": [["recog", 8], ["people", 3], ["fn", "honour", 1]], "weight": 84 },
+      { "id": "school", "effects": [["people", 5], ["schools", 3], ["fn", "spirit", 2]], "weight": 70 },
+      { "id": "last", "effects": [["men", 7], ["people", -5], ["fn", "honour", -1], ["fn", "spirit", 1]] }
+    ]
+  },
+  {
+    "id": "summer_end",
+    "window": ["1940-10", "1940-11"],
+    "priority": 98,
+    "personal": true,
+    "if": [["summer", "==", true], ["flag.note", "!=", true]],
+    "options": [
+      {
+        "id": "end",
+        "effects": [["recog", 8], ["law", 3], ["flag.protested", true], ["fn", "honour", 2], ["fn", "lastDays"]],
+        "weight": 100
+      },
+      {
+        "id": "road",
+        "show": ["region.kurzeme", "==", "LV"],
+        "effects": [["flag.dead", 1.5], ["flag.ships", true], ["flag.powers", true], ["recog", 4], ["fn", "honour", 2], ["fn", "lastDays"]],
+        "weight": 100
+      }
+    ]
+  },
+  {
     "id": "june_held",
     "called": true,
     "window": ["1940-06", "1940-06"],
@@ -2109,7 +2272,7 @@
   {
     "id": "riga_falls",
     "called": true,
-    "window": ["1939-10", "1940-06"],
+    "window": ["1939-10", "1940-10"],
     "personal": true,
     "options": [
       { "id": "end", "effects": [["recog", 6], ["law", 3], ["flag.protested", true], ["fn", "honour", 1]], "weight": 100 }
@@ -2159,6 +2322,7 @@
     "id": "nextdoor",
     "window": ["1940-07", "1940-07"],
     "priority": 90,
+    "if": ["war", "!=", true],
     "options": [
       {
         "id": "in",
@@ -2180,13 +2344,17 @@
         "effects": [["rel.russia", 8], ["recog", -9], ["law", -7], ["fair", -5], ["people", -4], ["fn", "honour", -3]]
       }
     ],
-    "variants": [{ "id": "estonia", "if": [["flag.peace", "==", true], ["flag.estonia", "==", "stood"]] }]
+    "variants": [
+      { "id": "estonia", "if": [["flag.peace", "==", true], ["flag.estonia", "==", "stood"]] },
+      { "id": "summer", "if": [["flag.summer", "==", true], ["flag.estonia", "==", "stood"]] }
+    ]
   },
   {
     "id": "envoys",
     "window": ["1940-08", "1940-09"],
     "priority": 84,
     "ministry": "foreign",
+    "if": ["war", "!=", true],
     "options": [
       {
         "id": "print",
@@ -2202,6 +2370,7 @@
     "window": ["1940-08", "1940-09"],
     "priority": 80,
     "ministry": "foreign",
+    "if": ["war", "!=", true],
     "options": [
       {
         "id": "yes",
@@ -2236,6 +2405,7 @@
     "id": "askagain",
     "window": ["1940-08", "1940-09"],
     "priority": 76,
+    "if": ["war", "!=", true],
     "options": [
       { "id": "trains", "effects": [["rel.russia", 4], ["trade", 1], ["people", -2], ["law", 1]] },
       { "id": "commission", "print": true, "effects": [["rel.russia", -2], ["mood.officials", 4], ["law", 2], ["recog", 1]] },
@@ -2331,7 +2501,10 @@
       { "id": "moscow", "shows": "november", "effects": [["rel.russia", 8], ["stake", -2], ["fn", "novemberDraw"]] },
       { "id": "world", "shows": "november", "effects": [["recog", 8], ["law", 2], ["fn", "honour", 1], ["fn", "novemberDraw"]] }
     ],
-    "variants": [{ "id": "peace", "if": ["flag.peace", "==", true] }]
+    "variants": [
+      { "id": "peace", "if": ["flag.peace", "==", true] },
+      { "id": "summer", "if": ["flag.summer", "==", true] }
+    ]
   },
   {
     "id": "december_free",
@@ -2389,7 +2562,10 @@
         "weight": 100
       }
     ],
-    "variants": [{ "id": "peace", "if": ["flag.peace", "==", true], "options": [{ "id": "fight" }] }]
+    "variants": [
+      { "id": "peace", "if": ["flag.peace", "==", true], "options": [{ "id": "fight" }] },
+      { "id": "summer", "if": [["flag.peace", "==", true], ["flag.summer", "==", true]], "options": [{ "id": "fight" }] }
+    ]
   },
   {
     "id": "midnight",

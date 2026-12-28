@@ -1,6 +1,6 @@
 # Plan for 0.9.4 and 0.9.5: an army that counts, and a table that one can leave
 
-Status: **0.9.4 is built and published**, 28 December 2026: [what came of it](#results-of-094). 0.9.5 is agreed and not yet built. Valdis accepted all recommendations the same day and made one of them stricter: [what he decided](#what-valdis-decided). It follows from the [playtest of chapter 3 in 0.9.2](playtests/2026-12-28-valdis-0.9.2-chapter-3.md).
+Status: **both are built**, 28 December 2026: [results of 0.9.4](#results-of-094), [results of 0.9.5](#results-of-095). Valdis accepted all recommendations the same day and made one of them stricter: [what he decided](#what-valdis-decided). It follows from the [playtest of chapter 3 in 0.9.2](playtests/2026-12-28-valdis-0.9.2-chapter-3.md).
 
 **In short**
 
@@ -207,7 +207,7 @@ Measured with `tools/simulate-1934.mjs`, before and after:
 
 1. ~~**0.9.4:** A to H.~~ Done on 28 December 2026: [results](#results-of-094).
 2. **He plays from September 1939 again,** if possible with the same campaign.
-3. **0.9.5:** I to N. New rules, about eight new dispatches in two languages, endings, and a new measurement.
+3. ~~**0.9.5:** I to N.~~ Done on 28 December 2026: [results](#results-of-095).
 4. **Later:** [an economy that matters](economy-notes.md), and the strategy guide.
 
 ## Results of 0.9.4
@@ -255,6 +255,64 @@ Between 10 and 20% it is too kind (4% held). In the bands between 50 and 80% the
 - The new pages in Chrome, in Latvian, 390 and 1366 points wide. Nothing is cut off, and there are no errors.
 
 **Not checked:** a real telephone, and signing in to Google Drive in the game. Nothing in saving was changed. The Latvian needs his eye, above all “Pildspalva” and “Cik ilgi?”.
+
+## Results of 0.9.5
+
+Everything from I to N is in the game, in both languages: the summer war in four blows, seven new dispatches, the plan with Kaunas, endings that count the weeks, and garrisons that weigh 18 and 34 points in June instead of 4 and 10.
+
+**What differs from the plan:**
+
+- **The last night has two answers.** If nobody has come to sign by October, one can end it, or hold the road to Ventspils for one more night so that ships get out. The plan had only the ending.
+- **The envoy comes back.** Whoever answers “fight on” may see him again, with the line where the armies stand by then.
+- **A few soldiers inside weigh less in the war itself** than the trial had assumed, and as much in Moscow’s sum. With the weights of the trial the tiny chance had become none at all.
+- **The first page in the Kremlin now says what a signature means:** when they come with the next question, they will be sitting in the house already, and behind the army.
+
+**What the page says in June.** Beside the order to resist stand two chances: that the army is still there after a week, and that there is a peace before October. For an army nearly at its best (95 men, 83 guns, 85 fortifications, mood 65):
+
+| | Still there after a week | A peace |
+| --- | --- | --- |
+| Nobody inside, Estonia fighting too | 98% | **23%** |
+| Nobody inside, alone | 66% | 3% |
+| A few inside, alone | 42% | **0.6%** |
+| 25,000 inside, alone | 4% | **0%** |
+
+With Lithuania and good friends in the north as well, his own campaign reached about 25%. **A third is the ceiling,** because Moscow never wants to sign with more than 15% in a blow, and 7.5% at the end of June.
+
+**What happened when automatic players fought:**
+
+| | Wars in June | A peace |
+| --- | --- | --- |
+| 25,000 inside | 356 | none |
+| A few inside | 359 | none |
+| Nobody inside, ways 1 and 2 | 406 | 14% |
+
+Automatic players never have an army as good as his. So the tiny chance is worked out from the rules, and has not been seen to happen.
+
+**Balance.** 400 campaigns for each kind of player:
+
+| Independent | Leader, 0.9.4 | 0.9.5 | Saeima, 0.9.4 | 0.9.5 | Limit |
+| --- | --- | --- | --- | --- | --- |
+| At random | 0% | 0.5% | 0% | 0.3% | 0% |
+| As in history | 0% | 0% | 0% | 0.3% | 0% |
+| Sensibly, without a plan | 5% | 5% | 6% | 9% | 3 to 10% |
+| Guns only | 1% | 2% | 7% | 7% | |
+| Way 1, together | 46% | 39% | 41% | 38% | at least 20% |
+| Way 2, nobody to sign | 30% | 28% | 13% | **22%** | at least 20% |
+| Way 3, two buyers | 28% | 22% | 21% | 25% | at least 20% |
+| Ways 1 and 2 mixed | 49% | **52%** | 39% | 34% | at most 55% |
+
+- **How they get there has changed.** Nearly everybody who stays free now refused in October. Of those who let anybody in, whether a few or 25,000, fewer than 1% stay free (a few in 0.9.3: up to 42%).
+- **At random and as in history it is one or two campaigns in 400,** not quite the 0% that was agreed.
+- **To keep the limits, four more weights moved:** the moment of October from 50 to 52 and of June from 44 to 46, and Berlin’s stake counts 21 in October and 6 in June.
+- The automatic players were taught the new rules: they refuse in October if the page gives them more than about one chance in three.
+
+**Checked**
+
+- 199 tests, seven of them new: a war always ends in a peace or a defeat; a peace never leaves Latvia whole and without guests; the chances on the page are those in the war; who fights beside you closes a side of the map; campaigns under older rules have the June that they had.
+- His file from June 1940 replays word for word.
+- His campaign taken back to October 1939 and played into a summer war, in Latvian: every dispatch read, and eight pages opened in Chrome at 1366 points and six at 390. The first week was played by mouse. Nothing is cut off, and there are no errors.
+
+**Not checked:** a real telephone, and signing in to Google Drive. Nobody has played it yet. The Latvian needs his eye, above all “Pirmdiena”, “Septītā diena” and “Zīmulis no Stokholmas”.
 
 ## Sources
 

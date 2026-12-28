@@ -1709,6 +1709,19 @@
         "options": [{ "id": "bargain", "hint": "Over how many, where, and until when. You can still sign or refuse afterwards." }]
       },
       {
+        "id": "inside",
+        "options": [
+          {
+            "id": "sign",
+            "hint": "As offered: twenty-five thousand, on the coast, “for the duration”. When they come with the next question, they will be sitting in the house already, and behind the army."
+          },
+          {
+            "id": "betray",
+            "hint": "They said no on Thursday. You would be saying yes on their behalf. And next time they will be sitting in the house already, behind your army."
+          }
+        ]
+      },
+      {
         "id": "called",
         "options": [
           {
@@ -3894,6 +3907,17 @@
         "hint": "They have bought a great deal of butter. If nobody answers, there will be no time for anything else.",
         "result": "The call is put through at six. You are asked to wait. There is music on the line."
       }
+    ],
+    "variants": [
+      {
+        "id": "summer",
+        "options": [
+          {
+            "id": "resist",
+            "hint": "It will be war, and it will almost certainly end badly. The question is how long it takes, and what can be done in the meantime. Thousands will be killed."
+          }
+        ]
+      }
     ]
   },
   {
@@ -3935,6 +3959,17 @@
         "label": "Ring Berlin first",
         "hint": "They have bought a great deal of butter. If nobody answers, there will be no time for anything else.",
         "result": "The call is put through at six. You are asked to wait. There is music on the line. In the hall a hundred people are waiting too."
+      }
+    ],
+    "variants": [
+      {
+        "id": "summer",
+        "options": [
+          {
+            "id": "resist",
+            "hint": "It will be war, and it will almost certainly end badly. The question is how long it takes, and what can be done in the meantime. Thousands will be killed."
+          }
+        ]
       }
     ]
   },
@@ -4070,6 +4105,384 @@
           "headline": "HARBOUR OCCUPIED",
           "body": "The government has protested."
         }
+      }
+    ]
+  },
+  {
+    "id": "kaunas_night",
+    "title": "Kaunas, until the morning",
+    "place": "Kaunas, by telephone",
+    "date": "15 June 1940, seven in the morning",
+    "text": [
+      "All night President Smetona asked for one thing: a few shots at least, so that nobody could say afterwards that it had been voluntary. Some of the ministers were with him. The others looked at the table, and so did the generals.",
+      "The plan that you had written together was lying there, with the seals of both countries. At seven in the morning Lithuania accepted. The President is packing."
+    ],
+    "voices": [["Envoy in Kaunas", "He asked me how far it was to the border. I said: which one?"]],
+    "archive": "The Lithuanian government accepted the Soviet ultimatum on the morning of 15 June 1940. President Antanas Smetona had asked for resistance, if only a token one, and some ministers supported him. The majority and the army command were against it. He left the country the same day.",
+    "options": [
+      {
+        "id": "word",
+        "label": "Thank the President",
+        "hint": "He wanted to. Somebody should write that down.",
+        "result": "He says that it was nothing, and means it. Then he asks whether it is light yet where you are.",
+        "public": {
+          "head": "A CALL FROM KAUNAS",
+          "body": "It lasted four minutes. The Castle says that they spoke about the weather. The weather in Kaunas is said to be clear."
+        }
+      },
+      {
+        "id": "calm",
+        "label": "Write into the plan that the south is open",
+        "hint": "Somebody will find out soon. Better that your staff should be the first.",
+        "result": "The chief of staff takes the blue pins out of the map. He puts them into a box one by one, and keeps the box in his pocket.",
+        "public": {
+          "head": "THE MAP",
+          "body": "They are cleaning the windows at army headquarters. The map on the wall has been turned round, so that it does not fade."
+        }
+      }
+    ],
+    "variants": [
+      {
+        "id": "stood",
+        "text": [
+          "All night President Smetona asked for one thing: a few shots at least, so that nobody could say afterwards that it had been voluntary. At four in the morning a general stood up. There was a plan with Latvia, he said, and he would be ashamed to leave it in a drawer.",
+          "At seven in the morning Lithuania refused. Two weeks, they say, perhaps three. As long as they hold, nobody will get at you from the south."
+        ],
+        "voices": [
+          [
+            "Envoy in Kaunas",
+            "Yesterday they were arguing about who owned the tramway in Vilnius. This morning they are building a barricade there. Out of the tramway."
+          ]
+        ],
+        "archive": "This did not happen. The Lithuanian government accepted the ultimatum on the morning of 15 June 1940. President Antanas Smetona had asked for resistance, if only a token one, and some ministers supported him. The majority and the army command were against it.",
+        "options": [
+          {
+            "id": "word",
+            "label": "Say it on the wireless, in both languages",
+            "hint": "So that our own people know that they are not alone.",
+            "result": "The announcer has never spoken Lithuanian before. In Kaunas they say that it was just good enough to be understood, and just bad enough to make one weep.",
+            "public": {
+              "head": "LITHUANIA HAS REFUSED",
+              "body": "The news was read twice, the second time in Lithuanian. Afterwards there was music, and it was not cheerful, but it was loud."
+            }
+          },
+          {
+            "id": "calm",
+            "label": "Send them a train of shells and say nothing",
+            "hint": "They will understand. Nobody else needs to.",
+            "result": "The train leaves without a timetable. The driver says that he knows the way: his sister lives there.",
+            "public": {
+              "head": "A TRAIN NOT IN THE TIMETABLE",
+              "body": "The morning train to the south left two hours early and without passengers. The railway apologises."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "summer_first",
+    "title": "Monday",
+    "place": "Army headquarters",
+    "date": "17 June 1940, four in the morning",
+    "text": [
+      "They are coming by every road that leads here from over there, and there is so much noise in the air that one has to shout into the telephone. There is no wind band this time. In a week it is Midsummer, and by the look of it they mean to be done before then.",
+      "The general lays a pencil on the map. In one place we can be strong, he says. In two we can be there."
+    ],
+    "voices": [
+      ["Commander of the army", "If we last a week, somebody will begin to ask why. I have no other strategy."],
+      ["A telephone operator", "The border answers every ten minutes. I have asked them to ring even if there is nothing to say."]
+    ],
+    "archive": "This did not happen. On 17 June 1940 the Red Army entered without resistance. About 435,000 men and more than 3,000 tanks had been made ready against the three Baltic states. Most historians think that by then it was too late to resist.",
+    "options": [
+      {
+        "id": "border",
+        "label": "Stand on the border",
+        "hint": "For every village. Everybody will understand that. But if they break through there, they will drive on.",
+        "result": "They stand between the lakes and the rye. On the first day two tanks drive into a lake. On the map there was a road there. The map was ours.",
+        "headline": "WAR",
+        "body": "At four this morning. The army has been ordered to resist, and is resisting."
+      },
+      {
+        "id": "river",
+        "label": "Fall back to the Daugava and hold Rīga",
+        "hint": "Land can be got back. An army cannot.",
+        "result": "The bridges are blown up according to the timetable. At the last one somebody asks for five minutes: there are cows still coming over it.",
+        "headline": "WAR",
+        "body": "At four this morning. The army is going back to the river, and that is according to plan. Please tell the neighbours."
+      },
+      {
+        "id": "north",
+        "label": "Stand in the north",
+        "hint": "They are in Estonia already, and there is a good road from there to Rīga.",
+        "result": "All the lime trees along twenty kilometres of the northern road are sawn down. They had been planted by schoolchildren. Schoolchildren are sawing, too.",
+        "headline": "WAR",
+        "body": "At four this morning. They are coming from the north as well. There they were expected."
+      }
+    ],
+    "variants": [
+      {
+        "id": "latgale",
+        "options": [
+          {
+            "id": "border",
+            "label": "Stand where the border is now",
+            "result": "They stand along the river and the rye. On the first day two tanks drive into a bog. On the map there was a road there. The map was ours."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "summer_day7",
+    "title": "The seventh day",
+    "place": "The front",
+    "date": "23 June 1940, Midsummer Eve",
+    "text": [
+      "It was all to be over by today. They had said so and, to be honest, so had our own staff. There was a bridge that did not go up, and a battalion that did not know that it was surrounded. It rained for three days.",
+      "There is still an army. Tonight somebody on your side has lit a bonfire, and after a while somebody lights one on the other side, too. Tomorrow they will begin again, and there will be more of them. But tonight there is singing."
+    ],
+    "voices": [["A nurse", "They are asking me what the date is. I tell them. They say: then we ought to sing."]],
+    "archive": "This did not happen. On 20 June 1940 a new government, chosen by Moscow, took office in Rīga.",
+    "options": [
+      {
+        "id": "ships",
+        "label": "Send away the gold, the ships and the seal",
+        "hint": "If we last, they will come back. If not, there will at least be those.",
+        "result": "Nine ships leave in the night, without lights. On the first of them are a minister with the seal, and a piano stool for which nobody will take responsibility.",
+        "headline": "THE SHIPS ARE AT SEA",
+        "body": "We do not print how many, or where to. Those who have somebody on board know."
+      },
+      {
+        "id": "names",
+        "label": "Read out the names of all the dead on the wireless",
+        "hint": "It will take all night. After that nobody will ask what for.",
+        "result": "The announcers change every hour. At about three one of them stops, reads one name again, and then goes on. It was his brother.",
+        "headline": "MIDSUMMER EVE",
+        "body": "The wireless read names from nine in the evening until four in the morning. The bonfires burned until the end."
+      },
+      {
+        "id": "world",
+        "label": "A telegram to Stockholm, Helsinki and Washington",
+        "hint": "Two words: still here. One day somebody will have to carry a paper to Moscow.",
+        "result": "In Stockholm they read it three times, and then ring up somebody who has carried a paper once before, in March.",
+        "headline": "STILL HERE",
+        "body": "That is the whole telegram. The telegraph office charged for ten words."
+      }
+    ],
+    "variants": [
+      {
+        "id": "cut",
+        "text": [
+          "It was all to be over by today. They had said so and, to be honest, so had our own staff. In the east their tanks are standing on our roads, and several of them will be standing there for a long time.",
+          "There is still an army. Tonight somebody on your side has lit a bonfire, and after a while somebody lights one on the other side, too. Tomorrow they will begin again, and there will be more of them. But tonight there is singing."
+        ]
+      },
+      {
+        "id": "estonia",
+        "voices": [
+          ["A nurse", "They are asking me what the date is. I tell them. They say: then we ought to sing."],
+          ["A voice from Tallinn", "We are still here as well. We are short of oak, and have used birch."]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "summer_july",
+    "title": "Rye",
+    "place": "Rīga",
+    "date": "July 1940",
+    "text": [
+      "It is thirty degrees, and the bombers come every day, because there are no clouds. The rye is ripe. Those who ought to be mowing it are lying at the edge of the field with rifles.",
+      "At the end of June Moscow took Bessarabia, and two divisions went there from our front. Three came in their place. There is one train a day, and you may load it with whatever you like."
+    ],
+    "voices": [
+      ["Commander of the army", "Shells. I said so yesterday, too."],
+      ["A farmer’s wife", "One can mow at night as well. If somebody would only tell me on which side our field is."]
+    ],
+    "archive": "It was not like this in Latvia. On 26 June 1940 Moscow sent Romania an ultimatum, and on 28 June began to occupy Bessarabia. On 14 and 15 July elections with a single list were held in the occupied Baltic states.",
+    "options": [
+      {
+        "id": "hay",
+        "label": "Let the men go to the rye for a week",
+        "hint": "By turns. The army eats the same bread as everybody else.",
+        "result": "They mow at night, with shaded lanterns. One company comes back at full strength, and with two hay ropes too many.",
+        "headline": "THE RYE IS IN",
+        "body": "Nearly all of it. The rest was mown by tanks, and not very neatly."
+      },
+      {
+        "id": "shells",
+        "label": "Shells",
+        "hint": "Everything else can be borrowed.",
+        "result": "The train is unloaded in forty minutes. In the last crate there are boots, all of them left ones. They are given out as well.",
+        "public": {
+          "head": "A TRAIN",
+          "quiet": true,
+          "body": "A long train came in during the night. It was unloaded faster than ever before. Owners of boots are asked to call for the right ones."
+        }
+      },
+      {
+        "id": "doctors",
+        "label": "Doctors, and a bed for everybody",
+        "hint": "Whoever knows that somebody will come for him stays longer.",
+        "result": "The hospital is set up in the opera house. The acoustics are good. So everybody whispers.",
+        "public": { "head": "AT THE OPERA", "quiet": true, "body": "No performances until further notice. Please bring sheets." }
+      }
+    ]
+  },
+  {
+    "id": "summer_note",
+    "title": "A pencil from Stockholm",
+    "place": "Rīga",
+    "date": "Summer 1940",
+    "text": [
+      "The Swedish envoy asks for five minutes and stays for three hours. Moscow has a great many divisions, but it also has Romania, the autumn, and a neighbour who has begun to draw new maps in Berlin. It would like to stop before somebody asks why it did not stop in June.",
+      "He has brought a map. They would give back nearly everything that they hold. They want the east, or a harbour that does not freeze, and if you have your back to the wall, then both. The Finns have lent their March treaty as a pattern. There is a coffee stain on it."
+    ],
+    "voices": [
+      ["Commander of the army", "I have a third of them left. If you can sign anything at all, sign it."],
+      ["The Swedish envoy", "I am only carrying it. But I am carrying it fast."]
+    ],
+    "archive": "This did not happen. Finland signed its peace in Moscow on 12 March 1940, and gave up about a tenth of its land and the lease of Hanko. Those talks had begun through Stockholm.",
+    "options": [
+      {
+        "id": "lease",
+        "label": "Lease them Liepāja and keep all the land",
+        "hint": "For thirty years. A fence, a few thousand men behind it, and all the rest go home.",
+        "result": "You sign it on a drum, because there is no table. Then you go and look for the general. He is asleep on the ground, with his cap over his eyes, and somebody has put a wreath of oak leaves beside him.",
+        "needs": "After such a summer they want land.",
+        "headline": "STILL HERE",
+        "body": "There will be a fence at Liepāja. In the rest of Latvia there will be peace. We print the names as they come in."
+      },
+      {
+        "id": "east",
+        "label": "Give up Latgale and keep the harbour",
+        "hint": "Everything else comes back. Hundreds of thousands will have ten days in which to choose.",
+        "result": "For ten days there are carts on the roads, with stoves on them, and icons, and a sheaf of rye that was not finished. In Rīga every family takes one in, and some take three.",
+        "needs": "That was the price a month ago. Now they want the east and the harbour.",
+        "headline": "STILL HERE",
+        "body": "All the flags are at half-mast. But there are flags."
+      },
+      {
+        "id": "both",
+        "label": "Sign: Latgale and the harbour",
+        "hint": "That is the price for an army that stands outside Rīga. The rest of the country comes back.",
+        "result": "You sign twice, once for the land and once for the harbour. The Swede turns to the window. The pen is his.",
+        "needs": "In the east there is nothing left to give.",
+        "headline": "STILL HERE",
+        "body": "All the flags are at half-mast. But there are flags."
+      },
+      {
+        "id": "on",
+        "label": "Fight on",
+        "hint": "The pencil may not come again. Or it may come with a better map.",
+        "result": "The Swede folds the map in four. He says that there is a train to the harbour tomorrow as well.",
+        "headline": "THE ENVOY HAS LEFT",
+        "body": "We do not print what he brought. What he took back was “no”."
+      }
+    ],
+    "variants": [
+      {
+        "id": "again",
+        "text": [
+          "The Swedish envoy is back. He says that he had not unpacked. Since the last time there are more graves on both sides, and fewer leaves on the trees, and in Moscow somebody has begun to count what this is costing.",
+          "The map is the same one, folded in four. On it the line has been drawn where the armies stand now, in pencil, so that it can be rubbed out. They want the east, or a harbour that does not freeze, and if you have your back to the wall, then both."
+        ]
+      },
+      { "id": "autumn", "date": "October 1940" },
+      {
+        "id": "estonia",
+        "voices": [
+          ["Commander of the army", "I have a third of them left. If you can sign anything at all, sign it."],
+          [
+            "The Estonian envoy",
+            "We sign an hour after you. We are offered that we may remain a state, and that we let them all in. I am still wondering which of the two is true."
+          ]
+        ]
+      },
+      {
+        "id": "vidzeme",
+        "options": [
+          { "id": "east", "label": "Give up Vidzeme and keep the harbour" },
+          { "id": "both", "label": "Sign: Vidzeme and the harbour" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "summer_august",
+    "title": "An empty chair",
+    "place": "Moscow, in a newspaper photograph",
+    "date": "August 1940",
+    "text": [
+      "In a great hall in Moscow new republics are being admitted. Lithuania is in already, and everybody stood up. In the first row there is a chair with a card on it that says “Latvia”. The photographer was asked not to take it. He took it.",
+      "Here there is still a front. There are not enough men. In three weeks school ought to begin. The commander of the army is asking for the last age groups, and he asks quietly."
+    ],
+    "voices": [
+      [
+        "Commander of the army",
+        "I do not want the seventeen-year-olds. I want the ones who are fifty. They know how to sleep in a ditch."
+      ],
+      ["A teacher", "In the fifth form there are twelve pupils and one shell hole in the roof. We can begin."]
+    ],
+    "archive": "The Soviet Union admitted Lithuania on 3 August 1940, Latvia on 5 August and Estonia on 6 August.",
+    "options": [
+      {
+        "id": "chair",
+        "label": "Print the picture over the whole of the first page",
+        "hint": "It says more than any speech. Others will print it, too.",
+        "result": "The picture is printed in fourteen countries. A joiner in Chicago writes to ask how high the chair is.",
+        "headline": "OUR SEAT IS EMPTY",
+        "body": "Please do not bring it here. We have something to sit on."
+      },
+      {
+        "id": "school",
+        "label": "Begin school on 2 September",
+        "hint": "Whoever begins a school year means to finish it.",
+        "result": "The bell is rung by hand. The first lesson is geography, and the teacher begins with the sea, because it has not changed.",
+        "headline": "SCHOOL BEGINS",
+        "body": "On Monday at nine. Pupils are to bring a pencil box and, where there is one, a helmet."
+      },
+      {
+        "id": "last",
+        "label": "Call up the last of them",
+        "hint": "The men of fifty. After them there is nobody.",
+        "result": "They come with their own spoons. Some come with their own rifles from 1919, and these work.",
+        "public": {
+          "head": "GENTLEMEN OF FIFTY",
+          "quiet": true,
+          "body": "Gentlemen in good boots are gathering outside the post office. When they are asked where they are going, they answer: the same place as last time."
+        }
+      }
+    ]
+  },
+  {
+    "id": "summer_end",
+    "title": "Nobody came",
+    "place": "Rīga",
+    "date": "October 1940",
+    "text": [
+      "Every morning for four months somebody abroad rang up Rīga to see whether it would answer. Nobody came with a pencil. They came once more, with everything that was left over from Romania, and on Tuesday we ran out of shells.",
+      "The bridges went up at four. From the window you can see the smoke, and in front of it, quite clearly, the three stars. Nobody on this shore has held out for longer. It does not help tonight."
+    ],
+    "voices": [["Commander of the army", "I told them to go home. They said: first we shall bring in the dead."]],
+    "archive": "This did not happen. None of the three Baltic armies was ordered to resist in 1940.",
+    "options": [
+      {
+        "id": "end",
+        "label": "Send a last telegram to the legations",
+        "hint": "So that they know from you, and not from Moscow.",
+        "result": "It has ten words. The operator counts them, out of habit, and does not charge you.",
+        "headline": "RĪGA HAS FALLEN",
+        "body": "This newspaper will not appear tomorrow."
+      },
+      {
+        "id": "road",
+        "label": "Hold the road to Ventspils for one more night",
+        "hint": "There is room on the ships. There will be none for those who hold the road.",
+        "result": "By morning thirty-one ships have left, and every boat that floats. On the mole somebody ticks off names on a list until the last moment. He writes his own at the end, and stays.",
+        "headline": "RĪGA HAS FALLEN",
+        "body": "The road to Ventspils is open until the morning. This newspaper will not appear tomorrow."
       }
     ]
   },
@@ -4355,6 +4768,13 @@
           "Your neighbours have had elections. There was one list, and almost everybody is said to have been for it: 92.8 per cent in one country and 99.2 in the other. In August both will ask to be let into the Soviet Union, and will be.",
           "Every night boats come over from the Estonian islands, and people through the woods from Lithuania. Some of the Estonians are wearing the same coats as in February, when they held the north with you. They had fought as you did. They had signed as you did. They had only given away the wrong harbour."
         ]
+      },
+      {
+        "id": "summer",
+        "text": [
+          "There have been elections in Lithuania and Estonia. There was one list, and almost everybody is said to have been for it: 99.2 per cent in one country and 92.8 in the other. In August both will ask to be let into the Soviet Union, and will be.",
+          "Every night boats come over from the Estonian islands. Some of the people in them are wearing the coats in which, not long ago, they held the north with you. They had fought as you did. They had signed as you did. Only they had nothing to give up except everything."
+        ]
       }
     ]
   },
@@ -4624,6 +5044,13 @@
           "The Soviet foreign minister has arrived in Berlin with a large delegation. He has been speaking with the Reich for two days, latterly in a cellar, because the British had also come. It is about the division of the world. Somewhere on the second day he will say that there are two countries which were begun last winter and not finished: Finland, and Latvia.",
           "What will be answered depends on what has been said and sold and sent during six years, and on what has been given and refused since March. There is time for one telegram."
         ]
+      },
+      {
+        "id": "summer",
+        "text": [
+          "The Soviet foreign minister has arrived in Berlin with a large delegation. He has been speaking with the Reich for two days, latterly in a cellar, because the British had also come. It is about the division of the world. Somewhere on the second day he will say that there are two countries which were begun this year and not finished: Finland, and Latvia.",
+          "What will be answered depends on what has been said and sold and sent during six years, and on how dear this summer was to them. There is time for one telegram."
+        ]
       }
     ]
   },
@@ -4765,6 +5192,14 @@
           ]
         ],
         "options": [{ "id": "fight", "hint": "They have waited since March with their boots on." }]
+      },
+      {
+        "id": "summer",
+        "text": [
+          "In Berlin the question of Finland was asked, and then yours. There was a pause. About Finland the host said that he needed the nickel. About you he said nothing, and it was written down as such.",
+          "They came last night, on the same roads as in summer. The treaty has not been mentioned. There is snow on the trenches that nobody has had time to fill in, and this time there is nobody else on their list. You had a few months of peace. The rye had just been sown again."
+        ],
+        "options": [{ "id": "fight", "hint": "They have waited since summer with their boots on." }]
       }
     ]
   },

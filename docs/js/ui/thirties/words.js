@@ -24,7 +24,7 @@ export const chanceWord = (lo, hi = lo) => (oddsWord(lo) === oddsWord(hi) ? odds
 /** A line about something that a decision would change: “Moscow would come: 13–94%, most likely about 55%”. The guess is only there where the range says little. */
 export function gaugeLine(c, x) {
   const t = speaker(c); const wide = x.likely !== undefined && x.hi - x.lo >= 0.15;
-  return `${t(`shows.${x.id}`, { p: chanceText(x.lo, x.hi) })}${wide ? t('shows.likely', { p: chanceText(Math.round(x.likely * 20) / 20) }) : ''}`;
+  return `${t(`shows.${x.id}`, { p: chanceText(x.lo, x.hi) })}${wide ? t('shows.likely', { p: chanceText(Math.min(0.95, Math.max(0.05, Math.round(x.likely * 20) / 20))) }) : ''}`;
 }
 /** All such lines of an answer or a button, and for the order to resist in June 1940 the reasons. */
 export function gaugeLines(c, x) {

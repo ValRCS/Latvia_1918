@@ -2,8 +2,8 @@
   "about": "Every weight of chapter 3 that is not in a dispatch. sum.coast and sum.army decide nearly everything: change them first, and by little. See design/chapter-3-1934-1940.md.",
   "sum": {
     "coast": 35,
-    "moment": { "october": 50, "june": 44, "november": 15 },
-    "guests": { "june": [4, 10], "november": [3, 6] },
+    "moment": { "october": 52, "june": 46, "november": 15 },
+    "guests": { "june": [18, 34], "november": [3, 6] },
     "perDisunity": 0.3,
     "perPretext": 1.5,
     "sulk": { "below": 44, "each": 0.15 },
@@ -14,8 +14,8 @@
     "relations": { "afterTreaty": -30, "perPoint": 0.05, "most": 4 },
     "north": { "october": 0.09, "june": 0.05, "november": 0.05 },
     "lithuania": 0.04,
-    "stake": { "june": 0.03, "november": 0.13 },
-    "law": { "june": 0.14, "november": 0.06 },
+    "stake": { "october": 0.21, "june": 0.06, "november": 0.13 },
+    "law": { "october": 0.14, "june": 0.14, "november": 0.06 },
     "perUnity": 0.1,
     "lines": 0.1,
     "witnesses": 0.05,
@@ -47,7 +47,7 @@
       "most": 0.75
     }
   },
-  "leash": { "from": 45, "middle": 72, "steepness": 6, "answersFrom": 45, "answers": 0.12, "unnoticed": 0.35 },
+  "leash": { "from": 45, "middle": 72, "steepness": 6, "answersFrom": 45, "answers": 0.12, "inside": [1, 0.3, 0.1], "unnoticed": 0.35 },
   "reports": { "truthLies": [0.12, 0.6], "narrowest": 3, "perMissingCandour": 0.4 },
   "regime": {
     "quickFrom": 3,
@@ -111,6 +111,20 @@
     "juneWithGuests": 112,
     "signs": { "worth": 10, "tanks": 0.35 }
   },
+  "summer": {
+    "attack": [82, 86, 91, 93],
+    "attacks": 2,
+    "steepness": 10,
+    "spirit": 6,
+    "lasting": 0.9,
+    "inside": [0, 5, 28],
+    "kurzeme": [0, 58, 100],
+    "men": 2,
+    "arms": 3,
+    "settle": { "base": 0.05, "north": 0.0016, "recog": 0.001, "most": 0.15, "june": 0.5, "inside": [1, 0.6, 0.1] },
+    "effort": { "spirit": 1, "lines": 3, "men": 3, "arms": 1 },
+    "lithuania": { "base": 0.15, "perFriendship": 0.006, "most": 0.7 }
+  },
   "conduct": { "steadfast": 8, "dignified": 3 },
-  "score": { "independence": { "whole": 30, "smaller": 24, "guests": 20, "client": 6 } }
+  "score": { "independence": { "whole": 30, "smaller": 24, "guests": 20, "client": 6 }, "weeks": [0, 1, 3, 5, 6] }
 }

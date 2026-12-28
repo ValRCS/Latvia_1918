@@ -179,7 +179,11 @@
       "body": "The Finance Minister has been photographed next to it. He is the one with the hat."
     },
     { "id": "e2", "head": "THE TREASURY REGRETS", "body": "It regrets in three copies. There is no money for a fourth." },
-    { "id": "e3", "head": "NOTHING LEFT", "body": "The safe of the Treasury has been opened for cleaning. It took four minutes." },
+    {
+      "id": "e3",
+      "head": "NOTHING LEFT",
+      "body": "The safe of the Treasury has been opened for cleaning. It took four minutes."
+    },
     {
       "id": "e4",
       "head": "A LOAN IS WANTED",
@@ -289,10 +293,44 @@
       "id": "n11",
       "head": "LITHUANIA AND ESTONIA OCCUPIED",
       "body": "Lithuania on Saturday, Estonia on Monday. The evening trains to Kaunas and Tallinn left as usual, and came back empty."
+    },
+    {
+      "id": "n12",
+      "head": "KAUNAS HAS REFUSED",
+      "body": "Lithuania has been fighting since Saturday. The evening train to Kaunas left as usual, and came back with the wounded."
+    },
+    {
+      "id": "n13",
+      "head": "LITHUANIA OCCUPIED, ESTONIA FIGHTING",
+      "body": "Lithuania accepted on Saturday. Tallinn refused in the same hour as we did. The telephone between the two staffs has not been put down since."
+    },
+    {
+      "id": "n14",
+      "head": "KAUNAS NO LONGER ANSWERS",
+      "body": "They held out for longer than they had promised. The last call was short: “The south is yours now.”"
+    },
+    {
+      "id": "n15",
+      "head": "TALLINN IS HOLDING",
+      "body": "An Estonian armoured train has been going up and down the same piece of line for three weeks. They write that they are beginning to tire of the view."
+    },
+    {
+      "id": "n16",
+      "head": "A LETTER FROM HELSINKI",
+      "body": "The Finns have sent six wagons of bandages and one of birch logs. Tanks, as is well known, need birch."
+    },
+    {
+      "id": "n17",
+      "head": "A SWEDISH SHIP IN HARBOUR",
+      "body": "It brought an envoy, and it took him away again. Between the two there were one night, one map and one pencil."
     }
   ],
   "wartime": [
-    { "id": "w1", "head": "SCHOOL", "body": "Lessons go on in the cellars. Geography has been put off until there are new maps." },
+    {
+      "id": "w1",
+      "head": "SCHOOL",
+      "body": "Lessons go on in the cellars. Geography has been put off until there are new maps."
+    },
     {
       "id": "w2",
       "head": "WINDOWS",
@@ -367,7 +405,42 @@
       "head": "THREE STARS",
       "body": "The sacking has been taken off them. It took a fireman an hour. He asked not to be photographed."
     },
-    { "id": "w20", "head": "THE BEARS", "body": "At the zoo they have woken up. They have not been told anything." }
+    { "id": "w20", "head": "THE BEARS", "body": "At the zoo they have woken up. They have not been told anything." },
+    {
+      "id": "w21",
+      "head": "CAREFUL, RYE",
+      "body": "In a field outside the town there are three bombs that did not go off. The farmer has mown round them."
+    },
+    {
+      "id": "w22",
+      "head": "BATHING",
+      "body": "At the seaside one may bathe until nine in the morning. After that the cavalry is learning to swim there."
+    },
+    {
+      "id": "w23",
+      "head": "STRAWBERRIES",
+      "body": "They are sold on the corner as usual. Everybody pays with what he has. Some pay in cartridges."
+    },
+    {
+      "id": "w24",
+      "head": "WHITE NIGHTS",
+      "body": "The blackout begins at eleven and ends at two. Between the two please do not live loudly."
+    },
+    {
+      "id": "w25",
+      "head": "BEARS",
+      "body": "In the zoological gardens they sit in the water up to their necks and look at the aeroplanes. The keeper says that they have begun to count them."
+    },
+    {
+      "id": "w26",
+      "head": "FOUND",
+      "body": "The store of wreaths for the Song Festival. The wreaths are all there. The girls to whom they belong are working in the hospital, and the wreaths will wait."
+    },
+    {
+      "id": "w27",
+      "head": "ICE CREAM",
+      "body": "The factory is working. It freezes both blood plasma and vanilla. Please do not mix them up."
+    }
   ],
   "front": [
     {
@@ -526,7 +599,11 @@
       "body": "It was a complete success. Two bicycles, one policeman and an engagement."
     },
     { "id": "l43", "head": "WANTED", "body": "Teacher of Finnish. Evenings. Quickly." },
-    { "id": "l44", "head": "COFFEE", "body": "It is now made of acorns. Pigs have been seen standing outside cafés, looking in." },
+    {
+      "id": "l44",
+      "head": "COFFEE",
+      "body": "It is now made of acorns. Pigs have been seen standing outside cafés, looking in."
+    },
     {
       "id": "l45",
       "head": "THE LAST TAXI",
@@ -583,7 +660,11 @@
       "head": "CHRISTMAS TREES",
       "body": "They are to be had in front of the Cathedral. The tall ones go to the ministries, and the straight ones to people who come early."
     },
-    { "id": "l61", "head": "ON THE RAILWAY", "body": "The seven o’clock train left at seven. Eleven passengers have complained." },
+    {
+      "id": "l61",
+      "head": "ON THE RAILWAY",
+      "body": "The seven o’clock train left at seven. Eleven passengers have complained."
+    },
     {
       "id": "l62",
       "head": "FOUND",
@@ -754,12 +835,20 @@
       "text": "“Is that the last carriage?” – “There is another train on Thursday.”"
     },
     { "id": "v27", "from": "Heard on the tram", "text": "“What is new?” – “Nothing.” – “Thank God.”" },
-    { "id": "v28", "from": "A newspaper in Kaunas", "text": "“In Rīga they have a parliament again. It can be heard from here.”" },
+    {
+      "id": "v28",
+      "from": "A newspaper in Kaunas",
+      "text": "“In Rīga they have a parliament again. It can be heard from here.”"
+    },
     { "id": "v29", "from": "A foreign visitor’s book", "text": "“Very loud. Everybody told me everything. Excellent butter.”" },
     { "id": "v30", "from": "Heard in a barber’s shop", "text": "“I have an opinion.” – “Not while I am holding the razor.”" },
     { "id": "v31", "from": "A letter from the front", "text": "“Do not worry. The food is hot when it comes. It has come.”" },
     { "id": "v32", "from": "Heard in a cellar", "text": "“Is that ours?” – “They all come from above, madam.”" },
-    { "id": "v33", "from": "Heard at a crossroads", "text": "“Is it over?” – “They have stopped.” – “That is not what I asked.”" },
+    {
+      "id": "v33",
+      "from": "Heard at a crossroads",
+      "text": "“Is it over?” – “They have stopped.” – “That is not what I asked.”"
+    },
     { "id": "v34", "from": "A widow in the queue for sugar", "text": "“People tell me that we won. They say it very kindly.”" },
     { "id": "v35", "from": "Heard in a barber’s shop", "text": "“Where were you?” – “Near a wood.” – “I was near a wood, too.”" },
     { "id": "v36", "from": "Heard at the harbour", "text": "“Where is that ship going?” – “Out.”" },
@@ -826,7 +915,10 @@
       "2": { "head": "FORTY-NINE ARE NOT ENOUGH", "body": "The government was counted, and then counted out." }
     },
     "rivalfell": {
-      "0": { "head": "CABINET FALLS OVER FODDER", "body": "It had survived two crises in Europe. It did not survive the clover." },
+      "0": {
+        "head": "CABINET FALLS OVER FODDER",
+        "body": "It had survived two crises in Europe. It did not survive the clover."
+      },
       "1": { "head": "THE GOVERNMENT RESIGNS", "body": "It thanks everybody, including those who made it necessary." },
       "2": {
         "head": "ANOTHER CABINET GONE",
@@ -885,9 +977,17 @@
   },
   "ads": [
     { "id": "a0", "head": "FRAMES", "body": "In the official size. Oak, with nail. The nail is free." },
-    { "id": "a1", "head": "WIRELESS SETS", "body": "They bring in Stockholm, Königsberg and Moscow. Each will tell the truth about the others." },
+    {
+      "id": "a1",
+      "head": "WIRELESS SETS",
+      "body": "They bring in Stockholm, Königsberg and Moscow. Each will tell the truth about the others."
+    },
     { "id": "a2", "head": "BACON", "body": "The breakfast of London. What London leaves, on Thursdays." },
-    { "id": "a3", "head": "THE COUNTESS OF KULDĪGA", "body": "The famous novel, complete in one volume, without the last page, which has not been returned to us." },
+    {
+      "id": "a3",
+      "head": "THE COUNTESS OF KULDĪGA",
+      "body": "The famous novel, complete in one volume, without the last page, which has not been returned to us."
+    },
     { "id": "a4", "head": "CAMERA", "body": "Made in Rīga, no longer than a finger. Not to be used near bridges." },
     { "id": "a5", "head": "BLACK PAPER", "body": "For windows. By the metre." },
     { "id": "a6", "head": "FURNITURE", "body": "Good, German, old. Owner is leaving on Thursday. So is the street." },

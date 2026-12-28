@@ -277,6 +277,36 @@
       "id": "n11",
       "head": "LIETUVA UN IGAUNIJA OKUPĒTAS",
       "body": "Lietuva sestdien, Igaunija pirmdien. Vakara vilcieni uz Kauņu un Tallinu aizgāja kā parasti un atgriezās tukši."
+    },
+    {
+      "id": "n12",
+      "head": "KAUŅA ATTEICA",
+      "body": "Lietuva cīnās kopš sestdienas. Vakara vilciens uz Kauņu aizgāja kā parasti un atgriezās ar ievainotajiem."
+    },
+    {
+      "id": "n13",
+      "head": "LIETUVA OKUPĒTA, IGAUNIJA CĪNĀS",
+      "body": "Lietuva pieņēma sestdien. Tallina atteica tajā pašā stundā, kad mēs. Telefons starp abiem štābiem kopš tā laika nav nolikts."
+    },
+    {
+      "id": "n14",
+      "head": "NO KAUŅAS VAIRS NEATBILD",
+      "body": "Viņi turējās ilgāk, nekā bija solījuši. Pēdējais zvans bija īss: „Dienvidi tagad ir jūsu.”"
+    },
+    {
+      "id": "n15",
+      "head": "TALLINA TURAS",
+      "body": "Igauņu bruņuvilciens pa vienu un to pašu sliežu gabalu brauc trīs nedēļas. Viņi raksta, ka ainava sākot apnikt."
+    },
+    {
+      "id": "n16",
+      "head": "VĒSTULE NO HELSINKIEM",
+      "body": "Somi atsūtījuši sešus vagonus ar pārsējiem un vienu ar bērzu malku. Tankiem, kā zināms, vajag bērzu."
+    },
+    {
+      "id": "n17",
+      "head": "ZVIEDRU KUĢIS OSTĀ",
+      "body": "Tas atveda sūtni, un tas viņu aizveda. Starp abiem braucieniem bija viena nakts, viena karte un viens zīmulis."
     }
   ],
   "wartime": [
@@ -327,7 +357,30 @@
       "head": "TRĪS ZVAIGZNES",
       "body": "Maisaudums tām ir noņemts. Ugunsdzēsējam tas prasīja stundu. Viņš lūdza nefotografēt."
     },
-    { "id": "w20", "head": "LĀČI", "body": "Zooloģiskajā dārzā tie ir pamodušies. Tiem nekas nav stāstīts." }
+    { "id": "w20", "head": "LĀČI", "body": "Zooloģiskajā dārzā tie ir pamodušies. Tiem nekas nav stāstīts." },
+    { "id": "w21", "head": "UZMANĪBU, RUDZI", "body": "Laukā aiz pilsētas nav sprāgušas trīs bumbas. Saimnieks tās appļāvis." },
+    {
+      "id": "w22",
+      "head": "PELDVIETAS",
+      "body": "Jūrmalā peldēties var līdz deviņiem no rīta. Pēc tam tur mācās peldēt kavalērija."
+    },
+    { "id": "w23", "head": "ZEMENES", "body": "Tās tirgo uz stūra kā parasti. Maksā, cik kuram ir. Daži maksā ar patronām." },
+    {
+      "id": "w24",
+      "head": "BALTĀS NAKTIS",
+      "body": "Aptumšošana sākas vienpadsmitos un beidzas divos. Starp abiem laikiem lūdz nedzīvot skaļi."
+    },
+    {
+      "id": "w25",
+      "head": "LAČI",
+      "body": "Zooloģiskajā dārzā tie sēž ūdenī līdz kaklam un skatās uz lidmašīnām. Sargs saka, ka viņi sākuši tās skaitīt."
+    },
+    {
+      "id": "w26",
+      "head": "ATRASTA",
+      "body": "Dziesmu svētku vainagu glabātava. Vainagi ir vietā. Meitenes, kam tie pieder, strādā slimnīcā, un vainagi viņas pagaidīs."
+    },
+    { "id": "w27", "head": "SALDĒJUMS", "body": "Fabrika strādā. Saldē gan asins plazmu, gan vaniļu. Lūdz nejaukt." }
   ],
   "front": [
     { "id": "f1", "head": "VISS IR KĀRTĪBĀ", "body": "Mums lūdza to paziņot, un mēs to darām labprāt. Citu ziņu nav." },
@@ -378,7 +431,11 @@
       "body": "Trešās klases uzgaidāmajā telpā zobu protēze. Pirmās klases uzgaidāmajā telpā smaids. Atradēju lūdz abus savest kopā."
     },
     { "id": "l19", "head": "VIRTUVE", "body": "Ko darīt ar bekonu, kuru Anglija atsūtījusi atpakaļ: apēst." },
-    { "id": "l20", "head": "VENTSPILS IZSAUCĒJS AIZIET PENSIJĀ", "body": "Viņš saka, ka neviens neklausoties. Teica to divreiz." },
+    {
+      "id": "l20",
+      "head": "VENTSPILS IZSAUCĒJS AIZIET PENSIJĀ",
+      "body": "Viņš saka, ka neviens neklausoties. Teica to divreiz."
+    },
     {
       "id": "l21",
       "head": "AKMENS AR SEJU",
@@ -587,7 +644,11 @@
       "from": "Skolas grāmata",
       "text": "„Latvija ziemeļos robežojas ar Igauniju, austrumos ar Padomju Savienību, dienvidos ar Poliju un Lietuvu, un rietumos ir jūra.” Skolēnus lūdz to izlabot ar zīmuli."
     },
-    { "id": "v21", "from": "Kāda zviedru avīze", "text": "„Viņi vēl ir tur.” Tāds bija virsraksts, un tas bija arī viss raksts." },
+    {
+      "id": "v21",
+      "from": "Kāda zviedru avīze",
+      "text": "„Viņi vēl ir tur.” Tāds bija virsraksts, un tas bija arī viss raksts."
+    },
     { "id": "v22", "from": "Bērna vēstule no laukiem", "text": "„Te ir cūka, un to sauc par Rīgu. Kad es varēšu braukt mājās?”" },
     { "id": "v23", "from": "Ar krītu uz vagona", "text": "„Uz fronti. Pa logu neliekties.”" },
     { "id": "v24", "from": "Kāda Londonas avīze", "text": "„Latvija (sk. Somija).”" },
@@ -599,7 +660,11 @@
     { "id": "v26", "from": "Dzirdēts stacijā", "text": "„Vai šis ir pēdējais vagons?” – „Ceturtdien būs vēl viens vilciens.”" },
     { "id": "v27", "from": "Dzirdēts tramvajā", "text": "„Kas jauns?” – „Nekas.” – „Paldies Dievam.”" },
     { "id": "v28", "from": "Kāda Kauņas avīze", "text": "„Rīgā viņiem atkal ir parlaments. To var dzirdēt šeit.”" },
-    { "id": "v29", "from": "Kāda ārzemnieka ieraksts viesu grāmatā", "text": "„Ļoti skaļi. Visi stāsta visu. Sviests lielisks.”" },
+    {
+      "id": "v29",
+      "from": "Kāda ārzemnieka ieraksts viesu grāmatā",
+      "text": "„Ļoti skaļi. Visi stāsta visu. Sviests lielisks.”"
+    },
     { "id": "v30", "from": "Dzirdēts pie bārddziņa", "text": "„Man ir savas domas.” – „Ne tad, kad man rokā nazis.”" },
     { "id": "v31", "from": "Vēstule no frontes", "text": "„Neraizējies. Ēdiens, kad to atved, ir silts. Ir atveduši.”" },
     { "id": "v32", "from": "Dzirdēts pagrabā", "text": "„Vai tas ir mūsējais?” – „Visi nāk no augšas, cienītā.”" },
@@ -651,7 +716,10 @@
       "2": { "head": "PIE KABINETA GALDA TUKŠI KRĒSLI", "body": "Tajos sēdēja {bloc}. Pārējie pavirzījušies." }
     },
     "fallen": {
-      "0": { "head": "KABINETS KRITIS", "body": "Kaimiņvalstis jautā, kā to dara. {leader} palīdzēja kalpotājam iznest mēteļus." },
+      "0": {
+        "head": "KABINETS KRITIS",
+        "body": "Kaimiņvalstis jautā, kā to dara. {leader} palīdzēja kalpotājam iznest mēteļus."
+      },
       "1": {
         "head": "IZBALSO: {LEADER}",
         "body": "Vajadzēja četras minūtes, un neviens nav apcietināts. Pieminam to, jo šajā pasaules malā tas vairs nav parasti."

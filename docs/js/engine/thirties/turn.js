@@ -16,6 +16,7 @@ import { appoint, chairsOf, driftRegime, palaceRisk, quick, CHAIRS, KINDS } from
 import { runSeason } from './economy.js';
 import { counterChance, fight, holdChance, juneChance, juneReasons, rigaLost, targets, winterChance } from './front.js';
 import { comeChance, estoniaChance } from './sum.js';
+import { settleChance, summerOdds } from './summer.js';
 import { oddsRange, sight, spread, writeReports } from './reports.js';
 import { settleOpening } from './start.js';
 import { reopen } from './peace.js';
@@ -182,7 +183,7 @@ function stance(s, { stance: way, bad, swayed }) {
 /** What a choice would do to the chance that matters, worked out before it is made. */
 const GAUGES = {
   october: (s, c) => comeChance(s, c, 'october'), come: (s, c) => comeChance(s, c, 'june'), november: throughNovember,
-  winter: winterChance, estonia: estoniaChance, june: juneChance, thaw: thawChance, berlin: berlinChance, house: (s, c, advice) => refusalChance(s, advice), alone: (s, c) => c.rules.leash.unnoticed,
+  winter: winterChance, summer: (s, c) => summerOdds(s, c).peace, estonia: estoniaChance, june: juneChance, thaw: thawChance, berlin: berlinChance, house: (s, c, advice) => refusalChance(s, advice), alone: (s, c) => c.rules.leash.unnoticed,
 };
 export const GAUGE_IDS = Object.keys(GAUGES);
 const HARMLESS = ['atLeastQuiet', 'advance']; // named effects that can be tried out without anything happening
@@ -459,7 +460,13 @@ export function endTurn(s, c) {
   if (!F.fallen) {
     if (s.office !== 'pm') rivalWorks(s, c);
     auditProjects(s, c);
-    if (s.war) { battles = fight(s, c); for (const b of battles) s.marks.push(b.held ? 'zigzag' : 'cross'); if (rigaLost(s)) { F.fallen = 'conquered'; s.war = null; } }
+    if (s.war) {
+      const week = s.war.week ?? []; delete s.war.week; // the first days of a summer war were fought before the month was over
+      const soon = s.war.summer ? settleChance(s, c) : 0;
+      battles = [...week, ...fight(s, c)];
+      for (const b of battles) s.marks.push(b.held ? 'zigzag' : 'cross');
+      if (rigaLost(s)) { F.fallen = 'conquered'; if (s.war.summer) F.weeks = s.war.stage - 1; s.war = null; } else if (s.war.summer) F.note = rand(s) < soon;
+    }
     season = runSeason(s, c);
     if (s.way === 'leader') {
       driftRegime(s, c);

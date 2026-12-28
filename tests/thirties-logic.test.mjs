@@ -63,7 +63,7 @@ test('in a war nobody trades with the enemy, holds a festival or is sent home, a
       assert.ok(!a.group.startsWith('country:russia'), a.id);
     }
     if (s.war) { war++; assert.equal(s.callup, 2); assert.equal(standing(s, 'russia'), 'war'); }
-    if (s.flags.peace) { after++; assert.equal(standing(s, 'russia'), 'treaty'); assert.ok(!open.some((x) => x.action.id === 'counter')); }
+    if (s.flags.peace) { after++; assert.equal(standing(s, 'russia'), s.flags.summer ? 'treatySummer' : 'treaty'); assert.ok(!open.some((x) => x.action.id === 'counter')); }
   });
   assert.ok(war > 150 && after > 60, `only ${war} turns of war and ${after} after one`);
 });
@@ -92,7 +92,7 @@ const PLACES = {
 };
 /** Places that may be named although they are lost: people come from there, one can hide there, and the past stays where it was. */
 const EAST = ['latgale', 'vidzeme', 'kurzeme'];
-const MAY = { peace: EAST, peace_better: EAST, peace_worse: EAST, creditbank: ['latgale'], monday: ['vidzeme', 'kurzeme'], letter: ['vidzeme'], rollcall_no: [], home: ['kurzeme'], signed: ['kurzeme'], kremlin: ['kurzeme'], transit: ['kurzeme'] };
+const MAY = { peace: EAST, summer_note: EAST, peace_better: EAST, peace_worse: EAST, creditbank: ['latgale'], monday: ['vidzeme', 'kurzeme'], letter: ['vidzeme'], rollcall_no: [], home: ['kurzeme'], signed: ['kurzeme'], kremlin: ['kurzeme'], transit: ['kurzeme'] };
 
 test('a region that has been lost is not spoken of as if it were at home', () => {
   let checked = 0; const wrong = new Set();
@@ -137,12 +137,12 @@ test('after a war and a peace of one’s own nobody comes in June, and nobody sa
   for (const way of ['leader', 'saeima']) for (let seed = 1; seed <= 40; seed++) {
     let desk = null; const dispatches = new Set();
     const s = play({ way, seed, bot: 'mixed', want: { ...REFUSE, peace: seed % 2 ? 'east' : 'lease' }, look: (x) => {
-      if (!x.flags.peace) return;
+      if (!x.flags.peace || x.flags.summer) return;
       if (x.phase === 'event') { const e = G.currentEvent(x, c); dispatches.add(e.id); for (const o of G.eventOptions(x, e, c)) assert.notEqual(o.shows?.id, 'come', `${e.id} still speaks of June`); }
       if (x.phase === 'event' && x.t < T('1940-06')) assert.notEqual(G.currentEvent(x, c).id, 'may');
       if (x.t < T('1940-06') && x.phase === 'act') { desk = x.t; assert.equal(comeChance(x, c, 'june'), 0); assert.equal(nextTest(x), 'november'); assert.equal(objective(x, c)[0], 'After the war'); }
     } });
-    if (!s.flags.peace) continue;
+    if (!s.flags.peace || s.flags.summer) continue; // a peace of the summer has a test of its own, in summer.test.mjs
     peaces++;
     assert.ok(desk);
     assert.notEqual(s.flags.june, 'come');
@@ -228,7 +228,7 @@ test('the front follows the map', () => {
   assert.deepEqual(at('1939-11', ids, 'signed'), ['latgale', 'vidzeme'], 'with bases in Estonia there are two');
   assert.deepEqual(at('1939-11', ids.filter((r) => r !== 'latgale'), 'stood'), ['vidzeme', 'zemgale']);
   let turns = 0;
-  many((s) => { if (!s.war) return; turns++; const lost = ids.filter((r) => s.regions[r].owner !== 'LV'); for (const r of targets(s, c)) assert.ok(r === 'latgale' || (r === 'vidzeme' && s.flags.estonia === 'signed') || c.regions[r].adjacent.some((x) => lost.includes(x)), `${r} is attacked out of nowhere`); }, 4);
+  many((s) => { if (!s.war) return; turns++; const lost = ids.filter((r) => s.regions[r].owner !== 'LV'); for (const r of targets(s, c)) assert.ok(r === 'latgale' || (r === 'vidzeme' && (s.war.summer ? s.flags.estonia !== 'stood' : s.flags.estonia === 'signed')) || (r === 'zemgale' && s.war.summer && s.war.stage >= (s.flags.lithuania === 'stood' ? 2 : 1)) || c.regions[r].adjacent.some((x) => lost.includes(x)), `${r} is attacked out of nowhere`); }, 4);
   assert.ok(turns > 50);
 });
 
@@ -328,7 +328,7 @@ test('in a war the newspaper writes about the war, and never the same thing twic
         const battles = all.filter((x) => x.kind === 'war').map((x) => x.body.replace(/\d+/g, ''));
         for (const b of battles) { assert.ok(!before.includes(b), `the same battle again: ${b}`); before.push(b); }
       } else if (s.flags.peaceAt === h.t) { signed++; assert.ok(heads.some((x) => next.has(x)), `nobody else has signed: ${heads}`); assert.ok(!heads.some((x) => home.has(x) && !quiet.has(x))); assert.ok(!/Thank God/.test(s.paper.voice?.text ?? '')); } else assert.equal(s.paper.tagline, undefined);
-      if (monthKey(h.t) === '1940-06' && !s.flags.fallen) assert.ok(heads.includes('LITHUANIA AND ESTONIA OCCUPIED'));
+      if (monthKey(h.t) === '1940-06' && !s.flags.fallen) assert.ok(heads.some((x) => ['LITHUANIA AND ESTONIA OCCUPIED', 'KAUNAS HAS REFUSED', 'LITHUANIA OCCUPIED, ESTONIA FIGHTING'].includes(x)), String(heads));
     } });
   }
   assert.ok(numbers > 100 && last > 5 && signed > 10 && beside > numbers * 0.8, `${numbers} numbers, ${beside} with neighbours, ${last} last ones, ${signed} of peace`);

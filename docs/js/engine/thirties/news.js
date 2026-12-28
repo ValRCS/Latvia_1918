@@ -27,7 +27,9 @@ export function buildPaper(s, c, { before, season, battles }) {
   // When the state has fallen, only what was really announced is printed. The rest is nobody’s business.
   // When Rīga has been taken in a war, the last number has room for nothing but that.
   const items = lastNumber && battles.length ? [] : s.notes.filter(isOpen).filter((n, i, all) => n.head && (!lastNumber || n.w >= 60) && all.findIndex((x) => x.head === n.head) === i);
-  for (const b of battles) {
+  // In June 1940 one place can be fought over twice in a month. The newspaper knows how it ended.
+  const fought = battles.filter((b, i) => battles.findLastIndex((x) => x.region === b.region) === i).map((b) => ({ ...b, dead: battles.filter((x) => x.region === b.region).reduce((a, x) => a + x.dead, 0) }));
+  for (const b of fought) {
     const r = c.regions[b.region]; const all = N.battles[b.held ? 'held' : 'lost'];
     const t = tell(all.filter((x) => (b.region === 'riga' ? x.riga : !x.riga)));
     const said = fillAll({ head: t.head, body: t.body }, { REGION: r.name.toUpperCase(), region: r.name, TOWN: r.town.toUpperCase(), town: r.town, dead: Math.round(b.dead * 10) * 100 });

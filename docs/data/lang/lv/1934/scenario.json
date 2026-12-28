@@ -225,6 +225,21 @@
       "body": "Pirmoreiz abas armijas par otras manevriem zināja jau iepriekš.",
       "record": "No 1923. gada savienības kopīgs plāns neradās. Pēdējās kopīgās štāba mācības notika Valgā 1934. gada decembrī, kā raksta kāds pētījums, neuzticības gaisotnē. Igauņi domāja, ka starp abām armijām radīsies robs."
     },
+    "kaunas": {
+      "name": "Plāns ar Kauņu",
+      "desc": "Trešais Baltijas Antantes paraksts gadiem ilgi strīdējies par Viļņu un par to, kurš to pirmais pateica. Ja abi štābi sarunāsies, kādu nakti tas var noderēt.",
+      "stepNeeds": {
+        "1": "Kauņa vispirms gribētu, lai ar to runā laipni (attiecībām jābūt vismaz 15).",
+        "2": "Ne agrāk par 1939. gadu, un Kauņai jums jāuzticas vairāk (40)."
+      },
+      "texts": [
+        "Kauņas štābs atsūta majoru ar karti. Uz tās Viļņa ir Lietuvā. Jūs par to neko nesakāt, un tieši to viņš bija braucis pārbaudīt.",
+        "Ir plāns, kam dienvidos ir robeža ar diviem īpašniekiem. Uz katras lapas ir divi zīmogi. Neviens nezina, vai to kādreiz atvērs, bet abi zina, kurā atvilktnē tas ir."
+      ],
+      "headline": "VIESIS NO KAUŅAS",
+      "body": "Lietuvas armijas virsnieki Rīgā apskatījuši zooloģisko dārzu. Tas prasījis četras dienas.",
+      "record": "Latvija, Igaunija un Lietuva 1934. gadā parakstīja sadarbības līgumu, bet kopīga militāra plāna ar Lietuvu nebija. 1938. gada martā Polija Lietuvai deva 48 stundas diplomātisko attiecību nodibināšanai, 1939. gada martā Vācija paņēma Klaipēdu."
+    },
     "north": {
       "name": "Ziemeļu durvis",
       "desc": "Somijai un Zviedrijai Baltijas valstis ir caurvējš. Pārliecināt tās, ka tur ir durvis.",

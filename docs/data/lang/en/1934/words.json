@@ -11,7 +11,13 @@
       "nothing": "It cost no land.",
       "lost": "The war that began in October 1939 was lost in Rīga. The last page of this campaign is that of {when}.",
       "broken": "In June 1940 the army was ordered to resist. It did, for four days.",
-      "stood": "In June 1940 the army was ordered to resist, and after seven days there was a peace. It cost Latgale."
+      "stood": "In June 1940 the army was ordered to resist, and after seven days there was a peace. It cost Latgale.",
+      "summer0": "In June 1940 the army was ordered to resist. It did so for four days.",
+      "summer1": "In June 1940 the army was ordered to resist. It did so for two weeks.",
+      "summer2": "In June 1940 the army was ordered to resist. It did so until the end of July.",
+      "summer3": "In June 1940 the army was ordered to resist. It did so until the end of September.",
+      "summer4": "In June 1940 the army was ordered to resist. It did so for four months, and nobody came to sign.",
+      "summerPeace": "In June 1940 the army was ordered to resist. It did so until Moscow signed."
     },
     "noWar": "There is no war on.",
     "peaceSigned": "There is a border there now. You have signed it.",
@@ -207,6 +213,7 @@
       "november": "You would come through November: {p}",
       "estonia": "Estonia would refuse the bases: {p}",
       "june": "The army would still be there in a week: {p}",
+      "summer": "There would be a peace before October: {p}",
       "thaw": "You would hold: {p}",
       "berlin": "Berlin would answer: {p}",
       "house": "The house would refuse: {p}",
@@ -384,6 +391,8 @@
       "sea": "Since September 1939 most of what was ordered abroad does not arrive.",
       "front": "The front",
       "frontText": "Where will they attack this turn, and will it hold? The front follows the map: only Latgale touches the Soviet Union, and what lies behind it opens when it falls. If they have bases in Estonia, they can also come from the north. Where there is only one way in, everything comes that way. Make one region the main front: it is free, and can be changed. You must still have Rīga in March. How much you hold by then decides what can be signed.",
+      "frontSummer": "Where will they attack this turn, and will it hold? In June, where they break through, they drive on into the next region. They come from the north unless Estonia is fighting, and from the south once there is no Lithuania. Soldiers who were in the country already make every attack stronger. Make one region the main front: it is free, and can be changed.",
+      "settle": "The chance that Moscow will want to sign at the end of this turn: {p}",
       "hold": "Attack expected. Holds: {p}",
       "calm": "No attack expected",
       "lost": "Lost",
@@ -435,6 +444,7 @@
       "bases": "Soviet bases",
       "peace": "Made peace",
       "treaty": "Peace since March 1940",
+      "treatySummer": "Peace since the summer of 1940",
       "truce": "Stopped in June 1940"
     },
     "gone": {
@@ -449,6 +459,14 @@
       "lithuania": [
         "Occupied",
         "Occupied in June 1940. Its president went over the German border in the evening, through a brook."
+      ],
+      "estoniaFought": [
+        "Occupied",
+        "It fought beside you as long as it had anything to fight with. Then it signed, and a week later there was a new government. The general who had wanted to tell you something about your left wing did not get round to it."
+      ],
+      "lithuaniaFought": [
+        "Occupied",
+        "It refused, and held out for two weeks. The president was the last to leave. He is said to have taken the plan with the two seals with him."
       ]
     },
     "region": {
@@ -576,6 +594,17 @@
         "saeima": [
           "Hold Rīga until March",
           "In March the snow goes, the Finns make peace, and somebody will want to talk. Choose a main front, dig, and take back what you can. Everything else can wait."
+        ]
+      },
+      {
+        "summer": true,
+        "leader": [
+          "Hold Rīga until autumn",
+          "They want to finish it before anybody begins to ask. Choose a main front, dig, take back what you can. If Rīga holds, somebody from the north will bring a pencil. Sooner or later. Or never."
+        ],
+        "saeima": [
+          "Hold Rīga until autumn",
+          "They want to finish it before anybody begins to ask. Choose a main front, dig, take back what you can. If Rīga holds, somebody from the north will bring a pencil. Sooner or later. Or never."
         ]
       },
       {
@@ -919,7 +948,8 @@
         [
           "If it comes to war",
           [
-            "Choose a main front, dig, take back what you can, and hold Rīga until March 1940. Everybody is called up without your order, and most other business has to wait. In March there will be a peace, and it will cost something. After it they do not attack in June. They count again in autumn."
+            "Choose a main front, dig, take back what you can, and hold Rīga until March 1940. Everybody is called up without your order, and most other business has to wait. In March there will be a peace, and it will cost something. After it they do not attack in June. They count again in autumn.",
+            "If the army is ordered to resist in **June 1940**, that is another war: four blows until autumn, and in June, where they break through, they drive on. As a rule it is lost. If Rīga holds, Moscow may want to sign, and that costs land or a harbour. For anybody who let them in as early as 1939 there is hardly any hope."
           ]
         ],
         [
@@ -1001,7 +1031,9 @@
       "lines": "the fortifications face the right way",
       "noLines": "there are hardly any fortifications",
       "calledUp": "everybody has been called up",
-      "notCalled": "not everybody has been called up"
+      "notCalled": "not everybody has been called up",
+      "lithuania": "Lithuania is fighting",
+      "north": "there is somebody in the north who would carry a note"
     }
   }
 }

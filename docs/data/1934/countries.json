@@ -64,7 +64,9 @@
       { "id": "before", "if": ["date", "<=", "1934-06"] },
       { "id": "telephone", "if": ["date", ">=", "1938-04"] },
       { "id": "memel", "if": ["date", ">=", "1939-04"] },
-      { "id": "vilnius", "if": ["date", ">=", "1939-10"] }
+      { "id": "vilnius", "if": ["date", ">=", "1939-10"] },
+      { "id": "plan", "if": [["project.kaunas", ">=", 1], ["date", "<", "1939-10"]] },
+      { "id": "fighting", "if": [["summer", "==", true], ["flag.lithuania", "==", "stood"]] }
     ]
   },
   "poland": {
@@ -105,7 +107,8 @@
       { "id": "stopped", "if": ["done.june_held", "!=", false] },
       { "id": "war", "if": ["war", "==", true] },
       { "id": "peace", "if": ["flag.peace", "==", true] },
-      { "id": "peaceafter", "if": [["flag.peace", "==", true], ["date", ">=", "1940-07"]] }
+      { "id": "peaceafter", "if": [["flag.peace", "==", true], ["date", ">=", "1940-07"]] },
+      { "id": "summer", "if": [["flag.peace", "==", true], ["flag.summer", "==", true]] }
     ]
   }
 }

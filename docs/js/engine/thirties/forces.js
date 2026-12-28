@@ -3,6 +3,7 @@
 import { shareOut, sign } from '../forces.js';
 import { parseMonth as T, monthKey } from '../calendar.js';
 import { defence, holdChance, targets } from './front.js';
+import { blowOf, isSummer } from './summer.js';
 import { armyCounts, linesCount, north } from './sum.js';
 import { sight, spread } from './reports.js';
 
@@ -11,6 +12,7 @@ const signsOf = (x, c) => Math.max(1, Math.round(x / c.rules.war.signs.worth));
 /** What the Red Army brings against one place. It grows in the spring of 1940, and with garrisons inside the country. */
 export function attackOn(s, c, region = null) {
   const W = c.rules.war;
+  if (isSummer(s, c)) return blowOf(s, c);
   if (s.war || s.t < T('1940-05')) return W.attack + (s.war && region ? nowhereElse(s, c, region) * W.concentrated : 0);
   return s.flags.guests ? W.juneWithGuests : W.june;
 }
@@ -32,7 +34,7 @@ function ours(s, c, region) {
   const row = shareOut([
     { kind: 'rifle', side: 'LV', x: W.perArmy * armyCounts(v, c) + (s.war?.spirit ?? 0) + pull + Math.min(0, ground) },
     { kind: 'rifle', side: 'EST', x: s.flags.estonia === 'stood' ? W.estonia : 0 },
-    { kind: 'rifle', side: 'FIN', x: W.perNorth * north(v, c) },
+    { kind: 'rifle', side: 'FIN', x: isSummer(s, c) ? 0 : W.perNorth * north(v, c) },
     { kind: 'trench', side: 'LV', x: W.perLines * linesCount(v, c) },
     { kind: region === 'riga' ? 'river' : 'forest', side: 'LAND', x: Math.max(0, ground) },
   ], n);

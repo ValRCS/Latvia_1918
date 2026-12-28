@@ -23,6 +23,7 @@ import { coins } from '../republic/words.js';
 import { advice, objective } from './advice.js';
 import { armyInFact, band, chanceText, chanceWord, chips, figure, gaugeLines, list, moodOfPillar, moodWord, span, speaker } from './words.js';
 import { sumIsOpen, sumPage } from './sum.js';
+import { settleChance } from '../../engine/thirties/summer.js';
 import { isGone, standing } from '../../engine/thirties/situation.js';
 import { relations } from '../../engine/thirties/sum.js';
 
@@ -162,7 +163,7 @@ function defence(s, c, on, K) {
       s.orders.length > 0 && [h('h3', { class: 'gap' }, t('defence.orders')), h('dl', { class: 'ledger' }, s.orders.map((o) => [h('dt', {}, D.order[o.from]), h('dd', {}, t(o.due <= s.turn + 1 ? 'defence.due' : 'defence.later'))])), s.t >= T('1939-09') && h('p', { class: 'small' }, t('defence.sea'))]),
     !s.war && !s.flags.fallen && s.t >= COMPARED_FROM && h('section', { class: 'if-they-came' }, h('h3', {}, signs.title), versus(s, ifTheyCame(s, c), { place: 'desk', words: signs, titles: [signs.come, signs.stand] }),
       h('p', { class: 'small' }, signs.note, ' ', s.way === 'leader' ? signs.noteRange : '')),
-    s.war && h('section', { class: 'front' }, h('h3', {}, t('defence.front')), h('p', { class: 'small' }, t('defence.frontText')), (s.flags.dead ?? 0) > 0 && h('p', { class: 'small' }, t('defence.dead', { n: Math.round(s.flags.dead * 10) * 100 })),
+    s.war && h('section', { class: 'front' }, h('h3', {}, t('defence.front')), h('p', { class: 'small' }, t(s.war.summer ? 'defence.frontSummer' : 'defence.frontText')), s.war.summer && h('p', { class: 'small' }, h('b', {}, t('defence.settle', { p: chanceText(settleChance(s, c)) }))), (s.flags.dead ?? 0) > 0 && h('p', { class: 'small' }, t('defence.dead', { n: Math.round(s.flags.dead * 10) * 100 })),
       h('ul', { class: 'blocs' }, Object.entries(c.regions).sort(([a], [b]) => at.includes(b) - at.includes(a)).map(([id, r]) => { const lv = s.regions[id].owner === 'LV'; const [a, b] = spread(s, c, (v) => holdChance(v, c, id)); const back = !lv && G.listActions(s, c, 'front', id)[0];
         return h('li', {}, h('div', {}, h('div', { class: 'bloc-top' }, link(r.name, id), h('span', { class: !lv ? 'bad' : at.includes(id) ? 'warn' : '' }, !lv ? t('defence.lost') : at.includes(id) ? t('defence.hold', { p: chanceText(a, b) }) : t('defence.calm'))),
           fronts.filter((f) => f.region === id).map((f) => versus(s, f, { place: `desk-${id}`, words: signs })),
@@ -211,10 +212,10 @@ function abroad(s, c, on, K) {
 const worth = (x, t) => (Math.abs(x) < 0.05 ? t('abroad.neither') : t(x > 0 ? 'abroad.forYou' : -x < 1 ? 'abroad.against' : 'abroad.against1', { x: decimal(Math.abs(x), 1) }));
 function country(s, c, id, on, K) {
   const { t, words, link } = K; const k = G.dressed(s, c.countries[id]); const v = Math.round(s.rel[id]); const gone = isGone(s, id); const P2 = c.scenario.projects;
-  const near = { estonia: 'staff', finland: 'north', sweden: 'north' }[id];
+  const near = { estonia: 'staff', finland: 'north', sweden: 'north', ...(P2.kaunas ? { lithuania: 'kaunas' } : {}) }[id];
   return [
     h('section', {}, h('button', { type: 'button', class: 'link back', onclick: () => on.tab('abroad') }, t('abroad.all')), h('h2', {}, k.name),
-      gone ? [h('p', { class: 'holder RED' }, words('gone')[id][0]), h('p', {}, words('gone')[id][1])]
+      gone ? [h('p', { class: 'holder RED' }, words('gone')[id][0]), h('p', {}, words('gone')[s.flags.summer && s.flags[id] === 'stood' ? `${id}Fought` : id][1])]
         : [h('div', { class: 'relation' }, h('div', { class: 'rel-track', role: 'img', 'aria-label': tr('last.relationsOnAScale', { v }) }, h('i', { class: v >= 0 ? 'pos' : 'neg', style: v >= 0 ? { left: '50%', width: `${v / 2}%` } : { left: `${50 + v / 2}%`, width: `${-v / 2}%` } })), h('span', {}, relation(s, id, t))), h('p', {}, k.about),
           h('div', { class: 'good-for' }, h('h3', {}, t('abroad.use')), h('p', { class: 'small' }, k.use, ' ', id === 'russia' && s.flags.peace && s.t < T('1940-12') && worth(relations(s, c), t)))],
       id === 'germany' && h('p', { class: 'small' }, t(`abroad.stake.${s.stats.stake < 15 ? 'low' : s.stats.stake < 60 ? 'mid' : 'high'}`, { x: Math.round(s.stats.stake) })),

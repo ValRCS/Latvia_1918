@@ -111,6 +111,7 @@ These need no knowledge of the code.
 | → `sum.relations` | After a peace: where a treaty puts relations with Moscow, points for each step, and the most that they can be worth |
 | → `sum.unfinished` | How much more dangerous the autumn is after a war and a peace, whatever one does. The answers of that summer (`flag.given`, `flag.refused`) stand in `events.json` |
 | → `army`, `neighbours`, `war` | What unity does to guns, when Estonia refuses, battles. `war.concentrated`: what a second attack on the only way in is worth. `war.signs` belongs to the picture only: points for one sign (10), and how much of the Red Army is drawn as tanks (0.35). `war.effort`: what a government is expected to add each month, for the chance that Rīga would be held; it changes the line on the screen, not the war |
+| → `summer` | The war of June to October 1940: `attack` by blow, `inside` and `kurzeme` (what garrisons add: none, a few, 25,000), `settle` (when Moscow would rather sign; **`most` is the ceiling for a peace**), `lithuania`. `effort` changes the line on the screen, not the war. Without this section June is decided by one roll, as before 0.9.5 |
 | `events.json` → `shows`, `also` | The one or two chances printed beside an answer |
 | → `leash` | When Berlin’s friendship protects, and when it becomes a leash |
 | → `reports`, `regime`, `palace` | How wide the ranges are, what ministers and pillars do, what endangers the chair |

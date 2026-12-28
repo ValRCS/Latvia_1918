@@ -125,7 +125,7 @@ function origin(s, c, m) {
 /** A part of the map that is on screen, for chapters that add something of their own. */
 export const layer = (selector) => (selector === '.map' ? root : root?.querySelector(selector));
 /** An attack by the Red Army on a region, for chapter 3. */
-export const warArrow = (s, c, target) => arrow(origin(s, c, { side: 'RED', target }), TO[target], 'RED');
+export const warArrow = (s, c, target, from) => arrow(from ?? origin(s, c, { side: 'RED', target }), TO[target], 'RED');
 
 /** Armies and fronts, for the chapters that have them. */
 export const showForces = (s, c, F, props) => drawForces(layers.overlay, s, F, { small: narrow, open: (id) => act.region(id), names: Object.fromEntries(Object.entries(c.regions).map(([id, r]) => [id, r.name])), ...props });

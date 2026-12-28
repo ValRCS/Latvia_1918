@@ -3,7 +3,12 @@
   "latvia": {
     "whole": {},
     "smaller": {},
-    "guests": {},
+    "guests": {
+      "variants": [
+        { "id": "summer", "if": ["flag.summer", "==", true] },
+        { "id": "both", "if": [["flag.summer", "==", true], ["ceded", ">", 0]] }
+      ]
+    },
     "held": {
       "variants": [
         { "id": "lease", "if": ["flag.guests", ">", 0] },
@@ -14,7 +19,7 @@
     "client": {},
     "protest": { "variants": [{ "id": "bases", "if": ["flag.guests", ">", 0] }] },
     "quiet": {},
-    "conquered": {},
+    "conquered": { "variants": [{ "id": "weeks", "if": ["flag.weeks", ">", 0] }] },
     "late": {},
     "again": {}
   },

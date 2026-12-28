@@ -9,8 +9,8 @@ const part = (x, most, lo = 25, hi = 85) => Math.round(clamp((x - lo) / (hi - lo
 /** held and again: with a war and a peace of one's own behind it, still free, or taken in the end. */
 export function latviaFate(s) {
   const F = s.flags;
-  if (F.peace && F.fallen === 'late') return 'again';
-  if (F.peace && !F.fallen && !F.client) return 'held';
+  if (F.peace && !F.summer && F.fallen === 'late') return 'again';
+  if (F.peace && !F.summer && !F.fallen && !F.client) return 'held';
   return land(s);
 }
 /** What is left of the country, however it came to that. The score goes by this. */
@@ -44,7 +44,7 @@ export function tally(s, c) {
   const h = conduct(s, c);
   const truth = s.way === 'saeima' ? 3 + (F.told ? 2 : 0) : part(st.candour, 3, 20, 75) + (F.told ? 2 : 0);
   const rows = [
-    ['independence', R.independence[land(s)] ?? 0, 30], ['lives', lives, 20], ['law', law, 15], ['built', built, 15],
+    ['independence', R.independence[land(s)] ?? (land(s) === 'conquered' ? R.weeks?.[F.weeks] : 0) ?? 0, 30], ['lives', lives, 20], ['law', law, 15], ['built', built, 15],
     ['conduct', { steadfast: 10, dignified: 7, silent: 3, convenient: 0, comfortable: 0 }[h], 10], ['fair', part(st.fair, 5, 20, 65), 5], ['truth', Math.min(5, truth), 5],
   ];
   return { rows, total: Math.min(100, rows.reduce((a, r) => a + r[1], 0)) };
@@ -54,7 +54,8 @@ export function tally(s, c) {
 function warStory(s, c) {
   const F = s.flags; const say = (k, map) => c.say(`engine.war.${k}`, map);
   const names = (list) => [...list].reverse().map((r) => c.regions[r].name).join(` ${say('and')} `);
-  if (F.peace) { const gone = names(ceded(s)); return `${say('peace')} ${say(gone ? (F.guests ? 'both' : 'land') : F.guests ? 'lease' : 'nothing', { region: gone })}`; }
+  if (F.summer && !F.peace) return say(`summer${F.weeks ?? 0}`);
+  if (F.peace) { const gone = names(ceded(s)); return `${say(F.summer ? 'summerPeace' : 'peace')} ${say(gone ? (F.guests ? 'both' : 'land') : F.guests ? 'lease' : 'nothing', { region: gone })}`; }
   if (F.fallen === 'conquered' && F.june !== 'come') return say('lost', { when: label(s.history.at(-1).t, s.history.at(-1).span) });
   if (F.june === 'come' && F.fallen === 'conquered') return say('broken');
   if (F.june === 'come' && !F.fallen && s.done.june_held) return say('stood');

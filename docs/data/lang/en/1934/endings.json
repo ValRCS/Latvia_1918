@@ -10,7 +10,17 @@
     },
     "guests": {
       "title": "A House With Lodgers",
-      "text": "They are still there, on the coast, behind the fence, and every morning they raise their flag, and you raise yours. The government governs. The newspapers print what they like, or what you like. It is independence of the weakest kind, and people who have had it taken away next door look over the fence, and do not think it weak. Most historians doubt that even this was possible. In this campaign it was."
+      "text": "They are still there, on the coast, behind the fence, and every morning they raise their flag, and you raise yours. The government governs. The newspapers print what they like, or what you like. It is independence of the weakest kind, and people who have had it taken away next door look over the fence, and do not think it weak. Most historians doubt that even this was possible. In this campaign it was.",
+      "variants": [
+        {
+          "id": "summer",
+          "text": "They are on the coast, behind the fence, and every morning they raise their flag, and you raise yours. The difference is that they know what it cost, and so do you. There was one summer about which people in the schools will talk for a long time, and in every house differently. The government governs. The rye is in. Most historians doubt that any of it was possible. In this campaign it was."
+        },
+        {
+          "id": "both",
+          "text": "There is a line in the east and a fence in the west, and between them a country that fought for one summer, longer than anybody had said that it could. It has been cut and hemmed in, and every morning it raises its flag. Most historians doubt that any of it was possible. In this campaign it was."
+        }
+      ]
     },
     "held": {
       "title": "The Treaty Held",
@@ -50,7 +60,13 @@
     },
     "conquered": {
       "title": "They Fought",
-      "text": "The country was taken street by street. It was not a sensible thing to do, and everybody had said so. There are places that children will be shown when their grandparents think that nobody is listening. Finland did the same and is still there. Latvia is not. Nobody will ever be able to say whether it was a mistake."
+      "text": "The country was taken street by street. It was not a sensible thing to do, and everybody had said so. There are places that children will be shown when their grandparents think that nobody is listening. Finland did the same and is still there. Latvia is not. Nobody will ever be able to say whether it was a mistake.",
+      "variants": [
+        {
+          "id": "weeks",
+          "text": "They took the country, but not in the week in which they had meant to. In the meantime rye was mown and children were christened, and at night ships were sent away. On them were gold, a seal, and a great many people who would otherwise not have got anywhere. Whether it was sensible will be argued about. That it happened will not."
+        }
+      ]
     },
     "late": {
       "title": "Six Months More",

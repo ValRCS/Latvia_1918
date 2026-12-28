@@ -16,7 +16,7 @@ export function objective(s, c) {
   const all = list(c, 'objective');
   // In a month of decision the aim changes only when the decision has fallen.
   const t = s.phase === 'event' && [T('1939-10'), T('1940-06')].includes(s.t) ? s.t - 1 : s.t;
-  const x = s.flags.fallen ? all.find((o) => o.fallen) : s.war ? all.find((o) => o.war)
+  const x = s.flags.fallen ? all.find((o) => o.fallen) : s.war ? all.find((o) => (s.war.summer ? o.summer : o.war))
     : all.find((o) => o.to && t <= T(o.to) && (!o.peace || (s.flags.peace && t >= T('1940-03')))) ?? all.at(-1);
   return x[s.way];
 }

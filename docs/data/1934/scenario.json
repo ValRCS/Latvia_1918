@@ -253,6 +253,16 @@
       "stepIf": { "3": ["rel.estonia", ">=", 45], "4": ["date", ">=", "1937-01"] },
       "finish": [["recog", 3], ["men", 3]]
     },
+    "kaunas": {
+      "steps": 2,
+      "from": "1938-04",
+      "to": "1939-09",
+      "ministry": "foreign",
+      "likes": ["right"],
+      "each": [["rel.lithuania", 12], ["recog", 1], ["rel.russia", -3], ["rel.poland", -4]],
+      "stepIf": { "1": ["rel.lithuania", ">=", 15], "2": [["rel.lithuania", ">=", 40], ["date", ">=", "1939-01"]] },
+      "finish": [["rel.lithuania", 6], ["men", 2], ["recog", 1]]
+    },
     "north": {
       "steps": 3,
       "from": "1935-01",

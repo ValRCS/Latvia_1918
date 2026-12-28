@@ -17,6 +17,7 @@ function tryAll(s, c, G, seen, wrong) {
   const keys = KEYS[c.chapter.id];
   const compare = (what, item, run, exact) => {
     const copy = structuredClone(s); const said = losses(s, c, item);
+    if ((item.effects ?? []).some((e) => e[1] === 'firstBlow')) return; // a battle is fought at once, and nobody knows beforehand what it costs
     run(copy); seen.add(what);
     for (const k of keys) {
       const gone = s.stats[k] - copy.stats[k]; const x = said.find((y) => y.key === k) ?? { sure: 0, worst: 0 };

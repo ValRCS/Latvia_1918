@@ -60,7 +60,7 @@ export function parts(s, c, when = nextTest(s)) {
   if (s.flags.fought && R.fought[when]) costs.push(['fought', R.fought[when]]);
   costs.push(['north', north(s, c) * R.north[when]]);
   if (when === 'october') costs.push(['lithuania', Math.max(0, s.rel.lithuania) * R.lithuania]);
-  else costs.push(['stake', s.stats.stake * R.stake[when]], ['law', s.stats.law * R.law[when]]);
+  if (when !== 'october' || R.law.october !== undefined) costs.push(['stake', s.stats.stake * R.stake[when]], ['law', s.stats.law * R.law[when]]);
   if (when === 'june' && u > 50) costs.push(['unity', (u - 50) * R.perUnity]);
   costs.push(['lines', linesCount(s, c) * R.lines], ['witnesses', s.stats.recog * R.witnesses]);
   if (s.flags.powers && when !== 'october') costs.push(['powers', R.powers]);

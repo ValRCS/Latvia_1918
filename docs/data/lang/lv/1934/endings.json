@@ -10,7 +10,17 @@
     },
     "guests": {
       "title": "Māja ar īrniekiem",
-      "text": "Viņi joprojām ir tur, piekrastē, aiz žoga, un katru rītu paceļ savu karogu, un jūs paceļat savu. Valdība valda. Avīzes raksta, ko grib tās, vai to, ko gribat jūs. Vājākas neatkarības nemēdz būt, bet tie, kam blakus to atņēma, skatās pāri žogam un nedomā, ka tā ir vāja. Vairums vēsturnieku šaubās, vai bija iespējams kaut vai tas. Šajā spēlē bija."
+      "text": "Viņi joprojām ir tur, piekrastē, aiz žoga, un katru rītu paceļ savu karogu, un jūs paceļat savu. Valdība valda. Avīzes raksta, ko grib tās, vai to, ko gribat jūs. Vājākas neatkarības nemēdz būt, bet tie, kam blakus to atņēma, skatās pāri žogam un nedomā, ka tā ir vāja. Vairums vēsturnieku šaubās, vai bija iespējams kaut vai tas. Šajā spēlē bija.",
+      "variants": [
+        {
+          "id": "summer",
+          "text": "Viņi ir piekrastē, aiz žoga, un katru rītu paceļ savu karogu, un jūs savu. Atšķirība ir tā, ka viņi zina, cik tas maksāja, un jūs arī. Bija viena vasara, par kuru skolās runās ilgi un katrā mājā citādi. Valdība valda. Rudzi iekšā. Vairums vēsturnieku šaubās, vai kas tāds bija iespējams. Šajā spēlē bija."
+        },
+        {
+          "id": "both",
+          "text": "Austrumos ir svītra, rietumos ir žogs, un pa vidu ir valsts, kas vienu vasaru cīnījās ilgāk, nekā kāds bija teicis, ka tā varētu. Tā ir sagriezta un ielenkta, un katru rītu paceļ karogu. Vairums vēsturnieku šaubās, vai kas tāds bija iespējams. Šajā spēlē bija."
+        }
+      ]
     },
     "held": {
       "title": "Līgums turējās",
@@ -50,7 +60,13 @@
     },
     "conquered": {
       "title": "Viņi cīnījās",
-      "text": "Zemi ieņēma ielu pēc ielas. Prātīgi tas nebija, un to bija teikuši visi. Ir vietas, ko bērniem rādīs, kad vecvecākiem liekas, ka neviens nedzird. Somija darīja to pašu, un tā joprojām ir. Latvijas nav. Neviens nekad nevarēs pateikt, vai tā bija kļūda."
+      "text": "Zemi ieņēma ielu pēc ielas. Prātīgi tas nebija, un to bija teikuši visi. Ir vietas, ko bērniem rādīs, kad vecvecākiem liekas, ka neviens nedzird. Somija darīja to pašu, un tā joprojām ir. Latvijas nav. Neviens nekad nevarēs pateikt, vai tā bija kļūda.",
+      "variants": [
+        {
+          "id": "weeks",
+          "text": "Zemi viņi paņēma, bet ne tajā nedēļā, kad bija domājuši. Pa to laiku pļāva rudzus, krustīja bērnus un naktīs sūtīja projām kuģus. Uz tiem bija zelts, zīmogs un ļoti daudz cilvēku, kas citādi nekur nebūtu aizbraukuši. Vai tas bija prātīgi, par to strīdēsies. Ka tas bija, par to vairs ne."
+        }
+      ]
     },
     "late": {
       "title": "Vēl sešus mēnešus",

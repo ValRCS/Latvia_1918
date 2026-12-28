@@ -1,7 +1,8 @@
 // Named effects of chapter 3, called from the dispatches as ["fn", "name", ...].
 import { apply, clamp, register, unity } from './lang.js';
 import { balance, comeChance, estoniaChance, leashChance } from './sum.js';
-import { juneChance } from './front.js';
+import { fight, juneChance, oneRoll, rigaLost } from './front.js';
+import { kaunasChance } from './summer.js';
 import { order } from './economy.js';
 import { appoint } from './regime.js';
 import { before, ceded, endWar, terms } from './peace.js';
@@ -84,7 +85,7 @@ register('spirit', (s, ctx, n) => { if (s.war) s.war.spirit = (s.war.spirit ?? 0
 /** March 1940: old, lease, east, both, worse or worst. See peace.js. */
 register('peace', (s, ctx, deal) => endWar(s, ctx.c, deal));
 /** One more attack, in the thaw. */
-export const thawChance = (s, c) => clamp(juneChance(s, c) * 1.2, 0.03, 0.7);
+export const thawChance = (s, c) => clamp(oneRoll(s, c) * 1.2, 0.03, 0.7);
 register('fightOn', (s, ctx) => {
   s.flags.winter = terms(s);
   if (rand(s) < thawChance(s, ctx.c)) { s.flags.stoodAgain = true; losses(s, 1.2); after(s, 'peace_better'); return; }
@@ -103,18 +104,36 @@ register('juneDraw', (s, ctx) => {
   s.flags.passedJune = true;
   // After a peace of one's own there are three notes instead of an ultimatum, as Finland had.
   if (s.flags.peace) { only(s, 'june15_quiet', 'note_trains', 'note_minister', ceded(s).length ? 'note_people' : 'note_prisoners'); return; }
-  only(s, ...(s.flags.june === 'come' ? ['june15', parliament(s) ? 'june16_s' : 'june16'] : ['june15_quiet', 'june_note']));
+  // A plan with Kaunas is worth a night in which somebody there wants to use it.
+  const kaunas = ctx.c.rules.summer && s.flags.june === 'come' && (s.projects.kaunas ?? 0) >= 2;
+  if (kaunas) s.flags.lithuania = rand(s) < kaunasChance(s, ctx.c) ? 'stood' : 'signed';
+  only(s, ...(s.flags.june === 'come' ? ['june15', ...(kaunas ? ['kaunas_night'] : []), parliament(s) ? 'june16_s' : 'june16'] : ['june15_quiet', 'june_note']));
 });
 /** The state is lost. What is left is to decide where to stand. */
 register('fall', (s, ctx, how) => { s.flags.fallen = how; s.war = null; only(s, 'monday'); });
 register('stand', (s, ctx) => {
   s.flags.fought = true;
+  const S = ctx.c.rules.summer;
+  if (S) {
+    s.war = { since: s.t, months: 0, spirit: S.spirit, summer: true, stage: 0 };
+    s.flags.summer = true; s.flags.before = before(s); s.callup = 2; s.flags.mainFront = null;
+    only(s, 'summer_first');
+    return;
+  }
   losses(s, 3 + rand(s) * 4);
   if (rand(s) < juneChance(s, ctx.c)) { s.marks.push('zigzag'); only(s, 'june_held'); }
   else { s.flags.fallen = 'conquered'; losses(s, 2 + rand(s) * 4); only(s, 'june_broken', 'monday'); }
 });
+/** The first week, fought while the dispatches are still on the desk. The newspaper tells of it at the end of the month. */
+register('firstBlow', (s, ctx) => {
+  s.war.week = fight(s, ctx.c);
+  if (!rigaLost(s)) { only(s, 'summer_day7'); return; }
+  s.flags.fallen = 'conquered'; s.flags.weeks = 0; s.war = null; losses(s, 2 + rand(s) * 3); only(s, 'june_broken', 'monday');
+});
+/** Nobody has come with a pencil until October. */
+register('lastDays', (s) => { s.regions.riga.owner = 'RED'; s.flags.fallen = 'conquered'; s.flags.weeks = 4; s.war = null; losses(s, 2); only(s, 'monday'); });
 /** In reality Berlin told its legations to say nothing. Only a customer that it would really miss gets an answer. */
-export const berlinChance = (s, c) => (s.stats.stake >= c.rules.leash.answersFrom ? c.rules.leash.answers : 0);
+export const berlinChance = (s, c) => (s.stats.stake >= c.rules.leash.answersFrom ? c.rules.leash.answers * (c.rules.leash.inside?.[s.flags.guests ?? 0] ?? 1) : 0);
 register('askBerlin', (s, ctx) => {
   if (rand(s) < berlinChance(s, ctx.c)) { s.flags.june = 'stay'; s.stats.stake = clamp(s.stats.stake + 10, 0, 100); only(s, 'june_berlin'); } else { s.flags.fallen = 'quiet'; only(s, 'berlin_silent', 'monday'); }
 });

@@ -15,6 +15,8 @@ export function season(s) {
 
 /** Poland falls in September 1939; Estonia and Lithuania in the month of the June ultimatum, once it has been answered. */
 export function isGone(s, id) {
+  // Beside a Latvia that fights in the summer of 1940, Estonia fights as long as it does, and Lithuania, if it does at all, until July.
+  if (s.war?.summer && s.flags[id] === 'stood' && (id === 'estonia' || (id === 'lithuania' && s.t < T('1940-07')))) return false;
   if (id === 'poland') return s.t >= T('1939-10');
   return ['estonia', 'lithuania'].includes(id) && (s.t >= T('1940-07') || (s.t === T('1940-06') && s.phase !== 'event'));
 }
@@ -32,9 +34,10 @@ export function estonia(s) {
 /** What a neighbour's name should be followed by, if it is more than a matter of friendship. An id of ui.standing, or null. */
 export function standing(s, id) {
   if (isGone(s, id)) return null;
-  if (id === 'russia') return s.war ? 'war' : s.flags.peace ? 'treaty' : s.done.june_held ? 'truce' : null;
+  if (id === 'russia') return s.war ? 'war' : s.flags.peace ? (s.flags.summer ? 'treatySummer' : 'treaty') : s.done.june_held ? 'truce' : null;
   if (id === 'estonia') return { fighting: 'fighting', bases: 'bases', peace: 'peace' }[estonia(s)] ?? null;
   if (id === 'finland') return s.t < T('1939-12') ? null : s.t >= T('1940-03') ? 'peace' : s.war ? 'fighting' : 'war';
+  if (id === 'lithuania' && s.war?.summer && s.flags.lithuania === 'stood') return 'fighting';
   if (id === 'lithuania') return s.t >= T('1939-10') ? 'bases' : null;
   return null;
 }

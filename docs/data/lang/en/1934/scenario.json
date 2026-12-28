@@ -232,6 +232,21 @@
       "body": "For the first time the two armies knew about each other’s in advance.",
       "record": "The alliance of 1923 produced no common plan. The last joint staff exercise was held at Valga in December 1934, in what a study calls an atmosphere of distrust. The Estonians thought that a gap would open between the two armies."
     },
+    "kaunas": {
+      "name": "A plan with Kaunas",
+      "desc": "The third signature under the Baltic Entente has spent years arguing about Vilnius, and about who said so first. If the two staffs come to an understanding, it may be of use some night.",
+      "stepNeeds": {
+        "1": "Kaunas would first like to be spoken to kindly (relations of at least 15).",
+        "2": "Not before 1939, and Kaunas has to trust you more (40)."
+      },
+      "texts": [
+        "The staff in Kaunas sends a major with a map. On it Vilnius is in Lithuania. You say nothing about this, and that is exactly what he had come to find out.",
+        "There is a plan for a southern border with two owners. Every page has two seals. Nobody knows whether it will ever be opened, but both know which drawer it is in."
+      ],
+      "headline": "VISITORS FROM KAUNAS",
+      "body": "Officers of the Lithuanian army have been to see the zoological gardens in Rīga. It took them four days.",
+      "record": "Latvia, Estonia and Lithuania signed a treaty of cooperation in 1934, but there was no common military plan with Lithuania. In March 1938 Poland gave Lithuania 48 hours to open diplomatic relations, and in March 1939 Germany took Memel."
+    },
     "north": {
       "name": "The northern door",
       "desc": "Finland and Sweden regard the Baltic states as a draught. Persuade them that it is a door.",

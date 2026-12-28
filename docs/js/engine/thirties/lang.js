@@ -13,7 +13,7 @@
 //               project.<id>, works.<region>, line.<id>, seats, seats.<bloc>, in.<bloc>, strength: as in chapter 2
 //               unity        worked out from the mood, the law and fairness
 //               callup       0 nobody, 1 quietly, 2 everybody
-//               war          is there fighting in Latvia?
+//               war          is there fighting in Latvia? summer: is it the war of the summer of 1940?
 //               season       winter, spring, summer or autumn; month.<1-12>: is that month part of this turn?
 //               estonia      free, stood, alone, bases, fighting, peace or gone: see situation.js
 //               terms        what can be had at the table in March 1940, 0 to 4; cancede: is there anything to give?
@@ -59,13 +59,14 @@ export const curve = (x, d) => (d > 0 ? d * clamp(((100 - x) / 70) ** 1.5, 0.05,
 
 const lang = makeLanguage({
   stats: STATS, curve,
-  paths: ['way', 'unity', 'callup', 'war', 'season', 'month', 'estonia', 'signed', 'terms', 'cancede', 'ceded', 'had', 'first', 'chair', 'bloc', 'strength', 'seats', 'lost', 'mood', 'in', 'project', 'works', 'line'],
+  paths: ['way', 'unity', 'callup', 'war', 'summer', 'season', 'month', 'estonia', 'signed', 'terms', 'cancede', 'ceded', 'had', 'first', 'chair', 'bloc', 'strength', 'seats', 'lost', 'mood', 'in', 'project', 'works', 'line'],
   soft: new Set(['farms', 'schools', 'towns', 'trade', 'people', 'recog', 'fair', 'men', 'arms', 'lines', 'law', 'candour', 'stake', 'trust']),
   read(s, path) {
     if (path === 'way') return s.way;
     if (path === 'unity') return unity(s);
     if (path === 'callup') return s.callup;
     if (path === 'war') return !!s.war;
+    if (path === 'summer') return !!s.war?.summer;
     if (path === 'season') return season(s);
     if (path === 'estonia') return estonia(s);
     if (path === 'signed') return !!s.flags.peace && s.flags.peaceAt === s.t;

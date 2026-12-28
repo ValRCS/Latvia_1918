@@ -11,7 +11,13 @@
       "nothing": "Zemi tas nemaksāja.",
       "lost": "Karu, kas sākās 1939. gada oktobrī, zaudēja Rīgā. Šīs spēles pēdējā lapa: {when}.",
       "broken": "1940. gada jūnijā armijai pavēlēja pretoties. Tā pretojās, četras dienas.",
-      "stood": "1940. gada jūnijā armijai pavēlēja pretoties, un pēc septiņām dienām bija miers. Tas maksāja Latgali."
+      "stood": "1940. gada jūnijā armijai pavēlēja pretoties, un pēc septiņām dienām bija miers. Tas maksāja Latgali.",
+      "summer0": "1940. gada jūnijā armijai pavēlēja pretoties. Tā pretojās četras dienas.",
+      "summer1": "1940. gada jūnijā armijai pavēlēja pretoties. Tā pretojās divas nedēļas.",
+      "summer2": "1940. gada jūnijā armijai pavēlēja pretoties. Tā pretojās līdz jūlija beigām.",
+      "summer3": "1940. gada jūnijā armijai pavēlēja pretoties. Tā pretojās līdz septembra beigām.",
+      "summer4": "1940. gada jūnijā armijai pavēlēja pretoties. Tā pretojās četrus mēnešus, un neviens neatnāca parakstīt.",
+      "summerPeace": "1940. gada jūnijā armijai pavēlēja pretoties. Tā pretojās, līdz Maskava parakstīja."
     },
     "noWar": "Kara nav.",
     "peaceSigned": "Tagad tur ir robeža. Jūs to parakstījāt.",
@@ -204,6 +210,7 @@
       "november": "Novembri jūs pārdzīvotu: {p}",
       "estonia": "Igaunija bāzes atteiktu: {p}",
       "june": "Pēc nedēļas armija vēl būtu: {p}",
+      "summer": "Līdz oktobrim būtu miers: {p}",
       "thaw": "Jūs noturētos: {p}",
       "berlin": "Berlīne atbildētu: {p}",
       "house": "Saeima atteiktu: {p}",
@@ -373,6 +380,8 @@
       "sea": "Kopš 1939. gada septembra lielākā daļa no ārzemēs pasūtītā neatnāk.",
       "front": "Fronte",
       "frontText": "Kur viņi šajā gājienā uzbruks, un vai noturēsies? Fronte iet pēc kartes: ar Padomju Savienību robežojas tikai Latgale, un, kad tā krīt, atveras viss, kas aiz tās. Ja viņiem ir bāzes Igaunijā, viņi var nākt arī no ziemeļiem. Ja ceļš iekšā ir viens, pa to nāk viss. Vienu novadu izraugiet par galveno fronti: tas ir par velti, un to var mainīt. Martā Rīgai vēl jābūt jūsu. No tā, cik toreiz turēsiet, būs atkarīgs, ko varēs parakstīt.",
+      "frontSummer": "Kur viņi šajā gājienā uzbruks, un vai noturēsies? Jūnijā, kur pārrauj, tur viņi brauc tālāk uz nākamo novadu. No ziemeļiem viņi nāk, ja Igaunija necīnās, no dienvidiem, kad Lietuvas vairs nav. Karavīri, kas jau bija valstī, stiprina katru uzbrukumu. Vienu novadu izraugiet par galveno fronti: tas ir par velti, un to var mainīt.",
+      "settle": "Izredzes, ka šā gājiena beigās Maskava gribēs parakstīt: {p}",
       "hold": "Gaidāms uzbrukums. Noturēsies: {p}",
       "calm": "Uzbrukums nav gaidāms",
       "lost": "Zaudēta",
@@ -424,6 +433,7 @@
       "bases": "Padomju bāzes",
       "peace": "Noslēdza mieru",
       "treaty": "Miers kopš 1940. gada marta",
+      "treatySummer": "Miers kopš 1940. gada vasaras",
       "truce": "Apturēts 1940. gada jūnijā"
     },
     "gone": {
@@ -432,7 +442,15 @@
         "Kopš 1939. gada septembra Polijas kartē nav. Tās valdība ir Francijā, un tās karavīri jūsu nometnēs prasa avīzes."
       ],
       "estonia": ["Okupēta", "Okupēta 1940. gada jūnijā. Ļaudis, ko tur pazināt, klausuli vairs neceļ. Viņu sūtnis Rīgā ceļ."],
-      "lithuania": ["Okupēta", "Okupēta 1940. gada jūnijā. Prezidents vakarā pārgāja Vācijas robežu, pāri strautam."]
+      "lithuania": ["Okupēta", "Okupēta 1940. gada jūnijā. Prezidents vakarā pārgāja Vācijas robežu, pāri strautam."],
+      "estoniaFought": [
+        "Okupēta",
+        "Tā cīnījās jums līdzās, kamēr bija ar ko. Tad tā parakstīja, un nedēļu vēlāk tur bija jauna valdība. Ģenerālis, kurš gribēja jums kaut ko pateikt par jūsu kreiso spārnu, to vairs nepaspēja."
+      ],
+      "lithuaniaFought": [
+        "Okupēta",
+        "Tā atteica un turējās divas nedēļas. Prezidents aizbrauca pēdējais. Viņš esot paņēmis līdzi plānu ar abiem zīmogiem."
+      ]
     },
     "region": {
       "lost": "Padomju Savienības rokās",
@@ -553,6 +571,17 @@
         "saeima": [
           "Noturiet Rīgu līdz martam",
           "Martā nokūst sniegs, somi slēdz mieru, un kāds gribēs runāt. Izraugiet galveno fronti, rociet un atņemiet, ko var. Viss pārējais pagaidīs."
+        ]
+      },
+      {
+        "summer": true,
+        "leader": [
+          "Turēt Rīgu līdz rudenim",
+          "Viņi grib to pabeigt, pirms kāds sāk jautāt. Izraugiet galveno fronti, rociet, atņemiet, ko var. Ja Rīga turēsies, kāds no ziemeļiem atnesīs zīmuli. Agrāk vai vēlāk. Vai nekad."
+        ],
+        "saeima": [
+          "Turēt Rīgu līdz rudenim",
+          "Viņi grib to pabeigt, pirms kāds sāk jautāt. Izraugiet galveno fronti, rociet, atņemiet, ko var. Ja Rīga turēsies, kāds no ziemeļiem atnesīs zīmuli. Agrāk vai vēlāk. Vai nekad."
         ]
       },
       {
@@ -896,7 +925,8 @@
         [
           "Ja nonāk līdz karam",
           [
-            "Izraugiet galveno fronti, rociet, atņemiet, ko var, un noturiet Rīgu līdz 1940. gada martam. Visus iesauc bez jūsu pavēles, un gandrīz viss pārējais pagaida. Martā būs miers, un tas kaut ko maksās. Pēc tā jūnijā neuzbrūk. Rudenī rēķina vēlreiz."
+            "Izraugiet galveno fronti, rociet, atņemiet, ko var, un noturiet Rīgu līdz 1940. gada martam. Visus iesauc bez jūsu pavēles, un gandrīz viss pārējais pagaida. Martā būs miers, un tas kaut ko maksās. Pēc tā jūnijā neuzbrūk. Rudenī rēķina vēlreiz.",
+            "Ja armijai pavēl pretoties **1940. gada jūnijā**, tas ir cits karš: četri triecieni līdz rudenim, un jūnijā, kur pārrauj, tur viņi brauc tālāk. Parasti to zaudē. Ja Rīga turas, Maskava var gribēt parakstīt, un tas maksā zemi vai ostu. Kas viņus ielaidis iekšā jau 1939. gadā, tam cerību gandrīz nav."
           ]
         ],
         [
@@ -978,7 +1008,9 @@
       "lines": "nocietinājumi skatās pareizajā virzienā",
       "noLines": "nocietinājumu gandrīz nav",
       "calledUp": "visi jau ir iesaukti",
-      "notCalled": "visi vēl nav iesaukti"
+      "notCalled": "visi vēl nav iesaukti",
+      "lithuania": "Lietuva cīnās",
+      "north": "ziemeļos ir kāds, kas aiznestu notu"
     }
   }
 }

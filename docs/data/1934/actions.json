@@ -279,7 +279,7 @@
     "war": "only",
     "office": "pm",
     "once": true,
-    "show": ["war", "==", true],
+    "show": [["war", "==", true], ["summer", "!=", true]],
     "effects": [["recog", 12], ["fn", "order", 5, "sweden"], ["fn", "spirit", 1]],
     "weight": 70
   },
