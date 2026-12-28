@@ -1,13 +1,25 @@
 # Plan for 0.9.4 and 0.9.5: an army that counts, and a table that one can leave
 
-Status: **proposal**, 28 December 2026. Nothing is built. It follows from the [playtest of chapter 3 in 0.9.2](playtests/2026-12-28-valdis-0.9.2-chapter-3.md).
+Status: **agreed**, 28 December 2026. Nothing is built yet. Valdis accepted all five recommendations the same day and made one of them stricter: [what he decided](#what-valdis-decided). It follows from the [playtest of chapter 3 in 0.9.2](playtests/2026-12-28-valdis-0.9.2-chapter-3.md).
 
 **In short**
 
-- **0.9.4 repairs what misled him:** the Latvian, the talks in the Kremlin, and what the screen says about the army. Small, and soon.
+- **0.9.4 repairs what misled him:** the Latvian, the talks in the Kremlin, and what the screen says about the army and about buying guns. Small, and soon.
 - **0.9.5 replaces the one roll of June 1940 with a summer war** in stages. It usually ends in defeat, but how long it takes, and what is left, depends on what was prepared. Lithuania can become an ally, and Finland and Sweden get a part in ending it.
 
 **What stays:** Moscow asks in October and in June whatever the player does. No preparation makes Latvia safe. History without preparation ends as history did.
+
+## What Valdis decided
+
+| Question | Answer, 28 December 2026 |
+| --- | --- |
+| Leaving the table after bargaining: free? | No, a small penalty |
+| Signing after Estonia has refused: does it end the alliance? | Yes, with a warning before the signature |
+| A peace in about 10% of cases for a campaign like his, a third at the very best? | Yes. See the next row |
+| **Garrisons** | **Any garrison is a huge penalty. 25,000 inside: practically certain doom. A few, far away: a tiny chance.** So the 10% and the third are for a Latvia that let nobody in |
+| Lithuania | A full project, with something to do in 1938 and 1939 |
+| May a summer war leave Latvia whole and without garrisons? | No. That takes a refusal in October |
+| Hints | They stay on. A switch comes later. A choice should always give some idea of what it touches, in words and not in figures |
 
 ## 0.9.4
 
@@ -63,13 +75,43 @@ Today: “Maskava nāktu: 13–94%”. Proposed:
 4. **After October, a dispatch about the reservists:** keep them all, half, or send them home until spring. Today that decision has to be found under Defence.
 5. **Options that give Moscow a pretext say so,** in words.
 
-### F. June 1940, until 0.9.5
+### F. The price of a garrison, said before it is paid
+
+The last page before the signature says in words what garrisons mean: whoever lets them in has almost never been able to show them out. The chance itself changes in 0.9.5.
+
+### G. Three ways to buy guns
+
+He could not tell what two coins to Britain or Sweden gave that one coin did not. The screen does not say. Under the hood:
+
+| | Coins | What comes | If war begins before it arrives | How often |
+| --- | --- | --- | --- | --- |
+| Pasūtīt lielgabalus ārzemēs | 1 | 9 | about a third | every turn of a quarter or longer |
+| Sweden | 2 | 13, and friendlier relations | **70%** | once a year |
+| Britain, if it agrees | 2 | 16, and friendlier relations | a quarter | once a year, until July 1939 |
+| Britain, if it refuses | 1, the other comes back | 5 | a quarter | |
+
+So in peace the plain order gives the most for a coin, and Sweden only pays off shortly before a war. Then every delivery is reduced again, because he already had many guns: at 80 of 100 only 40% of it counts.
+
+**His twelve coins** (four plain orders, four Swedish ones) raised arms from 75 to 83, and the chance of June 1940 from 0.5% to 0.7%.
+
+Proposed descriptions, without figures:
+
+| | Text |
+| --- | --- |
+| Abroad | Lētākais ceļš. Atnāk pēc diviem gājieniem. Ja līdz tam pasaulē ir karš, vairums neatnāk. |
+| Sweden | Par to pašu maksā vairāk, toties drošāk: arī kara laikā lielākā daļa atnāk. Un Stokholmā jūs atceras. |
+| Britain | Lielākais sūtījums, ja viņi piekrīt. Ja ne, daļu naudas atdod. Ja sākas karš, gandrīz nekas neatnāk. |
+| Added to all three when arms are high | Noliktavas ir gandrīz pilnas. Katrs nākamais lielgabals dod mazāk. |
+
+Whether Sweden should also give a little more is a matter of balance for 0.9.5.
+
+### H. June 1940, until 0.9.5
 
 The option “Pavēlēt armijai pretoties” gives its reasons: the garrisons, unity, who stands beside you. The odds stay as they are.
 
 ## 0.9.5: the summer war
 
-### G. How it goes
+### I. How it goes
 
 The order to resist begins a war with the rules of the winter war: five regions, a main front, odds on the map.
 
@@ -81,10 +123,10 @@ The order to resist begins a war with the rules of the winter war: five regions,
 | August–September | The last chance for a peace |
 
 - **A place that breaks lets them drive on.** So a weak army loses Rīga within the first week, and a strong one bends.
-- **Garrisons are a front, not a wall.** They take Kurzeme and tie down part of the army. The few and distant ones that were bargained for are much weaker than 25,000.
+- **Garrisons strike from behind.** They take Kurzeme at once and tie down a large part of the army. With 25,000 inside there is no front to speak of. A few, far away, leave a tiny chance.
 - **From the end of June Moscow may prefer to sign.** It has Bessarabia to take, and nobody knows what Berlin will do next.
 
-### H. What friends are for
+### J. What friends are for
 
 | | Today in June | Proposed |
 | --- | --- | --- |
@@ -92,7 +134,7 @@ The order to resist begins a war with the rules of the winter war: five regions,
 | Lithuania | Nothing | **New project in two steps from 1938:** a common plan with Kaunas, after the quarrels over Poland and Memel. On 14 June President Smetona, who did want to resist, may get his way. Then the south stays closed until July |
 | Finland and Sweden | 10 points of defence | They cannot send an army three months after their own peace. **They carry the note:** the better the relations, the likelier a peace |
 
-### I. How it can end
+### K. How it can end
 
 | Rīga | Ending |
 | --- | --- |
@@ -103,29 +145,42 @@ The order to resist begins a war with the rules of the winter war: five regions,
 
 **No ending of the summer war leaves Latvia whole and without foreign troops.** Whoever wants that has to refuse in October.
 
-### J. What it would give
+### L. What it would give
 
-A trial on real and invented positions, 40,000 wars each. It is a sketch outside the game, to see whether the idea works. Unity is 47 unless the row says otherwise.
+A trial on real and invented positions, 40,000 wars each. It is a sketch outside the game, to see whether the idea works. It was repeated after Valdis’s answer, with much heavier garrisons.
 
 | Position on 16 June 1940 | After a week, today | After a week | Rīga held to the end of June | To the end of July | A peace |
 | --- | --- | --- | --- | --- | --- |
-| As in history: army 48, 25,000 inside, no allies | 0.5% | 0.2% | 0% | 0% | 0% |
-| Middling: army 65, few inside, no allies | 0.5% | 6% | 0.3% | 0.1% | 0% |
-| **His, exactly** | **0.9%** | **81%** | **32%** | **20%** | **10%** |
-| His, with 25,000 inside | 0.9% | 60% | 16% | 8% | 4% |
-| His, without Estonia | 0.5% | 22% | 3% | 0.6% | 0.4% |
-| His, without friends in the north | 0.5% | 54% | 10% | 4% | 1% |
-| His, with Lithuania | 0.9% | 81% | 48% | 40% | 19% |
-| His, public mood at 55 | 4% | 96% | 71% | 57% | 28% |
-| His, mood at 55 and Lithuania | 4% | 96% | 83% | 76% | 39% |
+| As in history: army 48, 25,000 inside, no allies | 0.5% | 0% | 0% | 0% | 0% |
+| His army, 25,000 inside | 0.9% | 8% | 0.5% | 0.1% | **0.1%** |
+| **His, exactly:** a few inside | **0.9%** | **46%** | **7%** | **3%** | **2%** |
+| His, nobody inside | 5% | 88% | 40% | 26% | **13%** |
+| Nobody inside, public mood at 55, and Lithuania | 19% | 98% | 88% | 82% | 42% |
 
-So his army would have held for a week in four cases out of five, and for a month in one out of three. It would have ended in defeat nine times out of ten. Every card that he held, or did not, can be seen in the result.
+- **The order is right:** 25,000 is the end, a few leave a tiny chance, nobody inside makes it a war.
+- **The last row is too high.** The aim is a third at the very best.
+- **With a few inside, 5% is the limit,** whatever else was prepared. The trial still gives up to 18% there. So Moscow must also be less willing to sign with somebody in whose country it already has troops.
 
-The last row is higher than I would like. I would aim for **about 10% for a campaign like his, and at most a third for the best.**
+Weights of the trial: attack 82, 86, 91 and 93 by stage, two attacks each and one more for every break in June, steepness 10, resolve +6, garrisons −13 or −28. A peace: 8% plus 0.18 for each point of friendship in the north, and a little for standing abroad, at most 28% a stage and half of that in June.
 
-Weights of the trial: attack 82, 85, 90 and 92 by stage, two attacks each and one more for every break in June, steepness 10, resolve +6, garrisons −3 or −7. A peace: 8% plus 0.18 for each point of friendship in the north, and a little for standing abroad, at most 28% a stage and half of that in June.
+### Garrisons in Moscow’s sum
 
-### K. Is this fair to history?
+The summer war is only half of it. **Today most of those who let garrisons in and stay independent never fight at all,** because Moscow does not come in June. That contradicts his answer. 250 campaigns for each automatic player:
+
+| | Independent, today | With garrisons at 18 and 34 points instead of 4 and 10 |
+| --- | --- | --- |
+| Sensibly, without a plan | 6% | 1% |
+| Way 2, nobody to sign | **32%** | **2%** |
+| Way 3, two buyers | **28%** | **9%** |
+| Way 1, together | 45% | 43% |
+| Ways 1 and 2 mixed | 52% | 48% |
+| Among those who let in a few: way 2, way 3 | 42%, 34% | 3%, 10% |
+
+- **The weight works, but it leaves one road.** Ways 2 and 3 live on garrisons that stay quiet. Without that, only standing with Estonia in October is left.
+- **Recommendation:** law and Berlin’s stake, the strengths of ways 2 and 3, should count in October too. Today they count only from June on. Then every way can refuse, each for its own reason, and “no” in October becomes the question of the whole chapter.
+- **Not meant by this:** a lease after a war and a peace of one’s own. That is Finland’s Hanko, and it keeps its present weight.
+
+### M. Is this fair to history?
 
 **It is kinder than the historians,** and the game should go on saying so.
 
@@ -134,12 +189,14 @@ Weights of the trial: attack 82, 85, 90 and 92 by stage, two attacks each and on
 - A Lithuanian study of its army’s mobilisation plan estimates 3 to 5 days for the government to get away, and a front on the rivers of central Lithuania after about a week.
 - **What differs in his campaign:** the army had been called up for nine months, the fortifications faced east, Estonia had not signed, and the garrison was small. None of that was true in 1940. That is the case for weeks instead of days.
 
-### L. Limits for the balance
+### N. Limits for the balance
 
 Measured with `tools/simulate-1934.mjs`, before and after:
 
 - At random and as in history: 0% independent, as now.
-- Sensibly without a plan: at most 10% (now 7%).
+- Sensibly without a plan: 3 to 10% (now 6 to 7%).
+- Each of the three ways: at least 20%, by refusing in October.
+- With 25,000 inside: at most 1%. With a few: at most 5%.
 - The best plan: at most 55% (now 49%).
 - Refusing in October stays better than fighting in June, for every plan.
 
@@ -147,17 +204,14 @@ Measured with `tools/simulate-1934.mjs`, before and after:
 
 ## Order
 
-1. **0.9.4:** A to F. Wording, one new page, one new answer, two dispatches. Few rules change.
+1. **0.9.4:** A to H. Wording, one new page, one new answer, one new dispatch. Few rules change. **Nothing stands in its way.**
 2. **He plays from September 1939 again,** if possible with the same campaign.
-3. **0.9.5:** G to L. New rules, about eight new dispatches in two languages, endings, and a new measurement.
+3. **0.9.5:** I to N. New rules, about eight new dispatches in two languages, endings, and a new measurement.
+4. **Later:** [an economy that matters](economy-notes.md), and the strategy guide.
 
-## Questions for Valdis
+## One question left, for 0.9.5
 
-1. **Leaving the table after bargaining:** free, or for one pretext? *I recommend one pretext.*
-2. **Signing after Estonia has refused:** does it end the alliance? *I recommend yes, with a warning before the signature.*
-3. **Is a peace in about 10% of cases right for a campaign like yours,** and a third at the very best? *I recommend yes.*
-4. **Lithuania:** a project of its own, or only a dispatch in June? *I recommend the project. It gives something to decide in 1938 and 1939.*
-5. **Should a summer war ever leave Latvia whole and without garrisons?** *I recommend no.*
+**If garrisons are almost certain doom, should law and trade with Berlin help in October?** *I recommend yes. Otherwise two of the three ways through the chapter disappear.*
 
 ## Sources
 
