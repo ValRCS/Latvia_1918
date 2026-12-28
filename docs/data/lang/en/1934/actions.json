@@ -287,6 +287,7 @@
         "desc": "They are standing there already. It is better that they should be tired than bored.",
         "result": "They attack the same hill on Monday, Wednesday and Friday. In the second week the hill gives up."
       },
+      { "id": "enough", "desc": "The men know it by now. They want to go home, and home wants them." },
       {
         "id": "war",
         "label": "Train the new men behind the front",
@@ -298,7 +299,7 @@
   {
     "id": "guns",
     "label": "Order guns abroad",
-    "desc": "They arrive in two turns. If there is a war in the world by then, most of them do not.",
+    "desc": "The cheapest way. They arrive in two turns. If there is a war in the world by then, most of them do not.",
     "result": "The order is signed in four copies. The manufacturer thanks you, and puts you in a queue behind everybody else who has read a newspaper.",
     "more": {
       "0": {
@@ -307,7 +308,13 @@
       "1": {
         "result": "You order in three countries, so as not to depend on one. All three write that they are waiting for a part from the other two."
       }
-    }
+    },
+    "variants": [
+      {
+        "id": "enough",
+        "desc": "The cheapest way. They arrive in two turns. If there is a war in the world by then, most of them do not. The stores are nearly full, and each further gun adds less."
+      }
+    ]
   },
   {
     "id": "dig",
@@ -325,7 +332,8 @@
         "label": "Fell trees across the roads",
         "desc": "The ground is frozen, and nobody can dig in it. But one can still close a road.",
         "result": "All week one hears axes. The foresters say that it is a pity about the pines, and pick out the best ones."
-      }
+      },
+      { "id": "enough", "desc": "Wherever one could still dig, somebody has. The farmers are beginning to say so aloud." }
     ]
   },
   {
@@ -395,13 +403,19 @@
   {
     "id": "gb-guns",
     "label": "Buy British, on credit",
-    "desc": "Field guns and Vickers machine-guns, if the British army can spare them. It is beginning to want them itself.",
+    "desc": "Field guns and Vickers machine-guns. The largest consignment, if they agree. If not, part of the money comes back. They arrive in two turns, and if a war begins in the meantime, hardly anything does.",
     "win": {
       "result": "You get two batteries, a hundred machine-guns and a bill of remarkable politeness.",
       "headline": "GUNS FROM BRITAIN",
       "body": "There are two batteries, a hundred machine-guns and a very polite bill."
     },
-    "lose": { "result": "His Majesty’s Government regrets. There is a list, and Egypt is on it before you." }
+    "lose": { "result": "His Majesty’s Government regrets. There is a list, and Egypt is on it before you." },
+    "variants": [
+      {
+        "id": "enough",
+        "desc": "Field guns and Vickers machine-guns. The largest consignment, if they agree. If not, part of the money comes back. They arrive in two turns, and if a war begins in the meantime, hardly anything does. The stores are nearly full, and each further gun adds less."
+      }
+    ]
   },
   {
     "id": "gb-bacon",
@@ -463,7 +477,7 @@
   {
     "id": "se-guns",
     "label": "Buy Swedish guns",
-    "desc": "Dear, good, and from the near side of the sea. Even in a war some of them would come.",
+    "desc": "You pay more for the same, and it is safer: from the near side of the sea most of it arrives even in a war. And Stockholm remembers you.",
     "result": "The gun is demonstrated on a target drawn by an aeroplane. There is then no target, and a discussion about the string.",
     "headline": "SWEDISH MACHINERY FOR LATVIA",
     "body": "It is agricultural, in the sense that it will stand in a field.",
@@ -480,6 +494,10 @@
       }
     },
     "variants": [
+      {
+        "id": "enough",
+        "desc": "You pay more for the same, and it is safer: from the near side of the sea most of it arrives even in a war. And Stockholm remembers you. The stores are nearly full, and each further gun adds less."
+      },
       {
         "id": "war",
         "desc": "Dear, good, and from the near side of the sea. This time they know what it is for.",

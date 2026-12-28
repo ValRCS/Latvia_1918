@@ -1,6 +1,7 @@
 // How chapter 3 names its figures, and how it shows what nobody dares to say exactly.
 import { HIDDEN, PILLARS } from '../../engine/thirties/lang.js';
-import { report } from '../../engine/thirties/reports.js';
+import { report, sight, spread } from '../../engine/thirties/reports.js';
+import { armyWorth, weakest } from '../../engine/thirties/sum.js';
 import { h } from '../dom.js';
 import { oddsWord, signed } from '../format.js';
 import { percentSign, tr, words } from '../../engine/language.js';
@@ -17,9 +18,25 @@ export const span = (lo, hi) => { const a = Math.floor(lo + 1e-9); const b = Mat
 /** “37%” or “31–58%”. A chance is never rounded to certainty. */
 export function chanceText(lo, hi = lo) {
   const pc = (x) => (x > 0 && x < 0.01 ? '<1' : x > 0.99 && x < 1 ? '>99' : String(Math.round(x * 100)));
-  return percentSign(pc(lo) === pc(hi) ? pc(lo) : `${pc(lo)}–${pc(hi)}`);
+  return percentSign(pc(lo) === pc(hi) ? pc(lo) : `${pc(lo)}–${hi > 0.99 && hi < 1 ? '99' : pc(hi)}`);
 }
 export const chanceWord = (lo, hi = lo) => (oddsWord(lo) === oddsWord(hi) ? oddsWord(lo) : tr('fromTo', { a: oddsWord(lo), b: oddsWord(hi).toLowerCase() }));
+/** A line about something that a decision would change: “Moscow would come: 13–94%, most likely about 55%”. The guess is only there where the range says little. */
+export function gaugeLine(c, x) {
+  const t = speaker(c); const wide = x.likely !== undefined && x.hi - x.lo >= 0.15;
+  return `${t(`shows.${x.id}`, { p: chanceText(x.lo, x.hi) })}${wide ? t('shows.likely', { p: chanceText(Math.round(x.likely * 20) / 20) }) : ''}`;
+}
+/** All such lines of an answer or a button, and for the order to resist in June 1940 the reasons. */
+export function gaugeLines(c, x) {
+  const t = speaker(c); const why = (list) => list.map((id) => t(`june.${id}`)).join('; ');
+  return [x.shows, x.also].filter(Boolean).map((g) => h('span', { class: 'odds shows' }, gaugeLine(c, g)))
+    .concat(x.reasons ? ['against', 'favour'].filter((k) => x.reasons[k].length).map((k) => h('span', { class: 'odds reasons' }, t(`june.${k}`, { list: why(x.reasons[k]) }))) : []);
+}
+/** What the army is worth with the country behind it, as far as the reports agree: [lowest, highest], and what it lacks most, or null if it lacks little. */
+export function armyInFact(s, c) {
+  const [lo, hi] = spread(s, c, (v) => v.stats.army * armyWorth(v, c)); const v = sight(s, c, 'mid');
+  return { lo, hi, text: span(lo, hi), lacks: armyWorth(v, c) < 0.85 ? weakest(v) : null };
+}
 export function figure(s, c, key) { const r = report(s, c, key); return r.exact ? String(Math.round(r.lo)) : span(r.lo, r.hi); }
 
 export function moodWord(c, x) {

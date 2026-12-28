@@ -30,13 +30,14 @@ export function report(s, c, key) {
   return { lo: Math.floor(lo), hi: Math.ceil(clamp(lo + w, x, 100)) };
 }
 
-/** The state as it would be if every report were true at its lower, or its upper, end. For ranges of what follows from it. */
+/** The state as it would be if every report were true at its lower ('lo') or upper ('hi') end, or in its middle ('mid'), which is what the staff believes. */
 export function sight(s, c, end) {
   if (s.way !== 'leader') return s;
   const v = { ...s, stats: { ...s.stats }, pillars: { ...s.pillars } };
-  for (const k of HIDDEN) v.stats[k] = report(s, c, k)[end];
+  const at = (key) => { const r = report(s, c, key); return end === 'mid' ? (r.lo + r.hi) / 2 : r[end]; };
+  for (const k of HIDDEN) v.stats[k] = at(k);
   v.stats.army = strengthOf(v.stats);
-  for (const p of PILLARS) v.pillars[p] = { ...s.pillars[p], mood: report(s, c, `mood.${p}`)[end] };
+  for (const p of PILLARS) v.pillars[p] = { ...s.pillars[p], mood: at(`mood.${p}`) };
   return v;
 }
 

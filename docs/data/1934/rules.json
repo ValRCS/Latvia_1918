@@ -102,6 +102,7 @@
     "steepness": 7,
     "attacks": { "1939-10": 1, "1939-11": 2, "1939-12": 1, "1940-01": 2 },
     "counter": 0.75,
+    "effort": { "spirit": 1, "lines": 3, "men": 3, "arms": 1, "people": 1 },
     "deadHeld": 0.9,
     "deadLost": 1.3,
     "menPerBattle": 1.6,

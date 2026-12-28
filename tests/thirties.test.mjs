@@ -192,7 +192,7 @@ test('campaigns of every way, party and temper reach an end, and the rules hold 
     const s = playCampaign(c, { way, party: way === 'leader' ? 'lzs' : PARTIES[seed % 3], bot, seed: seed * 17 + n, onStep: seed % 5 ? undefined : watch });
     n += 1;
     for (const id of Object.keys(s.done)) seen.add(id);
-    for (const x of ['refusal', 'ultimatum', 'haggle', 'rollcall_no', 'rollcall_yes']) if (s.log.some((l) => l.event === x)) seen.add(x);
+    for (const x of ['refusal', 'ultimatum', 'haggle', 'pen', 'rollcall_no', 'rollcall_yes']) if (s.log.some((l) => l.event === x)) seen.add(x);
     latvia.add(s.over.latvia); you.add(s.over.you); conduct.add(s.over.conduct);
     assert.ok(s.over.score >= 0 && s.over.score <= 100 && s.over.title && s.over.texts.every(Boolean) && s.over.how && s.over.fate);
     assert.ok(s.history.length <= G.TURNS);

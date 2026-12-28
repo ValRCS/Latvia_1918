@@ -8,14 +8,14 @@ import { signKey } from '../signs.js';
 import { picture, playback } from '../keepsake.js';
 import { swatch } from '../republic/chamber.js';
 import { listing } from '../republic/words.js';
-import { chanceText, chanceWord, list, speaker } from './words.js';
+import { chanceText, chanceWord, gaugeLines, list, speaker } from './words.js';
 import { course } from './panels.js';
 import { thousands, tr } from '../../engine/language.js';
 
 /** The chances of an option: of the gamble itself, and of what matters afterwards. */
 export const oddsLines = (c) => (x) => {
   const [lo, hi] = x.range ?? [x.odds, x.odds];
-  return [x.odds !== null && h('span', { class: 'odds' }, `${chanceWord(lo, hi)}, ${chanceText(lo, hi)}`), x.shows && h('span', { class: 'odds shows' }, speaker(c)(`shows.${x.shows.id}`, { p: chanceText(x.shows.lo, x.shows.hi) }))];
+  return [x.odds !== null && h('span', { class: 'odds' }, `${chanceWord(lo, hi)}, ${chanceText(lo, hi)}`), gaugeLines(c, x)];
 };
 
 /** How each bloc voted. A list without names is the Saeima that a leader called back. */

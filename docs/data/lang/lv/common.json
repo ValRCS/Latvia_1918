@@ -191,6 +191,8 @@
     "ofHundred": "{title} No 100."
   },
   "price": {
+    "pretext": "Dod Maskavai ieganstu.",
+    "mayPretext": "Var dot Maskavai ieganstu.",
     "costs": "Cena: {list}.",
     "may": "Var maksāt: {list}.",
     "worst": "Sliktākajā gadījumā: {list}.",

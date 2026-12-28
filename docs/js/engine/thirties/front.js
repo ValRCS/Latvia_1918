@@ -1,9 +1,9 @@
 // The war that did not take place: the winter of 1939–40, if Latvia says no and Moscow comes.
 // The five regions of chapter 1 again, for at most four turns. There is one question: is Rīga held until March?
-import { clamp, heldBy } from './lang.js';
-import { armyCounts, linesCount, north, sigmoid } from './sum.js';
+import { clamp, heldBy, strengthOf } from './lang.js';
+import { armyCounts, armyWorth, linesCount, north, sigmoid } from './sum.js';
 import { estonia } from './situation.js';
-import { monthKey } from '../calendar.js';
+import { monthKey, parseMonth } from '../calendar.js';
 import { noise, rand } from '../rng.js';
 
 export const ORDER = ['latgale', 'vidzeme', 'zemgale', 'riga', 'kurzeme'];
@@ -53,6 +53,52 @@ export function fight(s, c) {
 }
 export const rigaLost = (s) => s.regions.riga.owner !== 'LV';
 export const stillHeld = (s) => heldBy(s, 'LV');
+
+/**
+ * If they came this month: the chance that Rīga is still held in March. It follows the rules of the war month by month, with the main
+ * front where the first attack falls, and with what a government does in such a winter (rules.war.effort): digging, calling for volunteers,
+ * the answers to the dispatches. No ground is taken back.
+ */
+export function winterChance(s, c) {
+  const R = c.rules.war; const season = c.rules.season; const E = R.effort ?? {}; const add = (x, d = 0) => x + d * clamp((100 - x) / 50, 0.12, 1);
+  const first = { ...s, callup: 2, flags: { ...s.flags, guests: 0 }, war: { since: s.t, months: 0, spirit: 4 } };
+  let ways = [[1, first]]; let lost = 0;
+  for (const month of Object.keys(R.attacks).sort()) {
+    const t = parseMonth(month); if (t < s.t) continue;
+    const span = month === '1940-01' ? 2 : 1; const next = new Map();
+    for (const [p, x] of ways) {
+      const st = { ...x.stats, men: add(x.stats.men, E.men), arms: add(x.stats.arms, E.arms), lines: add(x.stats.lines, E.lines), people: add(x.stats.people, E.people) }; st.army = strengthOf(st);
+      const now = { ...x, t, span, stats: st, war: { ...x.war, spirit: x.war.spirit + (E.spirit ?? 0) } }; const at = targets(now, c); now.flags = { ...now.flags, mainFront: at[0] ?? null };
+      let open = [[p, now]];
+      for (const region of at) open = open.flatMap(([q, y]) => {
+        const hold = holdChance(y, c, region); const tired = (held) => { const st = { ...y.stats, men: y.stats.men - R.menPerBattle, arms: y.stats.arms - R.armsPerBattle }; return { ...y, stats: { ...st, army: strengthOf(st) }, regions: held ? y.regions : { ...y.regions, [region]: { ...y.regions[region], owner: 'RED' } } }; };
+        if (region === 'riga') lost += q * (1 - hold);
+        return region === 'riga' ? [[q * hold, tired(true)]] : [[q * hold, tired(true)], [q * (1 - hold), tired(false)]];
+      });
+      for (const [q, y] of open) {
+        const key = ORDER.filter((r) => y.regions[r].owner === 'LV').join(); const known = next.get(key);
+        const people = y.stats.people - season.callup[2] * span + (ORDER.some((r) => y.regions[r].owner !== x.regions[r].owner) ? -5 : 3);
+        const after = { ...y, stats: { ...y.stats, people: clamp(people, 0, 100) }, war: { ...y.war, spirit: y.war.spirit * 0.6 } };
+        if (!known) { next.set(key, [q, after]); continue; }
+        const all = known[0] + q; const mix = (a, b) => (all > 0 ? (a * known[0] + b * q) / all : a);
+        next.set(key, [all, { ...after, stats: Object.fromEntries(Object.keys(after.stats).map((k) => [k, mix(known[1].stats[k], after.stats[k])])) }]);
+      }
+    }
+    ways = [...next.values()];
+  }
+  return clamp(1 - lost, 0, 1);
+}
+
+/** What speaks for and against an army that is told to resist in June 1940. */
+export function juneReasons(s, c) {
+  const against = []; const favour = [];
+  if (s.flags.guests) against.push(s.flags.guests === 2 ? 'guests' : 'fewGuests');
+  if (armyWorth(s, c) < 0.85) against.push('unity');
+  (s.flags.estonia === 'stood' ? favour : against).push(s.flags.estonia === 'stood' ? 'estonia' : 'alone');
+  if (linesCount(s, c) >= 50) favour.push('lines'); else against.push('noLines');
+  if (s.callup === 2) favour.push('calledUp'); else against.push('notCalled');
+  return { against, favour };
+}
 
 /** The chance that an army told to resist in June 1940 is still there in July. With garrisons inside the country it hardly is. */
 export function juneChance(s, c) {

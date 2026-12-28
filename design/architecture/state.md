@@ -157,6 +157,7 @@ Every phase has a promise about `cabinet` and `talks`: in `talks` there is a `ta
 | `orders` | Guns on their way, with the turn in which they are due |
 | `war` | `null`, or the war that has begun |
 | `flags.guests` | Soviet bases: 1 few and far away, 2 as Moscow wished |
+| `flags.table` | The bargaining in the Kremlin, since 0.9.4: what was `got`, and what was `not` |
 | `flags.fallen`, `flags.fate`, `flags.honour` | How the state fell, what became of the player, and how he behaved |
 
 ## 4. What one chapter hands to the next

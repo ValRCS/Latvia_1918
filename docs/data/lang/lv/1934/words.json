@@ -91,7 +91,15 @@
     "budgetBrokenBody": "Kad balsoja, tukši bija krēsli, kuros parasti sēž {bloc}. Viņus varēja dzirdēt blakus istabā.",
     "round1": "pirmā stunda",
     "round2": "otrā stunda",
-    "round3": "ap pusnakti"
+    "round3": "ap pusnakti",
+    "pen": {
+      "got": "Izcīnīts: {list}.",
+      "not": "Atteikts: {list}.",
+      "nothing": "No tā, ko viņi pirmajā vakarā nolika uz galda, nekas nav mainījies.",
+      "few": "Viņu būs daži tūkstoši, un lielākā daļa pie jūras.",
+      "many": "Viņu būs divdesmit pieci tūkstoši."
+    },
+    "asked": { "men": "mazāk vīru", "places": "tikai piekraste", "gates": "žogi ar caurlaidēm" }
   },
   "ui": {
     "title": "Latvija 1934",
@@ -187,7 +195,8 @@
       "majority": "Jūsu vairākums",
       "cabinet": "Kabineta vietas",
       "partyTitle": "Cik vietu no simt būtu, ja vēlēšanas notiktu šodien",
-      "army": "Vīri, reizināti ar lielgabaliem. Viens bez otra neskaitās."
+      "army": "Vīri, reizināti ar lielgabaliem. Viens bez otra neskaitās.",
+      "worth": "Ar valsti aiz muguras tā sver kā {x}."
     },
     "shows": {
       "october": "Maskava nāktu: {p}",
@@ -198,7 +207,9 @@
       "thaw": "Jūs noturētos: {p}",
       "berlin": "Berlīne atbildētu: {p}",
       "house": "Saeima atteiktu: {p}",
-      "alone": "Neviens nepamanītu: {p}"
+      "alone": "Neviens nepamanītu: {p}",
+      "winter": "Ja nāktu, Rīga martā vēl būtu jūsu: {p}",
+      "likely": ", visticamāk ap {p}"
     },
     "sum": {
       "title": "Maskavas aprēķins",
@@ -377,6 +388,13 @@
         "2": "Robs kartē ir aizvērts.",
         "3": "Starp abiem štābiem ir telefons. Ja Igaunijai kādreiz prasīs, tā vispirms piezvanīs jums.",
         "4": "Viens plāns, viens šifrs, viens vilcienu saraksts. Ja Igaunijai kādreiz prasīs, tā vispirms piezvanīs jums."
+      },
+      "worth": "Cik tā sver",
+      "worthText": "Gatavība, reizināta ar to, cik vienota ir valsts aiz tās. Šis skaitlis stāv Maskavas aprēķinā.",
+      "lacks": {
+        "people": "Armija sver mazāk, nekā tā prot. Visvairāk tai pietrūkst noskaņojuma: ļaudis to ceļ laukos, pilsētās un skolās, un mācības to noēd.",
+        "law": "Armija sver mazāk, nekā tā prot. Visvairāk tai pietrūkst tiesiskuma: par likumīgu valsti stāv citādi.",
+        "fair": "Armija sver mazāk, nekā tā prot. Visvairāk tai pietrūkst taisnīguma: katrs ceturtais vīrs nav latvietis."
       }
     },
     "abroad": {
@@ -389,7 +407,11 @@
       "none": "Pašlaik nav ko darīt",
       "one": "Pašlaik 1 iespēja",
       "many": "Pašlaik {n} {n:iespēja,iespējas,iespēju}",
-      "stake": "Ko Vācija zaudētu, ja Latvijas vairs nebūtu: {x} no 100. Tas jūs sargā. Virs kādiem 60 tas sāk būt pavadas.",
+      "stake": {
+        "low": "Ko Vācija zaudētu, ja Latvijas vairs nebūtu: {x} no 100. Pagaidām tas jūs nesargā.",
+        "mid": "Ko Vācija zaudētu, ja Latvijas vairs nebūtu: {x} no 100. Jo vairāk tai ko zaudēt, jo drošāk jums. Bet virs kādiem 60 tā jūs jau turēs pavadā.",
+        "high": "Ko Vācija zaudētu, ja Latvijas vairs nebūtu: {x} no 100. Tas jūs sargā, bet Berlīne jūs jau tur pavadā."
+      },
       "use": "Kam tas der",
       "against": "Pašlaik tas sver {x} punkta pret jums.",
       "against1": "Pašlaik tas sver {x} punktus pret jums.",
@@ -697,7 +719,11 @@
         "Ja kādu rītu neviens no mums nevarēs runāt, kādam ārzemēs vajadzētu tiesības to darīt. Tas prasa trīs pēcpusdienas un vienu somu.",
         "Uz sadaļu „Projekti”"
       ],
-      "stake": ["Finanšu ministrs", "Berlīne jau ir {x} % no visām mūsu sarunām. Tas mūs sargā. Pavada arī.", "Uz Vāciju"],
+      "stake": [
+        "Finanšu ministrs",
+        "Berlīne jau ir {x} % no visām mūsu sarunām. Tas mūs sargā. Suni pavadā arī neviens neaiztiek.",
+        "Uz Vāciju"
+      ],
       "reserve": [
         "Finanšu ministrs",
         "Rezervē monētu skaits ir {n}. Nākamajā karā tās būs tikpat vērtas, cik papīrs tādā pašā svarā.",
@@ -769,7 +795,9 @@
         ],
         "men": ["Jaunie lielgabali stāv rindā zem pārvalkiem. Izskatās, ka gaida, lai tos kādam stāda priekšā."],
         "arms": ["Katram trešajam ir šautene. Abiem pārējiem ir pateikts, aiz kura stāvēt."],
-        "stake": ["Ja Berlīne vairs nepirktu, man būtu par {x} % mazāk raižu un nekā ko ēst. Tas mūs sargā. Pavada arī."]
+        "stake": [
+          "Ja Berlīne vairs nepirktu, man būtu par {x} % mazāk raižu un nekā ko ēst. Tas mūs sargā. Suni pavadā arī neviens neaiztiek."
+        ]
       },
       "calm": [
         "Nekas nav noticis. To man arī apstiprināja.",
@@ -780,7 +808,22 @@
         "Pulkstenis hallē ir septiņas minūtes priekšā. Visi pie tā pieraduši, un vēsture arī pieradīs."
       ],
       "quiet": "Jau stundu neviens nav zvanījis. Ko tas nozīmē, vēl nezinu.",
-      "secretary": "Jūsu sekretāre"
+      "secretary": "Jūsu sekretāre",
+      "lacks_people": [
+        "Armijas komandieris",
+        "Gatavība ir {x}, bet sver tā kā {y}. Vīri vispirms karo par to, kas viņiem ir mājās. Tur vajag maizi un darbu, un mazāk manu mācību.",
+        "Uz sadaļu „Budžets”"
+      ],
+      "lacks_law": [
+        "Armijas komandieris",
+        "Gatavība ir {x}, bet sver tā kā {y}. Virsnieki man jautā, kam viņi zvērējuši. Es saku: valstij. Viņi jautā, kura tā ir.",
+        "Uz sadaļu „Projekti”"
+      ],
+      "lacks_fair": [
+        "Armijas komandieris",
+        "Gatavība ir {x}, bet sver tā kā {y}. Katrs ceturtais vīrs ir no mājas, kurai valsts sen nav teikusi neko laipnu. Viņi nāk, kad sauc. Bet lēni.",
+        "Uz sadaļu „Aizsardzība”"
+      ]
     },
     "paper": { "told": "Kā jums ziņots", "army": "Armija", "people": "Noskaņojums", "caption": "Kādā stāvoklī ir valsts" },
     "ending": {
@@ -923,6 +966,19 @@
       "mapTitle": "Karte",
       "map": "Krasta līnijas ņemtas no „Natural Earth” (brīvi lietojami dati). Ārējās robežas un 1939. un 1940. gada pārmaiņas ir aptuvenas.",
       "back": "Atpakaļ"
+    },
+    "june": {
+      "against": "Pret jums: {list}.",
+      "favour": "Par jums: {list}.",
+      "guests": "divdesmit pieci tūkstoši viņu jau ir valstī",
+      "fewGuests": "daži tūkstoši viņu jau ir valstī",
+      "unity": "valsts aiz armijas nav vienisprātis",
+      "alone": "Igaunija nestāv līdzās",
+      "estonia": "Igaunija stāv līdzās",
+      "lines": "nocietinājumi skatās pareizajā virzienā",
+      "noLines": "nocietinājumu gandrīz nav",
+      "calledUp": "visi jau ir iesaukti",
+      "notCalled": "visi vēl nav iesaukti"
     }
   }
 }

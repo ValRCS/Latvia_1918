@@ -8,7 +8,7 @@ import { holdChance, targets } from '../../engine/thirties/front.js';
 import { comeChance } from '../../engine/thirties/sum.js';
 import { unity } from '../../engine/thirties/lang.js';
 import { monthOf, parseMonth as T } from '../../engine/calendar.js';
-import { chanceText, list } from './words.js';
+import { armyInFact, chanceText, figure, list } from './words.js';
 import { sumIsOpen } from './sum.js';
 import { count, fill, listing } from '../../engine/language.js';
 
@@ -60,6 +60,9 @@ export function advice(s, c) {
   if (st.arms < st.men - 14 && s.t >= T('1936-07')) add(63, 'arms', {}, fix); else if (st.men < st.arms - 14 && s.t >= T('1936-07')) add(63, 'men', {}, fix); else if (doable(s, c, 'defence', 'guns') && s.t >= T('1937-07') && s.t < T('1939-09')) add(56, 'guns', {}, 'defence');
   if (!(s.projects.east ?? 0) && canStep(s, c, 'east') && s.t >= T('1936-01')) add(57, 'west', {}, 'projects'); else if (canStep(s, c, 'east') && st.lines < 25 && s.t >= T('1938-07')) add(50, 'east', {}, 'projects');
   if (unity(s) < 45 && s.t >= T('1938-07')) add(67, 'unity', {}, 'defence');
+  // Guns are worth what the country behind them is worth. Said early enough to do something about it, with what is missing most.
+  const real = s.t >= T('1938-01') && s.t < T('1940-07') && !s.war && !s.flags.peace ? armyInFact(s, c) : null;
+  if (real?.lacks) add(71, `lacks_${real.lacks}`, { x: figure(s, c, 'army'), y: real.text }, real.lacks === 'law' ? (canStep(s, c, 'constitution') || canStep(s, c, 'reform') ? 'projects' : null) : real.lacks === 'people' ? 'budget' : 'defence');
   if (canStep(s, c, 'suitcase') && s.t >= T('1939-09')) add(49, 'suitcase', {}, 'projects');
   if (st.stake > 55) add(68, 'stake', { x: Math.round(st.stake) }, 'germany');
   const next = Object.keys(c.regions).find((id) => doable(s, c, 'region', 'work', id));

@@ -1,6 +1,6 @@
 # Plan for 0.9.4 and 0.9.5: an army that counts, and a table that one can leave
 
-Status: **agreed**, 28 December 2026. Nothing is built yet. Valdis accepted all five recommendations the same day and made one of them stricter: [what he decided](#what-valdis-decided). It follows from the [playtest of chapter 3 in 0.9.2](playtests/2026-12-28-valdis-0.9.2-chapter-3.md).
+Status: **0.9.4 is built and published**, 28 December 2026: [what came of it](#results-of-094). 0.9.5 is agreed and not yet built. Valdis accepted all recommendations the same day and made one of them stricter: [what he decided](#what-valdis-decided). It follows from the [playtest of chapter 3 in 0.9.2](playtests/2026-12-28-valdis-0.9.2-chapter-3.md).
 
 **In short**
 
@@ -19,6 +19,7 @@ Status: **agreed**, 28 December 2026. Nothing is built yet. Valdis accepted all 
 | **Garrisons** | **Any garrison is a huge penalty. 25,000 inside: practically certain doom. A few, far away: a tiny chance.** So the 10% and the third are for a Latvia that let nobody in |
 | Lithuania | A full project, with something to do in 1938 and 1939 |
 | May a summer war leave Latvia whole and without garrisons? | No. That takes a refusal in October |
+| Law and trade with Berlin in October 1939 | They help whoever refuses, from 0.9.5 on |
 | Hints | They stay on. A switch comes later. A choice should always give some idea of what it touches, in words and not in figures |
 
 ## 0.9.4
@@ -177,7 +178,7 @@ The summer war is only half of it. **Today most of those who let garrisons in an
 | Among those who let in a few: way 2, way 3 | 42%, 34% | 3%, 10% |
 
 - **The weight works, but it leaves one road.** Ways 2 and 3 live on garrisons that stay quiet. Without that, only standing with Estonia in October is left.
-- **Recommendation:** law and Berlin’s stake, the strengths of ways 2 and 3, should count in October too. Today they count only from June on. Then every way can refuse, each for its own reason, and “no” in October becomes the question of the whole chapter.
+- **Decided:** law and Berlin’s stake, the strengths of ways 2 and 3, count in October too. Today they count only from June on. Then every way can refuse, each for its own reason, and “no” in October becomes the question of the whole chapter.
 - **Not meant by this:** a lease after a war and a peace of one’s own. That is Finland’s Hanko, and it keeps its present weight.
 
 ### M. Is this fair to history?
@@ -204,14 +205,56 @@ Measured with `tools/simulate-1934.mjs`, before and after:
 
 ## Order
 
-1. **0.9.4:** A to H. Wording, one new page, one new answer, one new dispatch. Few rules change. **Nothing stands in its way.**
+1. ~~**0.9.4:** A to H.~~ Done on 28 December 2026: [results](#results-of-094).
 2. **He plays from September 1939 again,** if possible with the same campaign.
 3. **0.9.5:** I to N. New rules, about eight new dispatches in two languages, endings, and a new measurement.
 4. **Later:** [an economy that matters](economy-notes.md), and the strategy guide.
 
-## One question left, for 0.9.5
+## Results of 0.9.4
 
-**If garrisons are almost certain doom, should law and trade with Berlin help in October?** *I recommend yes. Otherwise two of the three ways through the chapter disappear.*
+Everything from A to H is in the game, in both languages. **What differs from the plan:**
+
+- **The estimate “visticamāk” is on every line of this kind,** wherever the range is wider than 15 points, not only in the Kremlin. It is the middle of what the reports say, so it flatters, as they do. In his campaign it says that Moscow would come in about 60% of cases. The truth was 74%.
+- **The adviser on what the army lacks** speaks for the largest cause: mood, law or fairness. The header shows the second figure when the pointer rests on “Armija”. The full pair is under Defence.
+- **“Ar to pietiek”** leads to the last page as well.
+
+**The new line about the winter is a fair one.** It is worked out from the rules of the war, with what a government does in such a winter. Compared with 485 wars that automatic players really fought:
+
+| The page said | Wars | Rīga was held |
+| --- | --- | --- |
+| 0–10% | 147 | 1% |
+| 20–30% | 48 | 27% |
+| 40–50% | 68 | 50% |
+| 80–90% | 17 | 82% |
+| 90–100% | 67 | 100% |
+
+Between 10 and 20% it is too kind (4% held). In the bands between 50 and 80% there were only 30 wars, too few to say.
+
+**His own evening in the Kremlin,** 2 October 1939, now reads: “Maskava nāktu: 13–94 %, visticamāk ap 60 %. Ja nāktu, Rīga martā vēl būtu jūsu: 63–99 %, visticamāk ap 95 %.”
+
+**Balance.** 400 campaigns for each kind of player, 0.9.3 and 0.9.4. The price of keeping the reservists was lowered a little afterwards, and four of the rows were measured again, with the same result:
+
+| Independent | Leader, before | after | Saeima, before | after |
+| --- | --- | --- | --- | --- |
+| At random, as in history | 0% | 0% | 0% | 0% |
+| Sensibly, without a plan | 8% | 5% | 13% | **6%** |
+| Guns only | 1% | 1% | 8% | 7% |
+| Way 1, together | 47% | 46% | 41% | 41% |
+| Way 2, nobody to sign | 30% | 30% | 23% | **13%** |
+| Way 3, two buyers | 28% | 28% | 28% | **21%** |
+| Ways 1 and 2 mixed | 50% | 49% | 40% | 39% |
+
+- **The three bold figures have one cause,** found by switching it off: whoever signs while Estonia is standing beside him now loses it. That happens in 20 to 27% of these campaigns, because the automatic players sign without reading the warning. It is what was decided. 0.9.5 gives ways 2 and 3 their reason to refuse in October.
+- **The dispatch about the reservists changes nothing measurable** in the odds. Automatic players keep everybody. For a person it is a choice between mood and readiness.
+
+**Checked**
+
+- 192 tests, nine of them new. Bargaining never signs by itself, in any round; the warning about Estonia is there before the signature; every answer that gives Moscow a pretext says so, and no other does.
+- Campaigns under older rules are not told of a door that they do not have. Their bargaining still ends as it did.
+- His file from June 1940 replays word for word.
+- The new pages in Chrome, in Latvian, 390 and 1366 points wide. Nothing is cut off, and there are no errors.
+
+**Not checked:** a real telephone, and signing in to Google Drive in the game. Nothing in saving was changed. The Latvian needs his eye, above all “Pildspalva” and “Cik ilgi?”.
 
 ## Sources
 

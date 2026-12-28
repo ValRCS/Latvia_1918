@@ -94,7 +94,15 @@
     "budgetBrokenBody": "The chairs of {bloc} were empty during the vote. They could be heard next door.",
     "round1": "the first hour",
     "round2": "the second hour",
-    "round3": "towards midnight"
+    "round3": "towards midnight",
+    "pen": {
+      "got": "Won: {list}.",
+      "not": "Refused: {list}.",
+      "nothing": "Nothing has changed in what they put on the table on the first evening.",
+      "few": "There will be a few thousand of them, most of them by the sea.",
+      "many": "There will be twenty-five thousand of them."
+    },
+    "asked": { "men": "fewer men", "places": "only the coast", "gates": "fences with passes" }
   },
   "ui": {
     "title": "Latvia 1934",
@@ -190,7 +198,8 @@
       "majority": "Your majority",
       "cabinet": "Cabinet seats",
       "partyTitle": "Seats out of a hundred, if there were an election today",
-      "army": "Men multiplied by guns. One without the other does not count."
+      "army": "Men multiplied by guns. One without the other does not count.",
+      "worth": "With the country behind it, it counts for {x}."
     },
     "shows": {
       "october": "Moscow would come: {p}",
@@ -201,7 +210,9 @@
       "thaw": "You would hold: {p}",
       "berlin": "Berlin would answer: {p}",
       "house": "The house would refuse: {p}",
-      "alone": "Nobody would notice: {p}"
+      "alone": "Nobody would notice: {p}",
+      "winter": "If it came, Rīga would still be yours in March: {p}",
+      "likely": ", most likely about {p}"
     },
     "sum": {
       "title": "Moscow’s sum",
@@ -388,6 +399,13 @@
         "2": "The gap on the map has been closed.",
         "3": "There is a telephone between the two staffs. If Estonia is ever asked, it will ring you first.",
         "4": "One plan, one code, one timetable. If Estonia is ever asked, it will ring you first."
+      },
+      "worth": "What it counts for",
+      "worthText": "Readiness, multiplied by how united the country behind it is. This is the figure in Moscow’s sum.",
+      "lacks": {
+        "people": "The army counts for less than it can do. What it lacks most is mood: farms, towns and schools build it up, and exercises eat it.",
+        "law": "The army counts for less than it can do. What it lacks most is law: people stand differently for a lawful state.",
+        "fair": "The army counts for less than it can do. What it lacks most is fairness: every fourth man is not a Latvian."
       }
     },
     "abroad": {
@@ -400,7 +418,11 @@
       "none": "Nothing to do now",
       "one": "1 option now",
       "many": "{n} options now",
-      "stake": "What Germany would lose if Latvia disappeared: {x} of 100. It protects you. Above about 60 it begins to be a leash.",
+      "stake": {
+        "low": "What Germany would lose if Latvia disappeared: {x} of 100. For the time being that protects nobody.",
+        "mid": "What Germany would lose if Latvia disappeared: {x} of 100. The more it has to lose, the safer you are. But above about 60 it begins to hold you on a leash.",
+        "high": "What Germany would lose if Latvia disappeared: {x} of 100. It protects you, but Berlin already has you on a leash."
+      },
       "use": "What it is good for",
       "against": "At present it is worth {x} of a point against you.",
       "against1": "At present it is worth {x} points against you.",
@@ -722,7 +744,7 @@
       ],
       "stake": [
         "Finance Minister",
-        "Berlin is by now {x} per cent of our conversation. It protects us. So does a leash.",
+        "Berlin is by now {x} per cent of our conversation. It protects us. Nobody touches a dog on a leash either.",
         "Go to Germany"
       ],
       "reserve": [
@@ -797,7 +819,7 @@
         ],
         "arms": ["Every third man has a rifle. The other two have been told whom to stand behind."],
         "stake": [
-          "If Berlin stopped buying, I should have {x} per cent less to worry about, and nothing to eat. It protects us. So does a leash."
+          "If Berlin stopped buying, I should have {x} per cent less to worry about, and nothing to eat. It protects us. Nobody touches a dog on a leash either."
         ]
       },
       "calm": [
@@ -809,7 +831,22 @@
         "The clock in the hall is seven minutes fast. Everybody is used to it, and history will be too."
       ],
       "quiet": "Nobody has rung for an hour. I do not know yet what that means.",
-      "secretary": "Your secretary"
+      "secretary": "Your secretary",
+      "lacks_people": [
+        "Commander of the army",
+        "Readiness is {x}, but it counts for {y}. Men fight first of all for what they have at home. It needs bread and work, and fewer of my exercises.",
+        "Go to the budget"
+      ],
+      "lacks_law": [
+        "Commander of the army",
+        "Readiness is {x}, but it counts for {y}. The officers ask me to whom they have sworn. I say: to the state. They ask which one that is.",
+        "Go to Projects"
+      ],
+      "lacks_fair": [
+        "Commander of the army",
+        "Readiness is {x}, but it counts for {y}. Every fourth man comes from a house to which the state has said nothing kind for years. They come when they are called. But slowly.",
+        "Go to Defence"
+      ]
     },
     "paper": { "told": "As reported to you", "army": "Army", "people": "Public mood", "caption": "The state of the state" },
     "ending": {
@@ -952,6 +989,19 @@
       "mapTitle": "The map",
       "map": "Coastlines come from Natural Earth (public domain). Outer borders, and the changes of 1939 and 1940, are approximate.",
       "back": "Back"
+    },
+    "june": {
+      "against": "Against you: {list}.",
+      "favour": "For you: {list}.",
+      "guests": "twenty-five thousand of them are in the country already",
+      "fewGuests": "a few thousand of them are in the country already",
+      "unity": "the country behind the army is not of one mind",
+      "alone": "Estonia is not standing next to you",
+      "estonia": "Estonia is standing next to you",
+      "lines": "the fortifications face the right way",
+      "noLines": "there are hardly any fortifications",
+      "calledUp": "everybody has been called up",
+      "notCalled": "not everybody has been called up"
     }
   }
 }

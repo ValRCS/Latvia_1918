@@ -47,17 +47,26 @@ function sign(s) {
 register('sign', sign);
 const signIt = (s) => { sign(s); after(s, 'signed'); };
 register('signIt', signIt);
+/** The last page before the signature: what has been won, what has not, and the choice between signing and not. */
+function toPen(s) {
+  const { got, not } = s.flags.table ?? { got: [], not: [] };
+  s.extra.pen = { few: (s.flags.terms ?? 0) >= 2, got, not };
+  after(s, 'pen');
+}
+register('toPen', toPen);
 /** Back to the same question, a few days later. */
 register('again', (s, ctx, id) => after(s, id));
 register('haggle', (s) => { s.flags.nerve = 2; s.flags.terms = 0; s.extra.haggle = { round: 1 }; after(s, 'haggle'); });
-function onward(s, what) {
+function onward(s, c, what, won) {
   s.flags[`asked_${what}`] = true;
-  if (s.flags.terms >= 3 || s.flags.nerve <= 0 || s.extra.haggle.round >= 3) { signIt(s); return; }
+  const pen = 'pen' in c.eventById; // before 0.9.4 the bargaining ended in a signature by itself
+  if (pen) { const { got, not } = s.flags.table ?? { got: [], not: [] }; s.flags.table = won ? { got: [...got, what], not } : { got, not: [...not, what] }; }
+  if (s.flags.terms >= 3 || s.flags.nerve <= 0 || s.extra.haggle.round >= 3) { (pen ? toPen : signIt)(s); return; }
   s.extra.haggle = { round: s.extra.haggle.round + 1 };
   after(s, 'haggle');
 }
-register('gained', (s, ctx, what) => { s.flags.terms += 1; onward(s, what); });
-register('rebuffed', (s, ctx, what) => { s.flags.nerve -= 1; onward(s, what); });
+register('gained', (s, ctx, what) => { s.flags.terms += 1; onward(s, ctx.c, what, true); });
+register('rebuffed', (s, ctx, what) => { s.flags.nerve -= 1; onward(s, ctx.c, what, false); });
 /** “No.” Either they come, or they find that it can wait. */
 register('refuse', (s, ctx) => {
   if (rand(s) < comeChance(s, ctx.c, 'october')) {

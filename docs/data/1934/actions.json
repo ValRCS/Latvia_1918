@@ -197,6 +197,7 @@
       { "id": "autumn", "if": ["season", "==", "autumn"] },
       { "id": "peace", "if": ["flag.peace", "==", true] },
       { "id": "called", "if": ["callup", "==", 2] },
+      { "id": "enough", "if": [["men", ">=", 85], ["war", "!=", true]] },
       { "id": "war", "if": ["war", "==", true] }
     ]
   },
@@ -208,7 +209,8 @@
     "cost": 1,
     "cool": 3,
     "effects": [["fn", "order", 9, "abroad"], ["people", -0.8]],
-    "more": [{}, {}]
+    "more": [{}, {}],
+    "variants": [{ "id": "enough", "if": ["arms", ">=", 80] }]
   },
   {
     "id": "dig",
@@ -218,7 +220,10 @@
     "cool": 3,
     "effects": [["lines", 8], ["rel.russia", -2]],
     "more": [{}, {}, {}],
-    "variants": [{ "id": "winter", "if": ["season", "==", "winter"], "effects": [["lines", 6], ["rel.russia", -2]] }]
+    "variants": [
+      { "id": "winter", "if": ["season", "==", "winter"], "effects": [["lines", 6], ["rel.russia", -2]] },
+      { "id": "enough", "if": [["lines", ">=", 85], ["war", "!=", true]] }
+    ]
   },
   {
     "id": "inspect",
@@ -300,7 +305,8 @@
     "to": "1939-07",
     "odds": { "base": 0.42, "mods": [["rel.britain", 0.005, 25], ["recog", 0.004, 45]] },
     "win": { "effects": [["fn", "order", 16, "britain"], ["rel.britain", 4]], "weight": 54 },
-    "lose": { "effects": [["money", 1], ["fn", "order", 5, "britain"]] }
+    "lose": { "effects": [["money", 1], ["fn", "order", 5, "britain"]] },
+    "variants": [{ "id": "enough", "if": ["arms", ">=", 80] }]
   },
   {
     "id": "gb-bacon",
@@ -368,7 +374,10 @@
     "effects": [["fn", "order", 13, "sweden"], ["rel.sweden", 5]],
     "weight": 48,
     "more": [{}, {}],
-    "variants": [{ "id": "war", "if": ["war", "==", true] }]
+    "variants": [
+      { "id": "enough", "if": [["arms", ">=", 80], ["war", "!=", true]] },
+      { "id": "war", "if": ["war", "==", true] }
+    ]
   },
   {
     "id": "se-loan",

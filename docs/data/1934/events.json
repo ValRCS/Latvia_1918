@@ -849,9 +849,17 @@
           ["fn", "again", "kremlin"]
         ]
       },
-      { "id": "refuse", "shows": "october", "effects": [["rel.russia", -20], ["fn", "honour", 2], ["fn", "refuse"]] }
+      {
+        "id": "refuse",
+        "shows": "october",
+        "also": "winter",
+        "effects": [["rel.russia", -20], ["fn", "honour", 2], ["fn", "refuse"]]
+      }
     ],
-    "variants": [{ "id": "called", "if": ["callup", ">=", 1], "options": [{ "id": "consult" }] }]
+    "variants": [
+      { "id": "open", "if": ["date", ">=", "1939-10"], "options": [{ "id": "bargain" }] },
+      { "id": "called", "if": ["callup", ">=", 1], "options": [{ "id": "consult" }] }
+    ]
   },
   {
     "id": "kremlinold",
@@ -896,9 +904,17 @@
           ["fn", "again", "kremlinold"]
         ]
       },
-      { "id": "refuse", "shows": "october", "effects": [["rel.russia", -22], ["fn", "honour", 2], ["fn", "refuse"]] }
+      {
+        "id": "refuse",
+        "shows": "october",
+        "also": "winter",
+        "effects": [["rel.russia", -22], ["fn", "honour", 2], ["fn", "refuse"]]
+      }
     ],
-    "variants": [{ "id": "called", "if": ["callup", ">=", 1], "options": [{ "id": "consult" }] }]
+    "variants": [
+      { "id": "open", "if": ["date", ">=", "1939-10"], "options": [{ "id": "bargain" }] },
+      { "id": "called", "if": ["callup", ">=", 1], "options": [{ "id": "consult" }] }
+    ]
   },
   {
     "id": "haggle",
@@ -930,7 +946,50 @@
         "win": { "effects": [["fn", "gained", "gates"], ["law", 3]] },
         "lose": { "effects": [["fn", "rebuffed", "gates"]] }
       },
-      { "id": "enough", "effects": [["fn", "signIt"]] }
+      { "id": "enough", "effects": [["fn", "toPen"]] },
+      {
+        "id": "leave",
+        "shows": "october",
+        "also": "winter",
+        "effects": [["flag.pretexts", 1], ["rel.russia", -20], ["fn", "honour", 2], ["fn", "refuse"]]
+      }
+    ],
+    "variants": [{ "id": "open", "if": ["date", ">=", "1939-10"], "options": [{ "id": "enough" }] }]
+  },
+  {
+    "id": "pen",
+    "dynamic": true,
+    "window": ["1939-10", "1939-10"],
+    "personal": true,
+    "options": [
+      { "id": "sign", "effects": [["fn", "signIt"]] },
+      {
+        "id": "no",
+        "shows": "october",
+        "also": "winter",
+        "effects": [["flag.pretexts", 1], ["rel.russia", -20], ["fn", "honour", 2], ["fn", "refuse"]]
+      }
+    ],
+    "variants": [
+      {
+        "id": "stood",
+        "if": ["flag.estonia", "==", "stood"],
+        "options": [
+          {
+            "id": "sign",
+            "effects": [
+              ["flag.estonia", "alone"],
+              ["rel.estonia", -50],
+              ["rel.finland", -15],
+              ["people", -5],
+              ["recog", -6],
+              ["mood.army", -8],
+              ["fn", "honour", -2],
+              ["fn", "signIt"]
+            ]
+          }
+        ]
+      }
     ]
   },
   {
@@ -1098,6 +1157,28 @@
       { "id": "price", "print": true, "effects": [["stake", 7], ["money", 2], ["trade", 1], ["mood.minor", -3], ["fair", -2]] }
     ],
     "variants": [{ "id": "war", "if": ["war", "==", true] }]
+  },
+  {
+    "id": "reservists",
+    "window": ["1939-11", "1939-11"],
+    "priority": 78,
+    "if": [["war", "!=", true], ["callup", ">", 0]],
+    "options": [
+      { "id": "all", "lean": 5, "effects": [["men", 2], ["lines", 3], ["people", -1], ["mood.farmers", -4]] },
+      {
+        "id": "half",
+        "lean": 3,
+        "show": ["callup", "==", 2],
+        "effects": [["=", "callup", 1], ["people", 3], ["farms", 1], ["mood.farmers", 3]],
+        "weight": 70
+      },
+      {
+        "id": "home",
+        "lean": 1,
+        "effects": [["=", "callup", 0], ["people", 5], ["farms", 2], ["men", -1], ["mood.farmers", 5], ["rel.russia", 3]],
+        "weight": 78
+      }
+    ]
   },
   {
     "id": "tenants",

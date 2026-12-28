@@ -172,7 +172,10 @@
       "Estonia, Latvia and Lithuania will act together in the world. Their foreign ministers will meet twice a year. It is called an entente, because nobody could agree on “alliance”.",
       "There is one paragraph more. It says that there are certain “specific problems” to which none of this applies. Everybody knows that it means Vilnius. Nobody has written it down."
     ],
-    "voices": [["Foreign Minister", "It commits us to lunch."], ["A Lithuanian delegate", "It is a beginning. So was Vilnius."]],
+    "voices": [
+      ["Foreign Minister", "It commits us to lunch."],
+      ["A Lithuanian delegate", "It is a beginning. So was Vilnius."]
+    ],
     "archive": "The Treaty of Understanding and Co-operation was signed in Geneva on 12 September 1934. It provided for conferences of the three foreign ministers at least twice a year. Vilnius was left out of it, and so was any military promise.",
     "options": [
       {
@@ -612,7 +615,10 @@
     "text": [
       "For three years Latvia will sit on the Council of the League of Nations, next to Britain, France and the Soviet Union. It is the highest honour that the world has to give. The world has just given Abyssinia to Italy."
     ],
-    "voices": [["Foreign Minister", "One sees everything from there."], ["His assistant", "Yes. That is what is so alarming."]],
+    "voices": [
+      ["Foreign Minister", "One sees everything from there."],
+      ["His assistant", "Yes. That is what is so alarming."]
+    ],
     "archive": "Latvia was elected to a non-permanent seat on the Council of the League of Nations in October 1936, for three years. It was the only time.",
     "options": [
       {
@@ -835,7 +841,9 @@
       "Poland has given Lithuania two days to open an embassy. After eighteen years of not being on speaking terms, it is to be on speaking terms by Saturday, or there will be a war about it.",
       "Kaunas asks what the Entente thinks. The Entente is you, and Estonia, and Estonia is not answering the telephone."
     ],
-    "voices": [["Lithuanian envoy", "There is a paragraph about “specific problems”. This is one. I thought I would ask anyway."]],
+    "voices": [
+      ["Lithuanian envoy", "There is a paragraph about “specific problems”. This is one. I thought I would ask anyway."]
+    ],
     "archive": "Poland’s ultimatum of 17 March 1938 demanded diplomatic relations. Lithuania accepted. Its partners in the Baltic Entente advised it to.",
     "options": [
       {
@@ -1628,7 +1636,10 @@
       "Your minister asks whether this is a proposal. One of them looks at the other. The map is unrolled, and there are already pencil marks on it."
     ],
     "voices": [
-      ["Your minister, by telephone", "They say that they could have it without asking. They say it as one mentions the weather."],
+      [
+        "Your minister, by telephone",
+        "They say that they could have it without asking. They say it as one mentions the weather."
+      ],
       ["Commander of the army", "I can tell you what it would cost us. I cannot tell you what it would cost us not to."]
     ],
     "archive": "Negotiations in Moscow began on 2 October 1939 with Stalin and Molotov, who made it plain that spheres of influence had been divided. Latvia signed on 5 October: bases at Liepāja, Ventspils and on the coast of Kurzeme, and up to 25,000 Soviet troops, about as many as the Latvian army had in peacetime.",
@@ -1636,7 +1647,7 @@
       {
         "id": "sign",
         "label": "Sign",
-        "hint": "As offered: twenty-five thousand, on the coast, “for the duration”.",
+        "hint": "As offered: twenty-five thousand, on the coast, “for the duration”. They decide how long that is.",
         "result": "It is signed late in the evening. Afterwards there is a film. Your minister does not remember what it was about.",
         "headline": "PACT OF MUTUAL ASSISTANCE SIGNED IN MOSCOW",
         "body": "Its text is printed on page two. What it means is not printed."
@@ -1694,6 +1705,10 @@
     ],
     "variants": [
       {
+        "id": "open",
+        "options": [{ "id": "bargain", "hint": "Over how many, where, and until when. You can still sign or refuse afterwards." }]
+      },
+      {
         "id": "called",
         "options": [
           {
@@ -1722,7 +1737,7 @@
       {
         "id": "sign",
         "label": "Sign",
-        "hint": "As offered: twenty-five thousand, on the coast, “for the duration”.",
+        "hint": "As offered: twenty-five thousand, on the coast, “for the duration”. They decide how long that is.",
         "result": "It is signed late in the evening. Afterwards there is a film. It is a comedy, and your minister is watched to see whether he laughs.",
         "headline": "PACT WITH MOSCOW EXTENDED",
         "body": "The tenants are to have the whole floor."
@@ -1780,6 +1795,12 @@
     ],
     "variants": [
       {
+        "id": "open",
+        "options": [
+          { "id": "bargain", "hint": "You know them by now. They know you too. You can still sign or refuse afterwards." }
+        ]
+      },
+      {
         "id": "called",
         "options": [
           {
@@ -1834,6 +1855,92 @@
         "label": "Leave it at that, and sign",
         "hint": "One should know when to stop.",
         "result": "You sign what there is. They fetch a photographer. In the picture everybody is looking at the pen."
+      },
+      {
+        "id": "leave",
+        "label": "Get up from the table",
+        "hint": "Nothing has been signed. Either they come, or they find that it can wait.",
+        "result": "Your minister thanks them for the tea, and stands up. Nobody rolls up the map. He is told that there is a train in an hour. He says that it is in forty minutes.",
+        "public": {
+          "regime": {
+            "head": "MINISTER ALREADY ON HIS WAY",
+            "body": "The talks in Moscow have ended earlier than planned. The tea is said to have been good."
+          },
+          "free": {
+            "head": "AN EMPTY CHAIR IN THE KREMLIN",
+            "body": "Our minister got up from the table last night, and did not sit down again. Nobody will say what he said. Everybody says that he said it politely."
+          }
+        }
+      }
+    ],
+    "variants": [
+      {
+        "id": "open",
+        "options": [
+          {
+            "id": "enough",
+            "label": "Leave it at that",
+            "hint": "One should know when to stop. A pen will be offered, but that is not yet a signature.",
+            "result": "Your minister puts down his pencil. For a moment the room is so quiet that one can hear them not telling each other what they think."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pen",
+    "title": "The pen",
+    "place": "The Kremlin",
+    "date": "5 October 1939",
+    "text": [
+      "The pages have been copied out fair. {terms}",
+      "The cap is already off the pen. Your minister holds the telephone and waits. It takes one signature to let them in, he says. Who is to see them out again, there is no clause about that."
+    ],
+    "voices": [["Commander of the army", "Once they are inside, do not ask me any more how long we can hold. Ask them."]],
+    "archive": "Latvia signed on 5 October 1939. In October and November the Finnish delegation bargained in Moscow, went home several times, and did not sign. Finland was attacked on 30 November.",
+    "options": [
+      {
+        "id": "sign",
+        "label": "Sign",
+        "hint": "There will be no war this winter. But whoever lets them in has to ask permission in his own house.",
+        "result": "You sign what there is. They fetch a photographer. In the picture everybody is looking at the pen."
+      },
+      {
+        "id": "no",
+        "label": "Put down the pen, and say no",
+        "hint": "Nothing has been signed yet. Either they come, or they find that it can wait.",
+        "result": "Your minister puts the cap back on the pen, and lays it on the map. It happens to lie across Liepāja. Nobody smiles.",
+        "public": {
+          "regime": {
+            "head": "PEN LEFT BEHIND",
+            "body": "Our delegation is coming home from Moscow. A pen has been left there. It was not ours."
+          },
+          "free": {
+            "head": "THE PAGES WERE CLEAN",
+            "body": "Everything in the Kremlin had been made ready for a signature: the table, the lamp, the photographer. The photographer went home without a photograph."
+          }
+        }
+      }
+    ],
+    "variants": [
+      {
+        "id": "stood",
+        "text": [
+          "The pages have been copied out fair. {terms}",
+          "There is not a word about Estonia in them. The cap is already off the pen. Your minister holds the telephone and waits. It takes one signature to let them in, he says. Who is to see them out again, there is no clause about that."
+        ],
+        "voices": [
+          ["Commander of the army", "Once they are inside, do not ask me any more how long we can hold. Ask them."],
+          ["Your minister, by telephone", "They asked me how the Estonians were. I think that they know it better than we do."]
+        ],
+        "options": [
+          {
+            "id": "sign",
+            "label": "Sign, and leave Tallinn to it",
+            "hint": "The Estonians said no, and are relying on you. This signature is the end of the alliance. And whoever lets them in has to ask permission in his own house.",
+            "result": "You sign what there is. In the picture everybody is looking at the pen. At midnight the telephone rings, the one that is tested on Fridays. You let it ring."
+          }
+        ]
       }
     ]
   },
@@ -2161,6 +2268,52 @@
           "Berlin is calling its people “home”. They have lived here for seven hundred years, and most of them have never seen it. They have a few weeks. Moscow has agreed not to bomb their ships. All over the old town there are pianos standing in the rain with prices on them.",
           "Some are going because they believe in it, and most because one can hear the guns when the wind is in the east. An old doctor has left the keys of his house with his Latvian housemaid and told her to water the lemon tree."
         ]
+      }
+    ]
+  },
+  {
+    "id": "reservists",
+    "title": "How long?",
+    "place": "A barracks",
+    "date": "November 1939",
+    "text": [
+      "The men have been in uniform since the beginning of autumn. The trenches are dug, and the potatoes are not. Their wives write that the cow is ill, that the roof leaks, and that the army has taken the horse. One letter has only two words in it: how long?",
+      "An army is exactly as strong as the people in it want it to be, and the people who wait for them at home. At present both want the same thing."
+    ],
+    "voices": [
+      [
+        "Commander of the army",
+        "A man who stands in a trench all winter is tired in spring. A man who goes home can be called again. Only somebody has to remember it."
+      ],
+      ["A farmer’s wife", "Give me back either my husband or the horse. If I may choose, the horse."]
+    ],
+    "archive": "There was no mobilisation in Latvia in the autumn of 1939, and so there was nobody to send home. Finland called up its reservists in October and kept them. When the Soviet Union attacked on 30 November they were standing in their places.",
+    "options": [
+      {
+        "id": "all",
+        "label": "Keep all of them",
+        "hint": "They are there if something happens. It will be a long winter, and every house will feel it.",
+        "result": "The order is read out on parade. Nobody says anything. In the evening somebody begins a song about home, and the sergeant does not know whether that is allowed.",
+        "public": {
+          "head": "MITTENS",
+          "body": "The ladies’ committee asks for mittens with two fingers. How many pairs are needed, the committee does not say. It says: knit."
+        }
+      },
+      {
+        "id": "half",
+        "label": "Send half of them home",
+        "hint": "The older ones, and those who have animals. Cheaper than everybody, safer than nobody.",
+        "result": "Whoever has animals may go. By noon it turns out that everybody has animals.",
+        "headline": "SOME RESERVISTS GO HOME",
+        "body": "Those who have animals go first. The Chamber of Agriculture is surprised how many cows there are in Latvia."
+      },
+      {
+        "id": "home",
+        "label": "Send everybody home until spring",
+        "hint": "They will have a rest, and so will the country. In spring they will have to be called in time.",
+        "result": "The rifles are put on racks, each with a label. On the label is a name, and in pencil the word “soon”.",
+        "headline": "RESERVISTS GO HOME",
+        "body": "The railway has added nineteen carriages. There is singing in all of them."
       }
     ]
   },
@@ -2542,7 +2695,10 @@
         "id": "estonia",
         "voices": [
           ["Commander of the army", "We have shells until Thursday."],
-          ["A deputation from the east", "We heard that there is a map. We would like to ask which side of the pencil we are on."],
+          [
+            "A deputation from the east",
+            "We heard that there is a map. We would like to ask which side of the pencil we are on."
+          ],
           [
             "Estonian envoy",
             "We sign an hour after you. We keep our land. They have asked for a harbour at Paldiski. I said that this was rather near Tallinn. They said that they knew."
@@ -4543,7 +4699,10 @@
     "text": [
       "For twelve days you have waited for one of them or the other. Berlin has sent a note about the temperature of butter. Moscow has sent a calendar. Both of them, it seems, are looking at each other very hard, and neither has a hand free."
     ],
-    "voices": [["Commander of the army", "It cannot last."], ["Your secretary", "No. But it is Friday, and it has."]],
+    "voices": [
+      ["Commander of the army", "It cannot last."],
+      ["Your secretary", "No. But it is Friday, and it has."]
+    ],
     "archive": "On 18 December 1940 Hitler signed the directive for the attack on the Soviet Union. Its small neighbours did not know.",
     "options": [
       {
@@ -4771,7 +4930,10 @@
       "The city council has decided unanimously to name a street after you. There was no time to look for a long one. This one has six houses, a glue factory, and at the end a wall.",
       "A small boy has pointed out what the sign says. It says your name, and underneath it, for the coachmen: “No through road.”"
     ],
-    "voices": [["The mayor", "We can move the second sign."], ["The small boy", "But then they will drive into the wall."]],
+    "voices": [
+      ["The mayor", "We can move the second sign."],
+      ["The small boy", "But then they will drive into the wall."]
+    ],
     "options": [
       {
         "id": "wall",
@@ -5117,14 +5279,8 @@
       "It ended two to one, for them. All three goals fell before the interval. The team has spent the train journey going through the first half again, with matchboxes."
     ],
     "voices": [
-      [
-        "The goalkeeper",
-        "The second one I saw very clearly. I could describe it to you."
-      ],
-      [
-        "A café owner in Vienna",
-        "Such polite people. We shall miss them in Paris."
-      ]
+      ["The goalkeeper", "The second one I saw very clearly. I could describe it to you."],
+      ["A café owner in Vienna", "Such polite people. We shall miss them in Paris."]
     ],
     "archive": "Austria beat Latvia 2:1 in Vienna on 5 October 1937, after Latvia had put out Lithuania. In March 1938 Austria was annexed by Germany and withdrew from the World Cup. Its place was given to nobody. Sweden, who should have played Austria, went through without a match.",
     "options": [
@@ -5202,7 +5358,10 @@
       "An inventor has put something on your desk. You were about to light it. It is a camera, says the factory, and takes fifty photographs. He had wanted to make one that nobody would mind carrying.",
       "Everybody in the room looks at everybody else’s pockets."
     ],
-    "voices": [["The inventor", "I thought of ladies. And of mountains."], ["Interior Minister", "I thought of something else."]],
+    "voices": [
+      ["The inventor", "I thought of ladies. And of mountains."],
+      ["Interior Minister", "I thought of something else."]
+    ],
     "options": [
       {
         "id": "sell",
@@ -5234,7 +5393,10 @@
       "The class has recited. The choir has sung. The headmistress asks whether anybody has a question, in the voice in which one asks that sort of thing, and a girl of nine in the last row puts up her hand.",
       "“What do we do,” she says, “if they come?”"
     ],
-    "voices": [["The headmistress", "Ilze!"], ["Ilze", "My father says that somebody must have thought about it."]],
+    "voices": [
+      ["The headmistress", "Ilze!"],
+      ["Ilze", "My father says that somebody must have thought about it."]
+    ],
     "options": [
       {
         "id": "nobody",
@@ -5341,7 +5503,10 @@
     "text": [
       "There are to be forty thousand people, a hundred ploughs, a cantata, and a goddess of plenty eleven metres high, made of straw. It has been raining since Thursday. The goddess has begun to lean. She is leaning towards the stand with the diplomats."
     ],
-    "voices": [["The director", "The rain is symbolic."], ["The Swedish envoy", "It is very wet, for a symbol."]],
+    "voices": [
+      ["The director", "The rain is symbolic."],
+      ["The Swedish envoy", "It is very wet, for a symbol."]
+    ],
     "options": [
       {
         "id": "on",

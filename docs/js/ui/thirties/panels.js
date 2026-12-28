@@ -21,7 +21,7 @@ import { arrow, coinRow, promiseLine } from '../republic/panels.js';
 import { count, decimal, fill, percentSign, tr } from '../../engine/language.js';
 import { coins } from '../republic/words.js';
 import { advice, objective } from './advice.js';
-import { band, chanceText, chanceWord, chips, figure, list, moodOfPillar, moodWord, span, speaker } from './words.js';
+import { armyInFact, band, chanceText, chanceWord, chips, figure, gaugeLines, list, moodOfPillar, moodWord, span, speaker } from './words.js';
 import { sumIsOpen, sumPage } from './sum.js';
 import { isGone, standing } from '../../engine/thirties/situation.js';
 import { relations } from '../../engine/thirties/sum.js';
@@ -38,13 +38,12 @@ function kit(s, c, on) {
   const go = (target) => (tabs.includes(target) ? on.tab(target) : c.regions[target] ? on.region(target) : on.country(target));
   const link = (text, target) => h('button', { type: 'button', class: 'link', 'data-go': target, onclick: () => go(target) }, text);
   const odds = (x) => { const [lo, hi] = x.range ?? [x.odds, x.odds]; return h('span', { class: 'odds' }, `${chanceWord(lo, hi)}, ${chanceText(lo, hi)}`); };
-  const shows = (x) => x.shows && h('span', { class: 'odds shows' }, t(`shows.${x.shows.id}`, { p: chanceText(x.shows.lo, x.shows.hi) }));
   const button = (x, { label: text, desc } = {}) => {
     const a = x.action; const ap = a.ap ?? 1;
     const cost = [count('decisions', ap), x.cost ? coins(x.cost) : null].filter(Boolean).join(' + ');
     return h('button', { class: 'action', type: 'button', 'data-action': x.target ? `${a.id}:${x.target}` : a.id, disabled: !x.enabled, onclick: () => on.act(a.id, x.target) },
       h('span', { class: 'action-top' }, h('strong', {}, text ?? a.label), h('span', { class: 'cost' }, cost)), (desc ?? a.desc) && h('span', { class: 'action-desc' }, desc ?? a.desc),
-      priceOfAction(s, c, a.special === 'counter' ? G.COUNTER : a), x.enabled ? [x.odds !== null && odds(x), shows(x)] : h('span', { class: 'why' }, x.reason));
+      priceOfAction(s, c, a.special === 'counter' ? G.COUNTER : a), x.enabled ? [x.odds !== null && odds(x), gaugeLines(c, x)] : h('span', { class: 'why' }, x.reason));
   };
   const actions = (group, target = null, keep = () => true) => { const l = G.listActions(s, c, group, target).filter(keep); return l.length ? h('div', { class: 'actions' }, l.map((x) => button(x))) : null; };
   return { t, link, button, actions, words: (k) => list(c, k) };
@@ -153,10 +152,12 @@ function defence(s, c, on, K) {
   const row = (k) => { const r = report(s, c, k); return [N[k], '', r.lo, r.hi]; };
   const at = s.war ? targets(s, c) : [];
   const steps = s.projects.staff ?? 0; const signs = words('signs');
+  const real = armyInFact(s, c);
   const fronts = s.war && s.phase === 'act' ? forces1934(s, c).fronts : [];
   return [
-    h('section', {}, h('h2', {}, t('defence.title')), bars([[t('defence.readiness'), t('defence.readinessText'), report(s, c, 'army').lo, report(s, c, 'army').hi], row('men'), row('arms'), [N.lines, '', st.lines]]),
-      h('p', { class: 'small' }, t('defence.readinessText'), ' ', t((s.projects.east ?? 0) > 0 ? 'defence.turned' : 'defence.west'))),
+    h('section', {}, h('h2', {}, t('defence.title')), bars([[t('defence.readiness'), t('defence.readinessText'), report(s, c, 'army').lo, report(s, c, 'army').hi], [t('defence.worth'), t('defence.worthText'), Math.min(100, real.lo), Math.min(100, real.hi), real.text], row('men'), row('arms'), [N.lines, '', st.lines]]),
+      h('p', { class: 'small' }, t('defence.readinessText'), ' ', t((s.projects.east ?? 0) > 0 ? 'defence.turned' : 'defence.west')),
+      real.lacks && h('p', { class: 'small warn' }, t(`defence.lacks.${real.lacks}`))),
     h('section', {}, h('p', { class: s.callup ? 'order' : 'lede' }, D.callup[s.callup]),
       s.orders.length > 0 && [h('h3', { class: 'gap' }, t('defence.orders')), h('dl', { class: 'ledger' }, s.orders.map((o) => [h('dt', {}, D.order[o.from]), h('dd', {}, t(o.due <= s.turn + 1 ? 'defence.due' : 'defence.later'))])), s.t >= T('1939-09') && h('p', { class: 'small' }, t('defence.sea'))]),
     !s.war && !s.flags.fallen && s.t >= COMPARED_FROM && h('section', { class: 'if-they-came' }, h('h3', {}, signs.title), versus(s, ifTheyCame(s, c), { place: 'desk', words: signs, titles: [signs.come, signs.stand] }),
@@ -216,7 +217,7 @@ function country(s, c, id, on, K) {
       gone ? [h('p', { class: 'holder RED' }, words('gone')[id][0]), h('p', {}, words('gone')[id][1])]
         : [h('div', { class: 'relation' }, h('div', { class: 'rel-track', role: 'img', 'aria-label': tr('last.relationsOnAScale', { v }) }, h('i', { class: v >= 0 ? 'pos' : 'neg', style: v >= 0 ? { left: '50%', width: `${v / 2}%` } : { left: `${50 + v / 2}%`, width: `${-v / 2}%` } })), h('span', {}, relation(s, id, t))), h('p', {}, k.about),
           h('div', { class: 'good-for' }, h('h3', {}, t('abroad.use')), h('p', { class: 'small' }, k.use, ' ', id === 'russia' && s.flags.peace && s.t < T('1940-12') && worth(relations(s, c), t)))],
-      id === 'germany' && h('p', { class: 'small' }, t('abroad.stake', { x: Math.round(s.stats.stake) })),
+      id === 'germany' && h('p', { class: 'small' }, t(`abroad.stake.${s.stats.stake < 15 ? 'low' : s.stats.stake < 60 ? 'mid' : 'high'}`, { x: Math.round(s.stats.stake) })),
       near && !gone && (s.projects[near] ?? 0) < P2[near].steps && h('p', { class: 'small' }, tr('abroad.also'), link(P2[near].name, 'projects'), tr('abroad.alsoEnd'))),
     !gone && K.actions(`country:${id}`),
   ];

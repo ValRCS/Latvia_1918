@@ -277,6 +277,7 @@
         "desc": "Viņi tur jau stāv. Labāk noguruši nekā garlaikoti.",
         "result": "Vienam un tam pašam pakalnam viņi uzbrūk pirmdien, trešdien un piektdien. Otrajā nedēļā pakalns padodas."
       },
+      { "id": "enough", "desc": "Vīri jau prot. Viņi grib mājās, un mājās grib viņus." },
       {
         "id": "war",
         "label": "Apmācīt jauniesauktos aiz frontes",
@@ -288,14 +289,20 @@
   {
     "id": "guns",
     "label": "Pasūtīt lielgabalus ārzemēs",
-    "desc": "Atnāk pēc diviem gājieniem. Ja līdz tam pasaulē ir karš, vairums neatnāk.",
+    "desc": "Lētākais ceļš. Atnāk pēc diviem gājieniem. Ja līdz tam pasaulē ir karš, vairums neatnāk.",
     "result": "Pasūtījumu paraksta četros eksemplāros. Ražotājs pateicas un ieliek jūs rindā aiz visiem pārējiem, kas lasījuši avīzi.",
     "more": {
       "0": { "result": "Pārdevējs atritina katalogu. Ceturtajā lappusē ir lielgabals, ko jau pasūtījāt. Tagad tas ir dārgāks." },
       "1": {
         "result": "Jūs pasūtāt trijās valstīs, lai nebūtu atkarīgi no vienas. Visas trīs atraksta, ka gaida kādu detaļu no abām pārējām."
       }
-    }
+    },
+    "variants": [
+      {
+        "id": "enough",
+        "desc": "Lētākais ceļš. Atnāk pēc diviem gājieniem. Ja līdz tam pasaulē ir karš, vairums neatnāk. Noliktavas ir gandrīz pilnas, un katrs nākamais lielgabals dod mazāk."
+      }
+    ]
   },
   {
     "id": "dig",
@@ -313,7 +320,8 @@
         "label": "Aizgāzt ceļus ar kokiem",
         "desc": "Zeme ir sasalusi, un rakt nevar neviens. Bet ceļu var aizgāzt arī tad.",
         "result": "Visu nedēļu skan cirvji. Mežsargi saka, ka priežu žēl, un izmeklē labākās."
-      }
+      },
+      { "id": "enough", "desc": "Kur vēl var rakt, tur jau ir izrakts. Saimnieki sāk to teikt skaļi." }
     ]
   },
   {
@@ -383,13 +391,19 @@
   {
     "id": "gb-guns",
     "label": "Pirkt no britiem, uz parāda",
-    "desc": "Lauka lielgabali un Vikersa ložmetēji, ja britu armija var atlicināt. Tai pašai sāk tos gribēties.",
+    "desc": "Lauka lielgabali un Vikersa ložmetēji. Lielākais sūtījums, ja viņi piekrīt. Ja ne, daļu naudas atdod. Atnāk pēc diviem gājieniem, un, ja pa to laiku sākas karš, gandrīz nekas.",
     "win": {
       "result": "Jūs dabūjat divas baterijas, simt ložmetēju un neparasti laipnu rēķinu.",
       "headline": "LIELGABALI NO LIELBRITĀNIJAS",
       "body": "Tur ir divas baterijas, simt ložmetēju un ļoti laipns rēķins."
     },
-    "lose": { "result": "Viņa Majestātes valdībai ļoti žēl. Ir saraksts, un Ēģipte tajā ir pirms jums." }
+    "lose": { "result": "Viņa Majestātes valdībai ļoti žēl. Ir saraksts, un Ēģipte tajā ir pirms jums." },
+    "variants": [
+      {
+        "id": "enough",
+        "desc": "Lauka lielgabali un Vikersa ložmetēji. Lielākais sūtījums, ja viņi piekrīt. Ja ne, daļu naudas atdod. Atnāk pēc diviem gājieniem, un, ja pa to laiku sākas karš, gandrīz nekas. Noliktavas ir gandrīz pilnas, un katrs nākamais lielgabals dod mazāk."
+      }
+    ]
   },
   {
     "id": "gb-bacon",
@@ -404,7 +418,9 @@
     "label": "Apmainīties ar noklausīto",
     "desc": "Svešas radiogrammas lasāt jūs abi. Salīdzinājuši nekad neesat.",
     "result": "Izrādās, jūs abi lasāt tās pašas padomju telegrammas un nepareizi uzminat tos pašus vārdus.",
-    "more": { "0": { "result": "Kopā jums tagad ir katrs otrais vārds. Tā ir vai nu pavēle tanku brigādei, vai zupas recepte." } },
+    "more": {
+      "0": { "result": "Kopā jums tagad ir katrs otrais vārds. Tā ir vai nu pavēle tanku brigādei, vai zupas recepte." }
+    },
     "variants": [
       {
         "id": "war",
@@ -444,7 +460,7 @@
   {
     "id": "se-guns",
     "label": "Pirkt zviedru lielgabalus",
-    "desc": "Dārgi, labi un no tuvākā jūras krasta. Daļa atnāktu pat kara laikā.",
+    "desc": "Par to pašu maksā vairāk, toties drošāk: no tuvākā jūras krasta lielākā daļa atnāk arī kara laikā. Un Stokholmā jūs atceras.",
     "result": "Lielgabalu izrāda, šaujot pa mērķi, ko velk lidmašīna. Pēc tam mērķa vairs nav, un sākas saruna par auklu.",
     "headline": "ZVIEDRU MAŠĪNAS LATVIJAI",
     "body": "Lauksaimniecības mašīnas, tādā nozīmē, ka tās stāvēs uz lauka.",
@@ -461,6 +477,10 @@
       }
     },
     "variants": [
+      {
+        "id": "enough",
+        "desc": "Par to pašu maksā vairāk, toties drošāk: no tuvākā jūras krasta lielākā daļa atnāk arī kara laikā. Un Stokholmā jūs atceras. Noliktavas ir gandrīz pilnas, un katrs nākamais lielgabals dod mazāk."
+      },
       {
         "id": "war",
         "desc": "Dārgi, labi un no tuvākā jūras krasta. Šoreiz viņi zina, kam tas vajadzīgs.",

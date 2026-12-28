@@ -74,6 +74,8 @@ function crisis(s, c, bot, id, open, r) {
       return p < 0.2 ? has('refuse') : has('bargain');
     }
     case 'haggle': return open.filter((o) => o.odds !== null).sort((a, b) => b.odds - a.odds)[0]?.option ?? has('enough');
+    case 'pen': return has('sign'); // whoever went to the table meant to sign: the others have said no before
+    case 'reservists': return bot === 'random' ? null : has('all');
     case 'peace': return first('lease', 'east', 'both');
     case 'may': return bot === 'history' ? has('trust') : fighter || bot === 'nobody' ? first('bells', 'horses') : bot === 'sensible' ? first(r() < 0.5 ? 'horses' : 'trust') : has('horses');
     case 'demob': return bot === 'random' ? null : bot === 'sensible' ? first(r() < 0.5 ? 'all' : 'half') : bot === 'history' ? has('all') : has('half');

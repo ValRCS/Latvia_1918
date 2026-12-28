@@ -199,7 +199,7 @@ dialog .link { color: var(--carmine); } dialog h3 { color: inherit; } dialog :fo
 .options { display: grid; gap: 10px; margin-top: 22px; }
 .options button { background: #f7faf8; border: 1px solid #8da5a5; border-radius: 3px; padding: 13px 16px; }
 .options button:hover:not(:disabled) { border-color: var(--carmine); background: #fff; box-shadow: inset 5px 0 0 var(--carmine); } .options button:disabled { opacity: .6; }
-.options strong { display: block; font-weight: 600; font-size: 16px; } .options .hint { display: block; font-size: 14px; color: #41555a; } .options .odds { display: block; font-size: 13.5px; font-weight: 600; margin-top: 3px; color: #7b2130; }
+.options strong { display: block; font-weight: 600; font-size: 16px; } .options .hint { display: block; font-size: 14px; color: #41555a; } .options .odds { display: block; font-size: 13.5px; font-weight: 600; margin-top: 3px; color: #7b2130; } .odds.reasons { display: block; font-weight: 400; } .options .odds.reasons { color: #41555a; }
   .options .leaning strong { display: inline; font-size: inherit; }
 .leaning { background: #cddad6; padding: 11px 15px; font: 15px/1.45 var(--body) !important; max-width: none !important; }
 .outcome .won, .outcome .lost { font: 600 15px var(--body); } .outcome .won { color: #1f5a2d; } .outcome .lost { color: #8a2313; }

@@ -28,7 +28,7 @@ const worded = (parts, kept) => ({
   scenario: parts.scenario.projects ? { ...parts.scenario, projects: Object.fromEntries(Object.entries(parts.scenario.projects).filter(([, p]) => p.steps)) } : parts.scenario,
   regions: Object.fromEntries(Object.entries(parts.regions).map(([id, { second, ...r }]) => [id, second?.steps ? { ...r, second } : r])),
   events: parts.events.map((e) => ({ ...e, options: e.options.filter((o) => o.label), ...(e.variants ? { variants: e.variants.filter((v) => v.if) } : {}) })).filter((e) => e.title && e.options.length),
-  actions: parts.actions.filter((a) => a.label),
+  actions: parts.actions.filter((a) => a.label).map((a) => (a.variants ? { ...a, variants: a.variants.filter((v) => v.if) } : a)),
   news: Object.fromEntries(Object.entries(parts.news).map(([k, list]) => [k, Array.isArray(list) && list[0]?.id ? (kept.news[k] ? list.filter((x) => x.head || x.text) : []) : list])),
 });
 

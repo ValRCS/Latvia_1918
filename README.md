@@ -72,6 +72,7 @@ Opening `docs/index.html` directly from disk does not work, because browsers do 
 - [Build plan for 0.9.1](design/version-0.9.1-build-plan.md): built and published, with [what came of it](design/version-0.9.1-build-plan.md#results)
 - [Plan for versions 0.9.2 and 0.9.3](design/version-0.9.2-plan.md): the later years of chapter 2. 0.9.2 is built and published, with [what came of it](design/version-0.9.2-plan.md#results)
 - [Version 0.9.3](design/version-0.9.3-plan.md): something to begin between 1928 and 1934. What was built, what came of it, and the sources
+- [Plan for versions 0.9.4 and 0.9.5](design/version-0.9.4-plan.md): an army that counts, and a table that one can leave. 0.9.4 is built and published, with [what came of it](design/version-0.9.4-plan.md#results-of-094). [An economy that matters](design/economy-notes.md) is for later
 - [Google Drive](design/google-drive.md): how saving there works, and how to switch it on
 - [Playtests](design/playtests/): feedback from people, and [how to run a test](design/playtests/how-to-test.md)
 

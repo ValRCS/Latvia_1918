@@ -18,7 +18,7 @@ import { drawThirties, mountBorders } from './borders.js';
 import { effect, renderPanel, tabsOf } from './panels.js';
 import { bothSides, moscowSpread, sumIsOpen } from './sum.js';
 import { beginChoices, endingSheet, helpSheet, oddsLines, openingOf, rollCall, sourcesSheet } from './sheets.js';
-import { chanceText, chips, figure, list, span, speaker } from './words.js';
+import { armyInFact, chanceText, chips, figure, list, span, speaker } from './words.js';
 import { roleOf } from '../republic/play.js';
 import { beforeElection, changeSheet, unseen } from '../republic/change.js';
 import { partyTrend } from '../republic/support.js';
@@ -92,7 +92,7 @@ export function play(app) {
         tokens({ ap: s.apTurn === s.turn || s.over ? s.ap : G.maxActions(s) }, G.maxActions(s)), menuButtons(app)),
       h('div', { class: 'gauges' }, first,
         gauge(N.money, Math.floor(st.money), st.money / 10, tr('last.coinsPutAsideThey'), st.money < 1 ? 'low' : ''),
-        line('farms'), sumIsOpen(s) ? moscow() : line('schools'), line('towns'), line('trade'), seen('army', t('gauges.army')), seen('people', tr('last.howPeopleFeel')),
+        line('farms'), sumIsOpen(s) ? moscow() : line('schools'), line('towns'), line('trade'), seen('army', `${t('gauges.army')} ${t('gauges.worth', { x: armyInFact(s, c).text })}`), seen('people', tr('last.howPeopleFeel')),
         leader ? gauge(t('gauges.told'), Math.round(st.candour), st.candour / 100, ofHundred(t('gauges.toldTitle')), st.candour < 30 ? 'low' : '', null, '/100') : gauge(N.party, Math.round(st.party), st.party / 46, t('gauges.partyTitle'), '', s.cabinet && s.phase !== 'over' && Math.abs(partyTrend(s, c)) >= 0.5 ? signed(partyTrend(s, c), 1) : null, '/100')),
     ];
   }

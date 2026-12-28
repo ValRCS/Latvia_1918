@@ -607,7 +607,10 @@
     "text": [
       "Trīs gadus Latvija sēdēs Tautu Savienības Padomē līdzās Lielbritānijai, Francijai un Padomju Savienībai. Augstāka goda pasaulei nav. Pasaule tikko atdevusi Abesīniju Itālijai."
     ],
-    "voices": [["Ārlietu ministrs", "No turienes var redzēt visu."], ["Viņa palīgs", "Jā. Tieši tas mani satrauc."]],
+    "voices": [
+      ["Ārlietu ministrs", "No turienes var redzēt visu."],
+      ["Viņa palīgs", "Jā. Tieši tas mani satrauc."]
+    ],
     "archive": "Tautu Savienības Padomē par nepastāvīgo locekli Latviju ievēlēja 1936. gada oktobrī uz trim gadiem. Tā bija vienīgā reize.",
     "options": [
       {
@@ -1470,7 +1473,10 @@
         "hint": "Tai prasīs pirmdien.",
         "result": "„Skaidrs,” saka balss. Pavisam pieklājīgi. Pēc brīža jūs pamanāt, ka klausāties tukšā līnijā.",
         "public": {
-          "regime": { "head": "NO TALLINAS NEKĀ JAUNA", "body": "To apstiprinājusi Ārlietu ministrija. Neviens nebija prasījis." },
+          "regime": {
+            "head": "NO TALLINAS NEKĀ JAUNA",
+            "body": "To apstiprinājusi Ārlietu ministrija. Neviens nebija prasījis."
+          },
           "free": {
             "head": "KAS ZVANĪJA?",
             "body": "Trešdienas naktī kāds no Tallinas piezvanīja kādam Rīgā. Centrāle saka, ka līnija palikusi vaļā vēl labu brīdi pēc tam, kad abi beiguši runāt."
@@ -1617,7 +1623,7 @@
       {
         "id": "sign",
         "label": "Parakstīt",
-        "hint": "Kā piedāvāts: divdesmit pieci tūkstoši, piekrastē, „uz kara laiku”.",
+        "hint": "Kā piedāvāts: divdesmit pieci tūkstoši, piekrastē, „uz kara laiku”. Cik ilgi ir karš, izlemj viņi.",
         "result": "To paraksta vēlu vakarā. Pēc tam rāda filmu. Par ko tā bija, jūsu ministrs neatceras.",
         "headline": "MASKAVĀ PARAKSTĪTS SAVSTARPĒJĀS PALĪDZĪBAS PAKTS",
         "body": "Teksts ir otrajā lappusē. Ko tas nozīmē, nav nodrukāts."
@@ -1675,6 +1681,12 @@
     ],
     "variants": [
       {
+        "id": "open",
+        "options": [
+          { "id": "bargain", "hint": "Par to, cik, kur un līdz kuram laikam. Parakstīt vai atteikt varēs arī pēc tam." }
+        ]
+      },
+      {
         "id": "called",
         "options": [
           {
@@ -1703,7 +1715,7 @@
       {
         "id": "sign",
         "label": "Parakstīt",
-        "hint": "Kā piedāvāts: divdesmit pieci tūkstoši, piekrastē, „uz kara laiku”.",
+        "hint": "Kā piedāvāts: divdesmit pieci tūkstoši, piekrastē, „uz kara laiku”. Cik ilgi ir karš, izlemj viņi.",
         "result": "To paraksta vēlu vakarā. Pēc tam rāda filmu. Tā ir komēdija, un uz jūsu ministru skatās, vai viņš smejas.",
         "headline": "PAKTS AR MASKAVU PAPLAŠINĀTS",
         "body": "Īrnieki dabū visu stāvu."
@@ -1761,6 +1773,10 @@
     ],
     "variants": [
       {
+        "id": "open",
+        "options": [{ "id": "bargain", "hint": "Jūs viņus jau pazīstat. Viņi jūs arī. Parakstīt vai atteikt varēs arī pēc tam." }]
+      },
+      {
         "id": "called",
         "options": [
           {
@@ -1811,6 +1827,89 @@
         "label": "Ar to pietiek, parakstīt",
         "hint": "Jāzina, kad apstāties.",
         "result": "Jūs parakstāt, kas nu ir. Viņi atved fotogrāfu. Bildē visi skatās uz pildspalvu."
+      },
+      {
+        "id": "leave",
+        "label": "Piecelties no galda",
+        "hint": "Nekas nav parakstīts. Vai nu viņi nāks, vai atklās, ka var arī pagaidīt.",
+        "result": "Jūsu ministrs pateicas par tēju un pieceļas. Karti neviens nesatin. Viņam pasaka, ka vilciens ir pēc stundas. Viņš saka, ka pēc četrdesmit minūtēm.",
+        "public": {
+          "regime": { "head": "MINISTRS JAU CEĻĀ", "body": "Sarunas Maskavā beigušās agrāk, nekā paredzēts. Tēja bijusi laba." },
+          "free": {
+            "head": "TUKŠS KRĒSLS KREMLĪ",
+            "body": "Mūsu ministrs vakar naktī piecēlās no galda un vairs neapsēdās. Ko viņš teica, neviens nesaka. Visi saka, ka viņš to teica pieklājīgi."
+          }
+        }
+      }
+    ],
+    "variants": [
+      {
+        "id": "open",
+        "options": [
+          {
+            "id": "enough",
+            "label": "Ar to pietiek",
+            "hint": "Jāzina, kad apstāties. Pildspalvu pasniegs, bet tā vēl nav paraksts.",
+            "result": "Jūsu ministrs noliek zīmuli. Uz brīdi istabā ir tik kluss, ka dzird, kā viņi viens otram nesaka, ko domā."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pen",
+    "title": "Pildspalva",
+    "place": "Kremlis",
+    "date": "1939. gada 5. oktobris",
+    "text": [
+      "Lapas ir pārrakstītas tīrrakstā. {terms}",
+      "Pildspalva jau ir atskrūvēta. Jūsu ministrs tur klausuli un gaida. Lai viņus ielaistu, vajag vienu parakstu, viņš saka. Kurš viņus pēc tam izvadīs, par to līgumā nav ne panta."
+    ],
+    "voices": [["Armijas komandieris", "Kad viņi būs iekšā, neprasiet vairs man, cik ilgi noturēsimies. Prasiet viņiem."]],
+    "archive": "Latvija parakstīja 1939. gada 5. oktobrī. Somijas delegācija oktobrī un novembrī Maskavā kaulējās, vairākkārt brauca mājās un neparakstīja. 30. novembrī Somijai uzbruka.",
+    "options": [
+      {
+        "id": "sign",
+        "label": "Parakstīt",
+        "hint": "Šoziem karš nebūs. Bet, kas viņus ielaiž, tas pēc tam prasa atļauju pats savā mājā.",
+        "result": "Jūs parakstāt, kas nu ir. Viņi atved fotogrāfu. Bildē visi skatās uz pildspalvu."
+      },
+      {
+        "id": "no",
+        "label": "Nolikt pildspalvu un teikt nē",
+        "hint": "Nekas vēl nav parakstīts. Vai nu viņi nāks, vai atklās, ka var arī pagaidīt.",
+        "result": "Jūsu ministrs uzskrūvē pildspalvai vāciņu un noliek to uz kartes. Tā gadās tieši uz Liepājas. Neviens nepasmaida.",
+        "public": {
+          "regime": {
+            "head": "PILDSPALVA ATSTĀTA",
+            "body": "Mūsu delegācija no Maskavas brauc mājās. Kāda pildspalva palikusi tur. Tā nav mūsu."
+          },
+          "free": {
+            "head": "LAPAS BIJA TĪRAS",
+            "body": "Kremlī viss bija sagatavots parakstīšanai: galds, lampa, fotogrāfs. Fotogrāfs aizgājis mājās, neko nenofotografējis."
+          }
+        }
+      }
+    ],
+    "variants": [
+      {
+        "id": "stood",
+        "text": [
+          "Lapas ir pārrakstītas tīrrakstā. {terms}",
+          "Par Igauniju tajās nav ne vārda. Pildspalva jau ir atskrūvēta. Jūsu ministrs tur klausuli un gaida. Lai viņus ielaistu, vajag vienu parakstu, viņš saka. Kurš viņus pēc tam izvadīs, par to līgumā nav ne panta."
+        ],
+        "voices": [
+          ["Armijas komandieris", "Kad viņi būs iekšā, neprasiet vairs man, cik ilgi noturēsimies. Prasiet viņiem."],
+          ["Jūsu ministrs, pa telefonu", "Viņi pajautāja, kā klājas igauņiem. Es domāju, viņi to zina labāk nekā mēs."]
+        ],
+        "options": [
+          {
+            "id": "sign",
+            "label": "Parakstīt un Tallinu atstāt vienu",
+            "hint": "Igauņi teica nē un paļaujas uz jums. Ar šo parakstu savienībai ir beigas. Un, kas viņus ielaiž, tas pēc tam prasa atļauju pats savā mājā.",
+            "result": "Jūs parakstāt, kas nu ir. Bildē visi skatās uz pildspalvu. Pusnaktī zvana telefons, tas, ko pārbauda piektdienās. Jūs klausuli neceļat."
+          }
+        ]
       }
     ]
   },
@@ -1978,7 +2077,10 @@
       "Jautājums ir, vai durvis būs vaļā. Ja būs, viss būs avīzēs. Ja nebūs, avīzēs tas būs rīt."
     ],
     "voices": [
-      ["Saeimas priekšsēdētājs", "Man ir septiņi deputāti, kas grib atkāpties, vienpadsmit, kas grib runāt, un viens, kas dzied."],
+      [
+        "Saeimas priekšsēdētājs",
+        "Man ir septiņi deputāti, kas grib atkāpties, vienpadsmit, kas grib runāt, un viens, kas dzied."
+      ],
       ["Vecs sociāldemokrāts", "Sakiet to ļaudīm priekšā. Tas ir vienīgais, ko mēs vēl protam labāk par viņiem."]
     ],
     "archive": "Īstenībā nebija Saeimas, kam prasīt. 1939. gada 5. oktobra paktu ratificēja kabinets pats. Garnizonu lielumu neizpauda.",
@@ -2134,6 +2236,52 @@
           "Berlīne sauc savējos „mājās”. Šeit viņi dzīvojuši septiņsimt gadu, un vairums tās mājas nekad nav redzējis. Laika ir dažas nedēļas. Maskava piekritusi viņu kuģus nebombardēt. Pa visu vecpilsētu lietū stāv klavieres ar cenas zīmēm.",
           "Daži brauc, jo tic, un vairums tāpēc, ka austrumu vējā var dzirdēt lielgabalus. Kāds vecs ārsts mājas atslēgas atstājis savai latviešu istabenei un piekodinājis laistīt citronkoku."
         ]
+      }
+    ]
+  },
+  {
+    "id": "reservists",
+    "title": "Cik ilgi?",
+    "place": "Kāda kazarma",
+    "date": "1939. gada novembris",
+    "text": [
+      "Vīri ir dienestā kopš rudens sākuma. Ierakumi ir izrakti, kartupeļi palikuši zemē. Sievas raksta, ka govs ir slima, jumts tek un zirgu paņēma armija. Vienā vēstulē ir tikai divi vārdi: cik ilgi?",
+      "Armija ir tieši tik stipra, cik to grib tie, kas tajā stāv, un tie, kas gaida mājās. Pašlaik abi grib vienu un to pašu."
+    ],
+    "voices": [
+      [
+        "Armijas komandieris",
+        "Kas ziemu nostāv ierakumā, tas pavasarī ir noguris. Kas aizbrauc mājās, to var pasaukt vēlreiz. Tikai kādam tas jāatceras."
+      ],
+      ["Kāda saimniece", "Atdodiet man vai nu vīru, vai zirgu. Ja var izvēlēties, tad zirgu."]
+    ],
+    "archive": "Latvijā 1939. gada rudenī mobilizācijas nebija, tāpēc nebija arī ko laist mājās. Somija savus rezervistus iesauca oktobrī un paturēja. Kad 30. novembrī uzbruka Padomju Savienība, viņi stāvēja savās vietās.",
+    "options": [
+      {
+        "id": "all",
+        "label": "Paturēt visus",
+        "hint": "Viņi ir vietā, ja kaut kas notiek. Ziema būs gara, un to jutīs katra māja.",
+        "result": "Pavēli nolasa ierindā. Neviens neko nesaka. Vakarā kāds sāk dziesmu par mājām, un seržants nezina, vai to drīkst.",
+        "public": {
+          "head": "CIMDI",
+          "body": "Dāmu komiteja lūdz adīt cimdus ar diviem pirkstiem. Cik pāru vajag, komiteja nesaka. Tā saka: adiet."
+        }
+      },
+      {
+        "id": "half",
+        "label": "Pusi laist mājās",
+        "hint": "Vecākos un tos, kam ir lopi. Lētāk nekā visi, drošāk nekā neviens.",
+        "result": "Kam ir lopi, tas drīkst braukt. Līdz pusdienām izrādās, ka lopi ir visiem.",
+        "headline": "DAĻA REZERVISTU BRAUC MĀJĀS",
+        "body": "Vispirms tie, kam ir lopi. Lauksaimniecības kamera brīnās, cik daudz Latvijā ir govju."
+      },
+      {
+        "id": "home",
+        "label": "Visus laist mājās līdz pavasarim",
+        "hint": "Atpūtīsies viņi, un atpūtīsies valsts. Pavasarī viņi būs jāpasauc laikus.",
+        "result": "Šautenes noliek plauktos, katru ar zīmīti. Uz zīmītes ir vārds un uzvārds un ar zīmuli piebilsts: „drīz”.",
+        "headline": "REZERVISTI BRAUC MĀJĀS",
+        "body": "Dzelzceļš pielicis deviņpadsmit vagonu. Dzied visos."
       }
     ]
   },
@@ -3058,7 +3206,10 @@
     "text": [
       "Nav ogļu, un nav poļu. Kādam jārok kūdra un jāravē bietes. Priekšlikums ir sūtīt pilsētniekus: ierēdņus, studentus, viesmīļus, Operas otrās vijoles. Viņiem to pavēlētu."
     ],
-    "voices": [["Kāda otrā vijole", "Lāpstu rokās neesmu turējusi."], ["Kāds saimnieks", "Un es vijoli. Abi būsim uzmanīgi."]],
+    "voices": [
+      ["Kāda otrā vijole", "Lāpstu rokās neesmu turējusi."],
+      ["Kāds saimnieks", "Un es vijoli. Abi būsim uzmanīgi."]
+    ],
     "archive": "1940. gada 28. maija likums ļāva pilsētas strādniekus sūtīt uz lauku saimniecībām un kūdras purviem.",
     "options": [
       {
@@ -3217,7 +3368,10 @@
       "Līgums līniju novilka uz mazas kartes ar resnu zīmuli. Tagad kādam tā jāatrod zālē. Komisijā ir trīs latvieši, trīs krievi, teodolīts un suns, kurš iet līdzi kopš otrdienas.",
       "Šodien tā nonākusi pie kādas lauku mājas. Līnija iet caur virtuvi. Krāsns būtu Padomju Savienībā un galds Latvijā."
     ],
-    "voices": [["Saimnieks", "Es tur vāru un te ēdu. Vai būs muitnieks?"], ["Padomju mērnieks", "Zīmulis ir zīmulis."]],
+    "voices": [
+      ["Saimnieks", "Es tur vāru un te ēdu. Vai būs muitnieks?"],
+      ["Padomju mērnieks", "Zīmulis ir zīmulis."]
+    ],
     "archive": "Latvijā tā nebija. Kad 1940. gadā dabā iezīmēja jauno Somijas robežu, Maskava prasīja arī Enso fabriku ciematu, kas pēc līguma bija Somijas pusē, un to dabūja.",
     "options": [
       {
@@ -3257,7 +3411,10 @@
       "Pēc līguma viņiem pienākas osta un „kas pie tās pieder”. Tagad kādam jāpasaka, kur tas beidzas. Komisijā ir trīs latvieši, trīs krievi, teodolīts un suns, kurš iet līdzi kopš otrdienas.",
       "Šodien tā nonākusi pie kādas kūpinātavas. Žogs ietu tieši pa vidu. Uguns būtu padomju garnizonā un bute Latvijā."
     ],
-    "voices": [["Kūpinātavas īpašniece", "Var arī tā. Tad vajag garu kārti."], ["Padomju mērnieks", "Zīmulis ir zīmulis."]],
+    "voices": [
+      ["Kūpinātavas īpašniece", "Var arī tā. Tad vajag garu kārti."],
+      ["Padomju mērnieks", "Zīmulis ir zīmulis."]
+    ],
     "archive": "Latvijā tā nebija. 1940. gadā Somija uz trīsdesmit gadiem Padomju Savienībai iznomāja Hanko ostu. Dažās dienās to nācās atstāt ap astoņiem tūkstošiem cilvēku.",
     "options": [
       {
@@ -4433,7 +4590,10 @@
       "Tagad jūs to zināt. Kāds zviedrs to dzirdēja no kāda vācieša, kurš bija turējis durvis. Otrajā vakarā jautāja par Somiju un tad par jums. Bija klusuma brīdis. Tad namatēvs teica, ka šoziem Baltijas jūrā nekādas nepatikšanas vairs negribot.",
       "Tas bija viss. Tā nebija laipnība, un tas nebija solījums. Tas bija kāda cita kustības saraksts, un tajā gadījās tukša vieta, un sešos gados jūs bijāt panākuši, ka stāvat tieši tajā."
     ],
-    "voices": [["Ārlietu ministrs", "Viens teikums."], ["Jūsu sekretāre", "Teikumā var nodzīvot diezgan ilgi. Ja tas ir garš."]],
+    "voices": [
+      ["Ārlietu ministrs", "Viens teikums."],
+      ["Jūsu sekretāre", "Teikumā var nodzīvot diezgan ilgi. Ja tas ir garš."]
+    ],
     "archive": "To teica par Somiju 1940. gada 13. novembrī. Latvija tad jau trīs mēnešus bija anektēta.",
     "options": [
       {
@@ -4493,7 +4653,10 @@
     "text": [
       "Divpadsmit dienas jūs gaidījāt vai nu vienus, vai otrus. Berlīne atsūtīja notu par sviesta temperatūru. Maskava atsūtīja kalendāru. Abi, kā liekas, ļoti cieši skatās viens uz otru, un nevienam nav brīvas rokas."
     ],
-    "voices": [["Armijas komandieris", "Ilgi tā nevar būt."], ["Jūsu sekretāre", "Nevar. Bet ir piektdiena, un ir bijis."]],
+    "voices": [
+      ["Armijas komandieris", "Ilgi tā nevar būt."],
+      ["Jūsu sekretāre", "Nevar. Bet ir piektdiena, un ir bijis."]
+    ],
     "archive": "1940. gada 18. decembrī Hitlers parakstīja direktīvu uzbrukumam Padomju Savienībai. Mazie kaimiņi to nezināja.",
     "options": [
       {
@@ -4721,7 +4884,10 @@
       "Pilsētas valde vienbalsīgi nolēmusi nosaukt jūsu vārdā ielu. Garāku meklēt nebija laika. Šajā ir sešas mājas, līmes fabrika un galā siena.",
       "Kāds puika norādījis, kas rakstīts uz plāksnes. Tur ir jūsu vārds un zem tā, važoņiem: „Caurbraukšanas nav.”"
     ],
-    "voices": [["Pilsētas galva", "Otru plāksni varam pārcelt."], ["Mazais puika", "Bet tad viņi iebrauks sienā."]],
+    "voices": [
+      ["Pilsētas galva", "Otru plāksni varam pārcelt."],
+      ["Mazais puika", "Bet tad viņi iebrauks sienā."]
+    ],
     "options": [
       {
         "id": "wall",
@@ -5146,7 +5312,10 @@
       "Kāds izgudrotājs jums uz galda kaut ko nolicis. Jūs to jau gribējāt aizsmēķēt. Tas esot fotoaparāts, saka fabrika, un tajā esot piecdesmit uzņēmumu. Viņš gribējis tādu, ko neviens neatstātu mājās.",
       "Visi istabā skatās cits cita kabatās."
     ],
-    "voices": [["Izgudrotājs", "Es domāju par dāmām. Un par kalniem."], ["Iekšlietu ministrs", "Es domāju par ko citu."]],
+    "voices": [
+      ["Izgudrotājs", "Es domāju par dāmām. Un par kalniem."],
+      ["Iekšlietu ministrs", "Es domāju par ko citu."]
+    ],
     "options": [
       {
         "id": "sell",
@@ -5178,7 +5347,10 @@
       "Klase ir noskaitījusi dzejoli. Koris ir nodziedājis. Pārzine jautā, vai kādam ir jautājumi, tādā balsī, kādā to parasti jautā, un pēdējā rindā roku paceļ deviņgadīga meitene.",
       "„Ko mēs darām,” viņa saka, „ja viņi nāk?”"
     ],
-    "voices": [["Pārzine", "Ilze!"], ["Ilze", "Tētis saka, ka kāds par to noteikti ir domājis."]],
+    "voices": [
+      ["Pārzine", "Ilze!"],
+      ["Ilze", "Tētis saka, ka kāds par to noteikti ir domājis."]
+    ],
     "options": [
       {
         "id": "nobody",
@@ -5285,7 +5457,10 @@
     "text": [
       "Paredzēti četrdesmit tūkstoši cilvēku, simt arklu, kantāte un vienpadsmit metru augsta auglības dieviete no salmiem. Kopš ceturtdienas līst. Dieviete sākusi šķiebties. Šķiebjas viņa uz diplomātu tribīnes pusi."
     ],
-    "voices": [["Režisors", "Lietus ir simbolisks."], ["Zviedrijas sūtnis", "Simbolam tas ir ļoti slapjš."]],
+    "voices": [
+      ["Režisors", "Lietus ir simbolisks."],
+      ["Zviedrijas sūtnis", "Simbolam tas ir ļoti slapjš."]
+    ],
     "options": [
       {
         "id": "on",

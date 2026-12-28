@@ -4,7 +4,7 @@
 
 import * as lang from './lang.js';
 import { WORDS, makeCycle, merge, pickFresh } from '../cycle.js';
-import { fill as filled, fillAll } from '../language.js';
+import { fill as filled, fillAll, listing } from '../language.js';
 import { hashSeed, rand, pick } from '../rng.js';
 import { label, monthOf, parseMonth, yearOf } from '../calendar.js';
 import { comes, mayCome } from '../arrivals.js';
@@ -14,9 +14,9 @@ import { cabinetLeaning } from '../republic/ai.js';
 import { chooseWork, withoutYou } from './ai.js';
 import { appoint, chairsOf, driftRegime, palaceRisk, quick, CHAIRS, KINDS } from './regime.js';
 import { runSeason } from './economy.js';
-import { counterChance, fight, holdChance, juneChance, rigaLost, targets } from './front.js';
+import { counterChance, fight, holdChance, juneChance, juneReasons, rigaLost, targets, winterChance } from './front.js';
 import { comeChance, estoniaChance } from './sum.js';
-import { oddsRange, spread, writeReports } from './reports.js';
+import { oddsRange, sight, spread, writeReports } from './reports.js';
 import { settleOpening } from './start.js';
 import { reopen } from './peace.js';
 import { berlinChance, refusalChance, thawChance, throughNovember } from './special.js';
@@ -159,7 +159,14 @@ function fill(s, c, plain) {
   if (x.chair) { const r = c.news.refusals[x.over]; out = out.replaceAll('@chair', x.chair); Object.assign(map, { name: c.name(x.name), chair: c.scenario.chairs[x.chair].name, matter: r.matter, reason: r.reason }); }
   if (x.round) map.round = c.say(`engine.round${x.round}`);
   if ('yes' in x) Object.assign(map, { yes: x.yes, no: x.no });
+  if ('few' in x) map.terms = penTerms(c, x);
   return fillAll(JSON.parse(out), map);
+}
+
+/** What is on the page that is about to be signed. */
+function penTerms(c, { few, got, not }) {
+  const say = (k, list) => list.length > 0 && text(c, `pen.${k}`, { list: listing(list.map((x) => text(c, `asked.${x}`))) });
+  return [say('got', got), say('not', not), !got.length && !not.length && text(c, 'pen.nothing'), text(c, few ? 'pen.few' : 'pen.many')].filter(Boolean).join(' ');
 }
 
 export const lobbyChance = (s, c) => clamp((s.office === 'minister' ? 0.55 : 0.3) + (s.stats.party - P.baseline(s, c)) * 0.015 + (50 - (s.cabinet?.strength ?? 50)) * 0.005, 0.1, 0.85);
@@ -175,7 +182,7 @@ function stance(s, { stance: way, bad, swayed }) {
 /** What a choice would do to the chance that matters, worked out before it is made. */
 const GAUGES = {
   october: (s, c) => comeChance(s, c, 'october'), come: (s, c) => comeChance(s, c, 'june'), november: throughNovember,
-  estonia: estoniaChance, june: juneChance, thaw: thawChance, berlin: berlinChance, house: (s, c, advice) => refusalChance(s, advice), alone: (s, c) => c.rules.leash.unnoticed,
+  winter: winterChance, estonia: estoniaChance, june: juneChance, thaw: thawChance, berlin: berlinChance, house: (s, c, advice) => refusalChance(s, advice), alone: (s, c) => c.rules.leash.unnoticed,
 };
 export const GAUGE_IDS = Object.keys(GAUGES);
 const HARMLESS = ['atLeastQuiet', 'advance']; // named effects that can be tried out without anything happening
@@ -185,13 +192,16 @@ export function after(s, c, item) {
   apply(x, c, effects.filter((e) => e[0] !== 'fn' || HARMLESS.includes(e[1])));
   clampAll(x);
   const advice = effects.find((e) => e[1] === 'rollcall')?.[2];
-  const [lo, hi] = spread(x, c, (v) => GAUGES[item.shows](v, c, advice));
-  return { id: item.shows, lo, hi };
+  const f = (v) => GAUGES[item.shows](v, c, advice);
+  const [lo, hi] = spread(x, c, f);
+  return { id: item.shows, lo, hi, likely: f(sight(x, c, 'mid')) };
 }
 function view(s, c, item) {
   const out = {};
   if (item.odds && s.way === 'leader') out.range = oddsRange(s, c, item.odds, get);
   if (item.shows) out.shows = after(s, c, item);
+  if (item.also) out.also = after(s, c, { ...item, shows: item.also });
+  if (item.shows === 'june') out.reasons = juneReasons(s, c);
   return out;
 }
 

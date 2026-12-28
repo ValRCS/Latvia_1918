@@ -19,8 +19,14 @@ export function north(s, c) {
 }
 /** The army as Moscow counts it: guns and men, multiplied by the country behind them. */
 export function armyCounts(s, c) {
-  const R = c.rules.army;
-  return s.stats.army * Math.max(R.least, R.alone + R.perUnity * unity(s)) * R.callup[s.callup];
+  return s.stats.army * armyWorth(s, c) * c.rules.army.callup[s.callup];
+}
+/** What a gun is worth, before anybody is called up: 1 is its full worth. It is the country behind it that decides. */
+export const armyWorth = (s, c) => { const R = c.rules.army; return Math.max(R.least, R.alone + R.perUnity * unity(s)); };
+/** What the army lacks most in the country behind it: people, law or fair. */
+export function weakest(s) {
+  const st = s.stats;
+  return [['people', 0.45 * (100 - st.people)], ['law', 0.3 * (100 - st.law)], ['fair', 0.25 * (100 - st.fair)]].sort((a, b) => b[1] - a[1])[0][0];
 }
 /** Fortifications help fully only when they face the right way. */
 export const linesCount = (s, c) => s.stats.lines * ((s.projects.east ?? 0) > 0 ? 1 : c.rules.army.linesFacingWest);

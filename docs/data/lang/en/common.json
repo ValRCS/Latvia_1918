@@ -138,6 +138,8 @@
     "ofHundred": "{title} Out of 100."
   },
   "price": {
+    "pretext": "Gives Moscow something to quote.",
+    "mayPretext": "May give Moscow something to quote.",
     "costs": "Costs {list}.",
     "may": "May cost {list}.",
     "worst": "At worst {list}.",
