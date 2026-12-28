@@ -237,7 +237,21 @@ dialog .link { color: var(--carmine); } dialog h3 { color: inherit; } dialog :fo
 .plain { max-width: 680px; margin: 0 auto; padding: 40px 20px 60px; } .plain h1 { font-size: 52px; margin-bottom: 16px; } .plain h2 { font-size: 27px; margin: 26px 0 6px; } .plain p { margin-top: 8px; font-size: 16px; } .plain a { color: var(--amber); }
 
 /* ---------- start ---------- */
-#start { min-height: 100dvh; display: grid; place-items: center; padding: 28px 20px; }
+#start { min-height: 100dvh; display: grid; place-items: center; padding: 28px 20px; position: relative; }
+/* The map of the game, behind everything and never in the way: it cannot be selected, is not read out, and goes where more contrast is asked for. */
+#backdrop { position: fixed; inset: 0 0 auto; height: 100lvh; overflow: hidden; pointer-events: none; -webkit-mask-image: linear-gradient(#000 62%, rgba(0, 0, 0, .35)); mask-image: linear-gradient(#000 62%, rgba(0, 0, 0, .35)); }
+#backdrop svg { position: absolute; width: max(118vw, 165vh); height: auto; left: 50%; top: 0; transform: translate(-44%, -17%); }
+#backdrop path { stroke-linejoin: round; }
+.back-lands path { fill: #18313a; stroke: #58808a; stroke-opacity: .42; stroke-width: 1; transition: fill .6s; } .back-latvia { fill: #1f3c46; }
+.back-regions path { fill: none; stroke: #7fa3ab; stroke-opacity: .3; stroke-width: 1; stroke-dasharray: 4 5; } .back-river { fill: none; stroke: #4f93ad; stroke-opacity: .38; stroke-width: 2.2; stroke-linecap: round; }
+.back-outline { fill: none; stroke: #b04a58; stroke-opacity: .62; stroke-width: 2; }
+#backdrop .move { animation: none; stroke-width: 6; } .back-story { opacity: 0; transition: opacity .6s; } #backdrop[data-chapter='1918'] [data-of='1918'] { opacity: .27; } #backdrop[data-chapter='1920'] [data-of='1920'] { opacity: 1; }
+.back-story.built path { fill: #2f515b; fill-rule: evenodd; stroke: none; opacity: 1; } .back-story.built .track { fill: none; stroke: #2f515b; }
+#backdrop[data-chapter='1934'] .russia { fill: #38282b; } #backdrop[data-chapter='1934'] .germany { fill: #30403d; }
+.start-title p, .chapters, .start legend, .start-row label, .start-hint, .start-foot, .version, .before { text-shadow: 0 0 5px var(--night), 0 0 5px var(--night); }
+/* On a narrow screen the whole of Latvia stands behind the title, and scrolls away with it. */
+@media (max-width: 900px) { #backdrop { position: absolute; height: 120vw; -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); } #backdrop svg { width: 178vw; transform: translate(-50%, -8%); } .back-outline { stroke-width: 3; } }
+@media (prefers-contrast: more), (forced-colors: active) { #backdrop { display: none; } }
 .start { width: min(1080px, 100%); display: grid; gap: 26px; }
 .start-title { border-top: 12px solid var(--carmine); position: relative; padding-top: 34px; } .start-title::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: #fff; box-shadow: 0 6px 0 6px transparent; } .start-title::after { content: ''; position: absolute; left: 0; right: 0; top: 6px; height: 12px; background: var(--carmine); }
 .start h1 { font-size: clamp(76px, 17vw, 196px); line-height: .84; text-transform: uppercase; }
@@ -249,7 +263,7 @@ dialog .link { color: var(--carmine); } dialog h3 { color: inherit; } dialog :fo
 .start-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; margin-top: 18px; } .start-row button:not(.primary) { border: 1px solid var(--line); padding: 12px 18px; border-radius: 3px; } .start-row button:not(.primary):hover { background: var(--desk); }
 .leader { font-size: 14px; color: var(--mist); display: grid; gap: 5px; } .leader input { background: var(--desk); border: 1px solid var(--line); border-radius: 3px; padding: 11px 14px; color: var(--linen); width: 260px; font-size: 16px; } .leader input::placeholder { color: #93a8ab; }
 .resume { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; } .continue { font-size: 17px; } .quiet { border: 1px solid var(--line); padding: 12px 18px; border-radius: 3px; } .quiet:hover { background: var(--desk); } .start-foot { font-size: 13.5px; color: var(--mist); max-width: 70ch; }
-.version { text-align: center; color: #7f979c; padding-top: 6px; }
+.version { text-align: center; color: #93a8ab; padding-top: 6px; }
 
 /* ---------- smaller screens ---------- */
 @media (max-width: 1100px) and (min-width: 901px) { .g-name { font-size: 11px; letter-spacing: -.01em; } }

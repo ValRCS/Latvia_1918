@@ -4,6 +4,7 @@ import { label } from './engine/calendar.js';
 import { openingFrom, resultOf } from './engine/chapters.js';
 import { h, $ } from './ui/dom.js';
 import { mountMap, cropMap } from './ui/map.js';
+import { showBackdrop } from './ui/backdrop.js';
 import { againSheet, menuSheet, numbers, oldPaperSheet, restartSheet, rulesSheet } from './ui/sheets.js';
 import { moment } from './ui/format.js';
 import { makeSaving } from './ui/saving.js';
@@ -286,6 +287,8 @@ function render() {
   document.body.classList.toggle('playing', !!s);
   $('#start').hidden = !!s;
   $('#game').hidden = !s;
+  $('#backdrop').hidden = !!s;
+  if (!s) showBackdrop($('#backdrop'), c);
   $('#start').replaceChildren(...(s ? [] : [startScreen()]));
   if (s) {
     const row = $('.gauges')?.scrollLeft ?? 0; // on a telephone the figures are one row that can be pushed aside

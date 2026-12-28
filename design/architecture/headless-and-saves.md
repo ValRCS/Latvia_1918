@@ -9,7 +9,7 @@ This page was first written for 0.6.1 on 26 December. Its proposals for the save
 | Question | Finding | |
 | --- | --- | --- |
 | Which saves does 0.9.5 open? | **All of them, back to 0.1.0.** 1,392 files written by all 22 releases were opened, and 2,436 continuations played to the end | **Yes** |
-| Do the real campaigns in Google Drive open? | 18 of 64 were tried, from 0.4.1 to 0.9.4, all three chapters. All 18 open and play on in the engine. On the screen 17 do, and [one does not](#a-defect-in-095) | **Nearly** |
+| Do the real campaigns in Google Drive open? | 18 of 64 were tried, from 0.4.1 to 0.9.4, all three chapters. All 18 open and play on in the engine. On the screen 17 did in 0.9.5, and all 18 do since [the repair](#a-defect-in-095) in 0.9.6 | **Yes, since 0.9.6** |
 | How far back can a campaign be *replayed*? | To 0.8.0: 648 of 648, to the last digit. Older files do not say how they began | **Since 0.8.0** |
 | Does an update change a running campaign? | Not since 0.8.0. The campaign keeps its rules and is offered the new ones once | **No** |
 | Can an older game open a newer save? | Often, but do not count on it. See [the table](#every-version-against-every-other) | **Partly** |
@@ -18,7 +18,7 @@ This page was first written for 0.6.1 on 26 December. Its proposals for the save
 | Can it be played without a screen? | Yes. 1,000 runs from 1918 took 47 seconds on one processor | **Yes** |
 | Is there one clean interface for that? | Still no. It is the next step | **No** |
 
-**In one sentence:** the save is in very good shape, and since 0.8.0 it is a complete and honest record. What is missing is a test that also opens old campaigns *on the screen*, and one door for programs.
+**In one sentence:** the save is in very good shape, and since 0.8.0 it is a complete and honest record. Since 0.9.6 a test also draws old campaigns *on the screen*. What is missing is one door for programs.
 
 ## 2. Which version opens which save
 
@@ -78,7 +78,7 @@ An older version is only met in a tab that was left open, or in a browser that h
 | Why no test noticed | The tests replay old campaigns in the engine, and draw screens only with the rules of the day |
 | Test to add | Draw every tab for the golden campaigns, with the rules they bring |
 
-It is not repaired yet, because this analysis was not to change the game.
+**Repaired in 0.9.6.** `tests/old-rules.test.mjs` plays the golden campaigns again and draws every tab after every command, with the rules they bring. It failed before the repair and passes since. All 18 real campaigns now open on the screen.
 
 ### Keeping it that way
 
@@ -277,7 +277,7 @@ On top of it, one small tool, `tools/play.mjs`:
 | --- | --- | --- | --- |
 | 1 | `begun` and `rules` in the save | Small | **Done in 0.8.0** |
 | 2 | Dice of its own for the newspaper, and for the test player of chapter 1 | Small | **Done in 0.8.0** |
-| 3 | The defect of [section 2](#a-defect-in-095), and a test that draws old campaigns | Very small | **Next** |
+| 3 | The defect of [section 2](#a-defect-in-095), and a test that draws old campaigns | Very small | **Done in 0.9.6** |
 | 4 | `game.js`, with commands that check first. The opening of chapter 3 and the file format move out of `ui/` | Medium | Next. Proof: the same campaigns through the old and the new door, identical |
 | 5 | One automatic player instead of three, and the harness | Medium | [Plan](playtest-harness.md) |
 | 6 | The shelf of old saves | Small | Open |

@@ -253,7 +253,7 @@ Rules travel with campaigns since 0.8.0. So an experiment with other rules can b
 
 | | Step | Size | Proof |
 | --- | --- | --- | --- |
-| **0** | The [defect on the screen](headless-and-saves.md#a-defect-in-095) with chapter 2 campaigns from 0.8.0 to 0.9.2 | Minutes | Every tab drawn for old campaigns |
+| **0** | The [defect on the screen](headless-and-saves.md#a-defect-in-095) with chapter 2 campaigns from 0.8.0 to 0.9.2 | **Done in 0.9.6** | Every tab drawn for old campaigns |
 | **1** | **The door,** `game.js`, with commands that check first and moves that say what they raise and lower | Medium | The golden campaigns and 450 new ones through the old and the new way, identical. 1,000 blind runs without a refusal |
 | **2** | **Agent, strategies, runner,** and a report as text. The plans of the three old automatic players become strategies | Medium | The results of section 7 again. Every campaign replays |
 | **3** | **Compare:** several strategies side by side, with uncertainty. A few promises tested with every release, such as “no strategy wins more than 60%” and “indifferent play is rarely free in 1940” | Small | A weight changed on purpose is noticed |

@@ -87,7 +87,7 @@ export function advice(s, c) {
     const dam = S.projects.dam.steps - (s.projects.dam ?? 0);
     if (s.t >= T('1930-01') && dam > 0 && [0, 1].includes(spare(s, c, 'dam')) && doable(s, c, 'project', 'project', 'dam')) add(72, tr('peace.financeMinister'), tr('steps.call', { n: dam }), [tr('peace.goToProjects'), 'projects']);
     if (st.money < 1) add(s.t >= T('1930-01') ? 88 : 62, tr('peace.financeMinister'), tr('peace.theReserveIsEmpty'), doable(s, c, 'parliament', 'levy') && [tr('later.levy'), 'parliament'], doable(s, c, 'country:britain', 'gb-loan') && [tr('peace.tryTheCityOf'), 'britain'], [tr('peace.seeTheBudget'), 'budget']);
-    if (s.t < T('1934-01') && st.towns < 45 && doable(s, c, 'project', 'project', 'relief')) add(71, tr('peace.welfareMinister'), tr('later.relief'), [tr('peace.goToProjects'), 'projects']);
+    if (s.t < T('1934-01') && st.towns < 45 && S.projects.relief && doable(s, c, 'project', 'project', 'relief')) add(71, tr('peace.welfareMinister'), tr('later.relief'), [tr('peace.goToProjects'), 'projects']);
   } else if (s.office === 'opposition' && !P.lastSpring(s)) {
     const m = G.motionChance(s); const seen = P.askChance(s, c, 'motion');
     add(80, tr('peace.partySecretary'), m > 0.42 ? tr('peace.theCabinetIsWobbling', { p: percent(m), p2: percent(seen) }) : tr('peace.theCabinetWouldSurvive', { p: percent(m) }), [tr('peace.goToTheSaeima'), 'parliament']);

@@ -59,7 +59,7 @@ Opening `docs/index.html` directly from disk does not work, because browsers do 
 
 ## Design notes
 
-- [Game design](design/game-design.md): what the player does, and why
+- [Game design](design/game-design.md): what the player does, and why. Also [similar games and references](design/game-design.md#similar-games-and-references)
 - [Simulation model](design/simulation-model.md): numbers, war, politics, and how to write an event
 - [Architecture](design/architecture/README.md): how the parts fit together, with diagrams. Also [the saved state](design/architecture/state.md), [where the weights are and how to tune them](design/architecture/tuning.md), and [what the plans for the game still need](design/architecture/evolution.md)
 - [History](design/history.md): sources, and where the game departs from the record

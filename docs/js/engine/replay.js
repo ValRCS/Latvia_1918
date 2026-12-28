@@ -37,7 +37,7 @@ export function command(G, s, c, x) {
 /** What happens between commands: the end of a turn, and folding the newspaper. */
 const onward = (G, s, c) => { if (s.phase === 'paper') G.closePaper(s, c); else if (s.phase === 'act') G.endTurn(s, c); else throw new Error(`The record does not fit: turn ${s.turn}, ${s.phase}`); };
 
-/** saved: a campaign. contentFor(print): the content with those rules. told(x, out): hears what came of each command. Returns the campaign as it comes out. */
+/** saved: a campaign. contentFor(print): the content with those rules. told(x, out, s, c): hears what came of each command, and may look at the campaign as it is then. Returns the campaign as it comes out. */
 export function replay(saved, contentFor, told = () => {}) {
   const problem = whyNot(saved);
   if (problem) throw new Error(problem);
@@ -47,7 +47,7 @@ export function replay(saved, contentFor, told = () => {}) {
   const s = G.newGame(c, { ...structuredClone(opening), seed: saved.seed });
   for (const x of saved.log) {
     while (s.turn < x.turn || s.phase === 'paper') onward(G, s, c);
-    if (x.do === 'rules') { c = contentFor(x.to); G.resume(s, c); } else told(x, command(G, s, c, x));
+    if (x.do === 'rules') { c = contentFor(x.to); G.resume(s, c); } else told(x, command(G, s, c, x), s, c);
   }
   for (let guard = 0; s.turn < saved.turn || s.phase !== saved.phase; guard++) { if (guard > 60) throw new Error('The record does not lead to where the campaign is'); onward(G, s, c); }
   return s;

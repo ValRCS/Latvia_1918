@@ -366,7 +366,7 @@ const k = c.scenario.tables.attackCurve; if (!k) return winChance(a, d);      //
 export const juneChance = (s, c) => (c.rules.summer ? summerOdds(s, c).week : oneRoll(s, c)); // 0.9.5
 ```
 
-This works: `ENGINE` is still 1, and every campaign since 0.8.0 replays. **The rule for whoever changes the engine:** a new weight or list is read with a fallback that means “as before”. The screens must do the same, and in one place they do not, see [the open defect](headless-and-saves.md#a-defect-in-095).
+This works: `ENGINE` is still 1, and every campaign since 0.8.0 replays. **The rule for whoever changes the engine:** a new weight or list is read with a fallback that means “as before”. The screens must do the same. In 0.9.5 one place did not ([what happened](headless-and-saves.md#a-defect-in-095)), and since 0.9.6 a test draws every tab with older rules.
 
 ## 14. Commands and questions
 

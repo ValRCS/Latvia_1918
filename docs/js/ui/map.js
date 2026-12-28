@@ -17,11 +17,11 @@ const town = (name) => words('towns')[name] ?? name;
 const FOREIGN = [['Tallinn', 'start'], ['Pskov', 'start'], ['Petrograd', 'end'], ['Kaunas', 'start'], ['Vilnius', 'start'], ['Königsberg', 'start'], ['Stockholm', 'end'], ['Helsinki', 'start']];
 // Where arrows leave and arrive, chosen to keep the names readable. The odds stand on the plates of signs.js.
 const FROM = { kurzeme: [402, 488], zemgale: [592, 548], riga: [590, 425], vidzeme: [690, 330], latgale: [762, 528] };
-const TO = { kurzeme: [424, 462], zemgale: [486, 512], riga: [548, 462], vidzeme: [735, 408], latgale: [782, 540] };
+export const TO = { kurzeme: [424, 462], zemgale: [486, 512], riga: [548, 462], vidzeme: [735, 408], latgale: [782, 540] };
 let narrow = false;
 let act = null; // what a click on the map does
 
-const ANCHOR = { RED: { latgale: [965, 470], vidzeme: [915, 335], default: [965, 470] }, EST: { default: [735, 222] }, WRA: { default: [480, 640] }, GER: { default: [350, 610] } };
+export const ANCHOR = { RED: { latgale: [965, 470], vidzeme: [915, 335], default: [965, 470] }, EST: { default: [735, 222] }, WRA: { default: [480, 640] }, GER: { default: [350, 610] } };
 
 let root = null;
 let layers = {};
@@ -110,11 +110,12 @@ function shipShape(x, y, k) {
   return svg('path', { class: 'ship', transform: `translate(${x} ${y}) scale(${k})`, d: 'M-34 6L-29 14L27 14L36 4L20 4L20 -2L11 -2L11 -9L7 -9L7 -2L1 -2L1 -13L-4 -13L-4 -2L-8 -2L-8 -9L-12 -9L-12 -2L-19 -2L-19 4L-34 4Z M-25 1h-9v2h9z M22 0h9v2h-9z' });
 }
 
-function arrow(from, to, side) {
-  const [x1, y1] = from; const [x2, y2] = to;
+/** The bent line of an arrow. */
+export function curve([x1, y1], [x2, y2]) {
   const mx = (x1 + x2) / 2 - (y2 - y1) * 0.18; const my = (y1 + y2) / 2 + (x2 - x1) * 0.18;
-  return svg('path', { d: `M${x1} ${y1}Q${mx} ${my} ${x2} ${y2}`, class: `move ${side}`, 'marker-end': `url(#a-${side})` });
+  return `M${x1} ${y1}Q${mx} ${my} ${x2} ${y2}`;
 }
+const arrow = (from, to, side) => svg('path', { d: curve(from, to), class: `move ${side}`, 'marker-end': `url(#a-${side})` });
 
 function origin(s, c, m) {
   const near = c.regions[m.target].adjacent.find((r) => s.regions[r].owner === m.side) ?? (m.side === 'GER' ? c.regions[m.target].adjacent.find((r) => s.regions[r].owner === 'LV') : null);
@@ -196,7 +197,7 @@ function flag() {
 }
 
 // Small drawings of what has been built, one for each region, beside its name.
-const BUILT = {
+export const BUILT = {
   riga: 'M-13 7V0Q-13 -9 -4 -9Q5 -9 5 0V7ZM5 7V1Q5 -6 11 -6Q17 -6 17 1V7Z',
   kurzeme: 'M-18 -3H18M-18 4H18M-14 -7V8M-7 -7V8M0 -7V8M7 -7V8M14 -7V8',
   zemgale: 'M-14 8V-2L-7 -6V-2L0 -6V8ZM4 8V-14H9V8Z',
@@ -222,7 +223,7 @@ const FINISHED = {
     arsenal: [[[626, 440]], 'M-13 8V-2L-5 -6V-2L3 -6V-2H6L7 -14H10L11 -2H13V8ZM-9 2H-6V5H-9ZM-2 2H1V5H-2ZM5 2H8V5H5Z'],
   },
 };
-const BUILT_AT = { riga: [516, 452], kurzeme: [391, 459], zemgale: [681, 541], vidzeme: [748, 396], latgale: [853, 516] };
+export const BUILT_AT = { riga: [516, 452], kurzeme: [391, 459], zemgale: [681, 541], vidzeme: [748, 396], latgale: [853, 516] };
 
 // The second work of a region: a narrow line up the coast, a house with balconies, a factory with a wireless set, a mast between two towers, a second chimney.
 const NEXT = {
