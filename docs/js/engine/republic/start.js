@@ -20,6 +20,14 @@ export function settleOpening(s, c, r) {
     army: clamp(near(st.men * 1.6, 0.6), 35, 65), towns: 38, trade: 42 - (r.regions.kurzeme === 'RED' ? 6 : 0),
     people: clamp(near(st.people, 0.6), 35, 68), trust: 54, recog: clamp(near(st.recog, 0.45), 32, 68), fair: 50, party: 10,
   };
+  // Since 0.9.2 more of chapter 1 counts. It is measured from the historical ending of the war, so that an opening from history stays as it is.
+  const O = S.opening;
+  if (O) {
+    const more = (key, x) => (x - O[key][0]) * O[key][1];
+    s.stats.trust += clamp(more('conf', st.conf), -10, 10);
+    s.stats.farms += clamp(more('food', st.food), -5, 5);
+    s.stats.army = clamp(s.stats.army + more('armed', Math.min(1, st.arms / Math.max(st.men, 0.1))) + more('morale', st.morale), 30, 68);
+  }
   for (const id of Object.keys(c.countries)) s.rel[id] = Math.round((r.rel[id] ?? 0) * 0.55);
   s.rel.russia = Math.round(clamp(s.rel.russia, -45, 5));
   s.flags = { treaty: !!r.treaty, promised: r.choices.citizenship === 'promise', loyal: 10, thunder: 0, valka: !!r.promises.valkaCeded };
@@ -45,7 +53,9 @@ export function settleOpening(s, c, r) {
 
   // A party that did well in the war starts a little above its usual size, but not for ever.
   const base = baseline(s, c);
-  s.stats.party = clamp(base + ((seats[s.bloc] / A.size) * 100 - base) * 0.6, 3, 44);
+  // Where a region is lost the assembly is smaller, but the party has not grown for it: under the rules of today its own share counts.
+  const mine = O ? w[s.bloc] : seats[s.bloc];
+  s.stats.party = clamp(base + ((mine / A.size) * 100 - base) * 0.6, 3, 44);
 
   s.office = 'opposition';
   if (r.office === 'pm') { s.office = 'opposition'; s.talks = { kind: 'lead', why: 'start' }; } else rivalForms(s, c, { asked: s.bloc === 'centre', head: s.bloc === 'farmers' ? null : 'farmers' });

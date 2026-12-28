@@ -348,7 +348,7 @@ A finished campaign is reduced to a **result**: facts in a shape that does not d
 
 ## 11. Checks, publishing, map
 
-**Tests.** `npm test` runs 149 tests in about four minutes, without a browser:
+**Tests.** `npm test` runs 175 tests in about four minutes, without a browser:
 
 | File | Checks |
 | --- | --- |
@@ -360,8 +360,8 @@ A finished campaign is reduced to a **result**: facts in a shape that does not d
 | `interface.test.mjs`, part of `republic.test.mjs` | Advisers only point at things that can be done |
 | `thirties.test.mjs`, `thirties-interface.test.mjs` | Chapter 3: data and wording fit together, every ending can be reached, the chances shown are the chances rolled, the truth is always inside the range, balance, advice |
 | `thirties-logic.test.mjs` | Chapter 3 does not contradict itself. Many campaigns are played, and whatever could be read or done is held against war or peace, the season, and who holds which region. Nothing private is printed. Every possible winter leads to a border that could exist |
-
 | `explained.test.mjs` | The explained odds, the list of fronts, the page between chapters and the use of projects say what the engine does |
+| `government.test.mjs` | Nobody loses office without a page and a line in the newspaper; the President asks as often as the dispatch said; the party moves by the figures on the desk; what chapter 1 does to the opening of chapter 2 |
 | `prices.test.mjs` | Every answer and every button is tried on a copy: nothing takes money, men, rifles or food that was not printed |
 | `golden.test.mjs`, `arrivals.test.mjs`, `repeats.test.mjs` | Old campaigns replay under their own rules; when dispatches come; how much a second campaign repeats |
 | `pages.test.mjs`, `press.test.mjs`, `screen.test.mjs` | Pages built with a stand-in for a document; what the newspaper may print; every engraving has a dispatch and a description, dark neighbours, the lines of the desk |

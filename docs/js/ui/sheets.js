@@ -15,7 +15,8 @@ const monthName = (key) => label(parseMonth(key));
 const fillText = (t, s) => fill(t, { mySeats: s.flags.mySeats ?? 0 });
 
 /** G is the chapter's turn engine. odds: how to show the chances of an option, if not as one figure. */
-export function eventSheet(s, c, on, G, { odds = null } = {}) {
+/** more: (dispatch) => something a chapter has to say above the answers. */
+export function eventSheet(s, c, on, G, { odds = null, more = null } = {}) {
   const e = G.currentEvent(s, c);
   const mine = G.mine ? G.mine(s, e) : s.office === 'pm' || e.personal;
   const opts = G.eventOptions(s, e, c);
@@ -27,6 +28,7 @@ export function eventSheet(s, c, on, G, { odds = null } = {}) {
     engraving(e), h('h2', { id: 'sheet-title' }, e.title),
     e.text.map((t) => h('p', {}, fillText(t, s))),
     e.voices?.length ? h('ul', { class: 'voices' }, e.voices.map(([who, says]) => h('li', {}, h('q', {}, says), h('span', {}, who)))) : null,
+    more?.(e) || null,
     mine
       ? h('div', { class: 'options' }, opts.map((x) => h('button', { type: 'button', disabled: !x.enabled, 'data-option': x.option.id, onclick: () => on.decide(x.option.id) }, h('strong', {}, x.option.label), h('span', { class: 'hint' }, x.enabled ? x.option.hint : x.why ?? tr('sheets.notPossibleAsThings')), x.enabled && price(s, c, x.option), x.enabled && (odds ? odds(x) : oddsLine(x)))))
       : h('div', { class: 'options opposition' },

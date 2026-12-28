@@ -94,13 +94,22 @@ export function runSeason(s, c) {
   return notes;
 }
 
-/** Support for the player's party: habit, record, and the wear of office. */
-export function driftParty(s, c, base) {
-  const st = s.stats;
-  const k = s.span / 6;
-  const record = (st.people - 50) * (s.office === 'pm' ? 0.022 : s.office === 'minister' ? 0.012 : -0.012);
+/**
+ * What moves the support for the player's party in half a year: the record, the wear of office, and habit. The desk explains it with the same figures.
+ * real: what the party would win if nothing had ever changed. Under rules with a habit, voters also remember the party's own last result.
+ */
+export function partyParts(s, c, real) {
+  const st = s.stats; const R = c.scenario.politics ?? {};
+  const own = Math.min(46, (100 * s.blocs[s.bloc].seats) / s.chamber.size);
+  const base = R.habit ? real * (1 - R.habit) + own * R.habit : real;
+  const record = (st.people - 50) * (s.office === 'pm' ? R.record ?? 0.022 : s.office === 'minister' ? 0.012 : -0.012);
   const wear = s.office === 'pm' ? -0.5 : s.office === 'minister' ? -0.15 : 0.15;
-  st.party = clamp(st.party + (record + wear + (base - st.party) * 0.2) * k, 1, 48);
+  const habit = (base - st.party) * 0.2;
+  return { real, own, base, share: R.habit ?? 0, record, wear, habit, sum: record + wear + habit };
+}
+/** Support for the player's party: habit, record, and the wear of office. */
+export function driftParty(s, c, real) {
+  s.stats.party = clamp(s.stats.party + partyParts(s, c, real).sum * (s.span / 6), 1, 48);
 }
 
 export function clampAll(s) {

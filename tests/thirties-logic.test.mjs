@@ -309,7 +309,7 @@ test('the pages of the countries follow the calendar, and do not speak of what i
 
 test('in a war the newspaper writes about the war, and never the same thing twice', () => {
   const home = new Set(c.news.local.map((x) => x.head)); const quiet = new Set(c.news.wartime.map((x) => x.head)); const next = new Set(c.news.neighbours.map((x) => x.head)); let numbers = 0; let last = 0; let beside = 0; let signed = 0;
-  for (const way of ['leader', 'saeima']) for (const bot of ['mixed', 'random', 'guns']) for (let seed = 1; seed <= 14; seed++) {
+  for (const way of ['leader', 'saeima']) for (const bot of ['mixed', 'random', 'guns']) for (let seed = 1; seed <= 20; seed++) {
     let turn = 0; const before = [];
     play({ way, bot, seed, party: way === 'leader' ? 'lzs' : 'dem', want: { ...REFUSE, peace: 'east' }, look: (s) => {
       if (s.phase !== 'paper' || s.turn === turn) return;

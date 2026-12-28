@@ -58,6 +58,9 @@ export function spanAt(t) {
   return 6;
 }
 
+/** Turns in which something can still be done before the last night of the chapter, this one included. */
+export function turnsLeft(s) { let n = 0; for (let t = s.t; t < T('1934-05'); t += spanAt(t)) n += 1; return n; }
+
 export function maxActions(s) { return s.office === 'pm' ? 3 : 2; }
 
 export function beginTurn(s, c) {
@@ -293,7 +296,7 @@ function perform(s, c, a, target, chances) {
     const wasPm = s.office === 'pm';
     out = { won: true, risky: false, deltas: apply(s, c, [['party', 1.2], ...(wasPm ? [['trust', 1]] : [])]), headline: wasPm ? tr('notes.headOfGovernmentResigns') : tr('notes.ministerWalksOut'), weight: 80, text: tr('notes.youLeaveWithYour'), body: tr('notes.leftWithSomePapers', { leader: s.leader }) };
     s.marks.push('chevron');
-    if (wasPm) { s.cabinet = null; s.office = 'opposition'; P.rivalForms(s, c, { asked: false }); }
+    if (wasPm) P.stepDown(s, c);
     else {
       const ids = s.cabinet.in.filter((x) => x !== s.bloc);
       const left = ids.reduce((x, b) => x + s.blocs[b].seats, 0);

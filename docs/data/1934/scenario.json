@@ -3,6 +3,7 @@
   "start": "1934-05",
   "end": "1940-12",
   "order": ["red", "left", "latgale", "minor", "centre", "small", "farmers", "right"],
+  "politics": { "kept": { "chance": 0.92, "mood": 45 }, "habit": 0.4, "record": 0.04 },
   "envoyRest": 10,
   "envoyBase": 0.5,
   "leadWeight": { "farmers": 1.7, "centre": 2.6, "small": 1.1, "right": 0.5, "left": 0.7 },

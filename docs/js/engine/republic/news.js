@@ -2,6 +2,7 @@
 import { ownDice, pick, rand } from '../rng.js';
 import { label, monthKey, parseMonth } from '../calendar.js';
 import { test } from './lang.js';
+import { governs } from './parliament.js';
 import { among, backPage, isOpen, onePublic } from '../press.js';
 
 export function buildPaper(s, c, { before, season }) {
@@ -38,11 +39,11 @@ export function buildPaper(s, c, { before, season }) {
   s.flags.usedNews = [...used];
 
   const months = Array.from({ length: s.span }, (_, i) => monthKey(s.t + i));
-  const lead = items.shift();
+  const lead = items.shift(); const cabinet = governs(s, c);
   return {
     no: s.turn, date: label(s.t, s.span), place: 'RĪGA',
     lead: { head: lead.head, body: lead.body, kind: lead.kind },
-    items: among(items, 5, onePublic(s)),
+    items: [cabinet, ...among(items, 5, onePublic(s))].filter(Boolean),
     cabinet: s.notes.filter((n) => n.kind === 'cabinet').map((n) => n.body),
     world: months.map((m) => N.world[m]).filter(Boolean).slice(0, 2),
     voice, ...backPage(s, N, test),

@@ -153,6 +153,9 @@
       "money": "Skaitīta no jauna, monētās: no 1 līdz 7.",
       "moneyPrinted": "Skaitīta no jauna, monētās. Par sadrukātajiem rubļiem viena nost.",
       "army": "Vairums iet mājās. Skaitās tas, cik vīru bija.",
+      "armyAll": "Vairums iet mājās. Skaitās vīri, viņu šautenes un kaujas gars.",
+      "trust": "Izriet no uzticības, kāda padomei bija kara beigās.",
+      "food": "Izriet no tā, cik pilnas kara beigās bija klētis.",
       "party": "Pēc vietām Satversmes sapulcē. Kara slava skaitās, bet ne pilnībā.",
       "farms": "Palīdzējis zemes solījums.",
       "farmsLate": "Svešs karaspēks palika pārāk ilgi, un lauki cietuši.",
@@ -203,6 +206,60 @@
     "ties": "draudzība ar {list.acc}",
     "last": "Lielāko daļu dod pēdējais solis.",
     "lasts": "Gandrīz visiem lielāko daļu labuma dod pēdējais solis."
+  },
+  "change": {
+    "title": "Kabinetu sastāda cits",
+    "titleAgain": "Jauns kabinets",
+    "headline": "KABINETU SASTĀDA {NAME}",
+    "with": "Kopā ar viņiem: {list}. Pavisam {n} {n:vieta,vietas,vietu} no {size}.",
+    "alone": "Vieni paši, {n} {n:vieta,vietas,vietu} no {size}.",
+    "press": [
+      "Programmu publicēs, tiklīdz visi to būs izlasījuši.",
+      "Portfeļi ir sadalīti. Viena trūkst, to meklē.",
+      "Fotogrāfs lūdza smaidu un saņēma deklarāciju."
+    ],
+    "head": "Kabineta priekšgalā: {head}.",
+    "why": {
+      "turned": "Vairākums jums palika, {n} {n:vieta,vietas,vietu} no {size}. Taču {head} šoreiz grib savu ministru prezidentu.",
+      "left": "Vairākums jums palika, {n} {n:vieta,vietas,vietu} no {size}. Taču {list} šoreiz iet kopā ar citiem.",
+      "passed": "Vairākums jums palika, {n} {n:vieta,vietas,vietu} no {size}. Tomēr prezidents vispirms uzaicināja citu.",
+      "short": "Pēc vēlēšanām jūsu koalīcijai ir {n} {n:vieta,vietas,vietu} no {size}. Vairākumam vajag {need}. Prezidents uzaicināja citu.",
+      "election": "Vēlēšanas ir galā, un prezidents savu izvēli ir izdarījis.",
+      "fallen": "Saeima izteica jums neuzticību, un prezidents uzaicināja citu.",
+      "rival": "Iepriekšējais kabinets krita, un prezidents uzaicināja citu.",
+      "motion": "Jūsu priekšlikums kabinetu nogāza. Krēslu prezidents piedāvāja citam.",
+      "resigned": "Jūs aizgājāt, un kabinets sabruka. Nākamo sastāda citi.",
+      "stepped": "Jūs atkāpāties, un jūsu vieta ilgi tukša nepalika.",
+      "declined": "Jūs atteicāties, un prezidents uzaicināja citu."
+    },
+    "chance": "Izredzes, ka prezidents pirmo aicinās jūs, bija {p}.",
+    "out": "Tagad jūs esat opozīcijā. Gājienā jums ir divi lēmumi. Par depešām lemj kabinets, un jūs varat to atbalstīt, nopelt vai pierunāt.",
+    "back": "Jo ilgāk esat ārā, jo drīzāk aicinās jūs. Cik stingri šis kabinets turas, redzams sadaļā „Saeima”.",
+    "bench": "Uz opozīcijas solu",
+    "seen": "Skaidrs",
+    "before": {
+      "kept": "Ja vairākums jums paliks, prezidents pirmo aicinās jūs: {p}. Bez vairākuma: ap {q}.",
+      "cold": "Partneri ir atdzisuši ({list}), tāpēc ar vairākumu vien nepietiks. Izredzes, ka prezidents pirmo aicinās jūs: ap {q}.",
+      "plain": "Izredzes, ka pēc vēlēšanām prezidents pirmo aicinās jūs: ap {q}."
+    }
+  },
+  "support": {
+    "title": "Kāpēc partija aug vai krīt",
+    "now": "Tagad",
+    "habit": "Ieradums: atpakaļ uz {base}",
+    "mood": "Noskaņojums {n}",
+    "wear": "Varas nogurums",
+    "fresh": "Opozīcijā partija atpūšas",
+    "ministry": "Ministra amata nogurums",
+    "next": "Pēc pusgada, ja nekas cits nenotiks",
+    "real": "Ieradums velk partiju turp, kur tā būtu bez jums: {real} {real:vieta,vietas,vietu} no 100. Katru pusgadu piekto daļu ceļa.",
+    "shared": "Ieradums velk partiju uz {base} vietām no 100, katru pusgadu piekto daļu ceļa. {rest} no tā ir rezultāts, kāds partijai būtu bez jums ({real}), un {share} jūsu pašu pēdējais rezultāts ({own})."
+  },
+  "steps": {
+    "late": "Līdz 1934. gada maijam to vairs nepaspēs pabeigt.",
+    "last": "Līdz 1934. gada maijam vēl var paspēt, ja sper soli katrā gājienā.",
+    "carries": "Ko iesāksiet, to varēs turpināt nākamajā nodaļā.",
+    "call": "Aizsprostam vajag vēl {n} {n:soli,soļus,soļu}. Ja no šī brīža sperat pa solim katrā gājienā, līdz 1934. gada maijam to pabeigs. Ja gaidīsim, vairs ne."
   },
   "odds": {
     "sure": "Gandrīz droši",

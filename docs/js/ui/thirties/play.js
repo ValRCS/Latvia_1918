@@ -20,6 +20,8 @@ import { bothSides, moscowSpread, sumIsOpen } from './sum.js';
 import { beginChoices, endingSheet, helpSheet, oddsLines, openingOf, rollCall, sourcesSheet } from './sheets.js';
 import { chanceText, chips, figure, list, span, speaker } from './words.js';
 import { roleOf } from '../republic/play.js';
+import { beforeElection, changeSheet, unseen } from '../republic/change.js';
+import { partyTrend } from '../republic/support.js';
 import { tr } from '../../engine/language.js';
 
 export function play(app) {
@@ -52,6 +54,7 @@ export function play(app) {
     toggled(id, is) { if (is) view.open.add(id); else view.open.delete(id); },
     decide(id) { view.outcome = G.decide(app.s, app.c, id); app.commit(); },
     respond(stance, id) { view.outcome = G.respond(app.s, app.c, stance, id); app.commit(); },
+    seen() { app.s.change.seen = true; app.commit(); },
     closeOutcome() { view.outcome = null; view.note = null; if (app.s.phase === 'act') view.panel = situation; app.render(); },
     pick(bloc, prices) { const p = picks(); if (prices === null) delete p[bloc]; else p[bloc] = prices; app.render(); },
     form() { G.form(app.s, app.c, picks()); settled(); },
@@ -90,7 +93,7 @@ export function play(app) {
       h('div', { class: 'gauges' }, first,
         gauge(N.money, Math.floor(st.money), st.money / 10, tr('last.coinsPutAsideThey'), st.money < 1 ? 'low' : ''),
         line('farms'), sumIsOpen(s) ? moscow() : line('schools'), line('towns'), line('trade'), seen('army', t('gauges.army')), seen('people', tr('last.howPeopleFeel')),
-        leader ? gauge(t('gauges.told'), Math.round(st.candour), st.candour / 100, ofHundred(t('gauges.toldTitle')), st.candour < 30 ? 'low' : '', null, '/100') : gauge(N.party, Math.round(st.party), st.party / 46, t('gauges.partyTitle'), '', null, '/100')),
+        leader ? gauge(t('gauges.told'), Math.round(st.candour), st.candour / 100, ofHundred(t('gauges.toldTitle')), st.candour < 30 ? 'low' : '', null, '/100') : gauge(N.party, Math.round(st.party), st.party / 46, t('gauges.partyTitle'), '', s.cabinet && s.phase !== 'over' && Math.abs(partyTrend(s, c)) >= 0.5 ? signed(partyTrend(s, c), 1) : null, '/100')),
     ];
   }
 
@@ -113,9 +116,10 @@ export function play(app) {
       const o = view.outcome; const vote = o.option.effects?.some((e) => e[1] === 'rollcall');
       return [`outcome-${o.event.id}-${s.turn}-${s.log.length}`, outcomeSheet(s, c, o, app.on, { chips: chips(o.deltas, s, c), extra: o.event.election && !['postpone', 'cancel'].includes(o.option.id) ? results(s, c) : vote ? rollCall(s, c) : null })];
     }
+    if (s.way === 'saeima' && unseen(s)) return [`change-${s.change.log}`, changeSheet(s, c, app.on)];
     if (s.phase === 'talks') { view.whys = list(c, 'why'); if (s.talks.kind === 'lead') { picks(); return [`talks-${s.turn}-${s.talks.why}`, talksSheet(s, c, view, app.on)]; } return [`join-${s.turn}`, joinSheet(s, c, app.on)]; }
     if (s.phase === 'budget') { lines(); view.budget = { effect: (k, x) => effect(s, c, k, x), now: (k) => (k === 'army' ? figure(s, c, 'army') : String(Math.round(s.stats[k]))), ...(s.way === 'leader' ? { verb: t('budget.sign'), note: t('budget.signed') } : {}) }; return [`budget-${s.turn}`, budgetSheet(s, c, view, app.on)]; }
-    if (s.phase === 'event' && s.queue.length) return [`event-${s.queue[0]}-${s.turn}-${s.log.length}`, eventSheet(s, c, app.on, G, { odds: oddsLines(c) })];
+    if (s.phase === 'event' && s.queue.length) return [`event-${s.queue[0]}-${s.turn}-${s.log.length}`, eventSheet(s, c, app.on, G, { odds: oddsLines(c), more: (e) => s.way === 'saeima' && e.election && beforeElection(s, c) })];
     if (s.phase === 'paper') return [`paper-${s.turn}`, paperSheet(s, c, app.on, paper(s, c))];
     if (s.phase === 'over') return ['ending', endingSheet(s, c, app.on)];
     return null;

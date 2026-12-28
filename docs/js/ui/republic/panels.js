@@ -1,6 +1,7 @@
 // The desk beside the map in the parliamentary years.
 import { broughtLink } from '../brought.js';
 import { goodFor } from '../useful.js';
+import { whySupport } from './support.js';
 import { h } from '../dom.js';
 import { trends } from '../trends.js';
 import * as G from '../../engine/republic/turn.js';
@@ -82,6 +83,8 @@ export function advice(s, c) {
       if (left && (s.flags.movedAt?.[q.project] ?? -99) < s.t - (monthOf(s.t) === 7 ? 6 : 0) && doable(s, c, 'project', 'project', q.project)) add(monthOf(s.t) === 7 ? 86 : 58, tr('peace.yourSecretary'), tr('peace.youPromisedProgressThis', { bloc: S.blocs[id].name, project: S.projects[q.project].name, x: monthOf(s.t) === 7 ? tr('peace.theYearIsRunning') : tr('peace.itIsStillEarly') }), [tr('peace.goToProjects'), 'projects']);
     }
     if (st.money >= 4 && next) add(56, tr('peace.financeMinister'), tr('peace.thereAreInThe', { coins: coins(Math.floor(st.money)) }), [tr('peace.buildIn', { name: next[1].name }), next[0]]);
+    const dam = S.projects.dam.steps - (s.projects.dam ?? 0);
+    if (s.t >= T('1930-01') && dam > 0 && [0, 1].includes(spare(s, c, 'dam')) && doable(s, c, 'project', 'project', 'dam')) add(72, tr('peace.financeMinister'), tr('steps.call', { n: dam }), [tr('peace.goToProjects'), 'projects']);
     if (st.money < 1) add(s.t >= T('1930-01') ? 88 : 62, tr('peace.financeMinister'), tr('peace.theReserveIsEmpty'), doable(s, c, 'country:britain', 'gb-loan') && [tr('peace.tryTheCityOf'), 'britain'], [tr('peace.seeTheBudget'), 'budget']);
   } else if (s.office === 'opposition' && !P.lastSpring(s)) {
     const m = G.motionChance(s); const seen = P.askChance(s, c, 'motion');
@@ -144,6 +147,7 @@ function parliament(s, c, on) {
       h('dl', { class: 'ledger' }, P.riskParts(s, c).map(([t, x]) => [h('dt', {}, t), h('dd', {}, percentSign(signed(Math.round(x * 100))))]))),
     !pm && P.lastSpring(s) && h('section', {}, h('h3', {}, tr('peace.nobodyIsTryingTo2')), h('p', {}, tr('peace.thereHasBeenNo2'))),
     !pm && !P.lastSpring(s) && h('section', {}, h('h3', {}, tr('peace.ifThisCabinetFell')), h('p', {}, tr('peace.aVoteOfNo', { p: percent(G.motionChance(s)), p2: percent(P.askChance(s, c, 'motion')) })), h('p', { class: 'small' }, `${tr(`peace.grip.${s.cabinet.strength >= 60 ? 'firm' : s.cabinet.strength >= 40 ? 'fair' : s.cabinet.strength >= 25 ? 'loose' : 'gone'}`)} ${s.office === 'opposition' ? tr('peace.theLongerYouAre') : ''}`)),
+    whySupport(s, c, on),
     h('section', {}, h('h3', {}, tr('peace.thePartiesAndWhat')), h('ul', { class: 'blocs' }, S.order.filter((id) => s.blocs[id].seats > 0).map((id) => {
       const b = s.blocs[id]; const own = id === s.bloc; const inside = s.cabinet?.in.includes(id);
       const dine = !own && G.listActions(s, c, 'bloc', id)[0];
@@ -159,6 +163,14 @@ function parliament(s, c, on) {
 
 // ------------------------------------------------------------ projects
 
+/** Turns that are left for the steps that are left: 0 if there is just enough time, less if there is not. */
+const spare = (s, c, id) => G.turnsLeft(s) - (s.flags.workedThisTurn[id] ? 1 : 0) - (c.scenario.projects[id].steps - (s.projects[id] ?? 0));
+/** Can it still be finished in this chapter? Said only when time is short. */
+function inTime(s, c, id) {
+  const x = spare(s, c, id); if (x > 1 && id !== 'dam') return null;
+  return h('p', { class: 'small in-time' }, x < 0 && h('b', { class: 'warn' }, tr('steps.late'), ' '), (x === 0 || x === 1) && h('b', { class: 'warn' }, tr('steps.last'), ' '), id === 'dam' && tr('steps.carries'));
+}
+
 const pips = (n, of) => h('span', { class: 'pips', role: 'img', 'aria-label': tr('peace.ofSteps', { n, of }) }, Array.from({ length: of }, (_, i) => h('i', { class: i < n ? 'on' : '' })));
 function projects(s, c, on) {
   const S = c.scenario;
@@ -172,7 +184,7 @@ function projects(s, c, on) {
       h('p', { class: 'small' }, tr('peace.stepsThatAreTaken'), ' ', tr('useful.lasts'))),
     h('ul', { class: 'projects' }, open.map(({ id, p, n, x }) => h('li', { class: promised.has(id) ? 'promised' : '' },
       h('div', { class: 'bloc-top' }, h('strong', {}, p.name), pips(n, p.steps)),
-      h('p', { class: 'action-desc' }, p.desc), goodFor(c, p, NAMES),
+      h('p', { class: 'action-desc' }, p.desc), goodFor(c, p, NAMES), inTime(s, c, id),
       h('p', { class: 'small' }, promised.has(id) && h('b', { class: 'warn' }, tr('peace.promisedToAPartner')), p.likes?.length ? tr('peace.pleases', { names: names(p.likes) }) : '', p.dislikes?.length ? tr('peace.annoys', { names: names(p.dislikes) }) : ''),
       button(x, on, { label: n === 0 ? tr('peace.begin') : n === p.steps - 1 ? tr('peace.finishIt') : tr('peace.nextStep'), desc: '' })))),
     done.length > 0 && h('section', {}, h('h3', {}, tr('peace.finished')), h('ul', { class: 'done' }, done.map(({ p }) => h('li', {}, p.name)))),

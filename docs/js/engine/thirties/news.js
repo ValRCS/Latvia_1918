@@ -2,6 +2,7 @@
 import { ownDice, pick, rand } from '../rng.js';
 import { label, monthKey } from '../calendar.js';
 import { test } from './lang.js';
+import { governs } from '../republic/parliament.js';
 import { report } from './reports.js';
 import { among, backPage, isOpen, onePublic } from '../press.js';
 import { fillAll } from '../language.js';
@@ -61,12 +62,12 @@ export function buildPaper(s, c, { before, season, battles }) {
   if (voices.length) { const v = take(voices); voice = { from: v.from, text: v.text }; }
 
   const months = Array.from({ length: s.span }, (_, i) => monthKey(s.t + i));
-  const lead = items.shift();
+  const lead = items.shift(); const cabinet = lastNumber || s.way !== 'saeima' ? null : governs(s, c);
   const seen = (k) => { const r = report(s, c, k); return [r.lo, r.hi]; };
   const plain = ({ head, body, kind }) => ({ head, body, kind });
   return {
     no: s.turn, date: label(s.t, s.span), place: 'RĪGA', bare: lastNumber, ...(inWar && !lastNumber ? { tagline: N.warTagline } : {}),
-    lead: plain(lead), items: among(items, MOST, onePublic(s, { war: inWar, last: lastNumber })),
+    lead: plain(lead), items: [cabinet, ...among(items, MOST, onePublic(s, { war: inWar, last: lastNumber }))].filter(Boolean),
     cabinet: s.notes.filter((n) => n.kind === 'cabinet').map((n) => n.body),
     world: months.map((m) => N.world[m]).filter(Boolean).slice(0, 2),
     voice, ...(lastNumber ? {} : backPage(s, N, test)),

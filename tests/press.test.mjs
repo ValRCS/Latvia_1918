@@ -48,7 +48,7 @@ function reader() {
     for (const x of [p.lead, ...p.items]) assert.doesNotMatch(`${x.head} ${x.body}`.replace(/“[^”]*”|THANK YOU/g, ''), /\byou(r|rs|rself)?\b/i, `a newspaper does not speak to the player: ${x.head}. ${x.body}`);
     const open = p.items.filter((x) => x.kind === 'public');
     assert.ok(open.length <= 1, 'one in a number at most');
-    assert.ok(p.items.length <= 5);
+    assert.ok(p.items.length <= 6); // five, and one more when there is a new government
     const made = p.unsaid.filter((x) => x.paper);
     assert.deepEqual(made.map((x) => x.paper), open.map((x) => x.head), 'the volume says what was made of what');
     for (const x of p.unsaid) { seen.unsaid++; assert.ok(x.title && x.label && x.text, JSON.stringify(x)); assert.doesNotMatch(`${x.title}${x.label}${x.text}`, /\{\w+\}/, 'every blank is filled in'); }

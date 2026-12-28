@@ -100,6 +100,9 @@
       "money": "Counted afresh, in coins: from 1 to 7.",
       "moneyPrinted": "Counted afresh, in coins. One is missing for all the roubles that were printed.",
       "army": "Most of the men go home. What counts is how many there were.",
+      "armyAll": "Most of the men go home. What counts is how many there were, whether they all had rifles, and their spirit.",
+      "trust": "From the confidence that your council had at the end of the war.",
+      "food": "It depends on how full the barns were at the end of the war.",
       "party": "By your seats in the Constituent Assembly. The glory of the war counts, but not in full.",
       "farms": "The promise of land has helped.",
       "farmsLate": "Foreign troops stayed too long, and the farms suffered.",
@@ -150,6 +153,60 @@
     "ties": "relations ({list})",
     "last": "Most of it comes with the last step.",
     "lasts": "With nearly all of them most of the good comes with the last step."
+  },
+  "change": {
+    "title": "Somebody else forms the cabinet",
+    "titleAgain": "A new cabinet",
+    "headline": "CABINET FORMED BY {NAME}",
+    "with": "With them: {list}. Together {n} of {size} seats.",
+    "alone": "Alone, with {n} of {size} seats.",
+    "press": [
+      "The programme will be printed as soon as everybody has read it.",
+      "The portfolios have been given out. One is missing, and is being looked for.",
+      "The photographer asked for a smile and was given a declaration."
+    ],
+    "head": "At the head of the cabinet: {head}.",
+    "why": {
+      "turned": "You kept your majority, {n} of {size} seats. But {head} would like a head of government of their own this time.",
+      "left": "You kept your majority, {n} of {size} seats. But {list} went along with somebody else this time.",
+      "passed": "You kept your majority, {n} of {size} seats. Even so, the President sent for somebody else first.",
+      "short": "The election left your coalition {n} of {size} seats. A majority is {need}. The President sent for somebody else.",
+      "election": "The election is over, and the President has made his choice.",
+      "fallen": "The Saeima has withdrawn its confidence, and the President sent for somebody else.",
+      "rival": "The last cabinet fell, and the President sent for somebody else.",
+      "motion": "Your motion brought the cabinet down. The President offered the chair to somebody else.",
+      "resigned": "You walked out and the cabinet fell. Others are forming the next one.",
+      "stepped": "You resigned, and your place did not stay empty for long.",
+      "declined": "You declined, and the President sent for somebody else."
+    },
+    "chance": "The chance that the President would send for you first was {p}.",
+    "out": "You are now in opposition. You have two decisions a turn. The cabinet decides on dispatches, and you can stand by it, denounce it or talk it round.",
+    "back": "The longer you are out, the sooner you will be sent for. The tab “Saeima” shows how firmly this cabinet sits.",
+    "bench": "To the opposition bench",
+    "seen": "Noted",
+    "before": {
+      "kept": "If you keep your majority, the President will send for you first: {p}. Without one: about {q}.",
+      "cold": "Your partners have cooled ({list}), so a majority alone will not help. The chance that the President sends for you first is about {q}.",
+      "plain": "The chance that the President sends for you first after the election is about {q}."
+    }
+  },
+  "support": {
+    "title": "Why your party rises and falls",
+    "now": "Now",
+    "habit": "Habit: back towards {base}",
+    "mood": "The public mood, {n}",
+    "wear": "The wear of office",
+    "fresh": "The freshness of opposition",
+    "ministry": "The wear of a ministry",
+    "next": "In half a year, if nothing else happens",
+    "real": "Habit pulls the party towards what it would win without you: {real} seats in 100. Each half-year a fifth of the way.",
+    "shared": "Habit pulls the party towards {base} seats in 100, each half-year a fifth of the way. {rest} of that is what the party would win without you ({real}), {share} is your own last result ({own})."
+  },
+  "steps": {
+    "late": "This can no longer be finished before May 1934.",
+    "last": "It can still be finished before May 1934, with a step in every turn.",
+    "carries": "Whatever is begun here goes on in the next chapter.",
+    "call": "The dam takes {n} more {n:step,steps}. With one in every turn from now on it will be finished before May 1934. If we wait, it will not."
   },
   "odds": {
     "sure": "Very likely",

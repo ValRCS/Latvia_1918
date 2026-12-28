@@ -2650,6 +2650,60 @@
     ]
   },
   {
+    "id": "foundation",
+    "title": "Amerikāņi grib būvēt",
+    "place": "Finanšu ministrija, Rīga",
+    "date": "1932. gada oktobris",
+    "text": [
+      "Amerikāņu firma „Foundation Company” piedāvā uzbūvēt spēkstaciju Daugavā. Naudu tā sameklēs pati. Kur, tas paskaidrots piektajā pielikumā.",
+      "Upe piedāvājumu pieņēmusi zināšanai un tek tālāk."
+    ],
+    "voices": [
+      [
+        "Finanšu ministrs",
+        "No mums viņi negrib ne santīma. Tas mani arī satrauc."
+      ],
+      [
+        "Kāds inženieris",
+        "Rasējumi ir ļoti skaisti. Mūsu upe tur arī ir, tikai spoguļattēlā."
+      ]
+    ],
+    "archive": "1932. gada oktobrī valdība ar amerikāņu firmu „Foundation Company” parakstīja līgumu par spēkstaciju Daugavā. Naudu neizdevās sagādāt, un līgumu izbeidza. 1933. gada vidū par būvvietu izraudzījās Ķegumu, un 1934. gadā sākās sarunas ar zviedru firmām.",
+    "options": [
+      {
+        "id": "sign",
+        "label": "Parakstīt, lai būvē amerikāņi",
+        "hint": "Divi soļi uzreiz un bez monētām. Ja vien 1932. gadā Amerikā kādam ir nauda.",
+        "win": {
+          "result": "Nauda tiešām atnāk. Finanšu ministrs to saskaita divreiz, otrreiz jau prieka pēc.",
+          "headline": "AMERIKĀŅI BŪVĒS DAUGAVĀ",
+          "body": "Ieradušies astoņi inženieri un deviņdesmit kastes. Vienā bijusi košļājamā gumija."
+        },
+        "lose": {
+          "result": "Pēc dažām nedēļām pienāk vēstule. Aizdevuma nebūs, un firma no sirds pateicas par skaisto upi.",
+          "headline": "SPĒKSTACIJA PALIEK UZ PAPĪRA",
+          "body": "Papīrs ir ļoti labs. Tas ir no Amerikas."
+        }
+      },
+      {
+        "id": "own",
+        "label": "Pateikties un pirmo soli spert pašiem",
+        "hint": "Lēnāk. Toties upe paliek jūsu.",
+        "result": "Upē iebrien pašu inženieri ar pašu mietiem un pašu blašķi.",
+        "headline": "DAUGAVU MĒRĪS PAŠU INŽENIERI",
+        "body": "Ūdens esot apmēram tikpat augsts kā citos gados."
+      },
+      {
+        "id": "wait",
+        "label": "Pagaidīt zviedrus",
+        "hint": "Viņi prasa vairāk, toties uzbūvētais stāv.",
+        "result": "Stokholma atbild, ka padomās. Zviedrijā tas ir gandrīz „jā”.",
+        "headline": "PAR SPĒKSTACIJU VĒL DOMĀ",
+        "body": "Domā trijās valodās."
+      }
+    ]
+  },
+  {
     "id": "onehat",
     "title": "Kungus lūdz ieņemt vietas",
     "place": "Saeima",

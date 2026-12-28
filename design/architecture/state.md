@@ -133,6 +133,7 @@ classDiagram
 | `projects` | Steps finished, by project |
 | `lost` | A region held by Soviet Russia, or `null` |
 | `fell` | Why a new cabinet must be found at the start of the next turn |
+| `change` | The last change of government that the player did not make, for the page and the newspaper: `turn`, `why`, `was`, `now`, the chance `p`, and `seen`. A note about the campaign and not a part of it: replays do not compare it. Missing before 0.9.2 |
 | `budgetDue`, `apTurn` | Whether January’s budget is still to be made; the turn for which decisions were counted out |
 | `extra` | The partner and the pretext behind this turn’s ultimatum |
 | `marks` | What will be woven into the belt |

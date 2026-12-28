@@ -331,7 +331,7 @@ function perform(s, c, a, target, chances) {
     const wasPm = s.office === 'pm';
     const out = { ...sure, deltas: apply(s, c, [['party', 1.2], ...(wasPm ? [['trust', 1]] : [])]), headline: text(c, wasPm ? 'resignHead' : 'walkHead'), weight: 80, text: text(c, 'resign'), body: text(c, 'resignBody') };
     s.marks.push('chevron');
-    if (wasPm) { s.cabinet = null; s.office = 'opposition'; P.rivalForms(s, c, { asked: false }); } else {
+    if (wasPm) P.stepDown(s, c); else {
       const ids = s.cabinet.in.filter((x) => x !== s.bloc);
       const left = ids.reduce((x, b) => x + s.blocs[b].seats, 0);
       if (left < majority(s) && rand(s) < 0.65) P.lookForCabinet(s, c, 'resigned');

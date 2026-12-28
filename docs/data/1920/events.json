@@ -2653,6 +2653,29 @@
     ]
   },
   {
+    "id": "foundation",
+    "window": ["1932-07", "1932-12"],
+    "priority": 57,
+    "ministry": "finance",
+    "if": ["project.dam", "<", 6],
+    "options": [
+      {
+        "id": "sign",
+        "odds": { "base": 0.3, "mods": [["recog", 0.005, 50], ["flag.debt", -0.1]], "min": 0.1, "max": 0.6 },
+        "win": { "effects": [["fn", "advance", "dam", 2], ["recog", 3], ["people", 3]], "weight": 68 },
+        "lose": { "effects": [["trust", -2], ["recog", -2]], "weight": 60 },
+        "historical": true
+      },
+      {
+        "id": "own",
+        "cost": 1,
+        "effects": [["fn", "advance", "dam", 1], ["trust", 1], ["mood.left", 3]],
+        "weight": 58
+      },
+      { "id": "wait", "effects": [["rel.sweden", 8], ["mood.right", 2]], "weight": 50 }
+    ]
+  },
+  {
     "id": "onehat",
     "window": ["1932-07", "1932-12"],
     "chance": 0.6,

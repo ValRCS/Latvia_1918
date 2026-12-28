@@ -3,7 +3,7 @@
 import { apply, cabinetSeats, clamp, heldBy, majority, seatsOf, test } from './lang.js';
 import { rand, noise, pick } from '../rng.js';
 import { parseMonth } from '../calendar.js';
-import { tr } from '../language.js';
+import { listing, tr, words } from '../language.js';
 
 const blocIds = (c) => c.scenario.order;
 const B = (c, id) => c.scenario.blocs[id];
@@ -118,6 +118,7 @@ export function formCabinet(s, c, picks) {
   s.cabinet = { head: s.bloc, you: 'head', in: [s.bloc, ...Object.keys(picks)], promises, since: old && s.talks?.why === 'reshuffle' ? Math.round((old.since + s.t) / 2) : s.t, strength: 0 };
   s.office = 'pm';
   s.out = 0;
+  s.change = null;
   if (fresh) s.flags.timesIn = (s.flags.timesIn ?? 0) + 1;
   s.talks = null;
   return s.cabinet;
@@ -182,13 +183,40 @@ export function acceptPost(s, c, ministry) {
   const t = s.talks;
   if (t?.kind !== 'join' || !t.posts.includes(ministry)) throw new Error('No such post is on offer');
   s.out = 0;
+  s.change = null;
   return seatRival(s, c, t.head, t.in, ministry);
 }
 export function declinePost(s, c) {
   const t = s.talks;
   if (t?.kind !== 'join') throw new Error('Nobody has offered you anything');
   s.blocs[t.head].mood = clamp(s.blocs[t.head].mood - 4, 0, 100);
-  return seatRival(s, c, t.head, t.in.filter((id) => id !== s.bloc), null);
+  const was = seating(s);
+  const cabinet = seatRival(s, c, t.head, t.in.filter((id) => id !== s.bloc), null);
+  tell(s, 'declined', was);
+  s.change.seen = true; // whoever says no to a post has just been told whose cabinet it is
+  return cabinet;
+}
+
+// ---------------------------------------------------------------- who governs now
+
+/** The government as it stands, for the page that tells of the next one. */
+const seating = (s) => ({ office: s.office, head: s.cabinet?.head ?? null, in: [...(s.cabinet?.in ?? [])] });
+/**
+ * Somebody else has formed a cabinet. The desk opens a page about it, and the newspaper names it: ui/republic/change.js and governs().
+ * It is a note about the campaign and not a part of it, so a campaign plays the same with it and without. p: the chance the player had.
+ */
+function tell(s, why, was, p = null) {
+  if (s.talks || !s.cabinet || s.office === 'pm') return;
+  const seats = (ids) => seatsOf(s, ids);
+  s.change = { turn: s.turn, log: s.log.length, why, was: { ...was, seats: seats(was.in) }, now: { head: s.cabinet.head, in: [...s.cabinet.in], seats: seats(s.cabinet.in) }, size: s.chamber.size, need: majority(s), p };
+}
+/** The story in the newspaper of the turn in which it happened. It comes on top of what the paper had chosen. */
+export function governs(s, c) {
+  const x = s.change;
+  if (x?.turn !== s.turn || s.office === 'pm' || s.cabinet?.head !== x.now.head) return null;
+  const head = B(c, x.now.head).name; const others = x.now.in.filter((id) => id !== x.now.head).map((id) => B(c, id).name);
+  const said = words('change.press');
+  return { kind: 'politics', head: tr('change.headline', { NAME: head.toUpperCase() }), body: `${others.length ? tr('change.with', { list: listing(others), n: x.now.seats, size: x.size }) : tr('change.alone', { n: x.now.seats, size: x.size })} ${said[s.turn % said.length]}` };
 }
 
 /** The chance that the President turns to the player when a cabinet has to be found. */
@@ -203,10 +231,17 @@ export function askChance(s, c, why) {
   return clamp(p, 0.1, 0.92);
 }
 
+/** Partners of the player's cabinet who would not stand by it after an election, under rules that ask for it. */
+export const coldPartners = (s, c) => s.cabinet.in.filter((id) => id !== s.bloc && s.blocs[id].mood < (c.scenario.politics?.kept?.mood ?? 0));
+/** What can be said before an election. kept: the chance of being asked first if the majority survives, or null where the rules do not know it. other: about what it is otherwise. */
+export const electionChance = (s, c) => ({ kept: s.office === 'pm' ? c.scenario.politics?.kept?.chance ?? null : null, cold: s.office === 'pm' ? coldPartners(s, c) : [], other: askChance(s, c, 'election') });
+
 /** A cabinet has to be found. Either the player is asked, or somebody else is. */
 export function lookForCabinet(s, c, why) {
-  const p = askChance(s, c, why);
-  const wasPm = s.office === 'pm';
+  const wasPm = s.office === 'pm'; const was = seating(s);
+  // A cabinet that comes back with its majority, and with partners who still like it, is asked first.
+  const kept = wasPm && why === 'election' && c.scenario.politics?.kept && cabinetSeats(s) >= majority(s) && !coldPartners(s, c).length;
+  const p = kept ? c.scenario.politics.kept.chance : askChance(s, c, why);
   // After an election a cabinet stays at its desk until the next one is found.
   const stays = wasPm && why === 'election';
   if (!stays) { s.cabinet = null; s.office = 'opposition'; }
@@ -216,17 +251,26 @@ export function lookForCabinet(s, c, why) {
   s.office = 'opposition';
   rivalForms(s, c, { asked: why !== 'fallen' });
   if (s.talks) s.talks.why = why;
+  tell(s, why, was, p);
   return 'them';
 }
 export function declineLead(s, c) {
   if (s.talks?.kind !== 'lead') throw new Error('Nobody has asked you');
   if (s.talks.why === 'reshuffle') { s.talks = null; return; }
-  const { why } = s.talks;
+  const { why } = s.talks; const was = seating(s);
   s.office = 'opposition';
   s.cabinet = null;
   s.talks = null;
   if (why === 'last') { elderForms(s, c); return; }
   rivalForms(s, c, {});
+  tell(s, 'declined', was);
+}
+/** The head of government goes of his own will. */
+export function stepDown(s, c) {
+  const was = seating(s);
+  s.cabinet = null; s.office = 'opposition';
+  rivalForms(s, c, { asked: false });
+  tell(s, 'stepped', was);
 }
 
 /** March 1934: the Farmers’ Union forms a cabinet, and the player has a ministry in it. */

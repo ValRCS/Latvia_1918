@@ -91,5 +91,7 @@ export function retell(saved, contentFor) {
   try { s = replay(saved, contentFor, (x, out) => { last[x.do === 'act' ? 'acted' : ['decide', 'respond'].includes(x.do) ? 'answered' : 'other'] = { x, out }; }); } catch { return null; }
   if (!same(s, saved)) return null;
   if (saved.flags.metAbroad) s.flags.metAbroad = true;
+  // The page about a new government is opened once. A campaign from before 0.9.2 has none.
+  if (!('change' in saved)) delete s.change; else if (!saved.change) s.change = saved.change; else if (saved.change.seen && s.change?.log === saved.change.log) s.change.seen = true;
   return { s: Object.assign(s, { build: saved.build, begun: saved.begun }), acted: last.acted, answered: last.answered };
 }

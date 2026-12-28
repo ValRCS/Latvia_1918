@@ -1,6 +1,6 @@
 # Plan for versions 0.9.2 and 0.9.3: the later years of chapter 2
 
-Status: **proposal**, 28 December 2026. Nothing has been built. It follows from [his notes on 0.9.1](playtests/2026-12-28-valdis-0.9.1.md) and the saved campaign, and takes over what the [plan for 0.9.1](version-0.9.1-plan.md) left for 0.9.2 (B3, B4, C3). Written on version 0.9.1 (`c678036`).
+Status: **0.9.2 is built and published**, 28 December 2026: [what came of it](#results). 0.9.3 is agreed and not begun. Valdis accepted all four recommendations the same day. It follows from [his notes on 0.9.1](playtests/2026-12-28-valdis-0.9.1.md) and the saved campaign, and takes over what the [plan for 0.9.1](version-0.9.1-plan.md) left for 0.9.2 (B3, B4, C3). Written on version 0.9.1 (`c678036`), and the sections below describe that version unless they say otherwise.
 
 ## In short
 
@@ -116,7 +116,7 @@ The score hardly moves. The Social Democrats gain most and are the ones to watch
 
 ### For the strategy guide
 
-Until F2 and F3 are built, this is how it works. It can go into the guide as it stands, folded as a spoiler:
+This is how it worked in 0.9.1. With F2 and F3 the direction is the same and the pull is weaker: 60% of it still leads to history, 40% to the player’s own last result. It can go into the guide, folded as a spoiler:
 
 - Support above the historical result melts by a fifth of the difference each half-year. A lead has to be used, above all in the half-year of an election: 1922, 1925, 1928, 1931.
 - The best moment for party work is therefore **the half-year before an election:** the first half of 1922, 1925, 1928 and 1931. In the half-year of the election itself the vote comes before the decisions.
@@ -186,7 +186,7 @@ The herring should be written first.
 ## Agreed earlier, part of 0.9.2
 
 - **B3.** Confidence of the council moves trust, food moves farms, rifles and morale move the army.
-- **B4.** Replaced by F2, if he agrees.
+- **B4.** Replaced by F2.
 - **C3.** Losing Latgale no longer raises the support of the party at the opening.
 
 ## Releases
@@ -202,12 +202,62 @@ The herring should be written first.
 
 ## Questions for Valdis
 
+**Answered on 28 December 2026: the recommendation in all four.**
+
 | | Question | Recommendation | Alternative |
 | --- | --- | --- | --- |
 | **1** | How safe is a cabinet that keeps its majority in an election? | **92%, shown before the vote, and a page with a reason if it goes wrong** | Always safe. Or as now (80%), only with the page |
 | **2** | May voters remember his own Latvia instead of only history? | **Yes, 40%, and the mood counts nearly double** | Explain the rule and leave it as it is |
 | **3** | One release or two? | **Two.** The fault is repaired soon, and the new texts get the time they need | Everything as 0.9.2 |
 | **4** | What comes first among the new things? | **The three readings, the herring, the crisis works** | He picks |
+
+## Results
+
+Everything planned for 0.9.2 is in.
+
+| | What the player sees | Where it is made |
+| --- | --- | --- |
+| **E1, E5** | “Kabinetu sastāda cits”: who governs, with whom, the chamber, the reason, the chance there was, and what one can do in opposition. For every change of government that he did not make | `tell()` in `republic/parliament.js`, `ui/republic/change.js` |
+| **E2** | “KABINETU SASTĀDA SOCIĀLDEMOKRĀTI” in the newspaper of that half-year, on top of its usual stories | `governs()` in `republic/parliament.js` |
+| **E3** | The chance on the dispatch of every election | `electionChance()` |
+| **E4** | 92% with a majority and partners of 45 or more | `politics.kept` in `scenario.json` |
+| **F1** | “Kāpēc partija aug vai krīt” on the Saeima tab. The header also shows where the party is going | `partyParts()` in `republic/economy.js`, `ui/republic/support.js` |
+| **F2, F3** | Voters remember, and the mood counts more | `politics.habit` and `politics.record` |
+| **G1** | The dam says whether it can still be finished before May 1934, and that what is begun goes on in the next chapter. An adviser speaks up at the last good moment. The record names the contract of 1932. The dispatch “Amerikāņi grib būvēt” | `turnsLeft()` in `republic/turn.js`, `foundation` in `events.json` |
+| **B3, C3** | Confidence, food, rifles and morale count at the opening, and “What you bring with you” says so. Losing Latgale no longer helps the party | `opening` in `scenario.json`, `republic/start.js` |
+
+**Balance of chapter 2.** 300 campaigns for each score, 1,500 for each ending:
+
+| | 0.9.1 | 0.9.2 |
+| --- | --- | --- |
+| Median score: Farmers’ Union from his chapter 1 | 72 | 71 |
+| Farmers’ Union, from history | 70 | 70 |
+| Democratic Centre | 69 | 69 |
+| Social Democrats | 72 | 71 |
+| At random | 45 | 46 |
+| Time as head of government, Farmers’ Union | 74% | 82% |
+| Its party in 1933 | 22.5 | 26.9 |
+| Parliament saved, Social Democrats | 20.2% | 21.7% |
+| May 1934 as a minister, Democratic Centre | 40.9% | 36.6% |
+| Steps of the dam in a campaign | 0.5 | 1.4 |
+
+All of it is inside the limits. The largest shift is the Democratic Centre, 4.3 points of the 5 allowed.
+
+**What turned out differently from the plan**
+
+- **Chapter 3 has the rules as well,** when its Saeima survives. Otherwise a party would remember its voters until May 1934 and forget them in June. Scores there do not move, and time in office rises by 1 to 5 points.
+- **The page does not come with the results** of an election but after them, as a page of its own. After a lost vote of confidence the newspaper says that the cabinet fell, the page says who follows, and the next newspaper names him.
+- **When a party is so far ahead that the majority hardly matters,** the dispatch gives one figure and not two.
+- **An opening from history is the same as before,** to a twentieth of a point. Only chapters 1 that went better or worse than history open differently.
+
+**Checked**
+
+- 175 tests, six of them new: nobody loses office without the page and the newspaper, over 90 campaigns. In 60 campaigns every election is drawn 40 times, and the President asks as often as the dispatch said. The party moves by the figures on the tab. The dam counts its turns correctly.
+- **His campaign of January 1934 opens in 0.9.2** and asks once about the new rules. With the old ones and with the new ones it was played on through March and April, with the dam begun. All nine saves that are at hand replay to the same campaign.
+- By mouse, in both languages, from the first dispatch of chapter 1 into chapter 3.
+- 360, 390, 1024 and 1366 points wide in Latvian. Nothing is cut off.
+
+**Not checked:** a real telephone, and Google Drive itself, which cannot be reached from where the tests run. Nothing in saving was changed.
 
 ## Sources
 

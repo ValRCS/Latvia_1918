@@ -93,6 +93,9 @@ These need no knowledge of the code.
 | → `blocs.<id>` | `prices`, `never` (will not sit with), `wary` (wants more goodwill), `leads` |
 | → `leadWeight` | How likely each bloc is to head a rival cabinet, per seat |
 | → `elections` | Real results, by bloc, and turnout |
+| → `politics.kept` | `chance` 0.92 that the President first asks a head of government whose cabinet kept its majority in an election, if every partner has goodwill of `mood` 45 or more. Also in chapter 3 |
+| → `politics.habit` 0.4, `record` 0.04 | How much of the party’s habit is its own last result and not history’s, and what a point of public mood above or below 50 is worth to it in half a year. Also in chapter 3 |
+| → `opening` | What chapter 1 does to trust (`conf`), farms (`food`) and the army (`armed`, `morale`). Each has the value that history had and the weight of a point more or less |
 | → `envoyBase` 0.5, `envoyRest` 12 | Chance of a successful envoy, and months between them |
 | `regions.json` → `work` | Earliest date and effects of what can be built there |
 | `start.json` | The historical position of September 1920 |
@@ -136,8 +139,8 @@ About 650 numbers in chapters 1 and 2. These are the ones most likely to be want
 | Coins that may be taken from the reserve in a budget | 3 | `economy.js` `ceiling` |
 | Public mood follows living conditions | 24% of the gap each half-year; farms 28%, towns 28%, trade 24%, schools 20% | `economy.js` `runSeason` |
 | Prices before the lats | Mood −3, trade −1.5, later half a coin, each half-year | `economy.js` `runSeason` |
-| Your party | Drifts 20% towards its real result, −0.5 in office, ± record | `economy.js` `driftParty` |
-| Chance that the President asks you | 20%, +12% as largest party, +12% for each half-year out, +35% after your own motion … | `parliament.js` `askChance` |
+| Your party | Moves 20% of the way towards its habit each half-year, −0.5 in office, ± public mood. Without `politics` in the data the habit is history’s result alone, and the mood counts 0.022 | `economy.js` `partyParts` |
+| Chance that the President asks you, unless `politics.kept` applies | 20%, +12% as largest party, +12% for each half-year out, +35% after your own motion … | `parliament.js` `askChance` |
 | How elections react to the country | A factor for each bloc | `parliament.js` `holdElection` |
 | What chapter 1 leaves behind | Some 50 numbers | `start.js` `settleOpening` |
 | Points | 11 for farms, schools and parliament, 16 for things finished … | `endings.js` `tally` |

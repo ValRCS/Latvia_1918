@@ -14,6 +14,8 @@ import { renderPanel, chips } from './panels.js';
 import { results } from './chamber.js';
 import { talksSheet, joinSheet, budgetSheet, endingSheet, helpSheet, sourcesSheet } from './sheets.js';
 import { NAMES } from './words.js';
+import { beforeElection, changeSheet, unseen } from './change.js';
+import { partyTrend } from './support.js';
 import { resultOf1920 } from '../../engine/republic/endings.js';
 import { wayOf } from '../../engine/thirties/start.js';
 import * as Save from '../save.js';
@@ -27,7 +29,7 @@ export function play(app) {
   const situation = { type: 'tab', id: 'situation' };
   /** What came of a decision, as it stands at the top of the desk. */
   const noteOf = (out, { id, target }) => (out.silent ? null : { title: out.title ?? out.action.label, text: out.text, deltas: out.deltas, won: out.won, record: id === 'project' && out.finish ? app.c.scenario.projects[target].record ?? tr('peace.thisReformIsInvented') : null });
-  Object.assign(view, { picks: null, lines: null });
+  Object.assign(view, { picks: null, lines: null, open: new Set() }); // open: the explanations that are unfolded
 
   /** Fresh talks start from the partners you have, or from nobody. */
   const picks = () => (view.picks ??= Object.fromEntries(app.s.office === 'pm' && app.s.cabinet ? app.s.cabinet.in.filter((id) => id !== app.s.bloc && app.s.blocs[id].seats > 0).map((id) => [id, []]) : []));
@@ -51,6 +53,9 @@ export function play(app) {
     },
     decide(id) { view.outcome = G.decide(app.s, app.c, id); app.commit(); },
     respond(stance, id) { view.outcome = G.respond(app.s, app.c, stance, id); app.commit(); },
+    open: (id) => view.open.has(id),
+    toggled(id, is) { if (is) view.open.add(id); else view.open.delete(id); },
+    seen() { app.s.change.seen = true; app.commit(); },
     closeOutcome() { view.outcome = null; view.note = null; if (app.s.phase === 'act') view.panel = situation; app.render(); },
     pick(bloc, prices) { const p = picks(); if (prices === null) delete p[bloc]; else p[bloc] = prices; app.render(); },
     form() { G.form(app.s, app.c, picks()); settled(); },
@@ -87,7 +92,7 @@ export function play(app) {
         gauge(tr('peace.reserve'), Math.floor(st.money), st.money / 10, tr('peace.coinsPutAsideThey'), st.money < 1 ? 'low' : ''),
         line('farms', tr('peace.howTheCountrysideIs')), line('schools', tr('peace.schoolsUniversityBooks')), line('towns', tr('peace.workHousingAndHealth')), line('trade', tr('peace.harboursRailwaysFactoriesExports')), line('army', tr('peace.theArmyAndThe')),
         gauge(tr('peace.publicMood'), Math.round(st.people), st.people / 100, ofHundred(tr('peace.howPeopleFeelAbout')), st.people < 32 ? 'low' : '', null, '/100'),
-        gauge(tr('peace.yourParty'), Math.round(st.party), st.party / 46, tr('peace.seatsOutOfA'), '', null, '/100')),
+        gauge(tr('peace.yourParty'), Math.round(st.party), st.party / 46, tr('peace.seatsOutOfA'), '', s.cabinet && s.phase !== 'over' && Math.abs(partyTrend(s, c)) >= 0.5 ? signed(partyTrend(s, c), 1) : null, '/100')),
     ];
   }
 
@@ -102,9 +107,10 @@ export function play(app) {
   function sheet() {
     const { s, c } = app;
     if (view.outcome) return [`outcome-${view.outcome.event.id}-${s.turn}`, outcomeSheet(s, c, view.outcome, app.on, { chips: chips(view.outcome.deltas, c), extra: view.outcome.event.election ? results(s, c) : null })];
+    if (unseen(s)) return [`change-${s.change.log}`, changeSheet(s, c, app.on)];
     if (s.phase === 'talks') { if (s.talks.kind === 'lead') { picks(); return [`talks-${s.turn}-${s.talks.why}`, talksSheet(s, c, view, app.on)]; } return [`join-${s.turn}`, joinSheet(s, c, app.on)]; }
     if (s.phase === 'budget') { lines(); return [`budget-${s.turn}`, budgetSheet(s, c, view, app.on)]; }
-    if (s.phase === 'event' && s.queue.length) return [`event-${s.queue[0]}-${s.turn}`, eventSheet(s, c, app.on, G)];
+    if (s.phase === 'event' && s.queue.length) return [`event-${s.queue[0]}-${s.turn}`, eventSheet(s, c, app.on, G, { more: (e) => e.election && beforeElection(s, c) })];
     if (s.phase === 'paper') return [`paper-${s.turn}`, paperSheet(s, c, app.on, paper)];
     if (s.phase === 'over') return ['ending', endingSheet(s, c, app.on)];
     return null;

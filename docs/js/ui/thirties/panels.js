@@ -1,6 +1,7 @@
 // The desk beside the map in the last years before the war: six tabs, the regions and the neighbours.
 import { broughtLink } from '../brought.js';
 import { goodFor } from '../useful.js';
+import { whySupport } from '../republic/support.js';
 import { priceOfAction } from '../prices.js';
 import { h } from '../dom.js';
 import { trends } from '../trends.js';
@@ -113,6 +114,7 @@ function parliament(s, c, on, K) {
     truce && h('section', { class: 'risk' }, h('h3', {}, t('saeima.truce')), h('p', {}, t('saeima.truceText'))),
     pm && !truce && h('section', { class: 'risk' }, h('h3', {}, s.span >= 4 ? tr('last.chanceOfLosingOffice') : tr('last.chanceOfLosingOffice2'), h('b', { class: p > 0.3 ? 'bad' : p > 0.16 ? 'warn' : 'good' }, percent(p))), h('dl', { class: 'ledger' }, forTurn(P.riskParts(s, c), p).map(([x, y]) => [h('dt', {}, x), h('dd', {}, percentSign(signed(Math.round(y * 100))))]))),
     !pm && !truce && h('section', {}, h('h3', {}, tr('last.ifThisCabinetFell')), h('p', {}, tr('last.aVoteOfNo', { p: percent(G.motionChance(s)), p2: percent(P.askChance(s, c, 'motion')) }))),
+    whySupport(s, c, on),
     h('section', {}, h('h3', {}, tr('last.thePartiesAndWhat')), h('ul', { class: 'blocs' }, S.order.filter((id) => s.blocs[id].seats > 0).map((id) => {
       const b = s.blocs[id]; const own = id === s.bloc; const inside = s.cabinet?.in.includes(id); const dine = !own && id !== 'red' && G.listActions(s, c, 'bloc', id)[0];
       return h('li', { class: inside ? 'inside' : '' }, swatch(id), h('div', {}, h('div', { class: 'bloc-top' }, h('strong', {}, cap(S.blocs[id].short)), h('span', {}, count('seats', b.seats))),

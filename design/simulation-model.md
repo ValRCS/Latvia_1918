@@ -100,7 +100,9 @@ The files are in `docs/js/engine/republic/`, `docs/data/1920/` (rules) and `docs
 
 **Budget** (`economy.js`). A line needs `1 + figure / 50` coins a year to stand still. Income is about ten coins, moved by trade, farms, prices, loans, ministries given away and lost regions. A partner’s promise about a line is judged when the budget is passed (+11 or −17), a promise about a project once a year.
 
-**Elections.** Real results are the starting point for every bloc except the player’s, and the state of the country moves them by a few seats. The player’s bloc gets what `party` says.
+**Elections.** Real results are the starting point for every bloc except the player’s, and the state of the country moves them by a few seats. The player’s bloc gets what `party` says. Then the President looks for a head of government. One whose cabinet kept its majority, with partners who have not cooled, is asked first in 92% of cases. For everybody else the chance depends on the size of the party, its support, the standing abroad and the time out of office. The dispatch of the election states it beforehand.
+
+**The party** (`partyParts` in `economy.js`). Each half-year it moves a fifth of the way towards its habit: 60% the result that it had in history, 40% its own last result. A public mood above 50 lifts it by 0.04 a point, and office wears it down by 0.5. The Saeima tab shows the sum.
 
 **The end.** `tally` runs when May 1934 begins, before the last dispatch.
 

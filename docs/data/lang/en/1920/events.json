@@ -2674,6 +2674,60 @@
     ]
   },
   {
+    "id": "foundation",
+    "title": "The Americans would like to build",
+    "place": "Ministry of Finance, Rīga",
+    "date": "October 1932",
+    "text": [
+      "The Foundation Company of America offers to build a power station on the Daugava. It will find the money itself. Where, is explained in the fifth appendix.",
+      "The river has taken note of the offer and flows on."
+    ],
+    "voices": [
+      [
+        "Finance Minister",
+        "They do not want a santīms from us. That is what worries me."
+      ],
+      [
+        "An engineer",
+        "The drawings are beautiful. Our river is on them as well, the wrong way round."
+      ]
+    ],
+    "archive": "In October 1932 the government signed a contract with the American Foundation Company for a power station on the Daugava. The money could not be found, and the contract was ended. In mid-1933 Ķegums was chosen as the place, and in 1934 talks began with Swedish firms.",
+    "options": [
+      {
+        "id": "sign",
+        "label": "Sign, and let the Americans build",
+        "hint": "Two steps at once, and no coins. If anybody in America has money in 1932.",
+        "win": {
+          "result": "The money really comes. The Finance Minister counts it twice, the second time for pleasure.",
+          "headline": "AMERICANS TO BUILD ON THE DAUGAVA",
+          "body": "Eight engineers and ninety crates have arrived. One crate held chewing gum."
+        },
+        "lose": {
+          "result": "A letter comes after some weeks. There will be no loan, and the company thanks you warmly for a lovely river.",
+          "headline": "POWER STATION REMAINS ON PAPER",
+          "body": "The paper is very good. It is American."
+        }
+      },
+      {
+        "id": "own",
+        "label": "Thank them, and take the first step yourselves",
+        "hint": "Slower. But the river stays yours.",
+        "result": "Your own engineers wade in, with their own poles and their own flask.",
+        "headline": "OUR OWN ENGINEERS MEASURE THE DAUGAVA",
+        "body": "The water is said to be about as high as in other years."
+      },
+      {
+        "id": "wait",
+        "label": "Wait for the Swedes",
+        "hint": "They cost more, and what they build stands.",
+        "result": "Stockholm replies that it will think about it. In Sweden that is nearly a yes.",
+        "headline": "POWER STATION STILL BEING CONSIDERED",
+        "body": "It is being considered in three languages."
+      }
+    ]
+  },
+  {
     "id": "onehat",
     "title": "The gentlemen are asked to be seated",
     "place": "The Saeima",
