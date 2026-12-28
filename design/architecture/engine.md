@@ -1,22 +1,37 @@
 # The engine as it is
 
-A complete description of the engine of version 0.6.1 (commit `faef038`), written on 26 December 2026. Back to the [overview](README.md).
+A complete description of the engine of version 0.9.5 (commit `3cd9534`), brought up to date on 28 December 2026. The first edition described 0.6.1. Back to the [overview](README.md).
 
-It describes what exists and proposes nothing. What it would take to make the engine independent of Latvia is in [general-engine.md](general-engine.md). Fields of the save are explained in [state.md](state.md), the weights in [tuning.md](tuning.md), replay and play without a screen in [headless-and-saves.md](headless-and-saves.md).
+It describes what exists and proposes nothing. What it would take to make the engine independent of Latvia is in [general-engine.md](general-engine.md). Fields of the save are explained in [state.md](state.md), the weights in [tuning.md](tuning.md), which version opens which save in [headless-and-saves.md](headless-and-saves.md), and the plan for automatic campaigns in [playtest-harness.md](playtest-harness.md).
+
+**In one paragraph:** the rules know nothing of the screens, and a campaign is one plain object. All dispatches, decisions and most weights are JSON, and a campaign takes them along. The three chapters are still three programs that share a language, dice, a record and, for two of them, a turn cycle. They speak to each other only through a small result object. A chapter can therefore be changed without fear for the others, but a fourth one cannot be made from JSON alone.
 
 ## 1. The parts
 
-All files are in `docs/js/engine/`. Lines are lines of code, without comments: 3,522 in all.
+All files are in `docs/js/engine/`. Lines are lines of code, without comments: 4,307 in all, 785 more than in 0.6.1.
 
 | Part | Files | Lines | Knows about Latvia? |
 | --- | --- | --- | --- |
-| **Shared** | `dsl` `cycle` `wording` `content` `rng` `calendar` `log` `version` | 432 | Hardly: `dsl.js` contains the figures of chapter 1 and counts regions held by `LV`; `content.js` lists the chapters |
-| **Handing on** | `chapters` | 57 | Yes |
-| **Chapter 1** | `turn` `war` `economy` `ai` `special` `news` `endings` | 872 | Yes |
-| **Chapter 2** | `republic/`: `turn` `parliament` `economy` `lang` `special` `start` `ai` `news` `endings` `validate` | 932 | Yes |
-| **Chapter 3** | `thirties/`: `turn` `sum` `front` `peace` `regime` `reports` `situation` `economy` `lang` `special` `start` `ai` `news` `endings` `validate` | 1,229 | Yes |
+| **Shared: language and time** | `dsl` `arrivals` `calendar` `rng` `wording` `language` | 303 | Hardly: `dsl.js` also contains the figures of chapter 1 and counts regions held by `LV` |
+| **Shared: the turn** | `cycle` `press` `forces` `losses` `useful` | 269 | `forces.js` and `losses.js` list the chapters |
+| **Shared: content and record** | `content` `begun` `check` `log` `replay` `version` | 197 | `content.js` and `replay.js` list the chapters |
+| **Handing on** | `chapters` `handover` | 101 | Yes |
+| **Chapter 1** | `turn` `war` `economy` `ai` `special` `news` `endings` | 934 | Yes |
+| **Chapter 2** | `republic/`: `turn` `parliament` `economy` `works` `lang` `special` `start` `ai` `news` `endings` `validate` | 1,036 | Yes |
+| **Chapter 3** | `thirties/`: `turn` `sum` `front` `summer` `peace` `regime` `reports` `situation` `forces` `economy` `lang` `special` `start` `ai` `news` `endings` `validate` | 1,467 | Yes |
 
-Chapter 2 uses the shared part. Chapter 3 uses the shared part and chapter 2’s parliament and budget. Chapter 1 has a turn cycle of its own. Nothing in the engine imports anything from the interface.
+Nothing in the engine imports anything from the interface. How much the chapters share is measured in [section 13](#13-how-separate-the-chapters-are).
+
+New since 0.6.1:
+
+| Since | Part | For |
+| --- | --- | --- |
+| 0.7.0 | `forces` `press` | Armies as signs on the map, what the newspaper may know, old issues |
+| 0.8.0 | `begun` `replay` `check` `arrivals` | Rules inside the save, playing a campaign again, looking at rules from a file; “again after two years”, “six months after”, “likelier if” |
+| 0.9.0 | `language` | No sentence is left in the code |
+| 0.9.1 | `handover` `losses` `useful` | What you bring with you, what a decision costs, what a project is good for |
+| 0.9.3 | `republic/works` | Second public works, votes on the constitution |
+| 0.9.5 | `thirties/summer` | The war of the summer of 1940 in four blows instead of one roll |
 
 ## 2. Two objects
 
@@ -27,7 +42,9 @@ Chapter 2 uses the shared part. Chapter 3 uses the shared part and chapter 2’s
 | Changes | With every command | Never |
 | Saved | Yes | No |
 
-**Loading.** `filesFor(chapter)` names the files, `loadContent` fetches them, `assemble` joins them. In chapter 3, `overlay()` first lays the wording over the rules, by `id` or by position. `assemble` then does three things: it makes one “send an envoy” action for each country, fills in defaults (`office: 'pm'`, `ap: 1`), and builds tables by id.
+**Loading.** `filesFor(chapter, language)` names the files, `loadContent` fetches them, `assemble` joins them. `overlay()` first lays the wording over the rules, by `id` or by position. `assemble` then does three things: it makes one “send an envoy” action for each country, fills in defaults (`office: 'pm'`, `ap: 1`), and builds tables by id.
+
+**The rules of a campaign.** `assemble(raw, chapter, kept)` can be given the rules that a campaign brought along. It then uses them with today’s words, and leaves out what has no words any more. `rulesetOf` cuts the rules out of the content, and `printOf` gives them their short name, the *print*. The state holds `rules` and `engine`, and in `begun` what the campaign began with. More in [state.md](state.md#7-rules-and-replay).
 
 An envoy succeeds with `envoyBase + 0.005 × (recog − 20) + 0.003 × relations`, bringing +10, otherwise +2.
 
@@ -52,7 +69,9 @@ One generator for everything, `mulberry32`. Its state is the number `s.rng`. The
 | `pick(s, list)` | One of a list |
 | `noise(s, sd)` | Roughly normal, from three draws |
 
-`pickFresh` (in `cycle.js`) picks what has not come up lately. Every draw moves all later ones. A campaign uses about 360 to 890 draws.
+`pickFresh` (in `cycle.js`) picks what has not come up lately. Every draw moves all later ones.
+
+**The newspaper has dice of its own** since 0.8.0 (`ownDice`, from the seed and the turn). Everything else still shares one set: battles, votes, rival cabinets, whether a dispatch comes. Two campaigns that differ in one early answer have nothing in common afterwards but their seed. This matters for [comparing strategies](playtest-harness.md#6-how-many-runs).
 
 ## 5. The rule language
 
@@ -71,7 +90,7 @@ One generator for everything, `mulberry32`. Its state is the number `s.rng`. The
 | Odds | `{base, mods: [[path, k, ref]], min, max}` | `base + Σ k × (value − ref)`, between 5% and 95% unless given otherwise |
 | Outcome | `{effects, odds, win, lose, result, headline, body, weight}` | Effects first, then the roll, then `win` or `lose` |
 
-An unknown path, operator or function is an error. A flag that was never set counts as 0.
+An unknown path, operator or function is an error. A flag that was never set counts as 0. `knows(path)` says whether there is such a path, and `foresee(s, effects, names)` what certain effects would do to given figures, without doing it.
 
 **Limits and wear.** Each figure has a lowest and a highest value. Moods wear off:
 
@@ -86,10 +105,10 @@ An unknown path, operator or function is an error. A flag that was never set cou
 
 | In | Paths |
 | --- | --- |
-| All chapters | every figure, `office` `party.id` `date` `span` `held` `rel.<country>` `region.<id>` `flag.<name>` `done.<dispatch>` |
+| All chapters | every figure, `office` `party.id` `date` `span` `held` `rel.<country>` `region.<id>` `flag.<name>` `done.<dispatch>` `since.<dispatch>` (months since it was answered) |
 | Chapter 1 | `seat` `stance` `fort.<region>` `force.<army>` |
 | Chapters 2 and 3 | `strength` `seats` `lost` `seats.<bloc>` `in.<bloc>` `mood.<…>` `project.<id>` `works.<region>` `line.<id>`; in chapter 2 also `turns.out` |
-| Chapter 3 | `way` `unity` `callup` `war` `season` `month.<1–12>` `estonia` `signed` `terms` `cancede` `ceded` `had.<region>` `first.<chair>` `bloc.<id>` `chair.<id>` |
+| Chapter 3 | `way` `unity` `callup` `war` `summer` `season` `month.<1–12>` `estonia` `signed` `terms` `cancede` `ceded` `had.<region>` `first.<chair>` `bloc.<id>` `chair.<id>` |
 
 ### Figures
 
@@ -101,17 +120,17 @@ An unknown path, operator or function is an error. A flag that was never set cou
 
 ### Named functions
 
-Anything that needs a calculation or a sequence is a function in `special.js`: 52 of them.
+Anything that needs a calculation or a sequence is a function in `special.js`: 56 of them.
 
 | Chapter | Functions |
 | --- | --- |
 | 1 (15) | **Means:** `recruit` `conscript` `print` `fleet`. **War:** `order` `abandon` `claimCoast` `exile` `return` `bermondt` `gerLeave`\* `gamble`\*. **Politics:** `leaveOffice` `takeOffice` `election` |
-| 2 (6) | `campaign` `election` `extraDecision` `regain` `lastCabinet` `after` |
-| 3 (31) | **Means:** `order` `inspect` `atLeastQuiet` `replace` `advance` `honour`. **Autumn 1939:** `estoniaAnswers` `sign` `signIt` `again` `haggle` `gained` `rebuffed` `refuse`. **Winter war:** `spirit` `peace` `fightOn`. **June 1940:** `juneDraw` `fall` `stand` `askBerlin` `rollcall` `fate`. **November 1940:** `novemberDraw` `client` `shakeOff`. **Saeima:** `campaign` `election` `allParties` `votedOut` `oneVoice` |
+| 2 (7) | `campaign` `election` `extraDecision` `advance` `regain` `lastCabinet` `after` |
+| 3 (34) | **Means:** `order` `inspect` `atLeastQuiet` `replace` `advance` `honour`. **Autumn 1939:** `estoniaAnswers` `sign` `signIt` `toPen` `again` `haggle` `gained` `rebuffed` `refuse`. **Winter war:** `spirit` `peace` `fightOn`. **June 1940:** `juneDraw` `fall` `stand` `firstBlow` `lastDays` `askBerlin` `rollcall` `fate`. **November 1940:** `novemberDraw` `client` `shakeOff`. **Saeima:** `campaign` `election` `allParties` `votedOut` `oneVoice` |
 
 \* no longer used by the data.
 
-### Wording and variants (chapter 3)
+### Wording and variants (all chapters)
 
 - `variants`: each has a condition. All that hold are laid over the thing, the later ones on top (`dress`). The record notes which were worn.
 - `more`: other words for what is done often. Which one is used follows from the number of times in the record (`retold`), without dice.
@@ -125,7 +144,8 @@ Anything that needs a calculation or a sequence is a function in `special.js`: 5
 | `window` | First and last month. It is due in every turn that touches the window |
 | `if` | Tested when its turn in the queue comes, not when it is queued |
 | `priority` | Order in the queue, 50 unless given |
-| `chance` | A fixed number. Rolled again each turn within the window |
+| `chance` | A number, or `{base, mods}` like the odds of an answer: likelier in some situations. Rolled again each turn within the window |
+| `again` | It may come back that many months after it was last answered |
 | `filler` | Only for quiet turns |
 | `then` / `called` | Another dispatch directly after it / never comes by itself |
 | `dynamic` `regional` `partner` | Written around a bloc, a minister or a region |
@@ -133,7 +153,9 @@ Anything that needs a calculation or a sequence is a function in `special.js`: 5
 | `election` | The result of an election is shown with it |
 | `picture` | In the wording: a description. The engraving with the same id stands above the text, and in the newspaper if the dispatch makes the main headline |
 
-An answer can have `effects` `odds` `win` `lose` `cost` `if` `show` `needs` `result` `headline` `body` `weight` `print` `historical` `lean` `keepOpen`. A dispatch is over once it has been answered (`done`), except with `keepOpen`, or if it is `dynamic`.
+An answer can have `effects` `odds` `win` `lose` `cost` `if` `show` `needs` `result` `headline` `body` `weight` `print` `historical` `lean` `keepOpen`. A dispatch is over once it has been answered (`done`), except with `again` or `keepOpen`, or if it is `dynamic`.
+
+The game has 331 dispatches with 889 answers (61, 129 and 141 in the three chapters) and 114 standing decisions besides the envoys. All are data.
 
 **What comes in a turn**
 
@@ -141,7 +163,7 @@ An answer can have `effects` `odds` `win` `lose` `cost` `if` `show` `needs` `res
 | --- | --- | --- | --- |
 | Due | All in their window | The same | The same, without `called` |
 | Added | – | An ultimatum, 75%, if a partner’s goodwill is below 40 | The same with a Saeima. Without one, once a year, a minister who refuses (80%) |
-| Fillers | One, 75%, if fewer than two others are possible | One if nothing else is possible, 55% if one is | Two, one, or one at 60%, with none, one or two others. None from September 1939 |
+| Fillers | One, 75%, if fewer than two others are possible | Two, one, or one at 25%, with none, one or two others | Two, one, or one at 60%, with none, one or two others. None from September 1939 |
 
 **When it is not the player’s decision,** the cabinet leans towards one answer, by weight: `lean`, or 5 for the historical one and 1.2 for others. The player can back it, denounce it, or lobby for another answer.
 
@@ -206,8 +228,9 @@ An answer can have `effects` `odds` `win` `lose` `cost` `if` `show` `needs` `res
 | Own army | `(armed + 0.3 × unarmed) × (0.55 + morale / 110)` |
 | Its division | By the size of each threat, 2.2 times for the main front. An offensive takes at least 1.5 |
 | Chance of the attacker | `0.5 + 2.2 × (A − D) / (A + D)`, from 3% to 97% |
+| Chance of the player’s own offensive | Since 0.9.1 `1 / (1 + (D / A)⁴)`, from 1% to 97% |
 | Defence | `0.5 + share`, then helpers, trenches (+15% each), ground, ships (+30%) |
-| Occupier | A share of the army by the number of regions held: 0.38, 0.45 or 0.6 |
+| Occupier | A share of the army by the number of regions held: 0.38, 0.45 or 0.6. The Red Army has reserves behind Latgale, 1.5 times from May to November 1919 |
 | Attack | 65% of the share, then ships (+15%), helpers |
 
 **Outside armies** return by 40 to 50% a month to tables by month (`driftForces`). `planMoves` decides where they go:
@@ -238,9 +261,9 @@ An answer can have `effects` `odds` `win` `lose` `cost` `if` `show` `needs` `res
 
 **Budget.** Whole coins on `farms` `schools` `army` `towns` `trade`, at most 6 on a line and 3 from the reserve. A figure needs `1 + x / 50` coins. One coin more or less is worth 2.5 points in half a year. Income is `4 + 0.07 × trade + 0.045 × farms`, then single items.
 
-**Projects** have steps, a cost, friends and enemies among the blocs, effects of each step and of the last. Two bills a turn.
+**Projects** (12) have steps, a cost, friends and enemies among the blocs, effects of each step and of the last. Two bills a turn. An amendment of the constitution (`readings`) needs a share of the whole house, and `votes()` shows who would give it. Each region has a first public work of three steps and a second one of two.
 
-**Elections** start from the real results. The state of the country moves each bloc, the player’s own bloc gets what `party` says, at most 46 seats.
+**Elections** start from the real results. The state of the country moves each bloc, the player’s own bloc gets what `party` says, at most 46 seats. Since 0.9.2 voters also remember the last result (`habit`, 40%), and a cabinet that keeps its majority and the goodwill of its partners is asked first (92%).
 
 **Endings.** 15 May 1934, with place and regime chosen by the last dispatch; earlier if public mood falls to 6, or perhaps, from July 1926, if trust in the Saeima is below 14 (35% each half-year). The points are counted before the last choice.
 
@@ -256,7 +279,9 @@ An answer can have `effects` `odds` `win` `lose` `cost` `if` `show` `needs` `res
 | The army stands in June 1940 | The same defence against 100, or 112 with garrisons inside |
 | The house refuses | Every way the blocs can vote, added up exactly |
 
-**War** lasts at most four turns. The attacks per month are in `rules.json`. Rīga lost means the state is lost.
+**The winter war** lasts at most four turns. The attacks per month are in `rules.json`. Rīga lost means the state is lost.
+
+**The summer war of 1940** (`summer.js`, since 0.9.5) has four blows: 16–23 June, the end of June, July, August with September. A place that breaks lets them drive on. Garrisons that are already inside add up to 28 points to every blow. From the end of June there may be a peace. Rules from before 0.9.5 decide the same war with one roll.
 
 **Regime** (`regime.js`). Six pillars and five ministers who argue, agree or are friends. They move candour, law and the work of their fields. The risk of being shown out is a sum of reasons.
 
@@ -266,11 +291,82 @@ An answer can have `effects` `odds` `win` `lose` `cost` `if` `show` `needs` `res
 
 ## 12. Newspaper
 
-Everything that happens leaves a note with a weight in `s.notes`. `buildPaper` sorts them, adds battles, politics, small stories and a letter, and prints the heaviest first with at most five more. It uses the same dice as the rules.
+Everything that happens leaves a note with a weight in `s.notes`. `buildPaper` sorts them, adds battles, politics, small stories and a letter, and prints the heaviest first with at most five more. It has dice of its own. `press.js` decides what the newspaper may know of private stories, and keeps old issues (`papers`).
 
-## 13. From chapter to chapter
+## 13. How separate the chapters are
 
-`resultOf` and `resultOf1920` reduce a finished campaign to facts. `settleOpening` turns them, or history in the same shape, into the next opening. To go on from chapter 1 takes Rīga, two more regions and a ceasefire. From chapter 2 the regime decides: `mine` and `theirs` lead to the chair, `parliament` to the Saeima.
+### The rules of a chapter
+
+Followed from each `turn.js` through everything it imports:
+
+| Lines of code | Used by |
+| --- | --- |
+| 362 | All three chapters |
+| 648 | Chapters 2 and 3: the turn cycle, and chapter 2’s parliament, budget, works and language |
+| 934 | Chapter 1 only |
+| 518 | Chapter 2 only |
+| 1,399 | Chapter 3 only |
+
+The remaining 446 lines are not needed to play a turn: loading, checking, replaying, handing on, signs on the map, what a decision costs.
+
+| Chapter | Its own share of the code it runs on |
+| --- | --- |
+| 1 | 934 of 1,296 lines, 72% |
+| 2 | 518 of 1,528 lines, 34% |
+| 3 | 1,399 of 2,409 lines, 58% |
+
+**Judgement:** *separate* is good, *general* is not. Chapters 1 and 2 do not know each other. Chapter 3 stands on chapter 2 on purpose, because a saved parliament goes on under the same rules. So a change in `republic/parliament.js` or `republic/economy.js` changes two chapters, and the tests of both have to run. A change in `war.js` cannot touch anything after 1920.
+
+### What crosses from one chapter to the next
+
+Only a **result**: a plain object of 1.4 to 2.2 KB, made at the end (`resultOf`, `resultOf1920`), checked at the beginning (`validResult`), and turned into an opening by the *next* chapter (`settleOpening`). History is written in the same shape, so a chapter cannot tell which of the two it was given.
+
+| | 1 → 2 | 2 → 3 |
+| --- | --- | --- |
+| Condition | Rīga, two more regions and a ceasefire: **data** (`continueIf` in `chapters.json`) | The regime on the last night: **code** (`wayOf` in `thirties/start.js`) |
+| Which path | One | `mine` and `theirs` lead to the chair, `parliament` to the Saeima |
+| Figures | Drawn towards the usual opening, some capped | The same: 50% to 80% of the distance from 50 remains |
+| Relations | × 0.55, Moscow between −45 and +5 | × 0.5, Moscow between −20 and +15 |
+| Regions | Owner | Owner. Public works become points |
+| Decisions | All in `choices`, three are read: citizenship, the mutiny, the coalition. Besides them three promises: land, university, Valka | All in `choices`, one is read: the monument |
+| Projects | – | The dam, the Baltic alliance, the constitution, and points for whatever was finished |
+
+Two consequences for long strategies. **A friendship or a quarrel is halved at each border**, so Moscow never begins chapter 3 as an enemy, however a player treated it. And what is not in the table is forgotten: no rule of chapter 3 can ask what was decided in 1919.
+
+### How the change happens
+
+1. The campaign ends (`s.over`). The screen keeps its result in the browser, or takes it from a campaign file.
+2. The shell (`main.js`) loads the content of the next chapter and shows its first screen with this result chosen.
+3. `newGame(c, { from, seed })` makes a **new campaign** with a seed, a record and rules of its own. The result is copied into `begun.from`, so the new save is complete without the old one.
+4. The page “What you bring with you” (`handover.js`) makes the opening twice, from the result and from history, and compares the two.
+
+A run from 1918 to 1940 is therefore three campaigns and three files, linked by `from.campaign`. No object holds the whole of it.
+
+### Can a chapter be brought to life from JSON alone?
+
+**The content yes, the chapter no.** A save holds its rules as JSON, and `assemble` makes a complete `c` of them. But these rules only make sense to the module of their chapter:
+
+| From JSON | From the module of the chapter |
+| --- | --- |
+| Dispatches, answers, odds, effects, dates | What a turn does: war, budget, elections, regime |
+| Standing decisions, projects, public works | The phases and their order |
+| Countries, regions, borders, wealth | What each country and army *wants* |
+| Most weights of chapter 3, about half of those of chapters 1 and 2 | The rest of the weights |
+| Small stories and the texts of the endings | Which ending applies, and the points |
+| Condition for going on from chapter 1 | Condition for going on from chapter 2, and the opening |
+
+A fourth chapter would need a folder of code like `republic/`, and entries in the five files of the engine that list the chapters: `content.js`, `replay.js`, `losses.js`, `handover.js`, `chapters.js`. On the screens `save.js`, `main.js` and five smaller files do the same.
+
+### How a rule changes without breaking a campaign
+
+Since 0.8.0 an old campaign keeps its old rules, but runs on today’s code. New mechanics therefore ask whether the rules know them. There are about a dozen such places:
+
+```js
+const k = c.scenario.tables.attackCurve; if (!k) return winChance(a, d);      // 0.9.1
+export const juneChance = (s, c) => (c.rules.summer ? summerOdds(s, c).week : oneRoll(s, c)); // 0.9.5
+```
+
+This works: `ENGINE` is still 1, and every campaign since 0.8.0 replays. **The rule for whoever changes the engine:** a new weight or list is read with a fallback that means “as before”. The screens must do the same, and in one place they do not, see [the open defect](headless-and-saves.md#a-defect-in-095).
 
 ## 14. Commands and questions
 
@@ -302,15 +398,17 @@ Everything that happens leaves a note with a weight in `s.notes`. `buildPaper` s
 
 | Written into the rules | How often |
 | --- | --- |
-| The five regions | about 120 places |
-| Countries | about 60 |
-| Parties and blocs | about 100 |
-| `'LV'` as the owner of a region | 70 |
-| Dates | 47 |
-| Flags | 94 different names, 54 of them also used by the data |
-| Dispatches | A few of chapters 1 and 2, about 30 of chapter 3 |
-| Standing decisions | 30 of 47 in chapter 1, because the rival cabinet scores them by name |
+| The five regions | about 150 places |
+| Countries | about 80 |
+| Parties and blocs | about 90, written as names |
+| `'LV'` as the owner of a region | 90 |
+| Dates | 55 |
+| Flags | 93 different names |
+| Dispatches | 10 of 61 in chapter 1, 4 of 129 in chapter 2, 39 of 141 in chapter 3 |
+| Standing decisions | 28 of 39 in chapter 1, because the rival cabinet scores them by name; 6 of 30 and 12 of 45 in the others |
 | Sentences | None since 0.9.0. Before, about 100, nearly all in chapters 1 and 2 |
+
+The number of names has grown a little since 0.6.1, with the summer war and the signs on the map. In a stricter test, in which names are changed and the campaign should not notice, [nothing has moved since 0.6.1](general-engine.md#3-how-latvian-is-the-engine-a-test).
 
 ### Country by country
 
@@ -319,7 +417,7 @@ Everything that happens leaves a note with a weight in `s.notes`. `buildPaper` s
 | **Russia** | Its advance, its reserves in Latgale, the ending when it holds everything | Relations at each opening are limited. Moscow’s sum, the winter war, the terms of peace, June and November 1940 |
 | **Germany** | Five attitudes (`stance`), the advance, the April coup, the plot, what it gives back, Bermondt | The leash, the answer from Berlin |
 | **Estonia** | Its advance, help in Vidzeme, armoured trains | Its own decision in 1939, seven situations (`situation.js`), its part in the defence |
-| **Lithuania** | Help against Bermondt | A small part in Moscow’s sum, the date of its end |
+| **Lithuania** | Help against Bermondt | A small part in Moscow’s sum, the date of its end, the night in Kaunas in June 1940 |
 | **Poland** | 8,000 men in Latgale if there is a pact | The date of its end |
 | **Britain** | Ships on the coast, displeasure at an attack on the Germans | – |
 | **Finland** | – | Its part in the defence and in Moscow’s sum, a bonus for parliaments |
@@ -337,4 +435,9 @@ In data are, for every country: relations at the start, the envoy, everything th
 
 ## 16. Checks
 
-Tests read every condition, effect, function and date in the data, play some thousand campaigns, replay recorded ones, and compare the odds shown with the odds rolled. They run on our computers and not in the game: **content is not checked when it is loaded.** Saves are checked for version, phase and shape.
+| When | What is checked |
+| --- | --- |
+| At every release, on our computers | Every condition, effect, function and date in the data; some thousand campaigns; 30 golden campaigns, played again to the last digit; the odds shown against the odds rolled; both languages |
+| When a file brings rules | `faults()` in `check.js`: does every path, operator and function exist? If not, the rules of the day are used |
+| When a save is opened | Version, phase and shape, by `validate` of its chapter |
+| Not checked | Whether tables, projects and weights in those rules are complete. Whether the *screens* can be drawn with older rules |

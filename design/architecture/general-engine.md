@@ -2,7 +2,9 @@
 
 An analysis of 26 December 2026, based on version 0.6.1. Back to the [overview](README.md). The engine as it is today: [engine.md](engine.md).
 
-**Status:** an analysis with trials. Nothing in the game was changed. The trials were made in copies outside the repository.
+**Status:** an analysis with trials, made in copies outside the repository. Measured again on 28 December 2026 with version 0.9.5.
+
+**What has come of it so far:** step 1 of [section 10](#10-the-way-there) is done, and it works: 648 of 648 campaigns written by the versions 0.8.0 to 0.9.5 replay exactly in 0.9.5. The rule words `since` and `again`, and chances that depend on the situation, came with it. Steps 2 to 8 have not been begun. The way there is unchanged, and step 2 is now the most useful one, because [automatic campaigns](playtest-harness.md) stand on it.
 
 **The idea (Valdis):** the engine starts knowing nothing. The rules, with all odds and with the logic of each country, come with the game state. A save carries the rules of its version, so it can always be replayed. The same engine could then play Latvia with more regions, a union with Lithuania, Estonia, or Brazil with twenty neighbours.
 
@@ -16,7 +18,7 @@ An analysis of 26 December 2026, based on version 0.6.1. Back to the [overview](
 | Is that enough for “always replayable”? | **Not yet.** Too many rules are in the code. Old campaigns were given their own old data on today’s engine, and none that failed before could be rescued that way |
 | Can the logic of single countries become data? | **Yes, tried with two of the hardest cases.** The four armies of chapter 1 and Moscow’s sum of chapter 3 were moved into data. 450 campaigns stayed identical |
 | Can one engine play any country? | **In a toy, yes.** A small engine on top of the present shared parts played invented states with 5 to 27 regions and 8 to 20 neighbours, from 1822 to 2040 |
-| How far is the real engine from that? | Far. Of 3,522 lines 12% are general, about 12% are pure story, and three quarters are useful mechanisms with Latvia written into them |
+| How far is the real engine from that? | Far. Of 3,522 lines in 0.6.1, 12% were general, about 12% pure story, and three quarters useful mechanisms with Latvia written into them. In 0.9.5 it is 18% of 4,307 lines, because the record, the replay and the languages are general |
 | Is it too early? | For the save and for moving logic into data: no, that pays at once. For a complete general engine: yes, until a second game is chosen that tests it |
 
 ## 2. What the idea gets right, and where it needs correcting
@@ -35,22 +37,24 @@ An analysis of 26 December 2026, based on version 0.6.1. Back to the [overview](
 
 A general engine does not notice when a name is changed. So one kind of name after another was changed everywhere in the data, for example each region to a meaningless word. A blind player then played 40 campaigns as before, and the names were changed back. **How many took the same course as with the real names,** turn by turn, in all figures, offices and headlines? (For the years: figures and offices.)
 
-| Changed in the data | Chapter 1 | Chapter 2 | Chapter 3 |
-| --- | --- | --- | --- |
-| Regions | 0 | 0 | 0 |
-| Countries | 0 | **40** | 0 |
-| Owners and armies | 0 | 0 | 0 |
-| Parties | 20 | 0 | **40** |
-| Blocs | – | 0 | 0 |
-| Ministries | – | 34 | 0 |
-| Pillars | – | – | 1 |
-| Projects | – | 0 | 0 |
-| Standing decisions | 1 | **40** | 20 |
-| Dispatches | 17 | 0 | 0 |
-| Story flags | 0 | 0 | 0 |
-| All years, 100 later | 1 | 0 | 0 |
+| Changed in the data | 0.6.1: chapter 1 | 2 | 3 | 0.9.5: chapter 1 | 2 | 3 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Regions | 0 | 0 | 0 | 0 | 0 | 0 |
+| Countries | 0 | **40** | 0 | 0 | **40** | 0 |
+| Owners and armies | 0 | 0 | 0 | – | – | 0 |
+| Parties | 20 | 0 | **40** | 16 | 0 | **40** |
+| Blocs | – | 0 | 0 | – | 0 | 0 |
+| Ministries | – | 34 | 0 | – | 31 | 0 |
+| Pillars | – | – | 1 | – | – | 1 |
+| Projects | – | 0 | 0 | – | 0 | 0 |
+| Standing decisions | 1 | **40** | 20 | 1 | **40** | 21 |
+| Dispatches | 17 | 0 | 0 | 10 | 0 | 0 |
+| Story flags | 0 | 0 | 0 | 0 | 0 | 0 |
+| All years, 100 later | 1 | 0 | 0 | 1 | 0 | 0 |
 
-This table is the measure of the whole undertaking. **The engine is general when every cell says 40.** The test can go into the repository, and each step below should turn some cells.
+Between the two versions nothing has moved. The small differences are other campaigns, not another engine. (Owners were renamed together with armies the first time, and only in chapter 3 the second time.)
+
+This table is the measure of the whole undertaking. **The engine is general when every cell says 40.** The test can go into the repository, and each step below should turn some cells. It also answers whether a chapter can be brought to life from JSON alone: not yet, see [engine.md](engine.md#can-a-chapter-be-brought-to-life-from-json-alone).
 
 ## 4. Rules inside the save
 
@@ -258,7 +262,7 @@ Each step is useful alone, and one can stop after any of them. “Proof” is al
 | | Step | What it brings at once | Cells of section 3 |
 | --- | --- | --- | --- |
 | **1** | **Saves with rules. Done in 0.8.0** ([how](state.md#7-rules-and-replay)). Opening, rules and engine number in the save. Newspaper with its own dice. Checker. Golden saves | Every campaign can be replayed and analysed for good | – |
-| **2** | **One door.** `game.js` with `begin`, `legal`, `command`, `view`, `replay` ([proposal](headless-and-saves.md#7-proposal-the-interface)) | Play without a screen, one automatic player for all chapters | – |
+| **2** | **One door. Next.** `game.js` with `begin`, `legal`, `command`, `view`, `replay` ([proposal](headless-and-saves.md#7-proposal-the-interface)). A second trial on 0.9.5 played 1,000 runs from 1918 through it without a refusal ([plan](playtest-harness.md)) | Play without a screen, one automatic player for all chapters | – |
 | **3** | **Numbers and formulas into data.** Language for formulas. `rules.json` for chapters 1 and 2. Moscow, Berlin, Estonia as lists of reasons | Everything can be tuned without code | Countries |
 | **4** | **Names into data.** Regions, armies, seats, owners, dates. `main` instead of `LV` | Regions can be split | Regions, owners, years |
 | **5** | **Memory, status, endings.** Conditions that ask about earlier chapters. Free, client, union. Layers | Union with Lithuania, Moscow’s or Berlin’s man | Projects, flags |
@@ -266,7 +270,7 @@ Each step is useful alone, and one can stop after any of them. “Proof” is al
 | **7** | **Screens from rules** | Another country can be played | – |
 | **8** | **A second game** | Proof | All |
 
-**My advice on timing:** steps 1 and 2 directly after 0.7. Steps 3 to 5 before version 1, because the stranger histories of Latvia need them anyway. Steps 6 to 8 only when a second game has been chosen.
+**My advice on timing:** step 2 now, together with the first part of the [playtest harness](playtest-harness.md). Steps 3 to 5 before version 1, because the stranger histories of Latvia need them anyway. Steps 6 to 8 only when a second game has been chosen.
 
 **Which second game?** Estonia 1918–1920 first. It is the same war seen from the north, so mechanisms and research can be reused, and yet every name, border and army is different. If the engine passes that, a distant country tests the rest. Brazil as the first step would test everything at once, and a failure would teach little.
 

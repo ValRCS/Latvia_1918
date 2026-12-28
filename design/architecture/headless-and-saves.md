@@ -1,48 +1,102 @@
 # Saves, replay and play without a screen
 
-An analysis of version 0.6.1 (commit `faef038`), 26 December 2026. Back to the [overview](README.md).
+Version 0.9.5 (commit `3cd9534`), 28 December 2026. Back to the [overview](README.md).
 
-**Status:** sections 1 to 5 describe the code as it is, and every figure in them was measured. Sections 6 to 8 are proposals. Nothing in the game was changed, and nothing here is meant for version 0.7.
-
-Asked for by Valdis: how complete is a save, how well can a campaign be replayed from it, can the game be played without the interface, and how far can the engine be bent if we later want more regions, other countries or stranger histories?
+This page was first written for 0.6.1 on 26 December. Its proposals for the save were built in 0.8.0. Sections 1 to 4 have been measured again and describe the game as it is now. Section 5 on flexibility was measured with 0.6.1 and brought up to date where something changed. The plan for automatic campaigns has a page of its own: [playtest-harness.md](playtest-harness.md).
 
 ## 1. The short answer
 
 | Question | Finding | |
 | --- | --- | --- |
-| Does a save hold the whole campaign? | Yes. The state and every command of the player. A campaign goes on from it exactly | **Yes** |
-| Can a campaign be replayed from its save alone? | Yes, if it began from history and the rules have not changed since: 600 of 600 | **Mostly** |
-| … if it goes on from the player’s own earlier chapter? | No. The save names that campaign but does not contain its result: 0 of 149. With the earlier files at hand, 149 of 149 | **No** |
-| … after a new release? | Only if nothing changed that touches the dice, and a new item in the newspaper is enough to do that. The save does not say which rules it was played under | **No** |
-| Is size a concern? | No. Three finished chapters are about 150 KB as readable files. The limit when loading is 5 MB | **Fine** |
-| Can it be played without a screen? | Yes. The rules never use the interface. One small layer played all three chapters: 48,589 commands, none refused | **Yes** |
-| Is there one clean interface for that? | No. Three modules with slightly different functions, and some pieces that live with the screens | **Half** |
-| Are events general? | Yes. New ones, with conditions, odds and consequences, need no code | **Yes** |
-| More regions? | Not today: with a sixth region most campaigns of chapter 1 end without a valid score. 15 changed lines in the rules were enough to make it work | **Nearly** |
-| More or fewer countries? | A country as somebody to deal with is data. A country with a will of its own is code | **Half** |
-| Latvia going over to Moscow or Berlin, or a union with Lithuania? | It can be told within a chapter. It cannot be carried into the next one, or have an ending of its own, without code | **Not yet** |
+| Which saves does 0.9.5 open? | **All of them, back to 0.1.0.** 1,392 files written by all 22 releases were opened, and 2,436 continuations played to the end | **Yes** |
+| Do the real campaigns in Google Drive open? | 18 of 64 were tried, from 0.4.1 to 0.9.4, all three chapters. All 18 open and play on in the engine. On the screen 17 do, and [one does not](#a-defect-in-095) | **Nearly** |
+| How far back can a campaign be *replayed*? | To 0.8.0: 648 of 648, to the last digit. Older files do not say how they began | **Since 0.8.0** |
+| Does an update change a running campaign? | Not since 0.8.0. The campaign keeps its rules and is offered the new ones once | **No** |
+| Can an older game open a newer save? | Often, but do not count on it. See [the table](#every-version-against-every-other) | **Partly** |
+| Is a file complete in itself? | Yes: opening, rules, commands, state, old newspapers. Chapters 2 and 3 no longer need the file of the chapter before | **Yes** |
+| Is size a concern? | Not yet. The largest real file is 420 KB, and 290 KB of it are three sets of rules. The limit when loading is 5 MB | **Fine** |
+| Can it be played without a screen? | Yes. 1,000 runs from 1918 took 47 seconds on one processor | **Yes** |
+| Is there one clean interface for that? | Still no. It is the next step | **No** |
 
-**In one sentence:** the foundation is right and needs no rebuilding. What is missing is small: the opening and a mark of the rules in the save, separate dice for the newspaper, and one written interface.
+**In one sentence:** the save is in very good shape, and since 0.8.0 it is a complete and honest record. What is missing is a test that also opens old campaigns *on the screen*, and one door for programs.
 
-## 2. What a save contains
+## 2. Which version opens which save
 
-The state is one plain object, `s`, holding only text, numbers, lists and objects. This was checked at 4,262 moments of 40 campaigns: written as JSON and read back, it is the same every time. The meaning of each field is explained in [state.md](state.md). This is the complete list as found in real campaigns, by purpose.
+### The real campaigns
 
-| Purpose | All chapters | Chapter 1 only | Chapters 2 and 3 | Chapter 3 only |
-| --- | --- | --- | --- | --- |
-| Which campaign | `v` `build` `seed` `party` `leader` | `scenario` | `chapter` `bloc` `from` | `way` |
-| Where we are | `t` `span` `turn` `phase` `ap` | | `apTurn` `budgetDue` | |
-| The dice | `rng` | | | |
-| The country | `stats` `rel` `regions` `flags` `office` | `forces` `stance` `seat` `election` `cabinetName` | `blocs` `chamber` `cabinet` `talks` `fell` `out` `projects` `budget` `lost` | `pillars` `chairs` `callup` `war` `orders` `outAt` |
-| Dispatches and decisions | `queue` `leanings` `done` `cool` | `plan` `orders` `focus` | `extra` | `inspected` |
-| For the page of this turn | `notes` `paper` `opening` | | `openingMoods` `marks` | `told` |
-| The record | `log` `history` `over` | | `score` (chapter 2) | |
+Google Drive held 64 saves. 18 were chosen by date, so that every version, every chapter, beginnings, middles and ends were among them.
 
-Three things to know:
+| Saved by | Files | Opens | Plays on | Replays | On the screen |
+| --- | --- | --- | --- | --- | --- |
+| 0.4.1, 0.5.2, 0.7.0 (twice) | 4 | 4 | 4, with the rules of today | No, too old | 4 |
+| 0.9.0 | 3 | 3 | 3, with their own rules or the new ones | 3 identical | **2** |
+| 0.9.1 | 4 | 4 | 4, the same | 4 identical | 4 |
+| 0.9.2 | 3 | 3 | 3, the same | 3 identical | 3 |
+| 0.9.4 | 4 | 4 | 4, the same | 4 identical | 4 |
 
-- **`orders` means two things.** In chapter 1 it is the offensive that was ordered, in chapter 3 a list of guns on their way.
-- **`flags` is a large drawer.** 38 different flags were seen in chapter 1, 34 in chapter 2 and 55 in chapter 3. Story, hidden figures and bookkeeping lie side by side.
-- Not yet described in state.md: `scenario`, `openingMoods`, `inspected`, `outAt`.
+“Plays on” means that automatic players went on from the file to the end of the chapter ten times. Three of the 18 were finished. The oldest of them, a chapter 2 begun in 0.3.0, went on into chapter 3 in the browser, and a chapter 1 of 0.9.0 into chapter 2. The 14 files since 0.9.0 can also be told again in the other language. There was no file of 0.9.5 yet.
+
+### Files from every release
+
+Each release was unpacked and played its own chapters. It wrote files from the first turn, the middle and the end, and 0.9.5 then read them.
+
+| Written by | Files | Open | Play on | … with the new rules | Replay |
+| --- | --- | --- | --- | --- | --- |
+| 0.1.0 to 0.7.1 (13 releases) | 744 | All | All | They get the rules of the day | – |
+| 0.8.0 to 0.9.4 (8 releases) | 576 | All | All, with their own rules | All 756 | All, identical |
+| 0.9.5 | 72 | All | All | The same | All, identical |
+
+### Every version against every other
+
+| Reader | Older files | Newer files |
+| --- | --- | --- |
+| 0.1.0 to 0.3.0 | All | None from 0.3.1 on: the readable file came then |
+| 0.3.1 to 0.4.1 | All | Chapters 1 and 2 only. Chapter 3 did not exist |
+| 0.5.0 to 0.7.1 | All | All open and play on, but by their own rules, without a word about it |
+| 0.8.0 to 0.9.2 | All | All open. From 0.9.3 on about a quarter of the continuations stop with an error, all in chapter 2: the file brings rules of 0.9.3 that the older code cannot fully follow |
+| 0.9.3 and 0.9.4 | All | All open and play on. Up to one replay in eight of 0.9.5 fails |
+
+An older version is only met in a tab that was left open, or in a browser that has kept old files. The game notices that and offers the new version. So the last column is good to know, and no reason to act.
+
+### Why it holds
+
+- `SAVE_VERSION` is still 1. No field ever changed its meaning, new ones were only added.
+- `validate()` checks shape and not origin. `resume()` passes over what no longer exists.
+- Since 0.8.0 the rules travel along, so a new weight cannot surprise an old campaign.
+- New mechanics ask whether the rules know them ([how](engine.md#how-a-rule-changes-without-breaking-a-campaign)).
+
+### A defect in 0.9.5
+
+**A chapter 2 campaign that was begun in 0.8.0 to 0.9.2, and keeps its rules, can become impossible to open on the screen.** It happens in the tab *Situation* when the player heads the government, *Towns and work* is below 45 and it is not yet 1934. The page stays empty. The save is not damaged, and the engine plays it on.
+
+| | |
+| --- | --- |
+| Cause | The adviser in `ui/republic/panels.js`, line 90, asks whether the project `relief` can be done. That project exists only since 0.9.3, and the older rules have no such entry, so `isDone` in `engine/republic/turn.js`, line 209, reads the steps of nothing |
+| How often | 10 to 12% of all pages *Situation* drawn from such campaigns. No other tab of any release failed |
+| Seen in | A real campaign of 27 December, chapter 2, first turn |
+| Repair | In that line of `panels.js`: `S.projects.relief && doable(…)`. Tried in a copy: every tab of every saved campaign since 0.8.0 could then be drawn, 17,800 pages of chapter 2 among them. (A guard inside `isDone` is not enough, because the cost is asked for next) |
+| Why no test noticed | The tests replay old campaigns in the engine, and draw screens only with the rules of the day |
+| Test to add | Draw every tab for the golden campaigns, with the rules they bring |
+
+It is not repaired yet, because this analysis was not to change the game.
+
+### Keeping it that way
+
+1. **A shelf of old saves in the repository:** three files of every release that players have used. Today there are 30 golden campaigns of one engine. The generated files of this analysis can be the start. Real saves contain the name the player typed, so they should not be published without asking.
+2. **Every release opens the whole shelf,** in the engine and on the screen.
+3. **Rules in a file are checked for completeness too,** not only for unknown names: does everything exist that the code asks for by name?
+4. **Watch the size.** Every change to new rules adds a set of 45 to 105 KB to the file. After ten changes a file would have a megabyte. Then only what differs between two sets has to be kept.
+
+## 3. What a save contains
+
+The state is one plain object, `s`, holding only text, numbers, lists and objects. Each field is explained in [state.md](state.md). A file wraps it:
+
+| Part of the file | Content | Size in the largest real file, a finished chapter 3 |
+| --- | --- | --- |
+| `about` | When, by which version, begun in which, chapter, date, position | 0.2 KB |
+| `story` | Turn by turn in words, for people | 11 KB |
+| `state` | The truth. Of it: old newspapers 41 KB, commands 12, history 10, opening 3 | 75 KB |
+| `rules` | Every set of rules it was played by | 293 KB, because there are three |
 
 ### The record of commands
 
@@ -61,90 +115,51 @@ Ending a turn and folding the newspaper are not recorded. They follow from the t
 
 ### Size
 
-Typical finished campaigns, played by the automatic players:
-
-| | Commands | State | Readable file | Compressed |
+| Version 0.9.5 | Commands | File, first turn | File, finished | Of it rules |
 | --- | --- | --- | --- | --- |
-| Chapter 1 | 90 | 18 KB | 35 KB | 7 KB |
-| Chapter 2 | 154 | 26 KB | 55 KB | 11 KB |
-| Chapter 3 | 145 | 30 KB | 59 KB | 12 KB |
-| 1918 to 1940 | 389 | 74 KB | 147 KB, at most 153 | |
+| Chapter 1 | about 80 | 47 KB | 125 KB | 44 KB |
+| Chapter 2 | about 180 | 80 KB | 210 KB | 74 KB |
+| Chapter 3 | about 130 | 113 KB | 205 KB | 106 KB |
 
-The openings and commands alone take 28 KB. Version 0.7 plans to keep old newspapers, about 28 KB more for a campaign. All of that stays far below a megabyte.
+These are campaigns of automatic players. The largest real one, a chapter 3 that changed to new rules twice, has 420 KB. Nearly all of the growth since 0.6.1 is wanted: the rules, and the old newspapers. The opening and the commands alone, from which everything else follows, take 6 to 15 KB.
 
 ### What a save does not say directly
 
-For analysis these are missing from the file: the odds that were shown, the answers that were not chosen, the battles of past turns, what rival cabinets did, and earlier newspapers. **All of them come back in a replay**, because the rules calculate them again. This is why replay matters more than a longer file.
+The odds that were shown, the answers that were not chosen, the battles of past turns, what rival cabinets did. **All of them come back in a replay**, because the rules calculate them again.
 
-## 3. How well a campaign can be replayed
-
-### Under the same rules: exactly
-
-| Test | Result |
-| --- | --- |
-| 600 finished campaigns, all chapters, both ways through chapter 3 | 600 identical, to the last digit |
-| 13,890 saves from the middle of campaigns | 13,890 identical |
-| 149 linked campaigns, 1918 to 1940, with all three files | 149 identical |
-
-A replay takes 5 to 8 milliseconds a chapter.
-
-### Four gaps
-
-**1. The opening of a continued campaign is not in the save.** Chapters 2 and 3 begin from a [result](state.md#4-what-one-chapter-hands-to-the-next). The save keeps only `{"source":"played","campaign":"…","date":"1920-08"}`. The result itself would take 1.4 KB for chapter 2 and 2.2 KB for chapter 3.
-
-**2. The save does not say which rules it was played under.** `build` is the release in which the campaign began. If it went on under a newer one, nothing records that. Commands from older releases, given again under 0.6.1, 60 campaigns each:
-
-| Played under | Chapter 1 | Chapter 2 | Chapter 3 |
-| --- | --- | --- | --- |
-| 0.3.1 | 60 identical | 0, all stop at a command that no longer fits | – |
-| 0.5.0 | 60 identical | 0, all stop | 0, all stop |
-| 0.5.2 and 0.6.0 | 60 identical | 60 identical | 29 take the same course, 3 another, 28 stop |
-
-*Loading* is not affected: the finished saves of all these releases are accepted by 0.6.1.
-
-A replay that stops is at least honest. One that runs through and tells another story is worse. Changing the upkeep of the army in chapter 1 from 0.46 to 0.47 gave 57 of 60 campaigns another course without any error. A replay must therefore always be compared with the state in the same file.
-
-**3. Everything shares one set of dice.** Each random number moves the next one along. The newspaper takes 30% of all draws in chapter 2 and about 28 to 38% in chapter 3. So a new joke in the paper changes who wins the next vote:
-
-| One item and one letter added to the newspaper | Chapter 1 | Chapter 2 |
-| --- | --- | --- |
-| Today | 43 of 60 take the same course | **1 of 60** |
-| Trial: the newspaper has dice of its own | 60 of 60 | 60 of 60 |
-
-The trial needed one function of five lines and one changed call in each chapter. The new dice are worked out from the seed, the turn and the word “paper”, so the save needs no new field. In chapter 3 this particular addition made no difference either way.
-
-This is also why chapter 2 could not be replayed across 0.5.0 and 0.5.2. Between them its newspaper changed, and not one rule of its politics.
-
-**4. The last digit can depend on the JavaScript engine,** and browsers do not all use the same one. The language does not fix the last digit of `Math.exp` and `Math.pow`. In a second JavaScript engine (QuickJS) 89 of 90 campaigns were identical. In one, a figure differed in its sixteenth digit (41.05786668710969 and …968). Between Node 22 and Chrome it happened again while 0.9.0 was tested, in one of the four campaigns looked at. So `same()` in `engine/replay.js` allows a hair’s breadth. A roll that falls exactly between two such numbers is possible in theory and was not seen.
-
-### Smaller findings
-
-- The “sensible” automatic player of chapter 1 rolls the game’s own dice while thinking. None of its 60 finished campaigns can be replayed. People are not affected, but its files are useless for analysis.
-- The interface writes one flag, `metAbroad`, which no replay can know.
-- Since 0.6.1, loading an older chapter 3 campaign with a peace treaty changes its relations with Moscow, and the record does not mention it.
-- A save edited by hand is accepted. That is wanted for trying things out. A replay shows the difference at once.
+A run from 1918 to 1940 is three files. Each names the campaign it came from and contains its result, but nothing holds the three together. For analysis over all three chapters the harness needs a small envelope around them.
 
 ## 4. Playing without a screen
 
-### It works today
+### Replay
+
+A replay uses only `begun`, `log` and the rules in the file, and compares the outcome with `state`. It takes a few milliseconds a chapter. `node tools/replay.mjs campaign.json` does it for any file. The four gaps that the first edition of this page described are closed:
+
+| Gap in 0.6.1 | Since |
+| --- | --- |
+| The opening of a continued campaign was not in the save | 0.8.0: `begun.from` |
+| The save did not say which rules it was played under | 0.8.0: `rules`, and every change of them in the record |
+| A new joke in the newspaper changed who won the next vote | 0.8.0: dice of its own |
+| The last digit can depend on the browser | 0.9.0: the comparison allows a hair’s breadth |
+
+What remains is a promise about the code: `ENGINE` must rise when the same rules would give another campaign. The golden campaigns watch over that.
+
+### What works today
 
 - No file of the rules imports anything from the interface.
-- The rules of all three chapters ran in an empty JavaScript environment, with nothing from a browser or Node, and played to the same final state. **One exception:** asking for the options of some dispatches in chapter 3 uses `structuredClone`, which such an environment does not have (45 of 348 questions failed).
-- The content was locked against writing during 120 campaigns. The rules never tried to change it.
-- An automatic campaign takes 7 to 28 ms a chapter. The project’s own tests all pass (165 seconds).
-
-“API calls” here means function calls inside one program. A server is not needed. A program in another language could use a small command-line tool that reads and writes JSON.
+- `replay.js` has the first half of a common door: `command(G, s, c, x)` gives any recorded command to any chapter.
+- One automatic player, with the same code for all chapters, has now played 1918 to 1940 through a trial door of 30 lines. All 22 campaign files it wrote in a test opened in the game and replayed to the last digit. **An automatic campaign is an ordinary save.** It can be opened on the screen, with its newspapers.
 
 ### What stands in the way
 
 | | Today | Consequence |
 | --- | --- | --- |
-| **Three doors** | `turn.js`, `republic/turn.js`, `thirties/turn.js`. Chapter 1 calls a target `region`, the others `target`; chapter 1 has no function that says whose decision it is | Every tool needs three versions. There are three automatic players |
+| **Three doors** | `turn.js`, `republic/turn.js`, `thirties/turn.js`. Chapter 1 calls a target `region`, the others `target`; chapter 1 has no function that says whose decision it is | Every tool needs three versions. There are three automatic players, `tools/bots*.mjs`, 370 lines, with their strategies in code |
 | **No list of legal moves** | Actions are listed by `allActions`. Answers, coalitions, posts and budgets each have to be worked out differently | Every automatic player repeats this |
 | **Pieces kept with the screens** | The opening of chapter 3 (`openingOf`), the file format and its checks (`save.js`), the story, advice and goals | A tool without a screen has to import from `ui/` |
 | **Commands trust the caller** | See below | Harmless with buttons, a trap for programs |
 
-Tried with wrong input:
+Tried with wrong input in 0.6.1, and not changed since:
 
 | Command | What happens |
 | --- | --- |
@@ -156,19 +171,11 @@ Tried with wrong input:
 
 None of this can happen on the screen.
 
-### One interface is enough
-
-As a trial, a layer of 28 lines was put over the three modules: begin, list the legal commands, give a command, go on to the next chapter. A random player that knew nothing about the chapters used only this layer:
-
-> 100 runs from 1918, 294 chapters finished, 48,589 commands, none refused, at most 64 choices at once, 6 seconds.
-
-The trial offered one budget and the first price of each partner, so a real version has to describe those two more fully.
-
 ## 5. How flexible the engine is
 
 ### Events
 
-The game has 260 dispatches with 696 answers, and 131 standing actions. All are data.
+The game has 331 dispatches with 889 answers, and 114 standing decisions besides the envoys. All are data. (260 and 696 in version 0.6.1, for which the table was made.)
 
 | Kind | How it is written | 1918 | 1920 | 1934 |
 | --- | --- | --- | --- | --- |
@@ -181,13 +188,7 @@ The game has 260 dispatches with 696 answers, and 131 standing actions. All are 
 
 An event can be in more than one row. Conditions (`if`) can be added to any kind. So fully fixed, conditional and random events exist side by side, and an answer can have a certain and an uncertain part.
 
-Three things cannot be said in data today:
-
-- **“Six months after …”** There is no condition for the time since something happened.
-- **“Again.”** An ordinary event happens once, apart from three answers in chapter 1 that leave the question open.
-- **“More likely if …”** The chance that an event comes at all is one fixed number. Only the odds of an *answer* can depend on the situation.
-
-Each would be a small addition to the rule language. They should be added when a story needs them.
+Three things that could not be said in data in 0.6.1 can be said since 0.8.0: “six months after” (`since.<dispatch>`), “again” (`again: 24`) and “more likely if” (`chance` with `mods`). Chapter 2 uses all three.
 
 ### Regions
 
@@ -241,33 +242,11 @@ The last two are the real extension of the model. The others are the same step t
 
 ## 6. Proposal: the save
 
-**Replaced** by [rules inside the save](general-engine.md#4-rules-inside-the-save). `begun` and the comparison with the state remain, the fingerprint gives way to the rules themselves.
-
-Keep the present design, in which **the state is the truth and the record is the proof**. A save made only of commands would be smaller, but every change of a rule would destroy it.
-
-Two additions inside `state`, so that the browser, files and Google Drive all get them:
-
-```json
-"begun": {
-  "chapter": "1920", "seed": "…", "party": "lzs", "leader": "J. Kalniņš",
-  "from": { "kind": "latvia-result", "…": "the whole result, 1.4 to 2.2 KB" }
-},
-"rules": [
-  { "turn": 1,  "build": "0.7.0", "content": "k3f9x1" },
-  { "turn": 12, "build": "0.8.0", "content": "m81c0a" }
-]
-```
-
-- **`begun`** makes every file complete in itself.
-- **`rules`** gets a new line whenever a campaign goes on under another release or other weights. `content` is a fingerprint of the data files, which takes about 4 ms to calculate. The rules of any release can be fetched from Git, so each stretch can be replayed with the rules it was played under.
-- **Older saves stay valid.** Both fields are extra, and the check does not mind them. An old campaign simply cannot promise a full replay.
-- **What changes the state without a command gets a line in the record**, such as the correction of relations when a 0.6.0 campaign is loaded.
-
-Every campaign file can then be checked by one question: does replaying `begun` and `log` under `rules` give `state`? If yes, everything in it can be analysed, including what the file does not say.
+**Built in version 0.8.0,** in the stronger form of [rules inside the save](general-engine.md#4-rules-inside-the-save). How it works: [state.md](state.md#7-rules-and-replay). The principle stands: **the state is the truth and the record is the proof.**
 
 ## 7. Proposal: the interface
 
-One file, `engine/game.js`. The present modules stay as they are behind it.
+**Not built yet, and now the next step.** One file, `engine/game.js`. The present modules stay as they are behind it. What the automatic player needs from it beyond this table is in [playtest-harness.md](playtest-harness.md#4-the-parts).
 
 | Function | Does |
 | --- | --- |
@@ -292,25 +271,21 @@ On top of it, one small tool, `tools/play.mjs`:
 
 `branch` is the most valuable one for strategy. It turns a playtest into evidence, and it needs nothing but the parts above.
 
-## 8. Order of work, after 0.7
+## 8. Order of work
 
-Each step is useful alone. “Proof” is how we know that nothing else has changed.
-
-| | Step | Size | Proof |
+| | Step | Size | State |
 | --- | --- | --- | --- |
-| 1 | **Done in 0.8.0** ([how](state.md#7-rules-and-replay)). `begun` and `rules` in the save | Small | A continued campaign is replayed from its file alone. Old files load |
-| 2 | **Done in 0.8.0.** Dice of its own for the newspaper, and for the test player of chapter 1 | Small | The trial of section 3. Balance stays in range. Replays of older campaigns end here once, so do it together with step 1 |
-| 3 | `game.js`, with commands that check first. The opening of chapter 3 and the file format move out of `ui/` | Medium | The same campaigns through the old and the new door, identical |
-| 4 | `tools/play.mjs`, and one automatic player instead of three for random play | Medium | – |
-| 5 | Lists of regions into the data. No new region yet | Small | 450 campaigns identical, as in section 5 |
-| 6 | Memory between chapters, branches and endings as conditions | Medium | Existing endings unchanged over some thousand campaigns |
-| 7 | Status of the state, standing of the player with each capital | Medium | With the first story that needs them |
+| 1 | `begun` and `rules` in the save | Small | **Done in 0.8.0** |
+| 2 | Dice of its own for the newspaper, and for the test player of chapter 1 | Small | **Done in 0.8.0** |
+| 3 | The defect of [section 2](#a-defect-in-095), and a test that draws old campaigns | Very small | **Next** |
+| 4 | `game.js`, with commands that check first. The opening of chapter 3 and the file format move out of `ui/` | Medium | Next. Proof: the same campaigns through the old and the new door, identical |
+| 5 | One automatic player instead of three, and the harness | Medium | [Plan](playtest-harness.md) |
+| 6 | The shelf of old saves | Small | Open |
+| 7 | Lists of regions into the data. No new region yet | Small | Open |
+| 8 | Memory between chapters, branches and endings as conditions | Medium | Open |
+| 9 | Status of the state, standing of the player with each capital | Medium | With the first story that needs them |
 
-**Not recommended:**
-
-- A general engine for any country and any period. The three chapters are good because their rules are particular.
-- Splitting regions now. Step 5 makes it possible, and the cost is in map, texts and balance.
-- Raising `SAVE_VERSION` for this. Nothing here requires that old campaigns be refused.
+**Not recommended:** raising `SAVE_VERSION`. Nothing requires that old campaigns be refused.
 
 ## 9. Decisions for Valdis
 
@@ -327,4 +302,4 @@ The questions as they were asked:
 
 ## 10. How this was measured
 
-With scripts outside the repository, on Node 22, in copies of the released code. Campaigns were played by the project’s automatic players and by a random one. They show what the engine does, not how people play. Older releases were taken from Git (`4e39084`, `ad8b3f6`, `41eb552`, `dc53066`). Regions, countries and events were added in memory. The screens were not part of this analysis, apart from reading which rules they use.
+With scripts outside the repository, on Node 22 and in Chrome. All 22 releases were taken from Git and unpacked side by side. Each one’s own automatic players wrote its files. The files were then opened in the way each release opens a file, played on by random and sensible players, and replayed where a record of the beginning exists. The pages were drawn with the document model of the tests, every tab for every file. The real saves were opened, played on and carried into the next chapter in a real browser. They are not in the repository.

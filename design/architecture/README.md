@@ -9,9 +9,10 @@ An analysis of version 0.3 (commit `4101376`), 25 December 2026. It describes th
 | [tuning.md](tuning.md) | Where each weight lives, how to change it, and which ones matter most |
 | [evolution.md](evolution.md) | What Latvian, chapter 3, a new look or a desktop version would need, what is weak today, and in which order to proceed |
 | [languages.md](languages.md) | Version 0.9.0: how two languages work, how to correct a text, how to add a language |
-| [engine.md](engine.md) | Version 0.6.1: the whole engine in one place. Rule language, dispatches, turns, the rules of each chapter, every command, and what is Latvian in the code |
+| [engine.md](engine.md) | **Version 0.9.5:** the whole engine in one place. Rule language, dispatches, turns, the rules of each chapter, how separate the chapters are and how one leads to the next, every command, and what is Latvian in the code |
 | [general-engine.md](general-engine.md) | What it would take to make an engine that knows no country and gets everything from its rules, with trials |
-| [headless-and-saves.md](headless-and-saves.md) | Version 0.6.1: how completely a save can be replayed, playing without a screen, and how far regions, countries and histories can be bent |
+| [headless-and-saves.md](headless-and-saves.md) | **Version 0.9.5:** which version opens which save, what a file contains, replay, playing without a screen, and how far regions, countries and histories can be bent |
+| [playtest-harness.md](playtest-harness.md) | **A plan:** automatic players that follow a strategy through whole campaigns, 1,000 times if need be. With a working trial and its results |
 
 ## 1. The short answer
 
@@ -95,9 +96,9 @@ Almost every function takes the same two arguments:
 | Holds | This campaign: date, figures, who holds what, what was decided | This game: events, actions, places, tables, texts |
 | Comes from | `newGame()` or a save | The JSON files of the chapter |
 | Changes | With every decision | Never while the game runs |
-| Saved | Yes, 3 to 70 KB | No |
+| Saved | Yes, 3 to 85 KB | Its rules, since 0.8.0. Not its words |
 
-Because `c` is not saved, **a change to an event or a weight takes effect at once in campaigns that are already running**. That is convenient for tuning. It also means that two saves made on different days may have been played under different rules; a save records the release (`build`) but not the content.
+Until 0.7 `c` was not saved, and a changed weight took effect at once in campaigns that were already running. **Since 0.8.0 a campaign keeps the rules it was begun with** and is offered the new ones ([how](state.md#7-rules-and-replay)). For tuning this means: begin a new campaign, or accept the new rules. Words always come from the present files.
 
 ## 3. Choices, reasons and costs
 
@@ -107,7 +108,7 @@ Because `c` is not saved, **a change to an event or a weight takes effect at onc
 | **Rules without browser code** | Thousands of automatic campaigns can be played in seconds, about 15 ms each | Every value the screen shows must be asked for |
 | **Events in JSON with a small rule language** | Writers can add an event without touching code, and a test can check every reference | Anything that needs real calculation has to become a named function in `special.js` |
 | **One plain state object, changed in place** | Simple to save, inspect and compare | There is no undo and no list of past states. A screen could change the state by accident, and in one place it does ([evolution.md](evolution.md#7-weaknesses-found)) |
-| **Random numbers from a seed kept in the state** | Reloading does not re-roll the dice. The same campaign can be replayed exactly in a test | Adding one draw changes everything that follows, so saves cannot be compared across versions |
+| **Random numbers from a seed kept in the state** | Reloading does not re-roll the dice. The same campaign can be replayed exactly in a test | Adding one draw changes everything that follows. Since 0.8.0 the newspaper has dice of its own, and golden campaigns notice if the engine itself changes |
 | **Time as a count of months** | Turns of one, two, three, four or six months use the same arithmetic | Day dates are only text |
 | **Separate rules for each chapter** | A war and a parliament have little in common. A general engine would have fitted neither | The turn cycle exists twice: once for chapter 1, once for chapters 2 and 3 |
 | **Screens drawn by hand, without a framework** | Small, and no build. The whole visible page is redrawn after each action, so it cannot disagree with the state | Focus and scroll position must be restored by hand. Large lists would become slow |

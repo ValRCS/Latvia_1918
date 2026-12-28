@@ -219,7 +219,7 @@ Campaigns begun before version 0.3.1 have short entries for standing actions onl
 
 ## 7. Rules and replay
 
-**A campaign keeps the rules it was begun with** (since 0.8.0). The rules of a chapter are its files in `docs/data/<chapter>/`: 36, 47 and 96 KB, without a sentence in them. Their *print* is a short name worked out from the content (`engine/begun.js`).
+**A campaign keeps the rules it was begun with** (since 0.8.0). The rules of a chapter are its files in `docs/data/<chapter>/`: 44, 74 and 106 KB in 0.9.5, without a sentence in them. Their *print* is a short name worked out from the content (`engine/begun.js`).
 
 - The browser keeps each set once, as `latvia.rules.<print>`, for as long as a campaign needs it. A file carries its own.
 - When a campaign with older rules is opened, the game asks once whether it should keep them or change to the new ones. A change is written into the record.
@@ -252,7 +252,7 @@ Campaigns begun before version 0.3.1 have short entries for standing actions onl
 }
 ```
 
-- A file has 2 KB at the start and about 55 KB for a finished chapter 2.
+- A file has 47 to 113 KB at the start, nearly all of it rules, and 125 to 210 KB when a chapter is finished. Every change to new rules adds another set ([sizes](headless-and-saves.md#size)).
 - Anything under `state` may be changed by hand, for example to try a situation. The game checks the shape of what it loads, not whether it is fair.
 - Loading replaces the campaign of the same chapter in that browser, after a question if decisions would be lost. The other chapter is not touched.
 - In [Google Drive](../google-drive.md) the same text is stored, with a few properties for the list: `campaign`, `trail`, `turn`, `over`, `who`, `when`, `years`.
